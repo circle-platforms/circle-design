@@ -1,0 +1,8 @@
+/* Lines: 2 px, round caps and joins; a single series gets a 10 % wash down to the baseline. */
+.ch-lines-line { fill: none; stroke: var(--s, var(--area-chart)); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.ch-lines-area { fill: var(--s, var(--area-chart)); fill-opacity: .1; }
+
+@media (forced-colors: active) {
+  .ch-lines-line { stroke: CanvasText; }
+  .ch-lines-area { fill: none; }
+}

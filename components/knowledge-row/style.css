@@ -1,0 +1,56 @@
+.ch-entries { display: flex; flex-direction: column; gap: 2px; margin: 0; padding: 0; list-style: none; }
+
+.ch-entry {
+  --flash: color-mix(in srgb, var(--area-knowledge) 14%, transparent);
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 10px 10px 10px 12px;
+  border-radius: var(--radius-md);
+  transition: background-color var(--dur-fast) var(--ease-standard), box-shadow var(--dur-fast) var(--ease-standard);
+}
+.ch-entry:hover { background: var(--surface-hover); }
+.ch-entry.is-selected { background: color-mix(in srgb, var(--area) 9%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--area) 28%, transparent); }
+
+.ch-entry-main { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; }
+.ch-entry-title { color: var(--text-primary); font: 500 14px/22px var(--font-sans); text-wrap: pretty; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
+.ch-entry-title:hover { text-decoration: none; }
+.ch-entry-title:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; border-radius: 2px; }
+.ch-entry.is-selected .ch-entry-title { font-weight: 600; }
+.ch-entry-path { font: var(--t-caption); color: var(--text-tertiary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* Facts: separated by a middle dot, never wrapping inside one fact. */
+.ch-entry-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 0; margin-top: 4px; font: var(--t-caption); color: var(--text-tertiary); }
+.ch-entry-meta > * { white-space: nowrap; }
+.ch-entry-meta > * + *::before { content: "·"; margin: 0 7px; color: var(--text-tertiary); }
+.ch-entry-meta a { color: var(--text-link); }
+.ch-entry:hover .ch-entry-meta, .ch-entry.is-selected .ch-entry-meta, .ch-entry:hover .ch-entry-path, .ch-entry.is-selected .ch-entry-path { color: var(--text-secondary); }
+.ch-entry-state { display: inline-flex; align-items: center; gap: 6px; }
+.ch-entry-state > .ch-dot { flex: none; }
+.ch-entry-swap { display: inline-block; }
+.ch-entry-state--pass > .ch-dot { background: var(--status-pass); }
+.ch-entry-state--warn > .ch-dot { background: var(--status-warn); }
+.ch-entry-state--fail > .ch-dot { background: var(--status-fail); }
+.ch-entry-state--pending > .ch-dot { background: transparent; box-shadow: inset 0 0 0 1.5px var(--status-muted); }
+.ch-entry-state--warn { color: var(--status-warn-text); }
+.ch-entry-state--fail { color: var(--status-fail-text); }
+
+/* Retired entries step back. */
+.ch-entry[data-state="superseded"] .ch-entry-title { color: var(--text-secondary); font-weight: 400; }
+.ch-entry[data-state="disabled"] .ch-entry-title, .ch-entry[data-state="withdrawn"] .ch-entry-title { color: var(--text-tertiary); font-weight: 400; }
+
+/* Row actions: there for hover and keyboard focus, out of the way otherwise. */
+.ch-entry-actions { display: flex; gap: 2px; flex: none; opacity: 0; transition: opacity var(--dur-fast) var(--ease-standard); }
+.ch-entry:hover .ch-entry-actions, .ch-entry:focus-within .ch-entry-actions, .ch-entry.is-selected .ch-entry-actions { opacity: 1; }
+.ch-entry-time { flex: none; align-self: flex-start; margin-top: 3px; font: var(--t-num-small); font-variant-numeric: tabular-nums; color: var(--text-tertiary); white-space: nowrap; }
+
+/* Compact: the Circle workbench drawer. One line, the session's load state on the right. */
+.ch-entry--compact { align-items: center; gap: 10px; padding: 6px 10px; }
+.ch-entry--compact .ch-entry-main { flex-direction: row; align-items: baseline; gap: 8px; }
+.ch-entry--compact .ch-entry-title { font: 400 13px/20px var(--font-sans); -webkit-line-clamp: 1; line-clamp: 1; flex: 0 1 auto; }
+.ch-entry--compact .ch-entry-path { flex: 0 1 auto; min-width: 48px; }
+.ch-entry-load { flex: none; display: inline-flex; align-items: center; gap: 6px; font: var(--t-num-small); color: var(--text-tertiary); white-space: nowrap; }
+.ch-entry-load[data-load="full"] > .ch-dot { background: var(--status-info); }
+.ch-entry-load[data-load="part"] > .ch-dot { background: linear-gradient(90deg, var(--status-info) 50%, transparent 50%); box-shadow: inset 0 0 0 1.5px var(--status-info); }
+.ch-entry-load[data-load="none"] > .ch-dot { background: transparent; box-shadow: inset 0 0 0 1.5px var(--status-muted); }

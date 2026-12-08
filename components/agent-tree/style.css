@@ -1,0 +1,40 @@
+/* Who is doing what: a tree of agents and their calls, joined by thin elbows. */
+.ch-agents { --ag-line: color-mix(in srgb, var(--line-control) 55%, transparent); list-style: none; margin: 0; padding: 0; min-width: 0; font: var(--t-small); color: var(--text-secondary); }
+.ch-agents-node { position: relative; min-width: 0; outline: none; }
+.ch-agents-row { display: flex; align-items: center; gap: 8px; min-height: 32px; padding: 0 6px 0 4px; border-radius: var(--radius-md); cursor: default; transition: background-color var(--dur-fast) var(--ease-standard); }
+.ch-agents-node[aria-expanded] > .ch-agents-row { cursor: pointer; }
+.ch-agents-row:hover { background: var(--surface-hover); }
+.ch-agents-node:focus-visible > .ch-agents-row { outline: 2px solid var(--focus-ring); outline-offset: -2px; }
+.ch-agents-node.is-current > .ch-agents-row { background: var(--surface-pressed); }
+
+.ch-agents-toggle { display: grid; place-items: center; flex: none; width: 16px; height: 16px; margin-left: -4px; color: var(--text-tertiary); }
+.ch-agents-toggle > .ch-i { width: 12px; height: 12px; transition: rotate var(--dur-base) var(--ease-standard); }
+.ch-agents-node[aria-expanded="true"] > .ch-agents-row .ch-agents-toggle > .ch-i { rotate: 90deg; }
+.ch-agents-mark { display: grid; place-items: center; flex: none; width: 20px; height: 20px; border-radius: var(--radius-sm); background: var(--surface-2); color: var(--text-secondary); }
+.ch-agents-mark > .ch-i { width: 13px; height: 13px; }
+.ch-agents-mark--call { background: transparent; color: var(--text-tertiary); }
+.ch-agents-name { flex: 0 1 auto; min-width: 3em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-primary); font-weight: 500; }
+.ch-agents-verb { flex: none; color: var(--text-secondary); white-space: nowrap; }
+.ch-agents-obj { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 400 12px/18px var(--font-sans); color: var(--text-primary); }
+/* The meta line gives way long before the name does. */
+.ch-agents-meta { flex: 0 100 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; font: var(--t-caption); color: var(--text-tertiary); white-space: nowrap; }
+.ch-agents-end { margin-left: auto; display: inline-flex; align-items: center; gap: 10px; flex: none; padding-left: 8px; }
+.ch-agents-node[data-state="running"] > .ch-agents-row .ch-agents-verb { color: transparent; background: linear-gradient(90deg, var(--text-tertiary) 0 38%, var(--text-primary) 50%, var(--text-tertiary) 62% 100%) 0 0 / 250% 100% no-repeat; -webkit-background-clip: text; background-clip: text; animation: ch-sheen var(--dur-sheen) linear infinite; }
+.ch-agents-why { margin: 0 0 4px 32px; padding: 6px 10px; border-radius: var(--radius-sm); background: var(--status-fail-bg); color: var(--status-fail-text); font: var(--t-caption); }
+
+/* Children: indented one level, a spine and a rounded elbow into every row. */
+.ch-agents-group { position: relative; list-style: none; margin: 0 0 0 13px; padding: 0 0 0 18px; interpolate-size: allow-keywords; overflow: clip; transition: height var(--dur-slow) var(--ease-standard), visibility var(--dur-slow); transition-behavior: allow-discrete; }
+.ch-agents-node[aria-expanded="false"] > .ch-agents-group { height: 0; visibility: hidden; }
+.ch-agents-group > .ch-agents-node::before { content: ""; position: absolute; left: -18px; top: 0; width: 14px; height: 16px; border-left: 1px solid var(--ag-line); border-bottom: 1px solid var(--ag-line); border-bottom-left-radius: 7px; pointer-events: none; }
+.ch-agents-group > .ch-agents-node:not(:last-child)::after { content: ""; position: absolute; left: -18px; top: 16px; bottom: 0; border-left: 1px solid var(--ag-line); pointer-events: none; }
+
+/* Drawing the branches: each elbow comes down from the parent, then turns towards its row; the spine continues
+   below; the row rises in as its elbow arrives. Played when a tree is first seen and when a node opens. */
+@keyframes ch-agents-elbow { 0% { clip-path: inset(0 calc(100% - 1px) 100% 0); } 55% { clip-path: inset(0 calc(100% - 1px) 0 0); } 100% { clip-path: inset(0 0 0 0); } }
+@keyframes ch-agents-spine { from { clip-path: inset(0 0 100% 0); } }
+.ch-agents-group.is-drawing > .ch-agents-node::before { animation: ch-agents-elbow var(--dur-slow) var(--ease-glide) both; animation-delay: calc(var(--i, 0) * var(--stagger) * 2); }
+.ch-agents-group.is-drawing > .ch-agents-node:not(:last-child)::after { animation: ch-agents-spine var(--dur-slow) var(--ease-glide) both; animation-delay: calc(var(--i, 0) * var(--stagger) * 2 + var(--dur-slow) * .5); }
+.ch-agents-group.is-drawing > .ch-agents-node > .ch-agents-row { animation: ch-rise var(--dur-slow) var(--ease-enter) both; animation-delay: calc(var(--i, 0) * var(--stagger) * 2 + var(--dur-slow) * .35); }
+/* Until a tree is first seen, its branches wait undrawn (only with motion; without script the tree simply shows). */
+.ch-agents.is-waiting .ch-agents-group > .ch-agents-node::before, .ch-agents.is-waiting .ch-agents-group > .ch-agents-node::after { clip-path: inset(0 0 100% 0); }
+.ch-agents.is-waiting .ch-agents-group > .ch-agents-node > .ch-agents-row { opacity: 0; }

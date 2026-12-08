@@ -1,0 +1,5 @@
+.g-pager-list { display: flex; flex-direction: column; }
+.g-pager-rows { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; }
+.g-pager-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 40px; padding: 0 10px; font: var(--t-small); color: var(--text-primary); box-shadow: inset 0 -1px 0 var(--line-hairline); }
+.g-pager-row > span:first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.g-pager-card { width: 100%; max-width: 250px; flex-direction: column; align-items: flex-start; }

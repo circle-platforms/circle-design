@@ -1,0 +1,49 @@
+<demo title="类型与区域" note="标签写名词；圆点只在代表知识库、工作流、任务时出现">
+  <div class="g-col g-tag-col">
+    <div class="g-row">
+      <span class="ch-tag area-workflow"><span class="ch-tag-dot"></span>工作流</span>
+      <span class="ch-tag area-workflow"><span class="ch-tag-dot"></span>通用技能</span>
+      <span class="ch-tag area-knowledge"><span class="ch-tag-dot"></span>知识库</span>
+      <span class="ch-tag area-task"><span class="ch-tag-dot"></span>任务</span>
+    </div>
+    <div class="g-row">
+      <span class="ch-tag">原始用例</span>
+      <span class="ch-tag">测试环境</span>
+      <span class="ch-tag">{{i book-open 12}}产品手册</span>
+      <span class="ch-tag">{{i users 12}}团队</span>
+    </div>
+  </div>
+</demo>
+
+<demo title="柔和与等宽" note="只读的附加信息不描边；版本与编号用等宽">
+  <span class="ch-tag ch-tag--soft">apv 10.5</span>
+  <span class="ch-tag ch-tag--soft">apv 10.4.6</span>
+  <span class="ch-tag ch-tag--soft ch-tag--mono">10.5.1</span>
+  <span class="ch-tag ch-tag--soft">中文</span>
+  <span class="ch-tag ch-tag--sm">小号</span>
+  <span class="ch-tag ch-tag--sm ch-tag--soft">小号柔和</span>
+</demo>
+
+<demo title="可移除" note="点 × 移除：标签收起淡出，焦点移到下一个标签" layout="stack" replay>
+  <div class="g-tag-edit" data-g-tag-edit>
+    <span class="g-tag-label">关键词</span>
+    <ul class="ch-tags" role="list" data-g-tag-list>
+      <li role="listitem"><span class="ch-tag"><span class="ch-tag-text">认证</span><button type="button" class="ch-tag-remove" aria-label="移除 认证">{{i x 11}}</button></span></li>
+      <li role="listitem"><span class="ch-tag"><span class="ch-tag-text">刷新令牌</span><button type="button" class="ch-tag-remove" aria-label="移除 刷新令牌">{{i x 11}}</button></span></li>
+      <li role="listitem"><span class="ch-tag"><span class="ch-tag-text">会话过期</span><button type="button" class="ch-tag-remove" aria-label="移除 会话过期">{{i x 11}}</button></span></li>
+      <li role="listitem"><span class="ch-tag"><span class="ch-tag-text">401</span><button type="button" class="ch-tag-remove" aria-label="移除 401">{{i x 11}}</button></span></li>
+    </ul>
+  </div>
+</demo>
+
+<demo title="放不下时" note="换行，不横向滚动；超过 6 个收起为“还有 n 个”" layout="stack">
+  <ul class="ch-tags g-tag-narrow" role="list">
+    <li role="listitem"><span class="ch-tag ch-tag--soft">登录</span></li>
+    <li role="listitem"><span class="ch-tag ch-tag--soft">认证</span></li>
+    <li role="listitem"><span class="ch-tag ch-tag--soft">刷新令牌</span></li>
+    <li role="listitem"><span class="ch-tag ch-tag--soft">会话过期</span></li>
+    <li role="listitem"><span class="ch-tag ch-tag--soft">错误码</span></li>
+    <li role="listitem"><span class="ch-tag ch-tag--soft">接口规范</span></li>
+    <li role="listitem"><button type="button" class="ch-tags-more">还有 4 个</button></li>
+  </ul>
+</demo>

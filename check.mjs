@@ -1,0 +1,69 @@
+// Loads every page headless at several widths and both themes; reports script errors, missing icons and overflow.
+// node check.mjs [id ...]
+import { catalog, builtIds } from './lib/render.mjs';
+
+// Playwright is optional: the installed package, or a path in CH_PLAYWRIGHT; CH_CHROMIUM picks a browser binary.
+const { chromium } = await import(process.env.CH_PLAYWRIGHT || 'playwright').catch(() => {
+  console.error('需要 Playwright：npm i -D playwright（或把 CH_PLAYWRIGHT 设为它的 index.mjs 路径）');
+  process.exit(2);
+});
+const BASE = process.env.CH_BASE || 'http://127.0.0.1:8791';
+const cat = catalog();
+const only = process.argv.slice(2);
+const built = new Set(builtIds());
+const pages = only.length ? only : ['index', ...(cat.showcase || []).map((f) => f.id), ...cat.foundations.map((f) => f.id), ...cat.items.map((i) => i.id).filter((id) => built.has(id))];
+const combos = [[1280, 'dark'], [1280, 'light'], [960, 'dark'], [375, 'dark']];
+
+const browser = await chromium.launch(process.env.CH_CHROMIUM ? { executablePath: process.env.CH_CHROMIUM } : {});
+const problems = [];
+const queue = pages.flatMap((p) => combos.map((c) => [p, ...c]));
+let done = 0;
+
+async function run([id, width, theme]) {
+  const ctx = await browser.newContext({ viewport: { width, height: 860 }, colorScheme: theme });
+  await ctx.addInitScript((t) => { try { localStorage.setItem('ch-theme', t); } catch {} }, theme);
+  const page = await ctx.newPage();
+  const errs = [];
+  page.on('console', (m) => { if (m.type() === 'error') errs.push(m.text()); });
+  page.on('pageerror', (e) => errs.push(String(e.message || e)));
+  try {
+    await page.goto(`${BASE}/${id}.html`, { waitUntil: 'load', timeout: 20000 });
+    await page.waitForTimeout(350);
+    const r = await page.evaluate(() => {
+      const out = { pageOverflow: document.documentElement.scrollWidth - innerWidth, missing: document.querySelectorAll('.g-missing').length, stages: [] };
+      const clipped = (el, stop) => { for (let n = el.parentElement; n && n !== stop; n = n.parentElement) { const cs = getComputedStyle(n); if (/(auto|scroll|hidden|clip)/.test(cs.overflowX)) return true; } return false; };
+      for (const inner of document.querySelectorAll('.g-stage-inner, .g-card-preview')) {
+        const box = inner.getBoundingClientRect();
+        for (const el of inner.querySelectorAll('*')) {
+          if (el.closest('[popover], dialog')) continue;
+          const b = el.getBoundingClientRect();
+          if (!b.width || !b.height) continue;
+          if ((b.right > box.right + 1 || b.left < box.left - 1) && !clipped(el, inner)) {
+            const where = inner.classList.contains('g-card-preview') ? 'card' : (inner.closest('.g-demo')?.querySelector('h2')?.textContent || 'demo');
+            out.stages.push(`${where}: ${(el.className?.baseVal ?? el.className) || el.tagName} +${Math.round(Math.max(b.right - box.right, box.left - b.left))}px`);
+            break;
+          }
+        }
+      }
+      return out;
+    });
+    const tag = `${id} @${width} ${theme}`;
+    if (errs.length) problems.push([tag, `脚本错误：${[...new Set(errs)].slice(0, 3).join(' | ')}`]);
+    if (r.pageOverflow > 1) problems.push([tag, `页面横向溢出 ${r.pageOverflow}px`]);
+    if (r.missing) problems.push([tag, `缺图标 ${r.missing} 个`]);
+    for (const s of [...new Set(r.stages)].slice(0, 4)) problems.push([tag, `溢出 ${s}`]);
+  } catch (e) {
+    problems.push([`${id} @${width} ${theme}`, `打不开：${e.message.split('\n')[0]}`]);
+  } finally {
+    await ctx.close();
+    done++;
+  }
+}
+
+const workers = Array.from({ length: 6 }, async () => { while (queue.length) await run(queue.shift()); });
+await Promise.all(workers);
+await browser.close();
+
+problems.sort((a, b) => a[0].localeCompare(b[0]));
+for (const [where, what] of problems) console.log(`${where.padEnd(34)} ${what}`);
+console.log(`\n${pages.length} 页 × ${combos.length} 种组合 · ${problems.length} 处问题`);

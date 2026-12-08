@@ -1,0 +1,11 @@
+.g-gtext-result { display: flex; flex-direction: column; gap: 4px; padding: 20px 22px; border-radius: var(--radius-lg); background: var(--surface-1); box-shadow: inset 0 0 0 1px var(--line-hairline); }
+.g-gtext-big { font: 600 32px/42px var(--font-sans); letter-spacing: -.01em; }
+.g-gtext-title { font: 600 24px/32px var(--font-sans); text-align: center; text-wrap: balance; }
+.g-gtext-labels { align-items: flex-start; gap: 14px; max-width: 520px; }
+.g-gtext-summary { font: var(--t-small); color: var(--text-secondary); }
+.g-gtext-summary .ch-gtext-label { margin-right: 6px; vertical-align: -1px; }
+.g-gtext-sizes { align-items: center; gap: 8px; }
+.g-gtext-s1 { font: 600 40px/48px var(--font-sans); letter-spacing: -.02em; }
+.g-gtext-s2 { font: 600 18px/26px var(--font-sans); }
+.g-gtext-s3 { font: 500 13px/20px var(--font-sans); }
+.g-gtext-card { font: 600 26px/34px var(--font-sans); text-align: center; letter-spacing: -.01em; }

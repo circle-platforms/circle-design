@@ -1,0 +1,6 @@
+.g-ov-card { width: 100%; max-width: 250px; height: auto; background: transparent; }
+.g-ov-card .ch-overview-list { padding: 0; gap: 6px; overflow: visible; }
+.g-ov-wrap { width: 100%; max-width: 380px; }
+.g-ov-frame { contain: inline-size; width: 100%; height: 640px; margin: 0 auto; border-radius: 14px; overflow: hidden; box-shadow: 0 0 0 1px var(--line-hairline); }
+.g-ov-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; margin-top: 12px; }
+.g-ov-empty { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 48px 20px; text-align: center; color: var(--text-tertiary); font: var(--t-small); }

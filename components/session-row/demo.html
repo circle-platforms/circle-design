@@ -1,0 +1,72 @@
+<demo title="会话列表" note="按时间排，最新的在上；整行可点；进行中的会话带脉冲圆点" layout="fill">
+  <ul class="ch-session-list">
+    <li class="ch-session-head" aria-hidden="true"><span>会话</span><span>事件</span><span>结果</span><span>时间</span></li>
+    <li><a class="ch-session" href="#">
+      <span class="ch-session-main"><span class="ch-session-title">生成用例 · 多端同时登录</span><span class="ch-session-meta"><span>张三</span><span>Circle 1.22.0</span></span></span>
+      <span class="ch-session-events"><span><b>12</b>个事件</span></span>
+      <span class="ch-session-result"><span class="ch-status ch-status--info"><span class="ch-dot ch-m-pulse"></span>正在进行</span></span>
+      <span class="ch-session-time"><time datetime="2026-12-08T09:15">今天 09:15</time><small>已用 2 小时 15 分</small></span>
+    </a></li>
+    <li><a class="ch-session" href="#">
+      <span class="ch-session-main"><span class="ch-session-title">查看资料 · 接口规范 › 认证</span><span class="ch-session-meta"><span>赵六</span><span>Google Antigravity</span></span></span>
+      <span class="ch-session-events"><span><b>7</b>个事件</span></span>
+      <span class="ch-session-result"><span class="ch-status ch-status--info"><span class="ch-dot ch-m-pulse"></span>正在进行</span></span>
+      <span class="ch-session-time"><time datetime="2026-12-08T10:20">今天 10:20</time><small>已用 1 小时 10 分</small></span>
+    </a></li>
+    <li><a class="ch-session" href="#">
+      <span class="ch-session-main"><span class="ch-session-title">生成用例 · 账号锁定策略</span><span class="ch-session-meta"><span>张三</span><span>Circle 1.22.0</span></span></span>
+      <span class="ch-session-events"><span><b>41</b>个事件</span><span class="is-bad">2 次被拒绝</span></span>
+      <span class="ch-session-result"><span class="ch-status ch-status--fail"><span class="ch-dot"></span>失败</span></span>
+      <span class="ch-session-time"><time datetime="2026-12-07T19:45">昨天 19:45</time><small>用时 5 小时 25 分</small></span>
+    </a></li>
+    <li><a class="ch-session" href="#">
+      <span class="ch-session-main"><span class="ch-session-title">用例评审 · 登录改造</span><span class="ch-session-meta"><span>王五</span><span>Cursor</span></span></span>
+      <span class="ch-session-events"><span><b>22</b>个事件</span></span>
+      <span class="ch-session-result"><span class="ch-status ch-status--warn"><span class="ch-dot"></span>等待回应中</span></span>
+      <span class="ch-session-time"><time datetime="2026-12-06T12:10">12-06</time><small>用时 2 小时 40 分</small></span>
+    </a></li>
+    <li><a class="ch-session" href="#">
+      <span class="ch-session-main"><span class="ch-session-title">回归范围 · 登录改造</span><span class="ch-session-meta"><span>李四</span><span>Claude Code</span></span></span>
+      <span class="ch-session-events"><span><b>54</b>个事件</span><span class="is-bad">3 次被拒绝</span></span>
+      <span class="ch-session-result"><span class="ch-status ch-status--pass"><span class="ch-dot"></span>已完成</span></span>
+      <span class="ch-session-time"><time datetime="2026-12-06T15:57">12-06</time><small>用时 20 小时 57 分</small></span>
+    </a></li>
+    <li><a class="ch-session" href="#">
+      <span class="ch-session-main"><span class="ch-session-title">客户端 · 会话</span><span class="ch-session-meta"><span>赵六</span><span>客户端</span></span></span>
+      <span class="ch-session-events"><span><b>3</b>个事件</span></span>
+      <span class="ch-session-result"><span class="ch-status ch-status--pass"><span class="ch-dot"></span>已完成</span></span>
+      <span class="ch-session-time"><time datetime="2026-12-05T14:30">12-05</time><small>用时 30 分</small></span>
+    </a></li>
+  </ul>
+</demo>
+
+<demo title="选中" note="区域色淡底加细描边，标题加粗；用右上角的窄屏按钮看 375 像素的排法" layout="fill">
+  <ul class="ch-session-list area-knowledge">
+    <li><a class="ch-session" href="#">
+      <span class="ch-session-main"><span class="ch-session-title">查看缺陷 · 登录超时</span><span class="ch-session-meta"><span>李四</span><span>Claude Code</span></span></span>
+      <span class="ch-session-events"><span><b>4</b>个事件</span></span>
+      <span class="ch-session-result"><span class="ch-status ch-status--pass"><span class="ch-dot"></span>已完成</span></span>
+      <span class="ch-session-time"><time datetime="2026-12-08T09:05">今天 09:05</time><small>用时 25 分</small></span>
+    </a></li>
+    <li><a class="ch-session" href="#" aria-current="true">
+      <span class="ch-session-main"><span class="ch-session-title">生成用例 · 验证码过期后重新获取</span><span class="ch-session-meta"><span>赵六</span><span>Google Antigravity</span></span></span>
+      <span class="ch-session-events"><span><b>29</b>个事件</span><span class="is-bad">1 次被拒绝</span></span>
+      <span class="ch-session-result"><span class="ch-status ch-status--pass"><span class="ch-dot"></span>已完成</span></span>
+      <span class="ch-session-time"><time datetime="2026-12-07T13:30">昨天 13:30</time><small>用时 4 小时 20 分</small></span>
+    </a></li>
+  </ul>
+</demo>
+
+<demo title="新会话到达" note="点“来一个新会话”：新的一行从顶部浮现并闪一下高亮" layout="fill" replay>
+  <div class="g-session-row-live" data-g-session-live>
+    <button type="button" class="ch-btn ch-btn--secondary ch-btn--sm" data-g-session-add>{{i plus 14}}来一个新会话</button>
+    <ul class="ch-session-list">
+      <li><a class="ch-session" href="#">
+        <span class="ch-session-main"><span class="ch-session-title">生成用例 · 多端同时登录</span><span class="ch-session-meta"><span>张三</span><span>Circle 1.22.0</span></span></span>
+        <span class="ch-session-events"><span><b>12</b>个事件</span></span>
+        <span class="ch-session-result"><span class="ch-status ch-status--info"><span class="ch-dot ch-m-pulse"></span>正在进行</span></span>
+        <span class="ch-session-time"><time datetime="2026-12-08T09:15">今天 09:15</time><small>已用 2 小时 15 分</small></span>
+      </a></li>
+    </ul>
+  </div>
+</demo>

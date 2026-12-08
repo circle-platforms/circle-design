@@ -1,0 +1,6 @@
+.g-daterange-demo { align-items: center; gap: 12px; }
+.g-daterange-static { margin: 0; }
+.g-daterange-mini { display: grid; justify-items: start; gap: 6px; }
+.g-daterange-mini-pop { margin: 0; grid-template-columns: auto; }
+.g-daterange-mini-pop .ch-daterange-cal { padding: 6px 8px 8px; }
+.g-daterange-mini-pop .ch-daterange-days th, .g-daterange-mini-pop .ch-daterange-day { width: 28px; height: 24px; }

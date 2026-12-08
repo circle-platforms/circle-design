@@ -1,0 +1,5 @@
+/* A box whose content can be replaced in place: the old fades out through a blur, the new comes up into
+   focus, and the box glides to the size of what comes next. */
+.ch-swapbox { position: relative; display: block; }
+.ch-swapbox.is-swapping { overflow: hidden; }
+.ch-swapbox-ghost { position: absolute; inset: 0 auto auto 0; pointer-events: none; }

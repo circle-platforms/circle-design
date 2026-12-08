@@ -1,0 +1,5 @@
+.g-kbd-platforms { --g-min: 220px; }
+.g-kbd-menu { display: flex; flex-direction: column; min-width: 200px; padding: 6px; border-radius: var(--radius-lg); background: var(--surface-3); box-shadow: var(--shadow-popover); }
+.g-kbd-menu-row { display: flex; align-items: center; justify-content: space-between; gap: 24px; height: 30px; padding: 0 8px; border-radius: var(--radius-sm); font: var(--t-small); color: var(--text-primary); }
+.g-kbd-menu-row:first-child { background: var(--surface-hover); }
+.g-kbd-card { gap: 10px; align-items: center; }

@@ -1,0 +1,60 @@
+<demo title="切换视图" note="点击或用方向键切换：下划线滑到新标签，下方内容淡入" layout="stack">
+  <div class="ch-tabs">
+    <div class="ch-tabs-list" role="tablist" aria-label="条目详情">
+      <button type="button" class="ch-tabs-tab" role="tab" id="tb-a1" aria-selected="true" aria-controls="tb-p1" data-value="overview">概况</button>
+      <button type="button" class="ch-tabs-tab" role="tab" id="tb-a2" aria-selected="false" aria-controls="tb-p2" data-value="sources">来源<span class="ch-tabs-count">2</span></button>
+      <button type="button" class="ch-tabs-tab" role="tab" id="tb-a3" aria-selected="false" aria-controls="tb-p3" data-value="versions">版本记录<span class="ch-tabs-count">5</span></button>
+      <button type="button" class="ch-tabs-tab" role="tab" id="tb-a4" aria-selected="false" aria-controls="tb-p4" data-value="usage">使用情况</button>
+    </div>
+    <div class="ch-tabs-panel" role="tabpanel" id="tb-p1" aria-labelledby="tb-a1"><p class="g-tabs-text">登录接口在会话过期时返回 401，客户端收到后用刷新令牌换取新令牌；刷新令牌也过期时要求重新登录。</p></div>
+    <div class="ch-tabs-panel" role="tabpanel" id="tb-p2" aria-labelledby="tb-a2" hidden><p class="g-tabs-text">错误码对照表.xlsx · 第 12–14 行<br>接口规范 › 认证 · 第 3 节</p></div>
+    <div class="ch-tabs-panel" role="tabpanel" id="tb-p3" aria-labelledby="tb-a3" hidden><p class="g-tabs-text">张三 · Cursor · 11-03 14:20 更新了来源<br>李四 · Circle 1.22.0 · 10-28 09:12 新建</p></div>
+    <div class="ch-tabs-panel" role="tabpanel" id="tb-p4" aria-labelledby="tb-a4" hidden><p class="g-tabs-text">近 30 天被引用 38 次，来自 6 个会话。</p></div>
+  </div>
+</demo>
+
+<demo title="放不下时横向滚动" note="按“窄屏”看：整行可以横向滚动，有更多内容的一端渐隐" layout="stack">
+  <div class="ch-tabs">
+    <div class="ch-tabs-list" role="tablist" aria-label="运行详情">
+      <button type="button" class="ch-tabs-tab" role="tab" aria-selected="true">概况</button>
+      <button type="button" class="ch-tabs-tab" role="tab" aria-selected="false">条目<span class="ch-tabs-count">17</span></button>
+      <button type="button" class="ch-tabs-tab" role="tab" aria-selected="false">检查项<span class="ch-tabs-count">7</span></button>
+      <button type="button" class="ch-tabs-tab" role="tab" aria-selected="false">被拒绝的调用<span class="ch-tabs-count">3</span></button>
+      <button type="button" class="ch-tabs-tab" role="tab" aria-selected="false">交付结果</button>
+      <button type="button" class="ch-tabs-tab" role="tab" aria-selected="false">调用记录<span class="ch-tabs-count">92</span></button>
+      <button type="button" class="ch-tabs-tab" role="tab" aria-selected="false">技术详情</button>
+    </div>
+  </div>
+</demo>
+
+<demo title="链接标签与小号" note="链接标签改网址、不接管方向键；小号用在面板和工具栏里" layout="stack">
+  <nav class="ch-tabs" aria-label="知识库范围">
+    <div class="ch-tabs-list">
+      <a class="ch-tabs-tab" href="#" aria-current="page">我的<span class="ch-tabs-count">86</span></a>
+      <a class="ch-tabs-tab" href="#">团队<span class="ch-tabs-count">1,198</span></a>
+      <a class="ch-tabs-tab" href="#">与我共享<span class="ch-tabs-count">12</span></a>
+    </div>
+  </nav>
+  <div class="ch-tabs ch-tabs--sm">
+    <div class="ch-tabs-list" role="tablist" aria-label="时间范围">
+      <button type="button" class="ch-tabs-tab" role="tab" aria-selected="false">今天</button>
+      <button type="button" class="ch-tabs-tab" role="tab" aria-selected="true">近 7 天</button>
+      <button type="button" class="ch-tabs-tab" role="tab" aria-selected="false">近 30 天</button>
+    </div>
+  </div>
+</demo>
+
+<demo title="图标标签" note="工作台抽屉的头部：只有图标，每个都有名字和提示" surface="2">
+  <div class="ch-tabs ch-tabs--icons">
+    <div class="ch-tabs-list" role="tablist" aria-label="抽屉">
+      <button type="button" class="ch-tabs-tab" role="tab" aria-selected="true" aria-label="文件" interestfor="tb-t1">{{i files}}</button>
+      <div popover="hint" id="tb-t1" class="ch-tooltip">文件</div>
+      <button type="button" class="ch-tabs-tab" role="tab" aria-selected="false" aria-label="改动" interestfor="tb-t2">{{i git-compare}}</button>
+      <div popover="hint" id="tb-t2" class="ch-tooltip">改动</div>
+      <button type="button" class="ch-tabs-tab" role="tab" aria-selected="false" aria-label="任务" interestfor="tb-t3">{{i list-checks}}</button>
+      <div popover="hint" id="tb-t3" class="ch-tooltip">任务</div>
+      <button type="button" class="ch-tabs-tab" role="tab" aria-selected="false" aria-label="网页" interestfor="tb-t4">{{i globe}}</button>
+      <div popover="hint" id="tb-t4" class="ch-tooltip">网页</div>
+    </div>
+  </div>
+</demo>

@@ -1,0 +1,62 @@
+<demo title="概览一栏" note="点“模拟进展”：计划推进一步、上下文量条长、后台任务结束、改动出现新文件，最后“创建 PR”。点卡片标题展开收起" layout="center" surface="0" height="760" replay>
+  <div class="g-ov-wrap" data-g-ov>
+    <div class="g-ov-frame">
+      <aside class="ch-overview" aria-label="概览">
+        <div class="ch-overview-tabs" role="tablist" aria-label="工作抽屉">
+          <button type="button" class="ch-overview-tab" role="tab" aria-selected="true" aria-label="概览" data-value="overview" interestfor="ov-t1">{{i layout-grid}}</button>
+          <div popover="hint" id="ov-t1" class="ch-tooltip ch-tooltip--below">概览</div>
+          <span class="ch-overview-sep" aria-hidden="true"></span>
+          <button type="button" class="ch-overview-tab" role="tab" aria-selected="false" aria-label="文件" data-value="files">{{i folder}}</button>
+          <button type="button" class="ch-overview-tab" role="tab" aria-selected="false" aria-label="改动" data-value="diff">{{i file-diff}}</button>
+          <button type="button" class="ch-overview-tab" role="tab" aria-selected="false" aria-label="网页" data-value="web">{{i globe}}</button>
+          <button type="button" class="ch-overview-tab" role="tab" aria-selected="false" aria-label="智能体" data-value="agents">{{i bot}}</button>
+          <button type="button" class="ch-overview-tab" role="tab" aria-selected="false" aria-label="活动" data-value="activity">{{i activity}}</button>
+          <button type="button" class="ch-overview-tab" role="tab" aria-selected="false" aria-label="终端" data-value="terminal">{{i square-terminal}}</button>
+        </div>
+        <div class="ch-overview-list" data-g-ov-list>
+          <details class="ch-overview-card" open>
+            <summary class="ch-overview-head">环境{{i chevron-down 14 ch-overview-chev}}</summary>
+            <div class="ch-overview-body">
+              <div class="ch-overview-row">{{i laptop}}<span class="ch-overview-name">本机</span></div>
+              <div class="ch-overview-row">{{i folder}}<span class="ch-overview-name">circle-auth</span><span class="ch-overview-path">~/code/circle-auth</span></div>
+              <div class="ch-overview-row">{{i git-branch}}<span class="ch-overview-name">feature/login</span></div>
+            </div>
+          </details>
+          <details class="ch-overview-card ch-ctx" data-g-ov-ctx>
+            <summary class="ch-overview-head">上下文{{i chevron-down 14 ch-overview-chev}}<span class="ch-overview-summary"><span class="ch-ctx-pct">20%</span><span class="ch-ctx-meter" data-vars="--v:20%" role="img" aria-label="上下文已用 20%"></span></span></summary>
+            <div class="ch-overview-body">
+              <dl class="ch-overview-facts"><dt>用量</dt><dd>40K / 200K</dd><dt>费用</dt><dd>约 $0.42</dd><dt>缓存</dt><dd>命中 62%</dd><dt>指令</dt><dd>CLAUDE.md · AGENTS.md</dd><dt>本会话记忆</dt><dd>3 条 · 我的 2 · 团队 1</dd></dl>
+            </div>
+          </details>
+          <details class="ch-overview-card" open data-g-ov-doing>
+            <summary class="ch-overview-head">进行中{{i chevron-down 14 ch-overview-chev}}<span class="ch-overview-summary" data-ov-summary>计划 1/4</span></summary>
+            <div class="ch-overview-body">
+              <div class="ch-overview-row is-done" data-ov-step><span class="ch-overview-dot" data-state="done"></span><span class="ch-overview-name">读出刷新令牌过期时的处理</span><span class="ch-overview-end"><span class="ch-overview-tag" hidden>计划</span></span></div>
+              <div class="ch-overview-row" data-ov-step><span class="ch-overview-dot" data-state="run"></span><span class="ch-overview-name">改成返回 401，带上错误码</span><span class="ch-overview-end"><span class="ch-overview-tag">计划</span></span></div>
+              <div class="ch-overview-row" data-ov-step><span class="ch-overview-dot"></span><span class="ch-overview-name">补一条测试并运行</span><span class="ch-overview-end"><span class="ch-overview-tag" hidden>计划</span></span></div>
+              <div class="ch-overview-row" data-ov-step><span class="ch-overview-dot"></span><span class="ch-overview-name">汇总改动</span><span class="ch-overview-end"><span class="ch-overview-tag" hidden>计划</span></span></div>
+              <div class="ch-overview-row" data-g-ov-req><span class="ch-overview-dot" data-state="wait"></span><span class="ch-overview-name">npm test -- auth</span><span class="ch-overview-end is-wait"><span data-ov-word>需要批准</span></span></div>
+            </div>
+          </details>
+          <details class="ch-overview-card ch-jobs" open data-g-ov-jobs>
+            <summary class="ch-overview-head">后台任务{{i chevron-down 14 ch-overview-chev}}</summary>
+            <div class="ch-overview-body">
+              <div class="ch-overview-row" data-g-ov-job>{{i square-terminal}}<span class="ch-overview-name">npm run build</span><span class="ch-overview-detail">circle-auth</span><span class="ch-overview-end"><span class="ch-overview-dot" data-state="run"></span><span data-ov-word>1 分 12 秒</span></span></div>
+              <div class="ch-overview-row is-done">{{i square-terminal}}<span class="ch-overview-name">npm run lint</span><span class="ch-overview-end"><span data-ov-word>已完成</span></span></div>
+            </div>
+          </details>
+          <details class="ch-overview-card ch-changes" open data-g-ov-changes>
+            <summary class="ch-overview-head">改动{{i chevron-down 14 ch-overview-chev}}</summary>
+            <div class="ch-overview-body">
+              <div class="ch-overview-row ch-changes-repo">{{i file-diff}}<span class="ch-overview-name">circle-auth</span><span class="ch-changes-n"><span class="is-add">+<b data-g-ov-add>12</b></span><span class="is-del">−<b data-g-ov-del>3</b></span></span><span class="ch-overview-end"><button type="button" class="ch-btn ch-btn--secondary ch-btn--xs" data-g-ov-pr>创建 PR</button></span></div>
+              <div class="ch-overview-row">{{i file-text}}<span class="ch-overview-name">refresh.ts</span><span class="ch-overview-path">src/auth</span><span class="ch-overview-end"><span class="ch-overview-letter" data-letter="M">M</span><span class="ch-changes-n"><span class="is-add">+12</span><span class="is-del">−3</span></span></span></div>
+              <div class="ch-overview-row ch-changes-pr">{{i git-pull-request}}<span class="ch-overview-two"><span class="ch-overview-name">Show the refresh error in the sign-in page</span><span class="ch-overview-sub">circle-auth #41 · 已合并</span></span><span class="ch-overview-end"><button type="button" class="ch-icon-btn ch-icon-btn--sm" aria-label="更多操作">{{i ellipsis-vertical 14}}</button></span></div>
+              <button type="button" class="ch-overview-more">再显示 2 个</button>
+            </div>
+          </details>
+        </div>
+      </aside>
+    </div>
+    <div class="g-ov-tools"><button type="button" class="ch-btn ch-btn--secondary ch-btn--sm" data-g-ov-next>模拟进展</button><span class="g-note" data-g-ov-say>第 1 步 / 共 5 步</span></div>
+  </div>
+</demo>

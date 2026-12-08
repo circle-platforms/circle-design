@@ -1,0 +1,4 @@
+.g-tl-live { display: flex; flex-direction: column; gap: 18px; }
+.g-tl-list { min-height: 132px; }
+.g-tl-narrow { width: 100%; max-width: 340px; margin-inline: auto; }
+.g-tl-card { width: 100%; max-width: 240px; }

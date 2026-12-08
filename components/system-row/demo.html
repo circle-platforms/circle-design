@@ -1,0 +1,34 @@
+<demo title="业务系统列表" note="整行可点；第一次看到时各行依次浮现，迷你线从左画出" layout="fill">
+  <ul class="ch-system-list">
+    <li class="ch-system">
+      <span class="ch-system-icon">{{i bug 16}}</span>
+      <div class="ch-system-main"><a class="ch-system-name" href="#">缺陷系统</a><span class="ch-system-meta">只读 · 4 个工作流在用 · 最近读取 今天 10:24</span></div>
+      <span class="ch-status ch-status--pass"><span class="ch-dot"></span>正常</span>
+      <dl class="ch-system-nums"><div><dt>读取 · 近 7 天</dt><dd>1,284</dd></div><div><dt>出错</dt><dd>12<small>1%</small></dd></div><div><dt>用时中位数</dt><dd>0.8 秒</dd></div></dl>
+      <span class="ch-system-trend"><svg class="ch-spark ch-spark--sm" data-spark='{"kind":"line","label":"近 14 天每天读取缺陷系统","values":[182,201,166,70,38,210,224,212,190,236,221,80,205,230]}'></svg></span>
+    </li>
+    <li class="ch-system">
+      <span class="ch-system-icon">{{i list-checks 16}}</span>
+      <div class="ch-system-main"><a class="ch-system-name" href="#">需求系统</a><span class="ch-system-meta">只读 · 3 个工作流在用 · 最近读取 今天 09:58</span></div>
+      <span class="ch-status ch-status--warn"><span class="ch-dot"></span>出错较多</span>
+      <dl class="ch-system-nums"><div><dt>读取 · 近 7 天</dt><dd>642</dd></div><div><dt>出错</dt><dd class="is-warn">51<small>8%</small></dd></div><div><dt>用时中位数</dt><dd>2.4 秒</dd></div></dl>
+      <span class="ch-system-trend"><svg class="ch-spark ch-spark--sm" data-spark='{"kind":"line","label":"近 14 天每天读取需求系统","values":[96,88,102,34,18,110,121,114,98,126,118,41,104,117]}'></svg></span>
+      <p class="ch-system-alert is-warn">近 7 天有 51 次读取超时，多在 14:00–16:00。已自动重试；如果持续，联系需求系统的管理员。</p>
+    </li>
+    <li class="ch-system">
+      <span class="ch-system-icon">{{i box 16}}</span>
+      <div class="ch-system-main"><a class="ch-system-name" href="#">构建系统</a><span class="ch-system-meta">只读 · 2 个工作流在用 · 最近成功 昨天 18:40</span></div>
+      <span class="ch-status ch-status--fail"><span class="ch-dot"></span>无法连接</span>
+      <dl class="ch-system-nums"><div><dt>读取 · 近 7 天</dt><dd>318</dd></div><div><dt>出错</dt><dd class="is-bad">27<small>8%</small></dd></div><div><dt>用时中位数</dt><dd>1.1 秒</dd></div></dl>
+      <span class="ch-system-trend"><svg class="ch-spark ch-spark--sm" data-s="fail" data-spark='{"kind":"line","label":"近 14 天每天读取构建系统","values":[34,67,30,16,8,51,57,62,64,59,59,19,12,0]}'></svg></span>
+      <p class="ch-system-alert">最近 3 次都连不上：连接超时。检查连接里的地址和凭据是否还有效。</p>
+    </li>
+    <li class="ch-system">
+      <span class="ch-system-icon">{{i flask-conical 16}}</span>
+      <div class="ch-system-main"><a class="ch-system-name" href="#">测试环境管理</a><span class="ch-system-meta">读写 · 还没有工作流用它</span></div>
+      <span class="ch-status ch-status--pending"><span class="ch-dot"></span>还没用过</span>
+      <dl class="ch-system-nums"><div><dt>读取 · 近 7 天</dt><dd>—</dd></div><div><dt>出错</dt><dd>—</dd></div><div><dt>用时中位数</dt><dd>—</dd></div></dl>
+      <span class="ch-system-trend"></span>
+    </li>
+  </ul>
+</demo>

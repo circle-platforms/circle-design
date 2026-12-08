@@ -1,0 +1,19 @@
+/* The row under a page header: time range, filters, search, view, the one primary action. */
+.ch-toolbar { container-type: inline-size; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.ch-toolbar-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-width: 0; }
+.ch-toolbar-group { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-width: 0; }
+.ch-toolbar-sep { width: 1px; height: 20px; flex: none; background: var(--line-hairline); }
+.ch-toolbar-grow { flex: 1 1 220px; min-width: 180px; }
+.ch-toolbar-end { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+
+/* What the filters found: one fact line that fades when it changes. */
+.ch-toolbar-result { font: var(--t-caption); color: var(--text-tertiary); }
+.ch-toolbar-result b { font-weight: 500; color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+.ch-toolbar-result.is-changing { animation: ch-swap-in var(--dur-slow) var(--ease-enter); }
+
+/* Narrow: search first on its own line, the rest wraps beneath. */
+@container (width < 640px) {
+  .ch-toolbar-grow { flex-basis: 100%; order: -1; }
+  .ch-toolbar-sep { display: none; }
+  .ch-toolbar-end { margin-left: 0; }
+}

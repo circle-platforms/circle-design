@@ -1,0 +1,65 @@
+.ch-delivery {
+  --outcome: var(--status-pass);
+  --outcome-text: var(--status-pass-text);
+  --outcome-bg: var(--status-pass-bg);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+  padding: 16px;
+  border-radius: var(--radius-lg);
+  background: var(--surface-1);
+  box-shadow: inset 0 0 0 1px var(--line-hairline);
+}
+.ch-delivery[data-outcome="partial"] { --outcome: var(--status-warn); --outcome-text: var(--status-warn-text); --outcome-bg: var(--status-warn-bg); }
+.ch-delivery[data-outcome="none"] { --outcome: var(--status-fail); --outcome-text: var(--status-fail-text); --outcome-bg: var(--status-fail-bg); }
+
+.ch-delivery-head { display: flex; align-items: flex-start; gap: 12px; }
+.ch-delivery-mark { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--outcome-bg); color: var(--outcome); }
+.ch-delivery-mark { animation: ch-pop var(--dur-slow) var(--ease-pop) both; animation-delay: calc(var(--stagger) * 2); }
+.ch-delivery-mark > .ch-i { width: 20px; height: 20px; --len: 10; }
+.ch-delivery-mark > .ch-m-draw :is(path, polyline, line) { animation-delay: calc(var(--stagger) * 6); }
+.ch-delivery-titles { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.ch-delivery-title { margin: 0; font: var(--t-section-title); color: var(--text-primary); text-wrap: balance; }
+.ch-delivery-sub { margin: 0; font: var(--t-caption); color: var(--text-tertiary); }
+
+/* The hero: how many were delivered, large, in the brand colours, counting up when it first appears. */
+.ch-delivery-hero { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 8px 28px; }
+.ch-delivery-main { display: flex; align-items: baseline; gap: 10px; margin: 0; }
+.ch-delivery-big { min-width: 1.2ch; font: 600 44px/48px var(--font-sans); font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+.ch-delivery-big:not(.ch-gradtext) { color: var(--text-primary); }
+.ch-delivery-of { font: var(--t-small); color: var(--text-secondary); white-space: nowrap; }
+/* The other numbers and the bar that splits them. */
+.ch-delivery-nums { display: flex; flex-wrap: wrap; gap: 8px 28px; margin: 0; }
+.ch-delivery-nums > div { display: flex; flex-direction: column; min-width: 0; }
+.ch-delivery-nums dt { display: inline-flex; align-items: center; gap: 6px; font: var(--t-caption); color: var(--text-tertiary); }
+.ch-delivery-nums dd { margin: 0; font: var(--t-stat-value); font-variant-numeric: tabular-nums; color: var(--text-primary); }
+.ch-delivery-nums dd.is-fail { color: var(--status-fail-text); }
+.ch-delivery-key { width: 8px; height: 8px; border-radius: 2px; background: var(--chart-grid); }
+.ch-delivery-key.is-pass { background: var(--status-pass); }
+.ch-delivery-key.is-fail { background: var(--status-fail); }
+.ch-delivery-bar { display: flex; gap: 2px; height: 6px; }
+.ch-delivery-bar > span { flex: var(--n, 1) 1 0; min-width: 4px; border-radius: var(--radius-pill); background: var(--chart-grid); transform-origin: 0 50%; animation: ch-grow-x var(--dur-grow) var(--ease-enter) both; animation-delay: calc(var(--stagger) * 5); }
+.ch-delivery-bar > span + span { animation-delay: calc(var(--stagger) * 9); }
+.ch-delivery-bar > .is-pass { background: var(--status-pass); }
+.ch-delivery-bar > .is-fail { background: var(--status-fail); }
+
+.ch-delivery-label { margin: 0; font: var(--t-label); letter-spacing: var(--t-label-ls); color: var(--text-tertiary); }
+.ch-delivery-fails { display: flex; flex-direction: column; gap: 6px; }
+.ch-delivery-fails ul { display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; border-radius: var(--radius-md); background: var(--surface-2); }
+.ch-delivery-fails li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; padding: 8px 12px; font: var(--t-small); }
+.ch-delivery-fails li + li { box-shadow: inset 0 1px 0 var(--line-hairline); }
+.ch-delivery-name { flex: 1 1 200px; min-width: 0; color: var(--text-primary); }
+.ch-delivery-why { color: var(--status-fail-text); }
+
+/* Where the output is. */
+.ch-delivery-out { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding-top: 12px; box-shadow: inset 0 1px 0 var(--line-hairline); }
+.ch-delivery-path { display: flex; align-items: center; gap: 8px; flex: 1 1 240px; min-width: 0; font: var(--t-small); color: var(--text-primary); }
+.ch-delivery-path > .ch-i { flex: none; color: var(--text-tertiary); }
+.ch-delivery-path > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ch-delivery-path small { flex: none; font: var(--t-caption); color: var(--text-tertiary); white-space: nowrap; }
+.ch-delivery-actions { display: flex; align-items: center; gap: 4px; }
+
+/* No delivery: what went wrong and what to do, instead of an output. */
+.ch-delivery-fix { display: flex; gap: 8px; margin: 0; padding: 10px 12px; border-radius: var(--radius-md); background: var(--outcome-bg); font: var(--t-small); color: var(--text-primary); }
+.ch-delivery-fix > .ch-i { flex: none; width: 14px; height: 14px; margin-top: 3px; color: var(--outcome); }

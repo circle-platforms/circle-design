@@ -1,0 +1,38 @@
+<demo title="状态" note="点一下看对勾被描出来；悬停最后一个看为什么不能勾">
+  <div class="g-grid">
+    <div class="g-ex"><label class="ch-check"><span class="ch-check-box"><input type="checkbox"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="ch-check-tick" d="M4 8.5 7 11.5 12 5"/><path class="ch-check-dash" d="M4.5 8h7"/></svg></span><span class="ch-check-text">未选</span></label><span class="g-ex-label">未选</span></div>
+    <div class="g-ex"><label class="ch-check"><span class="ch-check-box"><input type="checkbox" checked><svg viewBox="0 0 16 16" aria-hidden="true"><path class="ch-check-tick" d="M4 8.5 7 11.5 12 5"/><path class="ch-check-dash" d="M4.5 8h7"/></svg></span><span class="ch-check-text">已选</span></label><span class="g-ex-label">已选</span></div>
+    <div class="g-ex"><label class="ch-check"><span class="ch-check-box"><input type="checkbox" data-indeterminate><svg viewBox="0 0 16 16" aria-hidden="true"><path class="ch-check-tick" d="M4 8.5 7 11.5 12 5"/><path class="ch-check-dash" d="M4.5 8h7"/></svg></span><span class="ch-check-text">部分选中</span></label><span class="g-ex-label">部分选中</span></div>
+    <div class="g-ex"><label class="ch-check" interestfor="cb-why"><span class="ch-check-box"><input type="checkbox" aria-disabled="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="ch-check-tick" d="M4 8.5 7 11.5 12 5"/><path class="ch-check-dash" d="M4.5 8h7"/></svg></span><span class="ch-check-text">分享到公共空间</span></label><span class="g-ex-label">不可用</span></div>
+  </div>
+  <div popover="hint" id="cb-why" class="ch-tooltip">还没有加入团队，不能分享到公共空间</div>
+</demo>
+
+<demo title="带说明" note="文字写选中后会怎样，说明写影响到谁" layout="stack">
+  <div class="ch-check-group">
+    <label class="ch-check"><span class="ch-check-box"><input type="checkbox" checked><svg viewBox="0 0 16 16" aria-hidden="true"><path class="ch-check-tick" d="M4 8.5 7 11.5 12 5"/><path class="ch-check-dash" d="M4.5 8h7"/></svg></span><span class="ch-check-text">分享后通知成员<span class="ch-check-hint">李四、王五会收到一条消息</span></span></label>
+    <label class="ch-check"><span class="ch-check-box"><input type="checkbox"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="ch-check-tick" d="M4 8.5 7 11.5 12 5"/><path class="ch-check-dash" d="M4.5 8h7"/></svg></span><span class="ch-check-text">同时导出证据<span class="ch-check-hint">每条检查项附上引用的原文与位置</span></span></label>
+    <label class="ch-check"><span class="ch-check-box"><input type="checkbox"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="ch-check-tick" d="M4 8.5 7 11.5 12 5"/><path class="ch-check-dash" d="M4.5 8h7"/></svg></span><span class="ch-check-text">只看我参与的会话<span class="ch-check-hint">隐藏其他成员发起的会话，不影响他们看到的内容</span></span></label>
+  </div>
+</demo>
+
+<demo title="全选与部分选中" note="选一部分时“全选”显示横线；点它会全部选上" layout="stack">
+  <fieldset class="ch-check-group">
+    <legend>要重新判定的原始用例</legend>
+    <label class="ch-check"><span class="ch-check-box"><input type="checkbox" data-check-all="cb-cases"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="ch-check-tick" d="M4 8.5 7 11.5 12 5"/><path class="ch-check-dash" d="M4.5 8h7"/></svg></span><span class="ch-check-text">全部原始用例<span class="ch-check-hint" data-check-count></span></span></label>
+    <div class="ch-check-group ch-check-group--nested">
+      <label class="ch-check"><span class="ch-check-box"><input type="checkbox" name="cb-cases" checked><svg viewBox="0 0 16 16" aria-hidden="true"><path class="ch-check-tick" d="M4 8.5 7 11.5 12 5"/><path class="ch-check-dash" d="M4.5 8h7"/></svg></span><span class="ch-check-text">登录接口在会话过期时返回 401</span></label>
+      <label class="ch-check"><span class="ch-check-box"><input type="checkbox" name="cb-cases" checked><svg viewBox="0 0 16 16" aria-hidden="true"><path class="ch-check-tick" d="M4 8.5 7 11.5 12 5"/><path class="ch-check-dash" d="M4.5 8h7"/></svg></span><span class="ch-check-text">刷新令牌换取新令牌</span></label>
+      <label class="ch-check"><span class="ch-check-box"><input type="checkbox" name="cb-cases"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="ch-check-tick" d="M4 8.5 7 11.5 12 5"/><path class="ch-check-dash" d="M4.5 8h7"/></svg></span><span class="ch-check-text">刷新令牌过期后要求重新登录</span></label>
+      <label class="ch-check"><span class="ch-check-box"><input type="checkbox" name="cb-cases"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="ch-check-tick" d="M4 8.5 7 11.5 12 5"/><path class="ch-check-dash" d="M4.5 8h7"/></svg></span><span class="ch-check-text">退出登录后令牌失效</span></label>
+    </div>
+  </fieldset>
+</demo>
+
+<demo title="在区域页面的列表里" note="批量选择时选中的框用区域色；这里是知识库（蓝）" layout="stack">
+  <div class="area-knowledge g-check-rows">
+    <div class="g-check-row g-check-on"><label class="ch-check ch-check--area"><span class="ch-check-box"><input type="checkbox" checked><svg viewBox="0 0 16 16" aria-hidden="true"><path class="ch-check-tick" d="M4 8.5 7 11.5 12 5"/><path class="ch-check-dash" d="M4.5 8h7"/></svg></span><span class="ch-check-text">接口规范 › 认证 › 刷新令牌</span></label><span class="ch-time">今天 10:24</span></div>
+    <div class="g-check-row g-check-on"><label class="ch-check ch-check--area"><span class="ch-check-box"><input type="checkbox" checked><svg viewBox="0 0 16 16" aria-hidden="true"><path class="ch-check-tick" d="M4 8.5 7 11.5 12 5"/><path class="ch-check-dash" d="M4.5 8h7"/></svg></span><span class="ch-check-text">错误码对照表.xlsx</span></label><span class="ch-time">昨天 18:02</span></div>
+    <div class="g-check-row"><label class="ch-check ch-check--area"><span class="ch-check-box"><input type="checkbox"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="ch-check-tick" d="M4 8.5 7 11.5 12 5"/><path class="ch-check-dash" d="M4.5 8h7"/></svg></span><span class="ch-check-text">团队约定 › 原始用例的写法</span></label><span class="ch-time">12-01</span></div>
+  </div>
+</demo>

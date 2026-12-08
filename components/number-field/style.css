@@ -1,0 +1,23 @@
+/* Number: − value unit +. The steppers sit inside the well and match its height. */
+.ch-number { padding: 0 3px; gap: 4px; overflow: hidden; }
+.ch-number > input { text-align: right; font: var(--t-num); font-variant-numeric: tabular-nums; min-width: 3ch; }
+.ch-number > .ch-number-step:last-child { margin-left: 2px; }
+.ch-number-step {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 28px;
+  height: calc(var(--input-h) - 6px);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-tertiary);
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-standard), color var(--dur-fast) var(--ease-standard), scale var(--dur-fast) var(--ease-standard);
+}
+.ch-number-step:hover { background: var(--surface-hover); color: var(--text-primary); }
+.ch-number-step:active:not(:disabled) { scale: .92; }
+.ch-number-step > .ch-i { width: 14px; height: 14px; }
+.ch-number-step:disabled { opacity: .35; cursor: not-allowed; background: transparent; }
+.ch-number--compact { width: 132px; }

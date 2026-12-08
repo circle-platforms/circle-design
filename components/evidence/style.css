@@ -1,0 +1,45 @@
+.ch-evidence {
+  --verdict: var(--status-muted);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 10px 12px 10px 14px;
+  border-radius: var(--radius-md);
+  background: var(--surface-2);
+  box-shadow: inset 2px 0 0 var(--verdict);
+  min-width: 0;
+}
+.ch-evidence[data-verdict="support"] { --verdict: var(--status-pass); }
+.ch-evidence[data-verdict="against"] { --verdict: var(--status-fail); }
+
+.ch-evidence-head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin: 0; }
+.ch-evidence-verdict { display: inline-flex; align-items: center; gap: 5px; font: 500 12px/18px var(--font-sans); color: var(--text-secondary); }
+.ch-evidence-verdict > .ch-i { width: 13px; height: 13px; color: var(--verdict); }
+.ch-evidence[data-verdict="support"] .ch-evidence-verdict { color: var(--status-pass-text); }
+.ch-evidence[data-verdict="against"] .ch-evidence-verdict { color: var(--status-fail-text); }
+.ch-evidence-judge { display: inline-flex; align-items: center; gap: 4px; font: var(--t-caption); color: var(--text-tertiary); }
+.ch-evidence-judge > .ch-i { width: 12px; height: 12px; }
+/* The model as judge: its sparkle in the brand violet. */
+.ch-evidence-judge.is-model { color: var(--text-secondary); }
+.ch-evidence-judge.is-model > .ch-i { color: var(--brand-violet); }
+
+.ch-evidence-quote { margin: 0; color: var(--text-primary); font: 400 13px/21px var(--font-sans); text-wrap: pretty; overflow-wrap: break-word; }
+.ch-evidence-quote mark { --mark-bg: color-mix(in srgb, var(--verdict) 22%, transparent); padding: 0 2px; border-radius: 3px; background: linear-gradient(var(--mark-bg), var(--mark-bg)) 0 0 / 100% 100% no-repeat; color: var(--text-primary); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+/* First seen: the quoted value is marked like a highlighter drawn across it. */
+.ch-evidence.is-armed:not(.is-seen) .ch-evidence-quote mark { background-size: 0% 100%; }
+.ch-evidence.is-seen .ch-evidence-quote mark { animation: ch-evidence-mark var(--dur-emph) var(--ease-enter) both; animation-delay: calc(var(--stagger) * 4); }
+@keyframes ch-evidence-mark { from { background-size: 0% 100%; } }
+
+/* The model's reason, when the model is the judge. */
+.ch-evidence-why { display: flex; gap: 8px; margin: 0; font: var(--t-small); color: var(--text-secondary); text-wrap: pretty; }
+.ch-evidence-why > b { flex: none; font: var(--t-label); letter-spacing: var(--t-label-ls); line-height: 20px; color: var(--text-tertiary); }
+
+.ch-evidence-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font: var(--t-caption); color: var(--text-tertiary); }
+.ch-evidence-foot > .ch-i { width: 13px; height: 13px; }
+.ch-evidence-loc { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ch-evidence-open { display: inline-flex; align-items: center; gap: 3px; margin-left: auto; color: var(--text-link); font: 500 12px/18px var(--font-sans); white-space: nowrap; }
+.ch-evidence-open > .ch-i { width: 12px; height: 12px; }
+
+.ch-evidence-group { display: flex; flex-direction: column; gap: 6px; }
+.ch-evidence-group-label { font: var(--t-label); letter-spacing: var(--t-label-ls); color: var(--text-tertiary); }

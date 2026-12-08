@@ -1,0 +1,70 @@
+/* A slider: label and readout above, the track, then the step names under it. */
+.ch-slider { --fill: 50%; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.ch-slider-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; font: 500 13px/20px var(--font-sans); color: var(--text-secondary); }
+.ch-slider-out { font: var(--t-num); font-variant-numeric: tabular-nums; color: var(--text-primary); }
+.ch-slider-track { position: relative; display: flex; align-items: center; height: 20px; }
+
+.ch-slider-track > input {
+  --thumb: 16px;
+  appearance: none;
+  width: 100%;
+  height: 20px;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.ch-slider-track > input::-webkit-slider-runnable-track { height: 4px; border-radius: var(--radius-pill); background: linear-gradient(90deg, var(--text-primary) 0 var(--fill), var(--surface-pressed) var(--fill) 100%); box-shadow: inset 0 0 0 1px var(--line-hairline); }
+.ch-slider-track > input::-moz-range-track { height: 4px; border-radius: var(--radius-pill); background: var(--surface-pressed); }
+.ch-slider-track > input::-moz-range-progress { height: 4px; border-radius: var(--radius-pill); background: var(--text-primary); }
+.ch-slider-track > input::-webkit-slider-thumb {
+  appearance: none;
+  width: var(--thumb);
+  height: var(--thumb);
+  margin-top: calc((4px - var(--thumb)) / 2);
+  border: 0;
+  border-radius: 50%;
+  background: var(--inverse-surface);
+  box-shadow: 0 0 0 2px var(--ground, var(--surface-1)), 0 0 0 0 color-mix(in srgb, var(--inverse-surface) 16%, transparent);
+  transition: box-shadow var(--dur-fast) var(--ease-standard), scale var(--dur-slow) var(--ease-pop);
+}
+.ch-slider-track > input::-moz-range-thumb { width: var(--thumb); height: var(--thumb); border: 0; border-radius: 50%; background: var(--inverse-surface); box-shadow: 0 0 0 2px var(--surface-1); }
+.ch-slider-track > input:hover::-webkit-slider-thumb { box-shadow: 0 0 0 2px var(--ground, var(--surface-1)), 0 0 0 6px color-mix(in srgb, var(--inverse-surface) 14%, transparent); }
+.ch-slider-track > input:active::-webkit-slider-thumb { scale: 1.2; }
+.ch-slider-track > input:focus-visible { outline: none; }
+.ch-slider-track > input:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 2px var(--ground, var(--surface-1)), 0 0 0 4px var(--focus-ring); }
+.ch-slider-track > input:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 2px var(--surface-1), 0 0 0 4px var(--focus-ring); }
+
+/* The value bubble springs up out of the thumb while it is being moved, and sinks back into it. */
+.ch-slider-bubble {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: calc(8px + (100% - 16px) * var(--ratio, .5));
+  translate: -50% 6px;
+  padding: 3px 7px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-3);
+  box-shadow: var(--shadow-popover), inset 0 1px 0 var(--edge-light);
+  color: var(--text-primary);
+  font: var(--t-num-small);
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  scale: .5;
+  transform-origin: bottom center;
+  transition: opacity var(--dur-base) var(--ease-exit), scale var(--dur-base) var(--ease-exit), translate var(--dur-base) var(--ease-exit);
+}
+.ch-slider.is-adjusting .ch-slider-bubble { opacity: 1; scale: 1; translate: -50% 0; transition: opacity var(--dur-base) var(--ease-enter), scale var(--dur-slow) var(--ease-pop), translate var(--dur-slow) var(--ease-pop); }
+/* A new value in the readout swaps in through a blur. */
+.ch-slider-out.is-swapping { display: inline-block; animation: ch-swap-in var(--dur-slow) var(--ease-enter) both; }
+
+/* Step names under the track; the current one is in the primary colour. */
+.ch-slider-steps { position: relative; display: flex; justify-content: space-between; margin: 0 2px; padding: 0; list-style: none; font: var(--t-caption); color: var(--text-tertiary); }
+.ch-slider-steps > li { position: relative; display: flex; flex-direction: column; align-items: center; width: 0; white-space: nowrap; transition: color var(--dur-base) var(--ease-standard), translate var(--dur-slow) var(--ease-pop); }
+.ch-slider-steps > li.is-current { translate: 0 -1px; }
+.ch-slider-steps > li::before { content: ""; width: 1px; height: 4px; margin-bottom: 4px; background: var(--line-control); }
+.ch-slider-steps > li.is-current { color: var(--text-primary); }
+.ch-slider-steps > li:first-child { align-items: flex-start; }
+.ch-slider-steps > li:last-child { align-items: flex-end; }
+.ch-slider-steps > li:first-child::before { margin-left: 6px; }
+.ch-slider-steps > li:last-child::before { margin-right: 6px; }
+.ch-slider-hint { margin: 0; font: var(--t-caption); color: var(--text-tertiary); }

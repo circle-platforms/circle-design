@@ -1,0 +1,4 @@
+.g-avatar-groups { align-items: center; gap: 20px; }
+.g-avatar-on2 { --ground: var(--surface-2); }
+.g-avatar-names { display: flex; flex-wrap: wrap; gap: 12px 28px; justify-content: center; }
+.g-avatar-card { gap: 14px; align-items: center; }

@@ -1,0 +1,3 @@
+.g-thinking-flow { gap: 8px; }
+.g-thinking-reply { font: var(--t-body); color: var(--text-primary); margin-top: 4px; }
+.g-thinking-card { width: 100%; max-width: 250px; gap: 4px; }

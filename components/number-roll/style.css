@@ -1,0 +1,8 @@
+/* Digits that roll to a new value like an odometer. Each digit is a column of 0–9 that slides; separators stay. */
+.ch-roll { display: inline-flex; align-items: baseline; font-variant-numeric: tabular-nums; white-space: nowrap; line-height: 1.15; }
+.ch-roll-digit { position: relative; display: inline-block; height: 1.15em; overflow: hidden; vertical-align: bottom; }
+.ch-roll-strip { display: flex; flex-direction: column; transform: translateY(calc(var(--d, 0) * -1.15em)); transition: transform var(--dur-count) var(--ease-enter); transition-delay: calc(var(--k, 0) * var(--stagger)); }
+.ch-roll-strip > span { display: block; height: 1.15em; text-align: center; }
+.ch-roll-sep { display: inline-block; }
+.ch-roll-digit.is-new { animation: ch-roll-in var(--dur-slow) var(--ease-enter) both; }
+@keyframes ch-roll-in { from { opacity: 0; max-width: 0; } to { max-width: 1ch; } }

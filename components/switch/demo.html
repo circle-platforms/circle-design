@@ -1,0 +1,24 @@
+<demo title="开与关" note="点一下或按空格，滑块滑到另一边；悬停最后一个看为什么不能改">
+  <div class="g-grid">
+    <div class="g-ex"><label class="ch-switch"><input type="checkbox" switch role="switch" class="ch-switch-ctl" aria-label="关"></label><span class="g-ex-label">关</span></div>
+    <div class="g-ex"><label class="ch-switch"><input type="checkbox" switch role="switch" class="ch-switch-ctl" checked aria-label="开"></label><span class="g-ex-label">开</span></div>
+    <div class="g-ex"><label class="ch-switch"><input type="checkbox" switch role="switch" class="ch-switch-ctl ch-switch-ctl--sm" checked aria-label="小号"></label><span class="g-ex-label">小号</span></div>
+    <div class="g-ex"><label class="ch-switch" interestfor="sw-why"><input type="checkbox" switch role="switch" class="ch-switch-ctl" checked aria-disabled="true" aria-label="自动同步" aria-describedby="sw-why"></label><span class="g-ex-label">不可用</span></div>
+  </div>
+  <div popover="hint" id="sw-why" class="ch-tooltip">由管理员统一设置，在这里不能修改</div>
+</demo>
+
+<demo title="设置列表" note="名字与说明在左，开关在右，整行可点" layout="stack">
+  <ul class="ch-switch-list">
+    <li><label class="ch-switch"><span class="ch-switch-text"><span class="ch-switch-label">分享后通知成员</span><span class="ch-switch-hint" id="sw-h1">被分享的人会收到一条消息</span></span><input type="checkbox" switch role="switch" class="ch-switch-ctl" checked aria-describedby="sw-h1"></label></li>
+    <li><label class="ch-switch"><span class="ch-switch-text"><span class="ch-switch-label">新回应时提醒</span><span class="ch-switch-hint" id="sw-h2">Circle 等待回应时，在系统通知里提醒</span></span><input type="checkbox" switch role="switch" class="ch-switch-ctl" aria-describedby="sw-h2"></label></li>
+    <li><label class="ch-switch"><span class="ch-switch-text"><span class="ch-switch-label">跟随系统的深浅色</span><span class="ch-switch-hint" id="sw-h3">关闭后在“外观”里手动选择</span></span><input type="checkbox" switch role="switch" class="ch-switch-ctl" checked aria-describedby="sw-h3"></label></li>
+  </ul>
+</demo>
+
+<demo title="保存到服务器" note="第一个会保存成功；第二个模拟网络断开：滑块滑回原位，下方写明原因" layout="stack">
+  <ul class="ch-switch-list" data-g-switch-save>
+    <li><label class="ch-switch" data-g-switch-ok><span class="ch-switch-text"><span class="ch-switch-label">自动同步到服务器</span><span class="ch-switch-hint" id="sw-h4">知识与偏好在团队服务器上保存一份</span></span><span class="g-switch-end"><span class="ch-switch-state" hidden></span><input type="checkbox" switch role="switch" class="ch-switch-ctl" aria-describedby="sw-h4"></span></label></li>
+    <li><label class="ch-switch" data-g-switch-fail><span class="ch-switch-text"><span class="ch-switch-label">与团队共享偏好</span><span class="ch-switch-hint" id="sw-h5">成员可以引用这些偏好</span></span><span class="g-switch-end"><span class="ch-switch-state" hidden></span><input type="checkbox" switch role="switch" class="ch-switch-ctl" aria-describedby="sw-h5"></span></label></li>
+  </ul>
+</demo>

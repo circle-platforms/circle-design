@@ -1,0 +1,3 @@
+.g-progress-live { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+.g-progress-live > .ch-progress { width: 100%; }
+.g-progress-card { width: 100%; max-width: 240px; display: flex; flex-direction: column; gap: 18px; }

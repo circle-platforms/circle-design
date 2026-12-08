@@ -1,0 +1,22 @@
+<demo title="带文字" note="点一下切换；文字不变，外观表示按下与否">
+  <button type="button" class="ch-btn ch-btn--secondary ch-btn--sm ch-toggle" aria-pressed="false">{{i list-filter 14}}只看失败</button>
+  <button type="button" class="ch-btn ch-btn--secondary ch-btn--sm ch-toggle" aria-pressed="true">{{i history 14}}显示已撤回</button>
+  <button type="button" class="ch-btn ch-btn--ghost ch-btn--sm ch-toggle ch-toggle--plan" aria-pressed="true">{{i list-checks 14}}计划模式</button>
+</demo>
+
+<demo title="只有图标" note="图标表示状态时（通知开 / 关）换图标，新图标弹出一次；名字固定写动作">
+  <button type="button" class="ch-icon-btn ch-toggle" aria-pressed="false" aria-label="固定" interestfor="tg-1">{{i pin}}</button>
+  <div popover="hint" id="tg-1" class="ch-tooltip">固定在列表顶部</div>
+  <button type="button" class="ch-icon-btn ch-toggle" aria-pressed="true" aria-label="通知" interestfor="tg-2"><span class="ch-toggle-off">{{i bell-off}}</span><span class="ch-toggle-on">{{i bell}}</span></button>
+  <div popover="hint" id="tg-2" class="ch-tooltip">有新回应时通知</div>
+  <button type="button" class="ch-icon-btn ch-toggle" aria-pressed="false" aria-label="显示详情栏" interestfor="tg-3">{{i panel-right}}</button>
+  <div popover="hint" id="tg-3" class="ch-tooltip">显示详情栏<kbd>⌘I</kbd></div>
+</demo>
+
+<demo title="尺寸" note="与按钮同一套尺寸：34、30、26">
+  <div class="g-grid">
+    <div class="g-ex"><button type="button" class="ch-btn ch-btn--secondary ch-toggle" aria-pressed="true">{{i list-filter 14}}只看失败</button><span class="g-ex-label">标准 · 34</span></div>
+    <div class="g-ex"><button type="button" class="ch-btn ch-btn--secondary ch-btn--sm ch-toggle" aria-pressed="true">{{i list-filter 14}}只看失败</button><span class="g-ex-label">小 · 30</span></div>
+    <div class="g-ex"><button type="button" class="ch-btn ch-btn--secondary ch-btn--xs ch-toggle" aria-pressed="true">{{i list-filter 13}}只看失败</button><span class="g-ex-label">紧凑 · 26</span></div>
+  </div>
+</demo>

@@ -1,0 +1,64 @@
+<demo title="按天分组" note="第一次看到时依次浮现；谁 · 客户端 + 动作 + 对象，结果写进句子，原话放在下一行" layout="stack" replay>
+  <section class="ch-feed" aria-label="最近的动态" data-g-feed>
+    <h3 class="ch-feed-day">今天</h3>
+    <ol class="ch-feed-list" data-g-feed-today>
+      <li class="ch-feed-item">
+        <span class="ch-feed-lead"><span class="ch-avatar ch-avatar--sm" data-name="张三" aria-hidden="true"></span></span>
+        <div class="ch-feed-body"><p class="ch-feed-text"><b>张三</b> · Cursor 更新了 <a href="#">接口规范 › 认证</a></p><p class="ch-feed-detail">登录接口在会话过期时返回 401，错误码 4011</p></div>
+        <time class="ch-feed-time" datetime="2026-12-08T10:24">10:24</time>
+      </li>
+      <li class="ch-feed-item">
+        <span class="ch-feed-lead"><span class="ch-avatar ch-avatar--sm" data-name="张三" aria-hidden="true"></span></span>
+        <div class="ch-feed-body"><p class="ch-feed-text"><b>张三</b> · Circle 的 <a href="#">根据需求生成用例 · 登录与会话</a> <span class="ch-feed-result ch-feed-result--pass"><span class="ch-dot ch-dot--pass"></span>已交付 17 条</span></p></div>
+        <time class="ch-feed-time" datetime="2026-12-08T09:48">09:48</time>
+      </li>
+      <li class="ch-feed-item">
+        <span class="ch-feed-lead"><span class="ch-avatar ch-avatar--sm" data-name="王五" aria-hidden="true"></span></span>
+        <div class="ch-feed-body"><p class="ch-feed-text"><b>王五</b> · Cursor 提交的结果 <span class="ch-feed-result ch-feed-result--fail"><span class="ch-dot ch-dot--fail"></span>被拒绝</span></p><p class="ch-feed-detail">服务器拒绝了：第 3 条引用的原文找不到。重新读取 接口规范 › 认证 后再提交。</p></div>
+        <time class="ch-feed-time" datetime="2026-12-08T09:31">09:31</time>
+      </li>
+      <li class="ch-feed-item">
+        <span class="ch-feed-lead"><span class="ch-client-mark ch-client-mark--24" data-client-mark="Claude Code"></span></span>
+        <div class="ch-feed-body"><p class="ch-feed-text"><b>Claude Code</b> 2.1 连接到服务器 · 李四</p></div>
+        <time class="ch-feed-time" datetime="2026-12-08T09:12">09:12</time>
+      </li>
+    </ol>
+    <h3 class="ch-feed-day">昨天</h3>
+    <ol class="ch-feed-list">
+      <li class="ch-feed-item">
+        <span class="ch-feed-lead"><span class="ch-avatar ch-avatar--sm" data-name="李四" aria-hidden="true"></span></span>
+        <div class="ch-feed-body"><p class="ch-feed-text"><b>李四</b> · Claude Code 把 <a href="#">刷新令牌过期后要求重新登录</a> 分享到公共空间</p></div>
+        <time class="ch-feed-time" datetime="2026-12-07T18:02">18:02</time>
+      </li>
+      <li class="ch-feed-item">
+        <span class="ch-feed-lead"><span class="ch-avatar ch-avatar--sm" data-name="赵六" aria-hidden="true"></span></span>
+        <div class="ch-feed-body"><p class="ch-feed-text"><b>赵六</b> 加入了团队</p></div>
+        <time class="ch-feed-time" datetime="2026-12-07T14:20">14:20</time>
+      </li>
+    </ol>
+    <button type="button" class="ch-btn ch-btn--ghost ch-btn--sm ch-feed-more">显示更早的动态</button>
+  </section>
+</demo>
+
+<demo title="新动态进来" note="从顶部浮现并高亮一下" layout="stack" replay>
+  <div class="g-feed-live">
+    <section class="ch-feed" aria-label="实时动态" data-g-feed-live>
+      <h3 class="ch-feed-day">今天</h3>
+      <ol class="ch-feed-list" data-g-feed-target>
+        <li class="ch-feed-item"><span class="ch-feed-lead"><span class="ch-avatar ch-avatar--sm" data-name="张三" aria-hidden="true"></span></span><div class="ch-feed-body"><p class="ch-feed-text"><b>张三</b> · Cursor 更新了 <a href="#">接口规范 › 认证</a></p></div><time class="ch-feed-time" datetime="2026-12-08T10:24">10:24</time></li>
+      </ol>
+    </section>
+    <button type="button" class="ch-btn ch-btn--secondary ch-btn--sm" data-g-feed-add>{{i plus 14}}模拟新动态</button>
+  </div>
+</demo>
+
+<demo title="在详情栏里" note="紧凑：20 像素头像、12 号字" surface="2" layout="stack">
+  <section class="ch-feed ch-feed--compact ch-feed--on2 g-feed-panel" aria-label="这个条目的动态">
+    <h3 class="ch-feed-day">动态</h3>
+    <ol class="ch-feed-list">
+      <li class="ch-feed-item"><span class="ch-feed-lead"><span class="ch-avatar ch-avatar--xs" data-name="张三" aria-hidden="true"></span></span><div class="ch-feed-body"><p class="ch-feed-text"><b>张三</b> 更新了来源</p></div><time class="ch-feed-time" datetime="2026-12-08T10:24">今天 10:24</time></li>
+      <li class="ch-feed-item"><span class="ch-feed-lead"><span class="ch-avatar ch-avatar--xs" data-name="李四" aria-hidden="true"></span></span><div class="ch-feed-body"><p class="ch-feed-text"><b>李四</b> 验证了这一条 <span class="ch-feed-result ch-feed-result--pass"><span class="ch-dot ch-dot--pass"></span>已验证</span></p></div><time class="ch-feed-time" datetime="2026-12-07T18:02">昨天 18:02</time></li>
+      <li class="ch-feed-item"><span class="ch-feed-lead"><span class="ch-avatar ch-avatar--xs" data-name="张三" aria-hidden="true"></span></span><div class="ch-feed-body"><p class="ch-feed-text"><b>张三</b> 新建了这一条</p></div><time class="ch-feed-time" datetime="2026-11-30T09:15">11-30</time></li>
+    </ol>
+  </section>
+</demo>

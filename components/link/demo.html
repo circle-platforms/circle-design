@@ -1,0 +1,19 @@
+<demo title="正文里的链接" note="淡下划线一直在，悬停变实；链接文字说明去哪" layout="stack">
+  <p class="g-link-prose">登录接口在会话过期时返回 401，客户端用刷新令牌换取新令牌后重试一次。错误码的含义见 <a class="ch-link" href="#">错误码对照表.xlsx · 第 12–14 行</a>；刷新令牌本身过期时的处理，参照 <a class="ch-link" href="#">接口规范 › 认证 › 刷新令牌</a>。</p>
+</demo>
+
+<demo title="外部链接与打开原文" note="悬停看下划线从左到右画出；↗ 从角上飞出再回来，→ 向前滑一步">
+  <a class="ch-link ch-link--standalone ch-link--out" href="https://developer.example.com/docs/oauth" target="_blank" rel="noopener">OAuth 刷新令牌说明{{i arrow-up-right 14}}<span class="ch-visually-hidden">（在新标签页打开）</span></a>
+  <a class="ch-link ch-link--standalone" href="#">{{i external-link 14}}打开原文</a>
+  <a class="ch-link ch-link--standalone ch-link--more" href="#">查看全部 12 条{{i arrow-right 14}}</a>
+</demo>
+
+<demo title="事实行里的次要链接" note="人名和客户端平时是次要文字色，悬停才像链接" layout="stack">
+  <p class="g-link-facts">由 <a class="ch-link ch-link--quiet" href="#">张三</a> · <a class="ch-link ch-link--quiet" href="#">Cursor</a> · 今天 10:24 更新 · 已分享给 <a class="ch-link ch-link--quiet" href="#">李四、王五</a></p>
+</demo>
+
+<demo title="链接式按钮" note="执行动作而不是跳转时，用 button 加链接样式">
+  <span class="g-link-toast">已收回分享 <button type="button" class="ch-link">撤销</button></span>
+  <button type="button" class="ch-link ch-link--standalone">展开全部 12 条</button>
+  <button type="button" class="ch-link ch-link--sm">清除筛选</button>
+</demo>

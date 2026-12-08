@@ -1,0 +1,32 @@
+<demo title="拖入或选择" note="把文件拖进来看拖入状态，或点“放入示例文件”；文件不会离开浏览器，第二个文件会模拟一次网络中断" layout="stack">
+  <div class="ch-drop" data-accept=".xlsx,.csv,.md,.pdf" data-max-mb="20" data-g-drop-live>
+    <label class="ch-drop-zone">
+      <input type="file" class="ch-visually-hidden" multiple accept=".xlsx,.csv,.md,.pdf">
+      <span class="ch-drop-icon">{{i cloud-upload 18}}</span>
+      <span class="ch-drop-title">拖入文件，或<span class="ch-drop-pick">选择文件</span></span>
+      <span class="ch-drop-hint">xlsx、csv、md、pdf，单个不超过 20 MB</span>
+      <span class="ch-drop-over">松开即可上传</span>
+    </label>
+    <ul class="ch-drop-list"></ul>
+  </div>
+  <div class="g-row"><button type="button" class="ch-btn ch-btn--secondary ch-btn--sm" data-g-drop-sample>{{i file-up 14}}放入示例文件</button></div>
+</demo>
+
+<demo title="几种状态" note="上传中 · 已上传 · 网络中断可重试 · 文件过大不可重试" layout="stack">
+  <ul class="ch-drop-list">
+    <li class="ch-drop-file" data-state="uploading" data-vars="--p:42">{{i file-spreadsheet 16}}<span class="ch-drop-name">错误码对照表.xlsx</span><span class="ch-drop-meta"><span class="ch-drop-size">242.2 KB</span><span>正在上传</span></span><span class="ch-drop-end"><span class="ch-drop-pct">42%</span></span><span class="ch-drop-bar" aria-hidden="true"><span></span></span></li>
+    <li class="ch-drop-file" data-state="done">{{i file-text 16}}<span class="ch-drop-name">接口规范-认证.md</span><span class="ch-drop-meta"><span class="ch-drop-size">18.0 KB</span><span>已上传</span></span><span class="ch-drop-end">{{i check 14 ch-drop-ok}}</span></li>
+    <li class="ch-drop-file" data-state="failed">{{i file-text 16}}<span class="ch-drop-name">会话过期复现步骤.md</span><span class="ch-drop-meta"><span class="ch-drop-size">6.1 KB</span><span id="fd-r1">网络中断。重试即可，已传的部分不会重复计算。</span></span><span class="ch-drop-end"><button type="button" class="ch-drop-act" aria-describedby="fd-r1">重试</button><button type="button" class="ch-drop-act ch-drop-act--icon" aria-label="移除 会话过期复现步骤.md">{{i x 13}}</button></span></li>
+    <li class="ch-drop-file" data-state="failed">{{i file 16}}<span class="ch-drop-name">抓包记录-会话过期.pdf</span><span class="ch-drop-meta"><span class="ch-drop-size">31.0 MB</span><span>超过 20 MB。压缩或拆分后重新上传。</span></span><span class="ch-drop-end"><button type="button" class="ch-drop-act ch-drop-act--icon" aria-label="移除 抓包记录-会话过期.pdf">{{i x 13}}</button></span></li>
+  </ul>
+</demo>
+
+<demo title="拖入中与紧凑" note="上：拖入时的样子（区域色随页面区域）；下：输入区和表单里的一行版本" layout="stack">
+  <div class="ch-drop is-over">
+    <label class="ch-drop-zone"><input type="file" class="ch-visually-hidden" tabindex="-1" aria-hidden="true"><span class="ch-drop-icon">{{i cloud-upload 18}}</span><span class="ch-drop-title">拖入文件，或<span class="ch-drop-pick">选择文件</span></span><span class="ch-drop-hint">xlsx、csv、md、pdf，单个不超过 20 MB</span><span class="ch-drop-over">松开即可上传</span></label>
+  </div>
+  <div class="ch-drop ch-drop--compact" data-accept=".xlsx,.csv,.md,.pdf,.png" data-max-mb="20">
+    <label class="ch-drop-zone"><input type="file" class="ch-visually-hidden" multiple><span class="ch-drop-icon">{{i paperclip 14}}</span><span class="ch-drop-title">附件：拖入或<span class="ch-drop-pick">选择文件</span></span><span class="ch-drop-hint">单个不超过 20 MB</span><span class="ch-drop-over">松开即可添加</span></label>
+    <ul class="ch-drop-list"></ul>
+  </div>
+</demo>

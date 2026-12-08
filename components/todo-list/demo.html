@@ -1,0 +1,39 @@
+<demo title="清单" note="做完的画上对勾并划去，正在做的前面一个转动的圈；顶上一行写进度" layout="stack">
+  <section class="ch-todo" aria-label="任务清单">
+    <header class="ch-todo-head"><span class="ch-todo-title">任务</span><span class="ch-todo-count">3 / 6</span><span class="ch-todo-bar" aria-hidden="true"><i class="is-done"></i><i class="is-done"></i><i class="is-done"></i><i class="is-doing"></i><i></i><i></i></span></header>
+    <ul class="ch-todo-list">
+      <li class="ch-todo-item is-done"><span class="ch-todo-box">{{i check 12}}</span><span class="ch-visually-hidden">已完成：</span><span class="ch-todo-text"><span class="ch-todo-run">读出登录接口现有的错误码</span></span></li>
+      <li class="ch-todo-item is-done"><span class="ch-todo-box">{{i check 12}}</span><span class="ch-visually-hidden">已完成：</span><span class="ch-todo-text"><span class="ch-todo-run">复现会话过期时返回 500</span></span></li>
+      <li class="ch-todo-item is-done"><span class="ch-todo-box">{{i check 12}}</span><span class="ch-visually-hidden">已完成：</span><span class="ch-todo-text"><span class="ch-todo-run">补上刷新令牌过期的测试</span></span></li>
+      <li class="ch-todo-item is-doing"><span class="ch-todo-box">{{i check 12}}</span><span class="ch-visually-hidden">正在进行：</span><span class="ch-todo-text"><span class="ch-todo-run">把过期与吊销分开判断，都返回 401</span></span></li>
+      <li class="ch-todo-item"><span class="ch-todo-box">{{i check 12}}</span><span class="ch-visually-hidden">未开始：</span><span class="ch-todo-text"><span class="ch-todo-run">响应体带上“请重新登录”的说明</span></span></li>
+      <li class="ch-todo-item"><span class="ch-todo-box">{{i check 12}}</span><span class="ch-visually-hidden">未开始：</span><span class="ch-todo-text"><span class="ch-todo-run">跑一遍 npm test -- auth</span></span></li>
+    </ul>
+  </section>
+</demo>
+
+<demo title="实时" note="一项做完，对勾描出来，下一项接着转；点右上角重播" layout="stack" replay>
+  <section class="ch-todo" aria-label="任务清单" data-g-todo-list-live>
+    <header class="ch-todo-head"><span class="ch-todo-title">任务</span><span class="ch-todo-count">0 / 4</span><span class="ch-todo-bar" aria-hidden="true"><i></i><i></i><i></i><i></i></span></header>
+    <ul class="ch-todo-list">
+      <li class="ch-todo-item"><span class="ch-todo-box">{{i check 12}}</span><span class="ch-visually-hidden">未开始：</span><span class="ch-todo-text"><span class="ch-todo-run">补上过期、吊销、格式错误三条测试</span></span></li>
+      <li class="ch-todo-item"><span class="ch-todo-box">{{i check 12}}</span><span class="ch-visually-hidden">未开始：</span><span class="ch-todo-text"><span class="ch-todo-run">改 refreshSession()</span></span></li>
+      <li class="ch-todo-item"><span class="ch-todo-box">{{i check 12}}</span><span class="ch-visually-hidden">未开始：</span><span class="ch-todo-text"><span class="ch-todo-run">日志里去掉令牌原文</span></span></li>
+      <li class="ch-todo-item"><span class="ch-todo-box">{{i check 12}}</span><span class="ch-visually-hidden">未开始：</span><span class="ch-todo-text"><span class="ch-todo-run">跑一遍 npm test -- auth</span></span></li>
+    </ul>
+  </section>
+</demo>
+
+<demo title="全部完成" note="收成一行，可以展开再看" layout="stack">
+  <section class="ch-todo is-collapsed" aria-label="任务清单">
+    <header class="ch-todo-head"><span class="ch-todo-title">任务</span><span class="ch-todo-count">4 / 4</span><span class="ch-todo-done">全部完成</span><span class="ch-todo-bar" aria-hidden="true"><i class="is-done"></i><i class="is-done"></i><i class="is-done"></i><i class="is-done"></i></span><button type="button" class="ch-icon-btn ch-icon-btn--sm ch-todo-toggle" aria-expanded="false" aria-label="展开清单">{{i chevron-down 14}}</button></header>
+    <div class="ch-todo-fold"><div>
+      <ul class="ch-todo-list">
+        <li class="ch-todo-item is-done"><span class="ch-todo-box">{{i check 12}}</span><span class="ch-visually-hidden">已完成：</span><span class="ch-todo-text"><span class="ch-todo-run">补上过期、吊销、格式错误三条测试</span></span></li>
+        <li class="ch-todo-item is-done"><span class="ch-todo-box">{{i check 12}}</span><span class="ch-visually-hidden">已完成：</span><span class="ch-todo-text"><span class="ch-todo-run">改 refreshSession()</span></span></li>
+        <li class="ch-todo-item is-done"><span class="ch-todo-box">{{i check 12}}</span><span class="ch-visually-hidden">已完成：</span><span class="ch-todo-text"><span class="ch-todo-run">日志里去掉令牌原文</span></span></li>
+        <li class="ch-todo-item is-done"><span class="ch-todo-box">{{i check 12}}</span><span class="ch-visually-hidden">已完成：</span><span class="ch-todo-text"><span class="ch-todo-run">跑一遍 npm test -- auth</span></span></li>
+      </ul>
+    </div></div>
+  </section>
+</demo>

@@ -1,0 +1,57 @@
+/* A message from the person: right-aligned, surface-2, no border. Actions show on hover or focus. */
+.ch-msg { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; min-width: 0; }
+.ch-msg-bubble {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 86%;
+  min-width: 0;
+  padding: 10px 14px;
+  border-radius: var(--radius-lg);
+  background: var(--surface-2);
+  color: var(--text-primary);
+  font: var(--t-body);
+  overflow-wrap: break-word;
+}
+.ch-msg-text { margin: 0; white-space: pre-wrap; }
+.ch-msg-text code { padding: 1px 5px; border-radius: var(--radius-xs); background: var(--surface-hover); font: 400 12.5px/1 var(--font-sans); }
+
+/* Attachments sit above the words. */
+.ch-msg-atts { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
+.ch-msg-att { display: inline-flex; align-items: center; gap: 8px; max-width: 240px; min-height: 36px; padding: 4px 10px 4px 8px; border-radius: var(--radius-md); background: var(--surface-1); box-shadow: inset 0 0 0 1px var(--line-hairline); font: var(--t-caption); color: var(--text-primary); }
+.ch-msg-att > .ch-i { width: 16px; height: 16px; color: var(--text-tertiary); }
+.ch-msg-att-text { display: flex; flex-direction: column; min-width: 0; line-height: 16px; }
+.ch-msg-att-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ch-msg-att-size { font: var(--t-num-small); color: var(--text-tertiary); }
+
+/* Long messages: the first six lines, then "展开全文". */
+.ch-msg.is-long:not(.is-open) .ch-msg-text { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 6; overflow: hidden; }
+.ch-msg-more { align-self: flex-start; padding: 0; border: 0; background: none; color: var(--text-link); font: var(--t-caption); }
+.ch-msg-more:hover { text-decoration: underline; text-underline-offset: 2px; }
+
+/* Time and actions under the bubble, visible on hover and focus. */
+.ch-msg-foot { display: flex; align-items: center; gap: 2px; min-height: 26px; opacity: 0; transition: opacity var(--dur-fast) var(--ease-standard); }
+.ch-msg:hover .ch-msg-foot, .ch-msg:focus-within .ch-msg-foot, .ch-msg.is-editing .ch-msg-foot { opacity: 1; }
+.ch-msg-foot .ch-time { margin-right: 6px; }
+.ch-msg-edited { margin-right: 6px; font: var(--t-caption); color: var(--text-tertiary); }
+
+/* Queued while Circle works: a dashed outline instead of the fill. */
+.ch-msg--queued .ch-msg-bubble { background: transparent; outline: 1px dashed var(--line-control); outline-offset: -1px; color: var(--text-secondary); }
+.ch-msg-queue { display: flex; align-items: center; gap: 6px; font: var(--t-caption); color: var(--text-tertiary); }
+.ch-msg-queue > .ch-i { width: 12px; height: 12px; }
+.ch-msg-queue button { padding: 0; border: 0; background: none; color: var(--text-link); font: inherit; }
+.ch-msg--queued .ch-msg-foot { opacity: 1; }
+
+/* Editing in place. */
+.ch-msg-edit { display: none; width: min(560px, 86%); flex-direction: column; gap: 8px; padding: 10px 12px; border-radius: var(--radius-lg); background: var(--surface-sunken); box-shadow: inset 0 0 0 1px var(--focus-ring); }
+.ch-msg-edit textarea { width: 100%; min-height: 44px; max-height: 220px; margin: 0; padding: 0; border: 0; outline: none; resize: none; background: transparent; color: var(--text-primary); font: var(--t-body); field-sizing: content; }
+.ch-msg-edit-acts { display: flex; justify-content: flex-end; align-items: center; gap: 8px; }
+.ch-msg-edit-note { margin-right: auto; font: var(--t-caption); color: var(--text-tertiary); }
+.ch-msg.is-editing .ch-msg-bubble { display: none; }
+.ch-msg.is-editing .ch-msg-edit { display: flex; animation: ch-fade var(--dur-base) var(--ease-standard); }
+
+/* A message just sent comes up out of the composer: from below, out of a blur, with a small spring,
+   anchored at its bottom-right corner. */
+@keyframes ch-msg-in { from { opacity: 0; transform: translateY(calc(var(--rise) * 1.5)) scale(var(--pop-scale)); filter: blur(var(--rise-blur)); } }
+.ch-msg.is-new .ch-msg-bubble { transform-origin: 100% 100%; animation: ch-msg-in var(--dur-slow) var(--ease-pop) both; }
+.ch-msg.is-new .ch-msg-foot { animation: ch-fade var(--dur-slow) var(--ease-standard) both; animation-delay: var(--dur-base); }

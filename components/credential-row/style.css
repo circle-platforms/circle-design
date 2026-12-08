@@ -1,0 +1,49 @@
+.ch-creds { display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; container-type: inline-size; }
+.ch-creds > li + li { box-shadow: inset 0 1px 0 var(--line-hairline); }
+
+.ch-cred {
+  --flash: var(--status-fail-bg);
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr) minmax(0, 1.3fr) auto;
+  align-items: center;
+  column-gap: 14px;
+  min-height: 60px;
+  padding: 10px 10px 10px 12px;
+  border-radius: var(--radius-md);
+  transition: background-color var(--dur-fast) var(--ease-standard);
+}
+.ch-cred:hover { background: var(--surface-hover); }
+.ch-cred-icon { display: grid; place-items: center; width: 30px; height: 30px; border-radius: var(--radius-md); background: var(--surface-hover); color: var(--text-secondary); }
+.ch-cred-main { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.ch-cred-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 500 13px/20px var(--font-sans); color: var(--text-primary); }
+.ch-cred-scopes { display: flex; flex-wrap: wrap; gap: 4px; }
+.ch-cred-scopes > span { display: inline-flex; align-items: center; height: 20px; padding: 0 7px; border-radius: var(--radius-pill); box-shadow: inset 0 0 0 1px var(--line-control); font: 500 11px/1 var(--font-sans); color: var(--text-secondary); white-space: nowrap; }
+
+.ch-cred-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px 12px; margin: 0; }
+.ch-cred-facts > div { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.ch-cred-facts dt { font: var(--t-caption); color: var(--text-tertiary); }
+.ch-cred-facts dd { display: flex; align-items: center; gap: 4px; margin: 0; min-width: 0; font: var(--t-small); color: var(--text-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ch-cred-facts dd.is-warn { color: var(--status-warn-text); }
+.ch-cred-facts dd.is-warn > .ch-i { flex: none; width: 13px; height: 13px; }
+.ch-cred-facts dd.is-muted { color: var(--text-tertiary); }
+.ch-cred:hover .ch-cred-facts dt { color: var(--text-secondary); }
+
+.ch-cred-actions { display: flex; justify-content: flex-end; min-width: 76px; }
+
+/* Revoked: kept in the list, stepped back, no actions. */
+.ch-cred[data-state="revoked"] .ch-cred-name { color: var(--text-tertiary); text-decoration: line-through; text-decoration-color: color-mix(in srgb, currentColor 50%, transparent); }
+.ch-cred[data-state="revoked"] .ch-cred-scopes, .ch-cred[data-state="revoked"] .ch-cred-icon { opacity: .55; }
+.ch-cred-revoked { display: inline-block; font: var(--t-caption); color: var(--text-tertiary); white-space: nowrap; }
+
+/* The confirmation, anchored under the revoke button. */
+.ch-cred-confirm { width: 300px; max-width: calc(100vw - 24px); padding: 14px; display: flex; flex-direction: column; gap: 8px; }
+.ch-cred-confirm[popover] { --origin: top right; position-area: block-end span-inline-start; position-try-fallbacks: flip-block, flip-inline; margin: 6px 0; }
+.ch-cred-confirm-title { margin: 0; font: 600 14px/22px var(--font-sans); color: var(--text-primary); }
+.ch-cred-confirm-text { margin: 0; font: var(--t-small); color: var(--text-secondary); text-wrap: pretty; }
+.ch-cred-confirm-foot { display: flex; justify-content: flex-end; gap: 8px; margin-top: 4px; }
+
+@container (width < 640px) {
+  .ch-cred { grid-template-columns: 30px minmax(0, 1fr) auto; row-gap: 8px; }
+  .ch-cred-facts { grid-column: 2 / -1; grid-row: 2; }
+  .ch-cred-actions { grid-column: 3; grid-row: 1; }
+}

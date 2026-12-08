@@ -1,0 +1,33 @@
+/* Attributes of one thing: a name, a value, one pair per row. Rows share one label column through subgrid. */
+.ch-kv {
+  --kv-label: 84px;
+  display: grid;
+  grid-template-columns: var(--kv-label) minmax(0, 1fr) auto;
+  margin: 0;
+  font: var(--t-small);
+}
+.ch-kv > div { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: start; column-gap: 12px; padding: 5px 6px; margin: 0 -6px; border-radius: var(--radius-sm); transition: background-color var(--dur-fast) var(--ease-standard); }
+.ch-kv dt { grid-column: 1; color: var(--text-tertiary); }
+.ch-kv dd { grid-column: 2; margin: 0; min-width: 0; color: var(--text-primary); overflow-wrap: break-word; }
+.ch-kv dd > .ch-i { width: 14px; height: 14px; color: var(--text-tertiary); margin-right: 4px; }
+.ch-kv-mono { font: var(--t-num); font-weight: 400; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.ch-kv-muted { color: var(--text-tertiary); }
+.ch-kv-inline { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; vertical-align: top; }
+
+/* Copy: the button sits in the third column and shows on hover and focus. */
+.ch-kv > div:has(.ch-kv-copy):hover { background: var(--surface-hover); }
+.ch-kv-copy { grid-column: 3; align-self: center; display: inline-grid; place-items: center; width: 22px; height: 22px; margin: -2px -2px -2px 0; padding: 0; border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--text-tertiary); cursor: pointer; opacity: 0; transition: opacity var(--dur-fast) var(--ease-standard), color var(--dur-fast), background-color var(--dur-fast); }
+.ch-kv > div:hover .ch-kv-copy, .ch-kv-copy:focus-visible, .ch-kv-copy.is-done { opacity: 1; }
+.ch-kv-copy:hover { color: var(--text-primary); background: var(--surface-pressed); }
+.ch-kv-copy > .ch-i { width: 14px; height: 14px; }
+.ch-kv-copy.is-done { color: var(--status-pass); }
+
+.ch-kv--wide { --kv-label: 120px; }
+.ch-kv--dense > div { padding-block: 3px; }
+
+/* Stacked: the name above the value, for narrow places. */
+.ch-kv--stacked { grid-template-columns: minmax(0, 1fr) auto; row-gap: 4px; }
+.ch-kv--stacked > div { grid-template-columns: subgrid; row-gap: 2px; padding-block: 6px; }
+.ch-kv--stacked dt { grid-column: 1; font: var(--t-caption); }
+.ch-kv--stacked dd { grid-column: 1; }
+.ch-kv--stacked .ch-kv-copy { grid-column: 2; grid-row: 1 / span 2; }

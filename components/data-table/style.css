@@ -1,0 +1,97 @@
+/* Tables for comparing by column. The wrap frames it and is the container narrow layouts respond to. */
+.ch-table-wrap {
+  --table-bg: var(--surface-1);
+  position: relative;
+  container-type: inline-size;
+  border-radius: var(--radius-lg);
+  background: var(--table-bg);
+  box-shadow: inset 0 0 0 1px var(--line-hairline);
+  overflow: clip;
+}
+.ch-table-wrap--on2 { --table-bg: var(--surface-2); }
+.ch-table-scroll { overflow: auto; overscroll-behavior-x: contain; }
+.ch-table-wrap--fixed .ch-table-scroll { max-height: var(--table-max, 320px); }
+
+.ch-table { width: 100%; border-collapse: separate; border-spacing: 0; font: var(--t-small); color: var(--text-primary); }
+.ch-table caption { text-align: left; }
+.ch-table th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 9px 14px;
+  background: var(--table-bg);
+  box-shadow: inset 0 -1px 0 var(--line-hairline);
+  text-align: left;
+  font: var(--t-label);
+  letter-spacing: var(--t-label-ls);
+  color: var(--text-tertiary);
+  white-space: nowrap;
+}
+.ch-table td { padding: 10px 14px; vertical-align: middle; transition: background-color var(--dur-fast) var(--ease-standard); }
+.ch-table tbody tr + tr td { box-shadow: inset 0 1px 0 var(--line-hairline); }
+.ch-table tbody tr:hover td { background: var(--surface-hover); }
+/* A row that just arrived rises into focus and flashes. */
+.ch-table tbody tr.is-new { animation: ch-rise var(--dur-slow) var(--ease-enter) both, ch-flash var(--dur-flash) var(--ease-standard); }
+.ch-table tbody tr.is-selected td { background: color-mix(in srgb, var(--area) 8%, transparent); }
+.ch-table tbody tr.is-selected:hover td { background: color-mix(in srgb, var(--area) 12%, transparent); }
+.ch-table .is-num { text-align: right; font: var(--t-num); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ch-table th.is-num { font: var(--t-label); letter-spacing: var(--t-label-ls); }
+.ch-table .is-nowrap { white-space: nowrap; }
+.ch-table .is-muted { color: var(--text-tertiary); }
+.ch-table-title { display: block; max-width: 36ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-primary); font-weight: 500; }
+a.ch-table-title:hover { color: var(--text-link); text-decoration: none; }
+.ch-table-sub { display: block; font: var(--t-caption); color: var(--text-tertiary); }
+
+/* Sorting: the button fills the header cell; the arrows say which way. */
+.ch-table-sort { display: inline-flex; align-items: center; gap: 4px; margin: -4px -6px; padding: 4px 6px; border: 0; border-radius: var(--radius-sm); background: transparent; color: inherit; font: inherit; letter-spacing: inherit; cursor: pointer; transition: background-color var(--dur-fast), color var(--dur-fast); }
+.ch-table-sort:hover { background: var(--surface-hover); color: var(--text-primary); }
+.ch-table-sort:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 0; }
+.ch-table-sort-icon { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.ch-table-sort-icon path { opacity: .35; transition: opacity var(--dur-fast); }
+.ch-table th[aria-sort] { color: var(--text-primary); }
+.ch-table th[aria-sort="ascending"] .ch-table-sort-up, .ch-table th[aria-sort="descending"] .ch-table-sort-down { opacity: 1; }
+.ch-table th:not([aria-sort]) .ch-table-sort-icon { opacity: 0; transition: opacity var(--dur-fast); }
+.ch-table th:not([aria-sort]) .ch-table-sort:is(:hover, :focus-visible) .ch-table-sort-icon { opacity: 1; }
+.ch-table th.is-num .ch-table-sort { flex-direction: row-reverse; }
+/* Rows travel to their new places while sorting. */
+::view-transition-group(*.ch-table-row) { animation-duration: var(--dur-slow); animation-timing-function: var(--ease-glide); }
+
+/* Selection column. */
+.ch-table .ch-table-check { width: 1%; padding-right: 0; }
+.ch-table-checkbox { width: 16px; height: 16px; margin: 0; vertical-align: middle; accent-color: var(--area-knowledge); cursor: pointer; }
+
+/* The bar that appears once rows are checked. */
+.ch-table-bulk { display: flex; align-items: center; gap: 4px; min-height: 40px; padding: 4px 8px 4px 14px; background: color-mix(in srgb, var(--area) 8%, var(--table-bg)); box-shadow: inset 0 -1px 0 var(--line-hairline); font: var(--t-small); }
+.ch-table-bulk[hidden] { display: none; }
+.ch-table-bulk-count { margin-right: 8px; font-weight: 500; color: var(--text-primary); }
+.ch-table-bulk-end { margin-left: auto; }
+
+/* Loading: placeholder rows keep the layout; a reload keeps the rows and dims them. */
+.ch-table-skel { display: block; width: var(--w, 70%); height: 10px; border-radius: var(--radius-pill); background: linear-gradient(90deg, transparent 0 38%, color-mix(in srgb, var(--text-primary) 7%, transparent) 50%, transparent 62% 100%) 0 0 / 250% 100% no-repeat, var(--surface-pressed); animation: ch-sheen var(--dur-sheen) linear infinite; }
+.ch-table td.is-num .ch-table-skel { margin-left: auto; }
+.ch-table-wrap[aria-busy="true"] tbody { opacity: .55; transition: opacity var(--dur-base) var(--ease-standard); }
+.ch-table-wrap[aria-busy="true"] tbody:has(.ch-table-skel) { opacity: 1; }
+
+.ch-table-empty td { padding: 32px 14px; text-align: center; color: var(--text-tertiary); }
+
+/* Narrow: each row becomes a card. The primary cell is the title; the rest read "label value". */
+@container (width < 560px) {
+  .ch-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .ch-table, .ch-table tbody, .ch-table tr { display: block; }
+  .ch-table tbody tr { position: relative; padding: 10px 14px; }
+  .ch-table tbody tr + tr { box-shadow: inset 0 1px 0 var(--line-hairline); }
+  .ch-table tbody tr + tr td, .ch-table td { box-shadow: none; }
+  .ch-table tbody tr:hover td, .ch-table tbody tr.is-selected td { background: transparent; }
+  .ch-table tbody tr:hover { background: var(--surface-hover); }
+  .ch-table tbody tr.is-selected { background: color-mix(in srgb, var(--area) 8%, transparent); }
+  .ch-table td { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 3px 0; text-align: right; }
+  .ch-table td[data-label]::before { content: attr(data-label); flex: none; font: var(--t-caption); color: var(--text-tertiary); text-align: left; }
+  .ch-table td.is-primary { display: block; padding: 0 32px 6px 0; text-align: left; }
+  .ch-table td.is-primary::before { content: none; }
+  .ch-table td.ch-table-check { position: absolute; top: 12px; right: 14px; width: auto; padding: 0; }
+  .ch-table-title { max-width: none; white-space: normal; }
+}
+
+@media (forced-colors: active) {
+  .ch-table tbody tr.is-selected td { outline: 1px solid Highlight; }
+}

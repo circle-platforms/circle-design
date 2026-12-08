@@ -1,0 +1,44 @@
+/* Line illustrations: one stroke colour, at most one soft accent, drawn in once when they appear. */
+.ch-illo {
+  --illo-accent: var(--area);
+  display: block;
+  flex: none;
+  width: 120px;
+  height: 90px;
+  overflow: visible;
+  fill: none;
+  stroke: var(--text-tertiary);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.ch-illo--sm { width: 96px; height: 72px; }
+.ch-illo--lg { width: 160px; height: 120px; }
+.ch-illo-slot { display: inline-flex; flex: none; }
+
+/* Drawing in: every stroke is one unit long, so a dash of 1 and a gap of 2 hide it until the offset runs out. */
+.ch-illo [pathLength] { --len: 1; stroke-dasharray: 1 2; animation: ch-draw calc(var(--dur-grow) * 1.25) var(--ease-enter) both; }
+.ch-illo .ch-illo-2 { animation-delay: calc(var(--stagger) * 4); }
+.ch-illo .ch-illo-3 { animation-delay: calc(var(--stagger) * 8); }
+.ch-illo .ch-illo-4 { animation-delay: calc(var(--stagger) * 12); }
+/* The broken connection's spark flickers once after it is drawn. */
+.ch-illo .ch-illo-flicker { animation: ch-draw calc(var(--dur-grow) * 1.25) var(--ease-enter) both, ch-illo-flicker var(--dur-emph) linear both; animation-delay: calc(var(--stagger) * 8), calc(var(--dur-grow) * 1.6); }
+@keyframes ch-illo-flicker { 0%, 100% { opacity: 1; } 20% { opacity: .2; } 35% { opacity: 1; } 55% { opacity: .35; } 70% { opacity: 1; } }
+
+/* Placeholder lines inside objects are lighter than the objects themselves. */
+.ch-illo-faint { stroke: color-mix(in srgb, var(--text-tertiary) 55%, transparent); }
+
+/* The one soft accent, in the page's area colour, fading in once the lines are down. */
+.ch-illo-accent { fill: color-mix(in srgb, var(--illo-accent) 16%, transparent); stroke: none; animation: ch-fade var(--dur-emph) var(--ease-standard) both; animation-delay: var(--dur-grow); }
+.ch-illo-tint { fill: color-mix(in srgb, var(--text-tertiary) 16%, transparent); stroke: none; animation: ch-fade var(--dur-emph) var(--ease-standard) both; animation-delay: var(--dur-grow); }
+.ch-illo-dash { stroke: color-mix(in srgb, var(--text-tertiary) 55%, transparent); stroke-dasharray: 3 4; animation: ch-fade var(--dur-emph) var(--ease-standard) both; }
+.ch-illo-dots { fill: color-mix(in srgb, var(--text-tertiary) 75%, transparent); stroke: none; animation: ch-fade var(--dur-slow) var(--ease-standard) both; animation-delay: calc(var(--dur-grow) * 1.2); }
+
+/* The hourglass keeps its sand falling while it is on screen; at rest the grains stand still. */
+.ch-illo-grain { stroke: color-mix(in srgb, var(--text-tertiary) 75%, transparent); stroke-width: 1.75; stroke-dasharray: .5 4; animation: ch-illo-fall var(--dur-sheen) linear infinite; }
+@keyframes ch-illo-fall { to { stroke-dashoffset: -9; } }
+
+@media (forced-colors: active) {
+  .ch-illo { stroke: CanvasText; }
+  .ch-illo-accent, .ch-illo-tint { fill: none; }
+}

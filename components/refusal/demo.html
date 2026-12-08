@@ -1,0 +1,51 @@
+<demo title="会话里" note="跟在被拒绝的那次调用后面；服务器的说明与办法原样显示，编号在技术详情里" layout="stack" replay>
+  <div class="g-refusal-convo">
+    <div class="ch-toolcall" data-state="failed"><div class="ch-toolcall-row">{{i send 14 ch-toolcall-icon}}<span class="ch-toolcall-verb">提交结果</span><code class="ch-toolcall-obj">17 条用例</code><span class="ch-toolcall-end"><span class="ch-toolcall-state">被拒绝</span></span></div></div>
+    <div class="ch-refusal ch-m-rise">
+      <div class="ch-refusal-head">{{i ban 14 ch-refusal-icon}}<span class="ch-refusal-title">服务器拒绝了</span><span class="ch-refusal-call">提交结果</span><span class="ch-refusal-time">今天 14:02</span></div>
+      <p class="ch-refusal-text">引用的原文找不到：接口规范 › 认证 › 第 4 段。<span class="ch-refusal-fix">先读取这一段，再引用读到的地址；其余 16 条不用改。</span></p>
+      <details class="ch-tech">
+        <summary>{{i chevron-right 12 ch-tech-chev}}技术详情</summary>
+        <div class="ch-tech-body"><dl class="ch-tech-list">
+          <div><dt>错误码</dt><dd>REFERENCE_UNRESOLVED</dd><button type="button" class="ch-tech-copy" aria-label="复制 错误码">{{i copy 13}}</button></div>
+          <div><dt>调用编号</dt><dd>call_2b9e5c0f13d4</dd><button type="button" class="ch-tech-copy" aria-label="复制 调用编号">{{i copy 13}}</button></div>
+        </dl></div>
+      </details>
+    </div>
+  </div>
+</demo>
+
+<demo title="不同的拒绝" note="原因不同，句式一样：服务器拒绝了：说明。办法。" layout="stack">
+  <div class="ch-refusal">
+    <div class="ch-refusal-head">{{i ban 14 ch-refusal-icon}}<span class="ch-refusal-title">服务器拒绝了</span><span class="ch-refusal-call">开始运行</span><span class="ch-refusal-repeat">连续 3 次</span><span class="ch-refusal-time">今天 13:58</span></div>
+    <p class="ch-refusal-text">读取业务系统失败：需求 14189 不存在，或这个账号没有读取权限。<span class="ch-refusal-fix">先确认编号；编号没错时，请管理员为这个账号开通需求系统的读取权限。</span></p>
+  </div>
+  <div class="ch-refusal">
+    <div class="ch-refusal-head">{{i ban 14 ch-refusal-icon}}<span class="ch-refusal-title">服务器拒绝了</span><span class="ch-refusal-call">提交结果</span><span class="ch-refusal-time">今天 14:10</span></div>
+    <p class="ch-refusal-text">提交的格式不符：第 3 条缺少“预期结果”。<span class="ch-refusal-fix">补上第 3 条的预期结果后重新提交，其余各条不用改。</span></p>
+  </div>
+</demo>
+
+<demo title="控制台里的列表" note="一行一次被拒绝的调用；点开看完整说明和技术详情" layout="stack">
+  <ul class="ch-refusals" aria-label="被拒绝的调用">
+    <li><details class="ch-refusal ch-refusal--row" open>
+      <summary><span class="ch-refusal-time">14:10:42</span><span class="ch-refusal-call">提交结果</span><span class="ch-refusal-reason">{{i ban 13}}<span>请求格式不符</span></span><span class="ch-refusal-repeat">1 次</span>{{i chevron-right 14 ch-refusal-chev}}</summary>
+      <div class="ch-refusal-body">
+        <p class="ch-refusal-text"><b>服务器拒绝了：</b>提交的格式不符：第 3 条缺少“预期结果”。<span class="ch-refusal-fix">补上第 3 条的预期结果后重新提交，其余各条不用改。</span></p>
+        <details class="ch-tech"><summary>{{i chevron-right 12 ch-tech-chev}}技术详情</summary><div class="ch-tech-body"><dl class="ch-tech-list"><div><dt>错误码</dt><dd>SUBMISSION_SCHEMA_VIOLATION</dd><button type="button" class="ch-tech-copy" aria-label="复制 错误码">{{i copy 13}}</button></div><div><dt>调用编号</dt><dd>call_7d1a0c9e42b8</dd><button type="button" class="ch-tech-copy" aria-label="复制 调用编号">{{i copy 13}}</button></div></dl></div></details>
+      </div>
+    </details></li>
+    <li><details class="ch-refusal ch-refusal--row">
+      <summary><span class="ch-refusal-time">14:02:17</span><span class="ch-refusal-call">提交结果</span><span class="ch-refusal-reason">{{i ban 13}}<span>引用的原文找不到</span></span><span class="ch-refusal-repeat">1 次</span>{{i chevron-right 14 ch-refusal-chev}}</summary>
+      <div class="ch-refusal-body"><p class="ch-refusal-text"><b>服务器拒绝了：</b>引用的原文找不到：接口规范 › 认证 › 第 4 段。<span class="ch-refusal-fix">先读取这一段，再引用读到的地址。</span></p></div>
+    </details></li>
+    <li><details class="ch-refusal ch-refusal--row">
+      <summary><span class="ch-refusal-time">13:58:05</span><span class="ch-refusal-call">开始运行</span><span class="ch-refusal-reason">{{i ban 13}}<span>读取业务系统失败</span></span><span class="ch-refusal-repeat">连续 3 次</span>{{i chevron-right 14 ch-refusal-chev}}</summary>
+      <div class="ch-refusal-body"><p class="ch-refusal-text"><b>服务器拒绝了：</b>读取业务系统失败：需求 14189 不存在，或这个账号没有读取权限。<span class="ch-refusal-fix">先确认编号；编号没错时，请管理员为这个账号开通需求系统的读取权限。</span></p></div>
+    </details></li>
+    <li><details class="ch-refusal ch-refusal--row">
+      <summary><span class="ch-refusal-time">13:41:30</span><span class="ch-refusal-call">读取缺陷</span><span class="ch-refusal-reason">{{i ban 13}}<span>业务系统暂时读不到</span></span><span class="ch-refusal-repeat">1 次</span>{{i chevron-right 14 ch-refusal-chev}}</summary>
+      <div class="ch-refusal-body"><p class="ch-refusal-text"><b>服务器拒绝了：</b>业务系统暂时读不到：缺陷系统 30 秒内没有响应。<span class="ch-refusal-fix">稍后重试同一个请求。</span></p></div>
+    </details></li>
+  </ul>
+</demo>

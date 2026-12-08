@@ -1,0 +1,105 @@
+<demo title="操作菜单" note="点击打开，指针停在按钮上；用键盘 Enter 或 ↓ 打开会直接进到第一项。↑↓ 移动，Esc 关闭并回到按钮" height="220">
+  <div class="g-col g-menu-demo">
+    <div class="g-row">
+      <button type="button" id="dm-t1" class="ch-btn ch-btn--secondary ch-btn--sm ch-menu-trigger" commandfor="dm-m1" command="toggle-popover">操作{{i chevron-down 14 ch-menu-chev}}</button>
+      <div id="dm-m1" popover="auto" class="ch-float ch-menu" data-ch-menu>
+        <div class="ch-menu-list" focusgroup="menu nomemory">
+          <button type="button" class="ch-menu-item">{{i pencil 14}}<span class="ch-menu-label">重命名</span><kbd class="ch-menu-kbd">F2</kbd></button>
+          <button type="button" class="ch-menu-item">{{i link 14}}<span class="ch-menu-label">复制链接</span><kbd class="ch-menu-kbd">⌘⇧C</kbd></button>
+          <button type="button" class="ch-menu-item">{{i folder-input 14}}<span class="ch-menu-label">移到文件夹…</span></button>
+          <hr class="ch-menu-sep">
+          <button type="button" class="ch-menu-item">{{i share-2 14}}<span class="ch-menu-label">分享到公共空间…</span></button>
+          <button type="button" class="ch-menu-item">{{i download 14}}<span class="ch-menu-label">下载</span></button>
+          <hr class="ch-menu-sep">
+          <button type="button" class="ch-menu-item ch-menu-item--danger">{{i trash-2 14}}<span class="ch-menu-label">删除…</span></button>
+        </div>
+      </div>
+      <button type="button" id="dm-t2" class="ch-icon-btn" aria-label="更多操作" commandfor="dm-m2" command="toggle-popover">{{i ellipsis}}</button>
+      <div id="dm-m2" popover="auto" class="ch-float ch-menu" data-ch-menu>
+        <div class="ch-menu-list" focusgroup="menu nomemory">
+          <button type="button" class="ch-menu-item">{{i file-text 14}}<span class="ch-menu-label">打开</span><kbd class="ch-menu-kbd">Enter</kbd></button>
+          <button type="button" class="ch-menu-item">{{i link 14}}<span class="ch-menu-label">复制链接</span></button>
+          <button type="button" class="ch-menu-item">{{i archive 14}}<span class="ch-menu-label">归档</span></button>
+          <hr class="ch-menu-sep">
+          <button type="button" class="ch-menu-item ch-menu-item--danger">{{i trash-2 14}}<span class="ch-menu-label">删除…</span></button>
+        </div>
+      </div>
+    </div>
+    <p class="g-note" data-g-menu-out>还没有选择</p>
+  </div>
+</demo>
+
+<demo title="可勾选与分组" note="“显示”里的项可以多选，空格勾选后菜单不关；“排序”只能选一个，选完 0.3 秒后关闭" height="220">
+  <div class="g-col g-menu-demo">
+    <button type="button" id="dm-t3" class="ch-btn ch-btn--secondary ch-btn--sm ch-menu-trigger" commandfor="dm-m3" command="toggle-popover">{{i eye 14}}显示{{i chevron-down 14 ch-menu-chev}}</button>
+    <div id="dm-m3" popover="auto" class="ch-float ch-menu" data-ch-menu>
+      <div class="ch-menu-list" focusgroup="menu nomemory">
+        <div class="ch-menu-heading" aria-hidden="true">显示</div>
+        <button type="button" class="ch-menu-item" role="menuitemcheckbox" aria-checked="true"><span class="ch-menu-label">来源</span></button>
+        <button type="button" class="ch-menu-item" role="menuitemcheckbox" aria-checked="true"><span class="ch-menu-label">更新人与时间</span></button>
+        <button type="button" class="ch-menu-item" role="menuitemcheckbox" aria-checked="false"><span class="ch-menu-label">已归档的条目</span></button>
+        <hr class="ch-menu-sep">
+        <div class="ch-menu-heading" aria-hidden="true">排序</div>
+        <div class="ch-menu-group" role="group" aria-label="排序">
+          <button type="button" class="ch-menu-item" role="menuitemradio" aria-checked="true"><span class="ch-menu-label">最近更新</span></button>
+          <button type="button" class="ch-menu-item" role="menuitemradio" aria-checked="false"><span class="ch-menu-label">名称</span></button>
+          <button type="button" class="ch-menu-item" role="menuitemradio" aria-checked="false"><span class="ch-menu-label">类型</span></button>
+        </div>
+      </div>
+    </div>
+    <p class="g-note" data-g-menu-out>还没有选择</p>
+  </div>
+</demo>
+
+<demo title="子菜单" note="指针停在“下载为”上会预览子菜单；键盘用 → 进入、← 返回。斜着移向子菜单不会把它关掉" height="240">
+  <div class="g-col g-menu-demo">
+    <button type="button" id="dm-t4" class="ch-btn ch-btn--secondary ch-btn--sm ch-menu-trigger" commandfor="dm-m4" command="toggle-popover">{{i download 14}}导出{{i chevron-down 14 ch-menu-chev}}</button>
+    <div id="dm-m4" popover="auto" class="ch-float ch-menu" data-ch-menu>
+      <div class="ch-menu-list" focusgroup="menu nomemory">
+        <button type="button" class="ch-menu-item">{{i copy 14}}<span class="ch-menu-label">复制为 Markdown</span></button>
+        <button type="button" id="dm-s1t" class="ch-menu-item" commandfor="dm-s1" command="toggle-popover" aria-haspopup="menu">{{i download 14}}<span class="ch-menu-label">下载为</span></button>
+        <div id="dm-s1" popover="auto" class="ch-float ch-menu ch-menu--sub" data-ch-menu>
+          <div class="ch-menu-list" focusgroup="menu nomemory">
+            <button type="button" class="ch-menu-item">{{i file-text 14}}<span class="ch-menu-label">Markdown 文件</span><span class="ch-menu-meta">.md</span></button>
+            <button type="button" class="ch-menu-item">{{i file-type 14}}<span class="ch-menu-label">PDF 文件</span><span class="ch-menu-meta">.pdf</span></button>
+            <button type="button" class="ch-menu-item">{{i file-spreadsheet 14}}<span class="ch-menu-label">表格</span><span class="ch-menu-meta">.xlsx</span></button>
+          </div>
+        </div>
+        <button type="button" id="dm-s2t" class="ch-menu-item" commandfor="dm-s2" command="toggle-popover" aria-haspopup="menu">{{i share-2 14}}<span class="ch-menu-label">发送到</span></button>
+        <div id="dm-s2" popover="auto" class="ch-float ch-menu ch-menu--sub" data-ch-menu>
+          <div class="ch-menu-list" focusgroup="menu nomemory">
+            <button type="button" class="ch-menu-item"><span class="ch-menu-label">团队服务器</span></button>
+            <button type="button" class="ch-menu-item"><span class="ch-menu-label">本机文件夹…</span></button>
+          </div>
+        </div>
+        <hr class="ch-menu-sep">
+        <button type="button" class="ch-menu-item" aria-disabled="true">{{i clipboard-list 14}}<span class="ch-menu-label">导出检查结果</span><span class="ch-menu-meta">没有结果</span></button>
+      </div>
+    </div>
+    <p class="g-note" data-g-menu-out>还没有选择</p>
+  </div>
+</demo>
+
+<demo title="所有部件" note="分组标题、图标、说明、快捷键、对勾、子菜单箭头、不可用、危险项；指针移上去就是高亮的样子" layout="row">
+  <div class="ch-float ch-menu" aria-hidden="true">
+    <div class="ch-menu-list">
+      <div class="ch-menu-heading">知识</div>
+      <div class="ch-menu-item is-active">{{i pencil 14}}<span class="ch-menu-label">重命名</span><kbd class="ch-menu-kbd">F2</kbd></div>
+      <div class="ch-menu-item ch-menu-item--tall">{{i share-2 14}}<span class="ch-menu-text"><span class="ch-menu-label">分享到公共空间…</span><span class="ch-menu-desc">团队成员都能看到，分享前先检查来源</span></span></div>
+      <div class="ch-menu-item" aria-haspopup="menu">{{i download 14}}<span class="ch-menu-label">下载为</span></div>
+      <hr class="ch-menu-sep">
+      <div class="ch-menu-item" aria-checked="true"><span class="ch-menu-label">显示来源</span></div>
+      <div class="ch-menu-item" aria-checked="false"><span class="ch-menu-label">显示已归档的条目</span></div>
+      <hr class="ch-menu-sep">
+      <div class="ch-menu-item" aria-disabled="true">{{i archive 14}}<span class="ch-menu-label">归档</span><span class="ch-menu-meta">已归档</span></div>
+      <div class="ch-menu-item ch-menu-item--danger">{{i trash-2 14}}<span class="ch-menu-label">删除…</span></div>
+    </div>
+  </div>
+  <div class="ch-float ch-menu" aria-hidden="true">
+    <div class="ch-menu-list">
+      <div class="ch-menu-heading">移到文件夹</div>
+      <div class="ch-menu-empty"><strong>没有可以移入的文件夹</strong>先在知识库里新建一个文件夹</div>
+    </div>
+    <div class="ch-menu-foot"><span><kbd>↑↓</kbd> 选择</span><span><kbd>Enter</kbd> 确认</span><span><kbd>Esc</kbd> 关闭</span></div>
+  </div>
+</demo>

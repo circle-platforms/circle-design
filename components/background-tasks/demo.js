@@ -1,0 +1,16 @@
+/* Demo: two jobs keep time; one finishes on request; replay puts both back to running. */
+CH.init('[data-g-jobs]', (box) => {
+  const a = box.querySelector('[data-g-jobs-a]'), b = box.querySelector('[data-g-jobs-b]');
+  const bStart = b.innerHTML, sum = box.querySelector('[data-g-jobs-sum]');
+  let ta = 724, tb = 48, bDone = false, timer;
+  const run = () => { clearInterval(timer); timer = setInterval(() => { CH.jobTick(a, ++ta); if (!bDone) CH.jobTick(b, ++tb); }, 1000); };
+  box.querySelector('[data-g-jobs-end]').addEventListener('click', () => {
+    if (bDone) return;
+    bDone = true;
+    CH.overview.state(b, 'done', '已完成');
+    CH.overview.swapText(sum, '1 个运行中');
+    CH.announce('npm test -- --watch 已完成');
+  });
+  box.addEventListener('ch:replay', () => { b.innerHTML = bStart; b.classList.remove('is-done'); bDone = false; tb = 48; sum.textContent = '2 个运行中'; });
+  CH.inView(box, run);
+});

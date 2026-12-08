@@ -1,0 +1,63 @@
+/* Steps of one piece of work. A mark per step, a connector that fills as steps complete. */
+@property --ch-steps-fill { syntax: '<percentage>'; inherits: false; initial-value: 0%; }
+
+.ch-steps { --steps-current: var(--status-info); --steps-current-bg: var(--status-info-bg); display: flex; align-items: flex-start; margin: 0; padding: 0; list-style: none; min-width: 0; }
+.ch-steps-item { position: relative; flex: 1 1 0; display: flex; flex-direction: column; gap: 8px; min-width: 0; padding-right: 12px; }
+.ch-steps-item:last-child { flex: 0 1 auto; padding-right: 0; }
+
+/* Connector to the next step: hairline, filled when this step is done. */
+.ch-steps-item:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 10.5px;
+  left: 30px;
+  right: 6px;
+  height: 1.5px;
+  border-radius: 1px;
+  background: linear-gradient(to right, var(--line-control) var(--ch-steps-fill), var(--line-hairline) var(--ch-steps-fill));
+  transition: --ch-steps-fill var(--dur-emph) var(--ease-glide);
+}
+.ch-steps-item[data-state="done"]:not(:last-child)::after { --ch-steps-fill: 100%; }
+
+.ch-steps-mark {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  flex: none;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1.5px var(--line-control);
+  color: var(--text-tertiary);
+  font: 600 11px/1 var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  transition: background-color var(--dur-base) var(--ease-standard), box-shadow var(--dur-base) var(--ease-standard), color var(--dur-base) var(--ease-standard);
+}
+.ch-steps-mark > .ch-i { width: 12px; height: 12px; stroke-width: 2.5; }
+.ch-steps-item[data-state="done"] .ch-steps-mark { background: var(--status-pass-bg); box-shadow: none; color: var(--status-pass-text); }
+.ch-steps-item[data-state="current"] .ch-steps-mark { background: var(--steps-current-bg); box-shadow: inset 0 0 0 1.5px var(--steps-current), 0 0 0 4px var(--steps-current-bg); color: var(--steps-current); }
+/* The step in progress breathes: a ring leaves the mark every two seconds. */
+.ch-steps-item[data-state="current"] .ch-steps-mark::after { content: ""; position: absolute; inset: 0; border-radius: 50%; box-shadow: 0 0 0 1.5px var(--steps-current); opacity: 0; animation: ch-steps-halo var(--dur-pulse) var(--ease-exit) infinite; }
+@keyframes ch-steps-halo { from { opacity: .6; transform: scale(1); } to { opacity: 0; transform: scale(1.9); } }
+.ch-steps-item[data-state="failed"] .ch-steps-mark { background: var(--status-fail-bg); box-shadow: none; color: var(--status-fail-text); }
+
+.ch-steps-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.ch-steps-title { font: 500 13px/20px var(--font-sans); color: var(--text-secondary); }
+.ch-steps-item:is([data-state="current"], [data-state="done"], [data-state="failed"]) .ch-steps-title { color: var(--text-primary); }
+.ch-steps-meta { font: var(--t-caption); color: var(--text-tertiary); text-wrap: pretty; }
+.ch-steps-item[data-state="failed"] .ch-steps-meta { color: var(--status-fail-text); }
+.ch-steps-item[data-state="current"] .ch-steps-meta { color: var(--text-secondary); }
+
+/* Vertical: marks on the left, connectors run down to the next mark. */
+.ch-steps--vertical { flex-direction: column; gap: 0; }
+.ch-steps--vertical .ch-steps-item { flex-direction: row; gap: 12px; padding: 0 0 18px; }
+.ch-steps--vertical .ch-steps-item:last-child { padding-bottom: 0; }
+.ch-steps--vertical .ch-steps-item:not(:last-child)::after { top: 28px; bottom: 6px; left: 10.25px; right: auto; width: 1.5px; height: auto; background: linear-gradient(to bottom, var(--line-control) var(--ch-steps-fill), var(--line-hairline) var(--ch-steps-fill)); }
+.ch-steps--vertical .ch-steps-text { padding-top: 1px; }
+
+/* Plan steps in the Circle workbench: the current step is violet. */
+.ch-steps--plan { --steps-current: var(--area-workflow); --steps-current-bg: color-mix(in srgb, var(--area-workflow) 14%, transparent); }
+
+@media (forced-colors: active) {
+  .ch-steps-mark { border: 1px solid CanvasText; }
+}

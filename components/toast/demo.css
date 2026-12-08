@@ -1,0 +1,4 @@
+.g-toast-stack { margin-inline: auto; }
+.g-toast-pile { display: flex; align-items: flex-end; justify-content: center; height: 300px; padding: 0 16px 36px; }
+.g-toast-card { width: 100%; max-width: 270px; }
+.g-toast-card-pile { display: flex; align-items: flex-end; justify-content: center; width: 100%; height: 120px; }

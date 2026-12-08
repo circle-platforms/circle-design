@@ -1,0 +1,29 @@
+<demo title="随内容长高" note="在框里多写几行：从 3 行长到 10 行，再多就在框内滚动" layout="stack">
+  <div class="ch-field">
+    <label class="ch-field-label" for="ta-1">验收标准</label>
+    <div class="ch-input ch-textarea"><textarea id="ta-1" placeholder="例如：会话过期后调用登录接口，返回 401，且响应体里带 refresh_required" aria-describedby="ta-1-hint"></textarea></div>
+    <div class="ch-field-foot"><p class="ch-field-hint" id="ta-1-hint">一行写一条，判定时逐条检查</p></div>
+  </div>
+</demo>
+
+<demo title="字数" note="右下角显示字数；接近上限变注意色，超出变失败色" layout="stack">
+  <div class="ch-field">
+    <label class="ch-field-label" for="ta-2">说明</label>
+    <div class="ch-input ch-textarea ch-textarea--short"><textarea id="ta-2" aria-describedby="ta-2-count">把原始用例拆成可以逐条判定的检查项：每条写清楚前置条件、操作和预期结果，引用产品手册里对应的命令与参数，并标出来源所在的页码。</textarea></div>
+    <div class="ch-field-foot"><p class="ch-field-hint">显示在工作流列表与详情里</p><span class="ch-field-count" id="ta-2-count" data-max="80"></span></div>
+  </div>
+</demo>
+
+<demo title="出错与不可用" layout="stack">
+  <div class="g-textarea-pair">
+    <div class="ch-field">
+      <label class="ch-field-label" for="ta-3">验收标准<span class="ch-field-req" aria-hidden="true">*</span></label>
+      <div class="ch-input ch-textarea ch-textarea--short"><textarea id="ta-3" required aria-invalid="true" aria-describedby="ta-3-err"></textarea></div>
+      <div class="ch-field-foot"><p class="ch-field-error" id="ta-3-err">{{i circle-alert 13}}至少写一条验收标准，判定时要逐条对照</p></div>
+    </div>
+    <div class="ch-field">
+      <label class="ch-field-label" for="ta-4">管理员备注</label>
+      <div class="ch-input ch-textarea ch-textarea--short"><textarea id="ta-4" disabled>由管理员维护，成员只能查看。</textarea></div>
+    </div>
+  </div>
+</demo>

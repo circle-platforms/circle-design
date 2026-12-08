@@ -1,0 +1,56 @@
+<demo title="一行统计" note="整块可点进详情；第一次看到时数字从 0 滚到当前值，迷你柱随之生长" layout="fill">
+  <div class="ch-stats">
+    <a class="ch-stat" href="#">
+      <span class="ch-stat-label">会话 · 近 7 天</span>
+      <span class="ch-stat-value" data-roll="61">61</span>
+      <span class="ch-stat-foot"><span class="ch-stat-delta">{{i arrow-up-right 12}}比上周多 12</span></span>
+      <span class="ch-stat-trend"><svg class="ch-spark" data-spark='{"kind":"bars","values":[9,11,8,6,2,12,13]}'></svg></span>
+    </a>
+    <a class="ch-stat" href="#">
+      <span class="ch-stat-label">事件 · 近 7 天</span>
+      <span class="ch-stat-value" data-roll="1284">1,284</span>
+      <span class="ch-stat-foot"><span class="ch-stat-delta">{{i arrow-down-right 12}}比上周少 86</span></span>
+      <span class="ch-stat-trend"><svg class="ch-spark" data-spark='{"kind":"bars","values":[87,72,118,108,38,90,102]}'></svg></span>
+    </a>
+    <a class="ch-stat" href="#">
+      <span class="ch-stat-label">被拒绝的调用 · 近 7 天</span>
+      <span class="ch-stat-value" data-roll="19">19</span>
+      <span class="ch-stat-foot"><span class="ch-stat-delta" data-tone="bad">{{i arrow-up-right 12}}比上周多 7</span></span>
+      <span class="ch-stat-trend"><svg class="ch-spark" data-s="fail" data-spark='{"kind":"bars","values":[2,4,1,0,3,5,4]}'></svg></span>
+    </a>
+    <a class="ch-stat" href="#">
+      <span class="ch-stat-label">交付的条目 · 近 7 天</span>
+      <span class="ch-stat-value" data-roll="89">89</span>
+      <span class="ch-stat-foot"><span class="ch-stat-delta" data-tone="good">{{i arrow-up-right 12}}比上周多 23</span></span>
+      <span class="ch-stat-trend"><svg class="ch-spark" data-spark='{"kind":"bars","values":[12,17,9,4,0,15,17]}'></svg></span>
+    </a>
+  </div>
+</demo>
+
+<demo title="跟随区域与单位" note="区域页面的迷你柱用区域色；单位用小号辅助色，与数字之间留空格" layout="fill">
+  <div class="g-grid g-stat-areas">
+    <div class="area-knowledge"><div class="ch-stats"><a class="ch-stat" href="#"><span class="ch-stat-label">被引用 · 近 30 天</span><span class="ch-stat-value" data-roll="1872">1,872</span><span class="ch-stat-foot"><span class="ch-stat-delta">{{i arrow-up-right 12}}比上月多 214</span></span><span class="ch-stat-trend"><svg class="ch-spark" data-spark='{"kind":"bars","values":[41,52,38,30,9,47,55,61,44,39,58,62,40,49]}'></svg></span></a></div></div>
+    <div class="area-workflow"><div class="ch-stats"><a class="ch-stat" href="#"><span class="ch-stat-label">运行 · 近 30 天</span><span class="ch-stat-value" data-roll="186">186</span><span class="ch-stat-foot"><span class="ch-stat-delta">{{i minus 12}}与上月持平</span></span><span class="ch-stat-trend"><svg class="ch-spark" data-spark='{"kind":"bars","values":[6,8,5,3,1,9,7,8,6,7,5,9,8,6]}'></svg></span></a></div></div>
+    <div><div class="ch-stats"><a class="ch-stat" href="#"><span class="ch-stat-label">数据库</span><span class="ch-stat-value"><span data-count-to="4.1" data-count-format="dec">4.1</span><small>GB</small></span><span class="ch-stat-foot">上限 10 GB</span></a></div></div>
+  </div>
+</demo>
+
+<demo title="实时更新与没有数据" note="点“来一个会话”：数字滚到新值；右边是还没有数据的样子" layout="fill">
+  <div class="g-stat-live" data-g-stat-live>
+    <div class="ch-stats">
+      <a class="ch-stat" href="#"><span class="ch-stat-label">会话 · 今天</span><span class="ch-stat-value" data-g-stat-value>13</span><span class="ch-stat-foot"><span class="ch-stat-delta" data-g-stat-delta>{{i arrow-up-right 12}}比昨天多 1</span></span></a>
+      <a class="ch-stat" href="#"><span class="ch-stat-label">进行中的会话</span><span class="ch-stat-value" data-g-stat-running>2</span><span class="ch-stat-foot">张三、李四</span></a>
+      <div class="ch-stat"><span class="ch-stat-label">同步冲突 · 近 7 天</span><span class="ch-stat-value is-empty">—</span><span class="ch-stat-foot">有冲突时会出现在这里</span></div>
+    </div>
+    <button type="button" class="ch-btn ch-btn--secondary ch-btn--sm" data-g-stat-add>{{i plus 14}}来一个会话</button>
+  </div>
+</demo>
+
+<demo title="详情栏里" note="紧凑版：两列、数字小一号、不加框" layout="stack" surface="2">
+  <div class="ch-stats ch-stats--plain ch-stats--compact g-stat-inspector">
+    <a class="ch-stat" href="#"><span class="ch-stat-label">读取 · 近 7 天</span><span class="ch-stat-value" data-roll="1284">1,284</span></a>
+    <a class="ch-stat" href="#"><span class="ch-stat-label">出错 · 近 7 天</span><span class="ch-stat-value" data-roll="12">12</span></a>
+    <div class="ch-stat"><span class="ch-stat-label">用时中位数</span><span class="ch-stat-value"><span data-count-to="0.8" data-count-format="dec">0.8</span><small>秒</small></span></div>
+    <div class="ch-stat"><span class="ch-stat-label">最近一次读取</span><span class="ch-stat-value">今天 10:24</span></div>
+  </div>
+</demo>

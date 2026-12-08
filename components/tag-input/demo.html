@@ -1,0 +1,33 @@
+<demo title="分享给成员" note="输入姓名或拼音挑人；粘贴“赵六，钱九”一次加两个，不是成员的标红并在下方说明；输入框空着时按两次退格删掉最后一位" layout="stack" height="280">
+  <div class="g-people-wrap">
+    <div class="ch-field">
+      <label class="ch-field-label" for="pp-1">分享给</label>
+      <div class="ch-input ch-people" data-ch-people="pp-1-list">
+        <span class="ch-people-chip" data-value="lisi" data-name="李四"><span class="ch-avatar ch-avatar--xs" data-name="李四" aria-hidden="true"></span>李四<button type="button" class="ch-people-remove" aria-label="移除 李四">{{i x 12}}</button></span>
+        <span class="ch-people-chip" data-value="wangwu" data-name="王五"><span class="ch-avatar ch-avatar--xs" data-name="王五" aria-hidden="true"></span>王五<button type="button" class="ch-people-remove" aria-label="移除 王五">{{i x 12}}</button></span>
+        <input id="pp-1" type="text" autocomplete="off" spellcheck="false" placeholder="输入姓名，多人用逗号分开" aria-describedby="pp-1-hint pp-1-err">
+      </div>
+      <div id="pp-1-list" popover="manual" class="ch-float ch-menu ch-people-list" aria-label="团队成员">
+        <div class="ch-menu-item" role="option" data-value="zhangsan" data-search="zhangsan zs"><span class="ch-avatar ch-avatar--xs" data-name="张三" aria-hidden="true"></span><span class="ch-menu-label">张三</span><span class="ch-menu-meta">管理员</span></div>
+        <div class="ch-menu-item" role="option" data-value="lisi" data-search="lisi ls"><span class="ch-avatar ch-avatar--xs" data-name="李四" aria-hidden="true"></span><span class="ch-menu-label">李四</span><span class="ch-menu-meta">成员</span></div>
+        <div class="ch-menu-item" role="option" data-value="wangwu" data-search="wangwu ww"><span class="ch-avatar ch-avatar--xs" data-name="王五" aria-hidden="true"></span><span class="ch-menu-label">王五</span><span class="ch-menu-meta">成员</span></div>
+        <div class="ch-menu-item" role="option" data-value="zhaoliu" data-search="zhaoliu zl"><span class="ch-avatar ch-avatar--xs" data-name="赵六" aria-hidden="true"></span><span class="ch-menu-label">赵六</span><span class="ch-menu-meta">成员</span></div>
+        <div class="ch-menu-item" role="option" data-value="sunqi" data-search="sunqi sq"><span class="ch-avatar ch-avatar--xs" data-name="孙七" aria-hidden="true"></span><span class="ch-menu-label">孙七</span><span class="ch-menu-meta">成员</span></div>
+        <div class="ch-menu-item" role="option" data-value="zhouba" data-search="zhouba zb"><span class="ch-avatar ch-avatar--xs" data-name="周八" aria-hidden="true"></span><span class="ch-menu-label">周八</span><span class="ch-menu-meta">访客</span></div>
+        <div class="ch-menu-empty" hidden><strong>没有叫“<span data-ch-q></span>”的成员</strong>按回车也会加进来，但会标红</div>
+      </div>
+      <div class="ch-field-foot">
+        <p class="ch-field-hint" id="pp-1-hint" data-ch-people-hint>已选 2 人 · 他们会在“全部”里看到</p>
+        <p class="ch-field-error ch-people-error" id="pp-1-err" data-ch-people-error hidden>{{i circle-alert 13}}<span></span></p>
+      </div>
+    </div>
+  </div>
+</demo>
+
+<demo title="小标签的样子" note="普通 · 再按一次退格就删除 · 不是成员" layout="row">
+  <div class="g-grid">
+    <div class="g-ex"><span class="ch-people-chip"><span class="ch-avatar ch-avatar--xs" data-name="李四" aria-hidden="true"></span>李四<span class="ch-people-remove" aria-hidden="true">{{i x 12}}</span></span><span class="g-ex-label">已选</span></div>
+    <div class="g-ex"><span class="ch-people-chip is-pending"><span class="ch-avatar ch-avatar--xs" data-name="王五" aria-hidden="true"></span>王五<span class="ch-people-remove" aria-hidden="true">{{i x 12}}</span></span><span class="g-ex-label">将要删除</span></div>
+    <div class="g-ex"><span class="ch-people-chip is-invalid">钱九<span class="ch-people-remove" aria-hidden="true">{{i x 12}}</span></span><span class="g-ex-label">不是成员</span></div>
+  </div>
+</demo>

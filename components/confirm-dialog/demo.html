@@ -1,0 +1,71 @@
+<demo title="会影响别人的操作" note="写明后果和影响到谁；确认按钮的文字就是动作本身，焦点默认落在“取消”上" height="170">
+  <button type="button" class="ch-btn ch-btn--danger" command="show-modal" commandfor="cf-revoke">收回分享…</button>
+  <dialog id="cf-revoke" class="ch-dialog ch-dialog--sm ch-confirm--danger" aria-labelledby="cf-revoke-t" aria-describedby="cf-revoke-d" closedby="any">
+    <form method="dialog">
+      <div class="ch-confirm-main">
+        <span class="ch-confirm-icon">{{i triangle-alert 18}}</span>
+        <div class="ch-confirm-text">
+          <h1 class="ch-dialog-title" id="cf-revoke-t">收回分享？</h1>
+          <p id="cf-revoke-d"><strong>李四、王五</strong> 将看不到“登录接口在会话过期时返回 401”。</p>
+          <ul class="ch-confirm-list">
+            <li>引用它的 3 个工作流，下次运行时会显示“来源不可用”</li>
+            <li>之后可以随时重新分享</li>
+          </ul>
+        </div>
+      </div>
+      <div class="ch-dialog-foot">
+        <button type="submit" class="ch-btn ch-btn--ghost" value="cancel" autofocus>取消</button>
+        <button type="submit" class="ch-btn ch-btn--danger" value="revoke">确认收回分享</button>
+      </div>
+    </form>
+  </dialog>
+</demo>
+
+<demo title="分享前的预检" note="打开时逐项检查：转圈、扫光，然后落成通过或没通过；有没通过的，确认按钮不可用并说明原因。点“去验证”看它变通过" height="170">
+  <button type="button" class="ch-btn ch-btn--primary" command="show-modal" commandfor="cf-share" data-g-cf-preflight>{{i share-2 14}}分享到公共空间…</button>
+  <dialog id="cf-share" class="ch-dialog ch-confirm--share" aria-labelledby="cf-share-t" closedby="any">
+    <form method="dialog">
+      <div class="ch-confirm-main">
+        <span class="ch-confirm-icon">{{i share-2 18}}</span>
+        <div class="ch-confirm-text">
+          <h1 class="ch-dialog-title" id="cf-share-t">分享到公共空间</h1>
+          <p>分享后，公共空间里 <strong>12 位成员</strong> 都能看到并引用“接口规范 › 认证”下的 5 条知识。</p>
+          <ul class="ch-confirm-checks" data-ch-preflight aria-label="分享前检查">
+            <li class="ch-confirm-check" data-state="pending"><span class="ch-confirm-mark" aria-hidden="true"></span><span class="ch-confirm-check-text"><span>来源都能打开</span><small>5 条知识共 9 个来源</small></span></li>
+            <li class="ch-confirm-check" data-state="pending"><span class="ch-confirm-mark" aria-hidden="true"></span><span class="ch-confirm-check-text"><span>来源都已验证</span><small>2 条来源待验证</small></span><button type="button" class="ch-btn ch-btn--secondary ch-btn--xs ch-confirm-fix" data-g-cf-fix>去验证</button></li>
+            <li class="ch-confirm-check" data-state="pending"><span class="ch-confirm-mark" aria-hidden="true"></span><span class="ch-confirm-check-text"><span>不含仅自己可见的附件</span><small>附件会一起分享</small></span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="ch-dialog-foot">
+        <button type="submit" class="ch-btn ch-btn--ghost" value="cancel">取消</button>
+        <button type="submit" class="ch-btn ch-btn--primary" value="share" data-ch-confirm data-why="cf-share-why" aria-disabled="true">确认分享到公共空间</button>
+        <div popover="hint" id="cf-share-why" class="ch-tooltip">正在检查…</div>
+      </div>
+    </form>
+  </dialog>
+</demo>
+
+<demo title="输入名称再删除" note="删除后无法恢复、影响面大时，要求输入对象的名称；名称对上之前按钮不可用" height="170">
+  <button type="button" class="ch-btn ch-btn--danger" command="show-modal" commandfor="cf-delete">{{i trash-2 14}}删除工作流…</button>
+  <dialog id="cf-delete" class="ch-dialog ch-dialog--sm ch-confirm--danger" aria-labelledby="cf-delete-t" closedby="any">
+    <form method="dialog">
+      <div class="ch-confirm-main">
+        <span class="ch-confirm-icon">{{i trash-2 18}}</span>
+        <div class="ch-confirm-text">
+          <h1 class="ch-dialog-title" id="cf-delete-t">删除工作流“回归范围分析”？</h1>
+          <p>它的 46 次运行记录会一起删除，<strong>无法恢复</strong>。正在使用它的 2 个会话会停在当前步骤。</p>
+          <div class="ch-confirm-type">
+            <label for="cf-delete-name">输入 <code>回归范围分析</code> 确认</label>
+            <div class="ch-input"><input id="cf-delete-name" type="text" autocomplete="off" autofocus data-ch-confirm-type data-expect="回归范围分析"></div>
+          </div>
+        </div>
+      </div>
+      <div class="ch-dialog-foot">
+        <button type="submit" class="ch-btn ch-btn--ghost" value="cancel">取消</button>
+        <button type="submit" class="ch-btn ch-btn--danger" value="delete" data-ch-confirm data-why="cf-delete-why" aria-disabled="true">删除工作流</button>
+        <div popover="hint" id="cf-delete-why" class="ch-tooltip">输入“回归范围分析”后才能删除</div>
+      </div>
+    </form>
+  </dialog>
+</demo>

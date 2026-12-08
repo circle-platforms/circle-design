@@ -1,0 +1,25 @@
+/* The console's frame: navigation · main · detail, or navigation · main where a page has no detail column. It answers to its own width, so the same rules hold in a page
+   and in a scaled preview. Components inside follow the container named ch-app (see sidebar and inspector). */
+.ch-app { container: ch-app / inline-size; --app-h: 100vh; min-width: 0; background: var(--surface-0); color: var(--text-primary); font: var(--t-body); }
+.ch-app-layout { display: grid; grid-template-columns: var(--nav-width) minmax(0, 1fr) var(--inspector-width); min-height: var(--app-h); }
+/* Pages without a detail column (the overview, a task, search) give the main area the whole width. */
+.ch-app[data-without-inspector] .ch-app-layout { grid-template-columns: var(--nav-width) minmax(0, 1fr); }
+.ch-app-nav { position: sticky; top: 0; display: flex; min-width: 0; height: var(--app-h); }
+.ch-app-nav > * { flex: 1; }
+.ch-app-pane { display: flex; flex-direction: column; gap: var(--space-4); min-width: 0; padding: 22px var(--pane-padding) 28px; background: var(--surface-1); box-shadow: inset 1px 0 0 var(--line-hairline); }
+.ch-app-side { position: sticky; top: 0; display: flex; min-width: 0; height: var(--app-h); overflow: auto; background: var(--surface-2); }
+.ch-app-side > * { flex: 1; }
+.ch-app-pane.is-entering, .ch-app-side.is-entering { animation: ch-swap-in var(--dur-slow) var(--ease-enter) both; }
+
+@container ch-app (width < 1180px) {
+  .ch-app-layout { grid-template-columns: var(--nav-width) minmax(0, 1fr); }
+  .ch-app-side { display: none; }
+  .ch-app.is-detail .ch-app-pane { display: none; }
+  .ch-app.is-detail .ch-app-side { display: flex; position: static; height: auto; box-shadow: inset 1px 0 0 var(--line-hairline); }
+}
+@container ch-app (width < 760px) {
+  .ch-app-layout { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; }
+  .ch-app-nav { z-index: var(--z-sticky); height: auto; }
+  .ch-app-pane { padding: 16px; box-shadow: none; }
+  .ch-app.is-detail .ch-app-side { box-shadow: none; }
+}

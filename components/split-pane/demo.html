@@ -1,0 +1,40 @@
+<demo title="会话与抽屉" note="拖动中间的线，或 Tab 到线上用 ← →（按住 Shift 一次走得更多）；双击复原，Enter 收起左边" layout="fill" pad="none">
+  <div class="ch-split g-split-frame" data-default="60%">
+    <div class="ch-split-pane g-split-convo" id="sp-convo">
+      <p class="g-split-label">会话</p>
+      <div class="g-split-msg g-split-msg--me">把刷新令牌过期的处理补上，再跑一遍测试。</div>
+      <div class="ch-toolcalls">
+        <div class="ch-toolcall" data-state="done"><div class="ch-toolcall-row">{{i file-text 14 ch-toolcall-icon}}<span class="ch-toolcall-verb">读取</span><code class="ch-toolcall-obj">src/auth/refresh.ts</code><span class="ch-toolcall-end"><span class="ch-toolcall-time">0.4 秒</span></span></div></div>
+        <div class="ch-toolcall" data-state="done"><div class="ch-toolcall-row">{{i pencil 14 ch-toolcall-icon}}<span class="ch-toolcall-verb">编辑</span><code class="ch-toolcall-obj">src/auth/refresh.ts</code><span class="ch-toolcall-end"><span class="ch-toolcall-time">1.2 秒</span></span></div></div>
+      </div>
+      <p class="g-split-text">刷新令牌过期时现在返回 401，并提示重新登录。测试全部通过。</p>
+    </div>
+    <div class="ch-split-handle" aria-label="调整会话与抽屉的宽度"></div>
+    <div class="ch-split-pane g-split-drawer">
+      <p class="g-split-label">改动</p>
+      <pre class="g-split-code"><span class="g-split-del">-    throw new Error('refresh failed')</span>
+<span class="g-split-add">+    return unauthorized('刷新令牌已过期，请重新登录')</span></pre>
+    </div>
+  </div>
+</demo>
+
+<demo title="上下分栏" note="编辑区在上、终端在下；用 ↑ ↓ 调整" layout="fill" pad="none">
+  <div class="ch-split ch-split--rows g-split-frame g-split-frame--rows" data-default="55%">
+    <div class="ch-split-pane g-split-editor" id="sp-editor">
+      <p class="g-split-label">refresh.ts</p>
+      <pre class="g-split-code">export function refresh(token) {
+  if (isExpired(token)) {
+    return unauthorized('刷新令牌已过期，请重新登录')
+  }
+  return issue(token.user)
+}</pre>
+    </div>
+    <div class="ch-split-handle" aria-label="调整编辑区与终端的高度"></div>
+    <div class="ch-split-pane g-split-term">
+      <p class="g-split-label">终端</p>
+      <pre class="g-split-code">$ npm test -- auth
+✔ 刷新令牌过期后要求重新登录 (9 ms)
+共 5 项 · 通过 5</pre>
+    </div>
+  </div>
+</demo>

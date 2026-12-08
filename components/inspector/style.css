@@ -1,0 +1,42 @@
+/* The console's right column: everything about the selected object, actions at the foot. */
+.ch-inspector {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  width: 100%;
+  max-width: var(--inspector-width);
+  min-width: 0;
+  min-height: 0;
+  padding: 20px 24px 20px;
+  background: var(--surface-2);
+  color: var(--text-primary);
+  font: var(--t-small);
+  box-shadow: inset 1px 0 0 var(--line-hairline);
+}
+.ch-inspector-body { display: flex; flex-direction: column; gap: 22px; min-height: 0; }
+.ch-inspector-body.is-entering { animation: ch-swap-in var(--dur-slow) var(--ease-enter) both; }
+.ch-inspector-head { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.ch-inspector-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 26px; margin-right: -6px; }
+.ch-inspector-kind { margin: 0; font: var(--t-label); letter-spacing: var(--t-label-ls); color: var(--text-tertiary); }
+.ch-inspector-tools { display: flex; align-items: center; gap: 2px; }
+.ch-inspector-title { margin: 0; font: var(--t-panel-title); color: var(--text-primary); text-wrap: balance; overflow-wrap: anywhere; }
+.ch-inspector-facts { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 0; font: var(--t-caption); color: var(--text-tertiary); }
+.ch-inspector-text { margin: 0; font: var(--t-small); line-height: 1.7; color: var(--text-secondary); text-wrap: pretty; }
+.ch-inspector-back { display: none; align-items: center; gap: 4px; width: fit-content; margin-left: -4px; padding: 2px 4px; border-radius: var(--radius-xs); font: var(--t-caption); color: var(--text-tertiary); text-decoration: none; }
+.ch-inspector-back:hover { color: var(--text-primary); background: var(--surface-hover); text-decoration: none; }
+
+/* Overview when nothing is selected: a few figures and what needs a look. */
+.ch-inspector-figures { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 16px; margin: 0; }
+.ch-inspector-figures dt { font: var(--t-caption); color: var(--text-tertiary); }
+.ch-inspector-figures dd { margin: 2px 0 0; font: var(--t-stat-value); font-variant-numeric: tabular-nums; color: var(--text-primary); }
+.ch-inspector-figures a { color: inherit; }
+.ch-inspector-figures a:hover { color: var(--text-link); text-decoration: none; }
+
+.ch-inspector-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: auto; margin-inline: -24px; padding: 14px 24px 0; box-shadow: inset 0 1px 0 var(--line-hairline); }
+.ch-inspector-foot > :last-child { margin-left: auto; }
+
+/* In a console shell narrower than 1180 px the inspector is the page: full width, no rule on its left. */
+@container ch-app (width < 1180px) {
+  .ch-inspector { max-width: none; box-shadow: none; }
+  .ch-inspector-back { display: inline-flex; }
+}

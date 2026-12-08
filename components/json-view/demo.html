@@ -1,0 +1,7 @@
+<demo title="工具调用的参数" note="第一层展开，更深的层收起；令牌显示“已隐藏”；悬停一行可以复制值或路径" layout="stack">
+  <div class="ch-json" aria-label="开始运行的参数" data-json='{"pack":"case-compile","pack_space":"team","inputs":{"source":"需求 2048","product":"apv 10.5","manual":"/产品/apv/10.5"},"items":[{"id":"R-001","title":"登录接口在会话过期时返回 401"},{"id":"R-002","title":"刷新令牌过期后要求重新登录"}],"limit":100,"dry_run":false,"client_token":"<redacted>","notes":null}'></div>
+</demo>
+
+<demo title="提交的结果" note="数组写明有几项；“全部展开”一次打开所有层" layout="stack">
+  <div class="ch-json" aria-label="提交的结果" data-json='{"run":"生成用例 · 登录与会话","results":[{"item":"R-001","verdict":"通过","grounds":[{"path":"接口规范 › 认证","lines":"42–48"}]},{"item":"R-002","verdict":"未通过","reason":"刷新令牌过期后返回 500，预期 401"},{"item":"R-003","verdict":"无结论"}],"submitted_at":"2026-12-08T10:24:37+08:00"}'></div>
+</demo>

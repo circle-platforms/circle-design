@@ -1,0 +1,3 @@
+.g-error-card-row { display: flex; align-items: center; gap: 16px; }
+.g-error-card { padding: 0; gap: 2px; }
+.g-error-card-actions { margin-top: 8px; }

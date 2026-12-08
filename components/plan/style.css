@@ -1,0 +1,48 @@
+/* A plan: numbered intentions on a surface-2 block, threaded by a thin line through their dots. */
+.ch-plan { display: flex; flex-direction: column; gap: 6px; min-width: 0; padding: 10px 12px 12px 14px; border-radius: var(--radius-lg); background: var(--surface-2); font: var(--t-small); color: var(--text-secondary); }
+.ch-plan-head { display: flex; align-items: center; gap: 8px; min-height: 26px; }
+.ch-plan-title { font: 500 12px/18px var(--font-sans); color: var(--text-tertiary); }
+.ch-plan-state { font: var(--t-caption); color: var(--area-workflow); font-weight: 500; }
+.ch-plan-count { margin-left: auto; font: var(--t-num-small); font-variant-numeric: tabular-nums; color: var(--text-tertiary); }
+.ch-plan-count.is-new { animation: ch-swap-in var(--dur-slow) var(--ease-enter) both; }
+.ch-plan-toggle { margin-right: -4px; }
+.ch-plan-toggle .ch-i { transition: rotate var(--dur-base) var(--ease-standard); }
+.ch-plan-toggle[aria-expanded="false"] .ch-i { rotate: -90deg; }
+.ch-plan-now { display: none; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-primary); }
+
+/* Collapsing: the steps fold to nothing, the current step moves into the head. */
+.ch-plan-fold { display: grid; grid-template-rows: 1fr; transition: grid-template-rows var(--dur-slow) var(--ease-standard); }
+.ch-plan-fold > * { min-height: 0; overflow: hidden; }
+.ch-plan.is-collapsed { row-gap: 0; padding-bottom: 10px; }
+.ch-plan.is-collapsed .ch-plan-fold { grid-template-rows: 0fr; }
+.ch-plan.is-collapsed .ch-plan-now { display: block; animation: ch-fade var(--dur-base) var(--ease-standard) both; }
+.ch-plan.is-collapsed .ch-plan-title::after { content: " ·"; }
+
+.ch-plan-steps { position: relative; list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.ch-plan-step { position: relative; display: flex; align-items: flex-start; gap: 10px; padding: 3px 0; line-height: 20px; }
+/* The dot sits in a 14 px column; the thread runs from this dot to the next. */
+.ch-plan-mark { position: relative; flex: none; display: grid; place-items: center; width: 14px; height: 20px; }
+.ch-plan-mark::before { content: ""; width: 7px; height: 7px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--status-muted); transition: background-color var(--dur-base) var(--ease-standard), box-shadow var(--dur-base) var(--ease-standard); }
+.ch-plan-step:not(:last-child)::after { content: ""; position: absolute; left: 6.5px; top: 19px; bottom: -7px; width: 1px; background: var(--line-hairline); }
+.ch-plan-text { min-width: 0; text-wrap: pretty; }
+.ch-plan-step.is-done { color: var(--text-tertiary); }
+.ch-plan-step.is-done .ch-plan-mark::before { background: var(--status-pass); box-shadow: none; }
+.ch-plan-step.is-done:not(:last-child)::after { background: color-mix(in srgb, var(--status-pass) 45%, transparent); }
+.ch-plan-step.is-current { color: var(--text-primary); font-weight: 500; }
+.ch-plan-step.is-current .ch-plan-mark::before { background: var(--area-workflow); box-shadow: none; }
+/* The current step's dot is one cursor that glides down the thread to the next step, breathing while Circle
+   works on it; the dot it leaves behind pops into the done colour. */
+.ch-plan-cursor { position: absolute; left: 3.5px; top: 0; width: 7px; height: 7px; border-radius: 50%; background: var(--area-workflow); translate: 0 var(--y, 0); transition: translate var(--dur-emph) var(--ease-glide), opacity var(--dur-base) var(--ease-standard); pointer-events: none; }
+.ch-plan-cursor.is-instant { transition: none; }
+.ch-plan-cursor.is-gone { opacity: 0; }
+.ch-plan.is-running .ch-plan-cursor::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: inherit; animation: ch-pulse var(--dur-pulse) var(--ease-exit) infinite; }
+.ch-plan.has-cursor .ch-plan-step.is-current .ch-plan-mark::before { background: transparent; }
+.ch-plan-step.is-done.is-just-done .ch-plan-mark::before { animation: ch-pop var(--dur-slow) var(--ease-pop) both; animation-delay: calc(var(--dur-emph) * .4); }
+.ch-plan-step:not(:last-child)::after { transition: background-color var(--dur-slow) var(--ease-standard); }
+.ch-plan-step.is-failed { color: var(--status-fail-text); }
+.ch-plan-step.is-failed .ch-plan-mark::before { background: var(--status-fail); box-shadow: none; }
+.ch-plan-note { display: block; margin-top: 1px; font: var(--t-caption); font-weight: 400; color: var(--text-tertiary); }
+
+/* Proposed in plan mode: two actions under the steps. */
+.ch-plan-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 6px; padding-top: 10px; box-shadow: inset 0 1px 0 var(--line-hairline); }
+.ch-plan-actions-note { margin-right: auto; font: var(--t-caption); color: var(--text-tertiary); }

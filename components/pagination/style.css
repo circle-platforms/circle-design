@@ -1,0 +1,36 @@
+/* Paging: the facts first (what is shown of how many), then the controls. */
+.ch-pager { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; min-width: 0; font: var(--t-small); color: var(--text-tertiary); }
+.ch-pager-info { font: var(--t-small); color: var(--text-tertiary); white-space: nowrap; }
+.ch-pager-info b { font-weight: 500; color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+.ch-pager-info.is-changing { animation: ch-swap-in var(--dur-slow) var(--ease-enter); }
+.ch-pager-pages { display: flex; align-items: center; gap: 2px; }
+.ch-pager-page, .ch-pager-step {
+  display: inline-grid;
+  place-items: center;
+  min-width: 30px;
+  height: 30px;
+  padding: 0 7px;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--text-secondary);
+  font: 500 12px/1 var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-standard), color var(--dur-fast) var(--ease-standard);
+}
+.ch-pager-step { padding: 0; color: var(--text-tertiary); }
+.ch-pager-page:hover, .ch-pager-step:hover { background: var(--surface-hover); color: var(--text-primary); text-decoration: none; }
+.ch-pager-page[aria-current] { background: var(--surface-pressed); color: var(--text-primary); font-weight: 600; }
+.ch-pager-step[aria-disabled="true"] { opacity: .4; cursor: not-allowed; background: transparent; color: var(--text-tertiary); }
+.ch-pager-gap { display: inline-grid; place-items: center; min-width: 22px; height: 30px; color: var(--text-tertiary); font: var(--t-num-small); }
+.ch-pager-where { padding: 0 6px; font: var(--t-small); color: var(--text-secondary); white-space: nowrap; }
+.ch-pager-where b { font-weight: 500; color: var(--text-primary); font-variant-numeric: tabular-nums; }
+
+/* Compact: just "第 2 / 4 页" and the two steps. */
+.ch-pager--compact .ch-pager-page, .ch-pager--compact .ch-pager-gap { display: none; }
+
+/* Load more: centred under a list. */
+.ch-pager--more { flex-direction: column; justify-content: center; gap: 8px; padding: 12px 0 4px; }
+.ch-pager--more .ch-pager-info { font: var(--t-caption); }

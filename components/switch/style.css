@@ -1,0 +1,69 @@
+/* The switch control: a track and a thumb drawn on the checkbox itself. */
+.ch-switch-ctl {
+  --sw-w: 32px;
+  --sw-h: 18px;
+  --sw-pad: 2px;
+  --sw-thumb: calc(var(--sw-h) - var(--sw-pad) * 2);
+  appearance: none;
+  position: relative;
+  flex: none;
+  width: var(--sw-w);
+  height: var(--sw-h);
+  margin: 0;
+  border-radius: var(--radius-pill);
+  /* The "on" colour is a fill that sweeps in from the left as the thumb travels. */
+  background: linear-gradient(var(--inverse-surface), var(--inverse-surface)) 0 0 / 0% 100% no-repeat, var(--surface-sunken);
+  box-shadow: inset 0 0 0 1px var(--line-control);
+  cursor: pointer;
+  transition: background-size var(--dur-slow) var(--ease-glide), box-shadow var(--dur-base) var(--ease-standard);
+}
+.ch-switch-ctl::before {
+  content: "";
+  position: absolute;
+  top: var(--sw-pad);
+  left: var(--sw-pad);
+  width: var(--sw-thumb);
+  height: var(--sw-thumb);
+  border-radius: 50%;
+  background: var(--text-tertiary);
+  translate: 0 0;
+  transition: translate var(--dur-slow) var(--ease-pop), background-color var(--dur-base) var(--ease-standard), width var(--dur-fast) var(--ease-standard);
+}
+.ch-switch-ctl:checked { background-size: 100% 100%, auto; box-shadow: inset 0 0 0 1px var(--inverse-surface); }
+.ch-switch-ctl:checked::before { background: var(--text-inverse); translate: calc(var(--sw-w) - var(--sw-thumb) - var(--sw-pad) * 2) 0; }
+.ch-switch:hover .ch-switch-ctl:not(:checked) { box-shadow: inset 0 0 0 1px var(--text-tertiary); }
+/* Pressing stretches the thumb a little toward where it is going. */
+.ch-switch-ctl:active::before { width: calc(var(--sw-thumb) + 3px); }
+.ch-switch-ctl:checked:active::before { translate: calc(var(--sw-w) - var(--sw-thumb) - 3px - var(--sw-pad) * 2) 0; }
+.ch-switch-ctl:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.ch-switch-ctl--sm { --sw-w: 26px; --sw-h: 14px; }
+
+/* Saving: a tiny ring turns on the thumb; the control does not take more clicks. */
+.ch-switch[aria-busy="true"] .ch-switch-ctl { pointer-events: none; }
+.ch-switch[aria-busy="true"] .ch-switch-ctl::after { content: ""; position: absolute; top: calc(var(--sw-pad) + 3px); left: calc(var(--sw-pad) + 3px); width: calc(var(--sw-thumb) - 6px); height: calc(var(--sw-thumb) - 6px); border-radius: 50%; border: 1.5px solid var(--surface-sunken); border-right-color: transparent; animation: ch-spin var(--dur-spin) linear infinite; }
+.ch-switch[aria-busy="true"] .ch-switch-ctl:checked::after { left: calc(var(--sw-w) - var(--sw-thumb) - var(--sw-pad) + 3px); border-color: var(--inverse-surface); border-right-color: transparent; }
+
+/* A switch row: name and hint on the left, the control on the right; the whole row is the label. */
+.ch-switch { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; min-width: 0; font: var(--t-small); color: var(--text-primary); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.ch-switch > .ch-switch-ctl { margin-top: 1px; }
+.ch-switch--start { justify-content: flex-start; flex-direction: row-reverse; }
+.ch-switch-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; line-height: 20px; }
+.ch-switch-hint { font: var(--t-caption); color: var(--text-tertiary); }
+.ch-switch-state { font: var(--t-caption); color: var(--text-tertiary); }
+.ch-switch-error { display: flex; align-items: flex-start; gap: 6px; font: var(--t-caption); color: var(--status-fail-text); }
+.ch-switch-error > .ch-i { width: 13px; height: 13px; margin-top: 2.5px; }
+.ch-switch:has(.ch-switch-ctl:disabled, .ch-switch-ctl[aria-disabled="true"]) { cursor: not-allowed; }
+.ch-switch:has(.ch-switch-ctl:disabled, .ch-switch-ctl[aria-disabled="true"]) > * { opacity: .45; }
+.ch-switch:has(.ch-switch-ctl[aria-disabled="true"]) .ch-switch-ctl { cursor: not-allowed; }
+
+/* A settings list: rows divided by hairlines. */
+.ch-switch-list { display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; }
+.ch-switch-list > li { padding: 12px 0; }
+.ch-switch-list > li + li { box-shadow: inset 0 1px 0 var(--line-hairline); }
+
+@media (forced-colors: active) {
+  .ch-switch-ctl { border: 1px solid ButtonText; }
+  .ch-switch-ctl::before { background: ButtonText; }
+  .ch-switch-ctl:checked { background: Highlight; }
+  .ch-switch-ctl:checked::before { background: HighlightText; }
+}

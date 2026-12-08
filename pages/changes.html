@@ -1,0 +1,47 @@
+<p>这套组件库按“不比 affectUI 差”的新标准做，Circle 设计规范跟着改：旧规则不再限制新效果。下面是与仓库里现有《Circle 设计规范》（docs/design/circle-design-system/README.md 与 tokens.json）不同的地方。仓库里的规范还没改，等确认后按这一页同步。</p>
+
+<h2>动效</h2>
+<div class="g-change-list">
+  <div class="g-change"><span class="g-change-was">时长 120 / 180 / 240 毫秒三档</span><span class="g-change-now">120 / 200 / 320 / 420 毫秒四档，另有数字滚动 900、图表生长 640、高亮 1200 和各种循环时长</span></div>
+  <div class="g-change"><span class="g-change-was">出现时位移不超过 6 像素、缩放不超过 1.5%</span><span class="g-change-now">浮现上移 8 像素并由 2 像素模糊变清晰；浮层从 96% 弹性弹出（越过再回）</span></div>
+  <div class="g-change"><span class="g-change-was">数字不做滚动计数</span><span class="g-change-now">关键数字逐位滚到新值（里程表式），第一次出现时从 0 滚上来</span></div>
+  <div class="g-change"><span class="g-change-was">图表不做逐条生长动画</span><span class="g-change-now">图表第一次进入视口时柱子生长、折线画出、格子依次点亮；数据更新时平滑过渡</span></div>
+  <div class="g-change"><span class="g-change-was">唯一的装饰性动效是输入区的色环</span><span class="g-change-now">新增动效一组：色绸背景、光底、渐变字、模糊切换、数字滚动、星闪、逐字浮现、流光边框；色环与轨道保留</span></div>
+  <div class="g-change"><span class="g-change-was">只给状态变化加动效</span><span class="g-change-now">状态变化之外，出现、替换、完成、进行中都有对应的动效；每个组件挑一个做到精致</span></div>
+  <div class="g-change"><span class="g-change-same">保留</span><span class="g-change-now">减少动态效果时一切静止（时长变量归零），只保留高亮的颜色淡出</span></div>
+</div>
+
+<h2>颜色</h2>
+<div class="g-change-list">
+  <div class="g-change"><span class="g-change-was">除了色环，界面不用渐变；品牌色只用在标志上</span><span class="g-change-now">品牌渐变可以用在“正在工作”“模型生成的内容”“画面主角”：色绸背景、渐变字、流光边框、进度条、星闪</span></div>
+  <div class="g-change"><span class="g-change-same">保留</span><span class="g-change-now">状态色只表示状态并永远配文字；文字对比度不低于 4.5:1；浅色主题的渐变字用加深过的区域色</span></div>
+</div>
+
+<h2>字体</h2>
+<div class="g-change-list">
+  <div class="g-change"><span class="g-change-was">表格数字、计数、时间、快捷键、坐标轴刻度用等宽字体</span><span class="g-change-now">全部用同一种无衬线字体，中英文统一；数字全局用等宽数字（tabular）对齐</span></div>
+  <div class="g-change"><span class="g-change-was">等宽字体用于数字和代码</span><span class="g-change-now">等宽字体只用于代码块、终端输出、差异和结构化数据；文件名、命令、路径在界面里也用无衬线字体</span></div>
+  <div class="g-change"><span class="g-change-new">设定名</span><span class="g-change-now"><code>--t-mono-number</code> → <code>--t-num</code>，<code>--t-mono-small</code> → <code>--t-num-small</code>（12 像素，原来 11）；新增 <code>--t-code</code> <code>--t-code-small</code></span></div>
+</div>
+
+<h2>设定名</h2>
+<div class="g-change-list">
+  <div class="g-change"><span class="g-change-new">新增</span><span class="g-change-now"><code>--dur-emph</code> <code>--dur-count</code> <code>--dur-grow</code> <code>--dur-twinkle</code> <code>--dur-beam</code> <code>--dur-drape</code> 等时长，<code>--ease-pop</code>（弹性）<code>--ease-glide</code>，<code>--rise-blur</code> <code>--swap-blur</code>，<code>--brand-gradient</code></span></div>
+  <div class="g-change"><span class="g-change-new">新增</span><span class="g-change-now"><code>--control-height-xs</code> 26 像素（只给列表行里的操作）、<code>--ground</code>（元素所在的底色，给叠放描边用）、<code>--edge-light</code>（深色浮层顶边的亮线）</span></div>
+  <div class="g-change"><span class="g-change-was">图标线宽未规定（工作台现用 2）</span><span class="g-change-now"><code>--icon-stroke</code> 1.75，更细一点</span></div>
+</div>
+
+<h2>跟上真实界面（2026-12-08）</h2>
+<div class="g-change-list">
+  <div class="g-change"><span class="g-change-was">工作台输入区下面有状态行（用量、上下文、分支、模型）</span><span class="g-change-now">输入区下面只留一行：附件、模式、模型、强度；环境、上下文、进行中、后台任务、改动都在右侧“概览”的卡片里</span></div>
+  <div class="g-change"><span class="g-change-was">控制台导航八个区域、彩色圆点</span><span class="g-change-now">四组：工作、内容、接入、系统；每项线条图标；新增技能、运行状况、Bot 管理</span></div>
+  <div class="g-change"><span class="g-change-was">范围“我的 / 团队 / 与我共享”，“分享到团队…”</span><span class="g-change-now">范围“全部 / 我的 / 公共空间”，“分享到公共空间…”，分享前跑“分享到公共空间预检”</span></div>
+  <div class="g-change"><span class="g-change-was">⌘K 打开命令面板</span><span class="g-change-now">⌘K 把光标放进导航里的搜索框，回车到搜索页（命令面板作为组件保留，供以后用）</span></div>
+</div>
+
+<h2>元素</h2>
+<div class="g-change-list">
+  <div class="g-change"><span class="g-change-was">20 个组件</span><span class="g-change-now">145 个组件、13 类，另有 6 个精选画面；Hub 的运行与验证、知识与团队、会话都有了专门的组件</span></div>
+  <div class="g-change"><span class="g-change-new">新增</span><span class="g-change-now">不用“呆”的元素：视图切换、展开收起、次要入口都是设计过的控件（例如图表标题行右侧的“图表 / 表格”切换），不用孤零零的蓝色文字链接</span></div>
+  <div class="g-change"><span class="g-change-was">时间写“今天 10:24 / 昨天 / 10-30”</span><span class="g-change-now">不变；“昨天”不带时间</span></div>
+</div>

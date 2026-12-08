@@ -1,0 +1,60 @@
+/* A tree of folders and files. Each item knows its level (aria-level); indentation and guides follow it. */
+.ch-tree { --tree-indent: 16px; --tree-pad: 6px; display: flex; flex-direction: column; gap: 1px; min-width: 0; font: var(--t-small); color: var(--text-secondary); user-select: none; }
+.ch-tree-item { --lvl: 1; outline: none; }
+.ch-tree-item[aria-level="2"] { --lvl: 2; }
+.ch-tree-item[aria-level="3"] { --lvl: 3; }
+.ch-tree-item[aria-level="4"] { --lvl: 4; }
+.ch-tree-item[aria-level="5"] { --lvl: 5; }
+.ch-tree-item[aria-level="6"] { --lvl: 6; }
+
+.ch-tree-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 28px;
+  padding: 0 8px 0 calc(var(--tree-pad) + (var(--lvl) - 1) * var(--tree-indent));
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-standard), color var(--dur-fast) var(--ease-standard), opacity var(--dur-slow) var(--ease-enter), translate var(--dur-slow) var(--ease-enter);
+}
+/* Children of a closed folder wait just above their place, so opening lets them settle in. */
+.ch-tree-item[aria-expanded="false"] > .ch-tree-group .ch-tree-row { opacity: 0; translate: 0 -6px; }
+.ch-tree-row:hover { background: var(--surface-hover); color: var(--text-primary); }
+.ch-tree-item[aria-selected="true"] > .ch-tree-row { background: color-mix(in srgb, var(--area) 12%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--area) 28%, transparent); color: var(--text-primary); }
+.ch-tree-item:focus-visible > .ch-tree-row { outline: 2px solid var(--focus-ring); outline-offset: -2px; }
+
+.ch-tree-chev { flex: none; width: 14px; height: 14px; color: var(--text-tertiary); transition: rotate var(--dur-base) var(--ease-standard), color var(--dur-fast); }
+.ch-tree-row:hover > .ch-tree-chev { color: var(--text-primary); }
+.ch-tree-item[aria-expanded="true"] > .ch-tree-row > .ch-tree-chev { rotate: 90deg; }
+.ch-tree-spacer { flex: none; width: 14px; }
+.ch-tree-icon { flex: none; width: 14px; height: 14px; color: var(--text-tertiary); }
+.ch-tree-item[aria-expanded="true"] > .ch-tree-row > .ch-tree-icon.is-closed,
+.ch-tree-item[aria-expanded="false"] > .ch-tree-row > .ch-tree-icon.is-open { display: none; }
+.ch-tree-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ch-tree-item[aria-selected="true"] > .ch-tree-row > .ch-tree-name { font-weight: 500; }
+.ch-tree-count { margin-left: auto; padding-left: 8px; font: var(--t-num-small); font-variant-numeric: tabular-nums; color: var(--text-tertiary); }
+.ch-tree-change { margin-left: auto; padding-left: 8px; font: 500 11px/16px var(--font-sans); }
+.ch-tree-change--m { color: var(--status-warn-text); }
+.ch-tree-change--a { color: var(--status-pass-text); }
+.ch-tree-change--d { color: var(--status-fail-text); }
+.ch-tree-item.is-deleted > .ch-tree-row > .ch-tree-name { color: var(--text-tertiary); text-decoration: line-through; }
+/* A folder with changes inside carries a quiet dot. */
+.ch-tree-dirty { margin-left: auto; width: 6px; height: 6px; border-radius: 50%; background: var(--status-warn); }
+
+/* Children: a grid row that closes to nothing; hidden from tab order and readers once closed. */
+.ch-tree-group {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition: grid-template-rows var(--dur-slow) var(--ease-glide), visibility var(--dur-slow) step-start;
+}
+.ch-tree-item[aria-expanded="false"] > .ch-tree-group {
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition: grid-template-rows var(--dur-slow) var(--ease-glide), visibility var(--dur-slow) step-end;
+}
+.ch-tree-clip { position: relative; display: flex; flex-direction: column; gap: 1px; min-height: 0; overflow: hidden; }
+.ch-tree-clip::before { content: ""; position: absolute; top: 2px; bottom: 2px; left: calc(var(--tree-pad) + (var(--lvl) - 1) * var(--tree-indent) + 6.5px); width: 1px; background: var(--line-hairline); pointer-events: none; }
+
+/* Compact: drawers and pickers. */
+.ch-tree--sm .ch-tree-row { min-height: 26px; }

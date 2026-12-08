@@ -1,0 +1,40 @@
+/* Calls laid out in time: a table of calls, each with a bar on a shared axis and its duration. Children are indented
+   under their parent and can be folded away; a failed call says so in words as well as in the failure colour. */
+.ch-trace-wrap { overflow-x: auto; max-width: 100%; }
+.ch-trace { width: 100%; min-width: 560px; border-collapse: collapse; font: var(--t-small); color: var(--text-primary); }
+.ch-trace thead th { height: 28px; padding: 0 12px; text-align: left; font: var(--t-label); letter-spacing: var(--t-label-ls); color: var(--text-tertiary); white-space: nowrap; box-shadow: inset 0 -1px 0 var(--line-hairline); }
+.ch-trace .ch-trace-scale { position: relative; padding: 0; }
+.ch-trace-scale > span { position: absolute; top: 50%; left: var(--x); translate: 0 -50%; font: var(--t-num-small); letter-spacing: 0; color: var(--chart-axis); }
+.ch-trace-scale > span:not(:first-child) { translate: -50% -50%; }
+.ch-trace-scale > span:last-child { translate: -100% -50%; }
+.ch-trace-row { transition: background-color var(--dur-fast) var(--ease-standard); }
+.ch-trace-row:hover { background: var(--surface-hover); }
+.ch-trace-row[hidden] { display: none; }
+.ch-trace .ch-trace-name { height: 34px; padding: 0 12px 0 calc(8px + var(--depth, 0) * 18px); text-align: left; font-weight: 400; white-space: nowrap; }
+.ch-trace-label { display: inline-flex; align-items: center; gap: 6px; max-width: 320px; vertical-align: middle; }
+.ch-trace-label > span { overflow: hidden; text-overflow: ellipsis; }
+.ch-trace-label .ch-trace-what { color: var(--text-primary); }
+.ch-trace-label .ch-trace-obj { font: 400 12px/18px var(--font-sans); color: var(--text-secondary); }
+.ch-trace-toggle { display: inline-grid; place-items: center; width: 18px; height: 18px; flex: none; margin-left: -2px; padding: 0; border: 0; border-radius: var(--radius-xs); background: transparent; color: var(--text-tertiary); cursor: pointer; transition: rotate var(--dur-base) var(--ease-standard), color var(--dur-fast); }
+.ch-trace-toggle:hover { color: var(--text-primary); background: var(--surface-hover); }
+.ch-trace-toggle[aria-expanded="false"] { rotate: -90deg; }
+.ch-trace-spacer { display: inline-block; width: 16px; flex: none; }
+.ch-trace-fail { font-weight: 500; color: var(--status-fail-text); }
+.ch-trace .ch-trace-lane { position: relative; padding: 0; min-width: 240px; }
+.ch-trace-bar { position: absolute; top: 50%; left: var(--x); width: max(3px, var(--w)); height: 10px; margin-top: -5px; border-radius: 3px; background: color-mix(in srgb, var(--text-tertiary) 62%, transparent); }
+.ch-trace-row:hover .ch-trace-bar { background: var(--text-secondary); }
+.ch-trace-row[data-state="failed"] .ch-trace-bar { background: var(--status-fail); }
+.ch-trace-row[data-state="waiting"] .ch-trace-bar { background: var(--status-warn); }
+.ch-trace-row[data-state="running"] .ch-trace-bar { background: linear-gradient(90deg, var(--status-info) 0 38%, color-mix(in srgb, var(--status-info) 55%, var(--text-primary)) 50%, var(--status-info) 62% 100%) 0 0 / 250% 100% no-repeat, var(--status-info); animation: ch-sheen var(--dur-sheen) linear infinite; border-radius: 3px 0 0 3px; }
+.ch-trace .ch-trace-dur { width: 1%; padding: 0 12px; text-align: right; font: var(--t-num-small); font-size: 12px; font-variant-numeric: tabular-nums; color: var(--text-secondary); white-space: nowrap; }
+.ch-trace-row[data-state="failed"] .ch-trace-dur { color: var(--status-fail-text); }
+.ch-trace tbody tr + tr { box-shadow: inset 0 1px 0 var(--line-hairline); }
+
+@media (forced-colors: active) {
+  .ch-trace-bar { background: CanvasText; forced-color-adjust: none; }
+}
+
+/* First sight: a waterfall, each bar stretching from its start in row order. */
+.ch-trace.is-armed .ch-trace-bar { transform-origin: 0 50%; animation: ch-grow-x var(--dur-grow) var(--ease-enter) both paused; animation-delay: calc(var(--i, 0) * var(--stagger)); }
+.ch-trace.is-armed .ch-trace-row[data-state="running"] .ch-trace-bar { animation: ch-grow-x var(--dur-grow) var(--ease-enter) both paused, ch-sheen var(--dur-sheen) linear infinite paused; animation-delay: calc(var(--i, 0) * var(--stagger)), 0s; }
+.ch-trace.is-seen .ch-trace-bar { animation-play-state: running; }

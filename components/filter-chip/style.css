@@ -1,0 +1,56 @@
+/* A filter chip: a pill with a control line; pressed or in effect it fills with the pressed layer. */
+.ch-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: var(--control-height-sm);
+  padding: 0 12px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--line-control);
+  color: var(--text-secondary);
+  font: 500 12px/1 var(--font-sans);
+  white-space: nowrap;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color var(--dur-fast) var(--ease-standard), color var(--dur-fast) var(--ease-standard), box-shadow var(--dur-fast) var(--ease-standard), scale var(--dur-fast) var(--ease-standard);
+}
+.ch-chip:hover { background: var(--surface-hover); color: var(--text-primary); }
+.ch-chip:active { scale: .97; }
+.ch-chip > .ch-i { width: 13px; height: 13px; }
+.ch-chip[aria-pressed="true"], .ch-chip.is-active { background: var(--surface-pressed); box-shadow: inset 0 0 0 1px transparent; color: var(--text-primary); }
+.ch-chip[aria-pressed="true"]:hover, .ch-chip.is-active:hover { background-image: linear-gradient(var(--surface-hover), var(--surface-hover)); }
+.ch-chip-count { font: var(--t-num-small); font-variant-numeric: tabular-nums; color: var(--text-tertiary); }
+.ch-chip[aria-pressed="true"] .ch-chip-count { color: var(--text-secondary); }
+.ch-chip-value { color: var(--text-primary); max-width: 16em; overflow: hidden; text-overflow: ellipsis; }
+
+/* A chip with options: a chevron that flips while its popover is open. */
+.ch-chip[aria-haspopup] > .ch-i:last-child { margin-right: -3px; transition: rotate var(--dur-base) var(--ease-standard); }
+.ch-chip[aria-expanded="true"] { background: var(--surface-pressed); color: var(--text-primary); }
+.ch-chip[aria-expanded="true"] > .ch-i:last-child { rotate: 180deg; }
+
+/* An active filter you can take off: the label and a round × inside one pill. */
+.ch-chip--removable { gap: 4px; padding-right: 4px; cursor: default; }
+.ch-chip-remove { display: inline-grid; place-items: center; width: 20px; height: 20px; flex: none; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--text-tertiary); cursor: pointer; transition: background-color var(--dur-fast), color var(--dur-fast); }
+.ch-chip-remove:hover { background: var(--surface-hover); color: var(--text-primary); }
+.ch-chip-remove > .ch-i { width: 12px; height: 12px; }
+.ch-chip.is-leaving { animation: ch-swap-out calc(var(--dur-base) * .8) var(--ease-exit) both; pointer-events: none; }
+/* In a view transition: the chips that stay glide, the one that leaves blurs away, a new one comes into focus. */
+::view-transition-group(*.ch-chip) { animation-duration: var(--dur-slow); animation-timing-function: var(--ease-glide); }
+::view-transition-old(*.ch-chip):only-child { animation: ch-swap-out calc(var(--dur-slow) * .7) var(--ease-exit) both; }
+::view-transition-new(*.ch-chip):only-child { animation: ch-swap-in var(--dur-slow) var(--ease-enter) both; }
+/* A count that changed swaps through a blur. */
+.ch-chip-count.is-changed { display: inline-block; animation: ch-swap-in var(--dur-slow) var(--ease-enter) both; }
+
+/* The filter row. */
+.ch-chip-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-width: 0; }
+.ch-chip-row > .ch-chip-label { font: var(--t-caption); color: var(--text-tertiary); margin-right: 2px; }
+.ch-chip-sep { width: 1px; height: 16px; background: var(--line-hairline); }
+
+/* The options popover of a chip: a short checklist. */
+.ch-chip-pop { --origin: top left; inset: auto; margin: 6px 0; min-width: 200px; padding: 6px; position-area: block-end span-inline-end; position-try-fallbacks: flip-block, flip-inline; }
+.ch-chip-pop-list { display: flex; flex-direction: column; gap: 2px; margin: 0; padding: 0; border: 0; }
+.ch-chip-pop-list > label { display: flex; align-items: center; gap: 10px; min-height: 30px; padding: 0 8px; border-radius: var(--radius-sm); }
+.ch-chip-pop-list > label:hover { background: var(--surface-hover); }
+.ch-chip-pop-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 6px; padding: 8px 8px 2px; box-shadow: inset 0 1px 0 var(--line-hairline); font: var(--t-caption); color: var(--text-tertiary); }

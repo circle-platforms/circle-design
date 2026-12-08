@@ -1,0 +1,2 @@
+.g-textarea-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px 24px; }
+.g-textarea-card { width: 236px; }

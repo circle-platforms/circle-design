@@ -1,0 +1,59 @@
+<demo title="相连的按钮组" note="同一件事的几种做法连成一组，共用一条外框">
+  <div class="ch-btngroup" role="group" aria-label="翻页">
+    <button type="button" class="ch-btn ch-btn--secondary ch-btn--sm">{{i chevron-left 14}}上一个</button>
+    <button type="button" class="ch-btn ch-btn--secondary ch-btn--sm">下一个{{i chevron-right 14}}</button>
+  </div>
+  <div class="ch-btngroup" role="group" aria-label="导出格式">
+    <button type="button" class="ch-btn ch-btn--secondary ch-btn--sm">Excel</button>
+    <button type="button" class="ch-btn ch-btn--secondary ch-btn--sm">CSV</button>
+    <button type="button" class="ch-btn ch-btn--secondary ch-btn--sm">PDF</button>
+  </div>
+  <div class="ch-btngroup" role="group" aria-label="这条记录">
+    <button type="button" class="ch-icon-btn" aria-label="复制链接" interestfor="bg-t1">{{i link}}</button>
+    <button type="button" class="ch-icon-btn" aria-label="下载" interestfor="bg-t2">{{i download}}</button>
+    <button type="button" class="ch-icon-btn" aria-label="分享…" interestfor="bg-t3">{{i share-2}}</button>
+  </div>
+  <div popover="hint" id="bg-t1" class="ch-tooltip">复制链接</div>
+  <div popover="hint" id="bg-t2" class="ch-tooltip">下载</div>
+  <div popover="hint" id="bg-t3" class="ch-tooltip">分享…</div>
+</demo>
+
+<demo title="拆分按钮" note="左边直接执行最常用的动作；点箭头或按 ↓ 打开其余选项，菜单第一项重复左边的动作" height="260">
+  <div class="ch-btngroup">
+    <button type="button" class="ch-btn ch-btn--secondary">{{i download 14}}导出 Excel</button>
+    <button type="button" class="ch-btn ch-btn--secondary ch-btngroup-caret" aria-label="更多导出方式" aria-haspopup="menu" aria-expanded="false" commandfor="bg-menu-1" command="toggle-popover">{{i chevron-down 14}}</button>
+    <div popover id="bg-menu-1" class="ch-float ch-btngroup-pop" role="menu" aria-label="导出方式">
+      <button type="button" class="ch-btngroup-item" role="menuitem">{{i file-spreadsheet 14}}导出 Excel</button>
+      <button type="button" class="ch-btngroup-item" role="menuitem">{{i file-text 14}}导出 CSV</button>
+      <button type="button" class="ch-btngroup-item" role="menuitem">{{i file 14}}导出 PDF</button>
+      <hr aria-hidden="true">
+      <button type="button" class="ch-btngroup-item" role="menuitem">只导出筛选后的 12 条</button>
+    </div>
+  </div>
+  <div class="ch-btngroup ch-btngroup--primary">
+    <button type="button" class="ch-btn ch-btn--primary">{{i workflow 14}}运行</button>
+    <button type="button" class="ch-btn ch-btn--primary ch-btngroup-caret" aria-label="更多运行方式" aria-haspopup="menu" aria-expanded="false" commandfor="bg-menu-2" command="toggle-popover">{{i chevron-down 14}}</button>
+    <div popover id="bg-menu-2" class="ch-float ch-btngroup-pop" role="menu" aria-label="运行方式">
+      <button type="button" class="ch-btngroup-item" role="menuitem">运行全部 17 条</button>
+      <button type="button" class="ch-btngroup-item" role="menuitem">只运行未通过的 3 条</button>
+      <button type="button" class="ch-btngroup-item" role="menuitem">运行并分享结果…</button>
+    </div>
+  </div>
+</demo>
+
+<demo title="工具栏" note="按功能分组，组间细竖线；整条只占一个 Tab 位，用 ← → 移动" surface="2">
+  <div class="ch-btngroup ch-btngroup--toolbar g-button-group-bar" role="toolbar" aria-label="输入区工具">
+    <button type="button" class="ch-icon-btn" aria-label="添加附件" interestfor="bg-t4">{{i paperclip}}</button>
+    <button type="button" class="ch-icon-btn" aria-label="提及文件或智能体" interestfor="bg-t5">{{i at-sign}}</button>
+    <span class="ch-btngroup-sep" role="separator" aria-orientation="vertical"></span>
+    <button type="button" class="ch-icon-btn" aria-label="计划模式" aria-pressed="false" data-g-bg-toggle interestfor="bg-t6">{{i list-checks}}</button>
+    <button type="button" class="ch-icon-btn" aria-label="查阅知识" interestfor="bg-t7">{{i book-open}}</button>
+    <span class="ch-btngroup-sep" role="separator" aria-orientation="vertical"></span>
+    <button type="button" class="ch-icon-btn" aria-label="更多" interestfor="bg-t8">{{i ellipsis}}</button>
+  </div>
+  <div popover="hint" id="bg-t4" class="ch-tooltip">添加附件</div>
+  <div popover="hint" id="bg-t5" class="ch-tooltip">提及文件或智能体<kbd>@</kbd></div>
+  <div popover="hint" id="bg-t6" class="ch-tooltip">计划模式<kbd>⇧Tab</kbd></div>
+  <div popover="hint" id="bg-t7" class="ch-tooltip">查阅公共空间</div>
+  <div popover="hint" id="bg-t8" class="ch-tooltip">更多</div>
+</demo>

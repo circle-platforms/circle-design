@@ -1,0 +1,37 @@
+<demo title="四种样子" note="普通计数不加底；新内容与需要处理才用颜色">
+  <div class="g-grid">
+    <div class="g-ex"><span class="ch-count">12</span><span class="g-ex-label">普通</span></div>
+    <div class="g-ex"><span class="ch-count ch-count--pill">3</span><span class="g-ex-label">胶囊</span></div>
+    <div class="g-ex"><span class="ch-count ch-count--new">5</span><span class="g-ex-label">新内容</span></div>
+    <div class="g-ex"><span class="ch-count ch-count--alert">2</span><span class="g-ex-label">需要处理</span></div>
+    <div class="g-ex"><span class="ch-count ch-count--pill">99+</span><span class="g-ex-label">封顶</span></div>
+    <div class="g-ex"><span class="ch-count" data-uncapped>1,284</span><span class="g-ex-label">不封顶</span></div>
+  </div>
+</demo>
+
+<demo title="跟在名字后面" note="导航、标签页、筛选、按钮里的位置" surface="0" layout="stack">
+  <div class="g-count-ctx">
+    <ul class="g-count-nav">
+      <li><a href="#"><span>知识库</span><span class="ch-count">128</span></a></li>
+      <li><a href="#" aria-current="page"><span>会话</span><span class="ch-count ch-count--new">3</span></a></li>
+      <li><a href="#"><span>记录</span><span class="ch-count">0</span></a></li>
+      <li><a href="#"><span>连接</span><span class="ch-count ch-count--alert">1</span></a></li>
+    </ul>
+    <div class="g-col">
+      <div class="g-count-tabs" role="presentation"><span data-on>全部 <span class="ch-count">24</span></span><span>未通过 <span class="ch-count ch-count--pill">3</span></span><span>无结论 <span class="ch-count ch-count--pill">189</span></span></div>
+      <div class="g-row"><button type="button" class="ch-btn ch-btn--secondary ch-btn--sm">筛选<span class="ch-count ch-count--pill">2</span></button><button type="button" class="ch-icon-btn" aria-label="通知，3 条新消息" interestfor="ct-1">{{i bell}}<span class="ch-icon-btn-dot"></span></button><div popover="hint" id="ct-1" class="ch-tooltip">通知 · 3 条新消息</div></div>
+    </div>
+  </div>
+</demo>
+
+<demo title="数量变化" note="数字滚到新值；胶囊从 0 出现时弹出，回到 0 时消失，过 99 写 99+">
+  <div class="g-col g-count-live" data-g-count>
+    <div class="g-row"><span class="g-count-label">新会话</span><span class="ch-count ch-count--new" data-g-count-target>4</span></div>
+    <div class="g-row">
+      <button type="button" class="ch-btn ch-btn--secondary ch-btn--xs" data-g-count-step="-1" aria-label="减一">{{i minus 13}}</button>
+      <button type="button" class="ch-btn ch-btn--secondary ch-btn--xs" data-g-count-step="1" aria-label="加一">{{i plus 13}}</button>
+      <button type="button" class="ch-btn ch-btn--ghost ch-btn--xs" data-g-count-step="60">+60</button>
+      <button type="button" class="ch-btn ch-btn--ghost ch-btn--xs" data-g-count-step="0">清零</button>
+    </div>
+  </div>
+</demo>

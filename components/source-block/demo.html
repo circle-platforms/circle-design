@@ -1,0 +1,46 @@
+<demo title="三种状态" note="已验证 · 待验证 · 原文有更新；放在详情栏里，底色是 surface-1" layout="stack" surface="2">
+  <ul class="ch-sources">
+    <li><figure class="ch-source">
+      <figcaption class="ch-source-head">{{i file-spreadsheet 14 ch-source-icon}}<span class="ch-source-loc"><span class="ch-source-file">错误码对照表.xlsx</span><span class="ch-source-at">第 12–14 行</span></span><span class="ch-source-state"><span class="ch-badge ch-badge--pass ch-badge--sm">{{i check 11}}已验证</span></span></figcaption>
+      <blockquote class="ch-source-quote">E1042 会话令牌过期：客户端用刷新令牌换取新令牌；刷新令牌也过期时，接口<mark>返回 401</mark>，客户端回到登录页。</blockquote>
+      <div class="ch-source-foot"><span>张三 · 11-03 14:20 验证</span><a class="ch-source-open" href="#">打开原文{{i arrow-up-right 12}}</a></div>
+    </figure></li>
+    <li><figure class="ch-source">
+      <figcaption class="ch-source-head">{{i file-text 14 ch-source-icon}}<span class="ch-source-loc"><span class="ch-source-file">接口规范.pdf</span><span class="ch-source-at">第 3 页 · 2.1 认证</span></span><span class="ch-source-state"><span class="ch-badge ch-badge--pending ch-badge--sm">{{i circle-dashed 11}}待验证</span></span></figcaption>
+      <blockquote class="ch-source-quote">所有接口在请求头携带访问令牌，令牌有效期 <mark>30 分钟</mark>。过期后返回 401，并在响应体里给出错误码。</blockquote>
+      <div class="ch-source-foot"><span>李四 · Cursor · 今天 09:12 添加</span><a class="ch-source-open" href="#">打开原文{{i arrow-up-right 12}}</a></div>
+    </figure></li>
+    <li><figure class="ch-source">
+      <figcaption class="ch-source-head">{{i book-open 14 ch-source-icon}}<span class="ch-source-loc"><span class="ch-source-file">apv 10.5 › 配置手册 › 健康检查</span><span class="ch-source-at">第 4 段</span></span><span class="ch-source-state"><span class="ch-badge ch-badge--pass ch-badge--sm">{{i check 11}}已验证</span></span></figcaption>
+      <blockquote class="ch-source-quote">连续 <mark>3 次</mark>健康检查失败后，该真实服务器被标记为不可用，不再分配新的连接。</blockquote>
+      <p class="ch-source-note">{{i triangle-alert 13}}原文在 11-28 有更新，等待重新验证中</p>
+      <div class="ch-source-foot"><span>王五 · 10-30 验证</span><a class="ch-source-open" href="#">打开原文{{i arrow-up-right 12}}</a></div>
+    </figure></li>
+  </ul>
+</demo>
+
+<demo title="紧凑版" note="来源很多时一行一个：类型图标、文件与位置、状态、打开原文" layout="stack" surface="2">
+  <ul class="ch-sources">
+    <li><div class="ch-source ch-source--compact">{{i file-spreadsheet 14 ch-source-icon}}<span class="ch-source-loc"><span class="ch-source-file">错误码对照表.xlsx</span><span class="ch-source-at">第 12–14 行</span></span><span class="ch-source-state"><span class="ch-status ch-status--pass"><span class="ch-dot"></span>已验证</span></span><a class="ch-source-open" href="#" aria-label="打开原文：错误码对照表.xlsx">{{i arrow-up-right 14}}<span>打开原文</span></a></div></li>
+    <li><div class="ch-source ch-source--compact">{{i file-text 14 ch-source-icon}}<span class="ch-source-loc"><span class="ch-source-file">接口规范.pdf</span><span class="ch-source-at">第 3 页 · 2.1 认证</span></span><span class="ch-source-state"><span class="ch-status ch-status--pending"><span class="ch-dot"></span>待验证</span></span><a class="ch-source-open" href="#" aria-label="打开原文：接口规范.pdf">{{i arrow-up-right 14}}<span>打开原文</span></a></div></li>
+    <li><div class="ch-source ch-source--compact">{{i book-open 14 ch-source-icon}}<span class="ch-source-loc"><span class="ch-source-file">apv 10.5 › 配置手册 › 健康检查</span><span class="ch-source-at">第 4 段</span></span><span class="ch-source-state"><span class="ch-status ch-status--warn"><span class="ch-dot"></span>原文有更新</span></span><a class="ch-source-open" href="#" aria-label="打开原文：配置手册">{{i arrow-up-right 14}}<span>打开原文</span></a></div></li>
+    <li><div class="ch-source ch-source--compact">{{i globe 14 ch-source-icon}}<span class="ch-source-loc"><span class="ch-source-file">developer.example.com › OAuth › 刷新令牌轮换</span><span class="ch-source-at">网页</span></span><span class="ch-source-state"><span class="ch-status ch-status--pass"><span class="ch-dot"></span>已验证</span></span><a class="ch-source-open" href="#" aria-label="打开原文：刷新令牌轮换">{{i arrow-up-right 14}}<span>打开原文</span></a></div></li>
+  </ul>
+</demo>
+
+<demo title="长引文" note="超过 4 行收起，点“展开全文”在原处展开" layout="stack" surface="2">
+  <figure class="ch-source">
+    <figcaption class="ch-source-head">{{i file-text 14 ch-source-icon}}<span class="ch-source-loc"><span class="ch-source-file">接口规范.pdf</span><span class="ch-source-at">第 5–6 页 · 2.3 刷新令牌</span></span><span class="ch-source-state"><span class="ch-badge ch-badge--pass ch-badge--sm">{{i check 11}}已验证</span></span></figcaption>
+    <blockquote class="ch-source-quote" data-clamp>刷新令牌只能使用一次。客户端用它换取新的访问令牌时，服务器同时签发新的刷新令牌，旧的立即失效。若同一个刷新令牌被使用两次，服务器认为它已泄露：这一用户的全部令牌都会被收回，并<mark>返回 401</mark>，要求重新登录。刷新令牌本身的有效期是 14 天，过期后同样返回 401。客户端不应在本地保存过期的令牌，也不应自动重试刷新；遇到 401 时直接回到登录页，并保留用户尚未提交的输入。</blockquote>
+    <button type="button" class="ch-source-more" aria-expanded="false" hidden>展开全文</button>
+    <div class="ch-source-foot"><span>张三 · 11-03 14:20 验证</span><a class="ch-source-open" href="#">打开原文{{i arrow-up-right 12}}</a></div>
+  </figure>
+</demo>
+
+<demo title="被引用时" note="从正文的引用标注跳过来，整块淡蓝高亮一次后淡出；点右上角重播" layout="stack" surface="2" replay>
+  <figure class="ch-source ch-m-flash" tabindex="-1">
+    <figcaption class="ch-source-head">{{i file-spreadsheet 14 ch-source-icon}}<span class="ch-source-loc"><span class="ch-source-file">错误码对照表.xlsx</span><span class="ch-source-at">第 12–14 行</span></span><span class="ch-source-state"><span class="ch-badge ch-badge--pass ch-badge--sm">{{i check 11}}已验证</span></span></figcaption>
+    <blockquote class="ch-source-quote">E1042 会话令牌过期：客户端用刷新令牌换取新令牌；刷新令牌也过期时，接口<mark>返回 401</mark>，客户端回到登录页。</blockquote>
+    <div class="ch-source-foot"><span>张三 · 11-03 14:20 验证</span><a class="ch-source-open" href="#">打开原文{{i arrow-up-right 12}}</a></div>
+  </figure>
+</demo>

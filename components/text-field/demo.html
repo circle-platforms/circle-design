@@ -1,0 +1,91 @@
+<demo title="基本" note="标签在上，说明在下；占位文字只给格式示例" layout="stack">
+  <div class="g-text-field-pair">
+    <div class="ch-field">
+      <label class="ch-field-label" for="tf-name">名称</label>
+      <div class="ch-input"><input id="tf-name" type="text" placeholder="例如：登录接口规范" aria-describedby="tf-name-hint"></div>
+      <div class="ch-field-foot"><p class="ch-field-hint" id="tf-name-hint">在知识库里显示的名字，团队成员搜索时也用它</p></div>
+    </div>
+    <div class="ch-field">
+      <label class="ch-field-label" for="tf-path">位置</label>
+      <div class="ch-input"><input id="tf-path" type="text" value="接口规范 › 认证"></div>
+    </div>
+  </div>
+</demo>
+
+<demo title="必填与出错" note="离开空着的必填项时出现错误，填上后立即消失；错误替换说明" layout="stack">
+  <div class="g-text-field-pair">
+    <div class="ch-field" data-g-required>
+      <label class="ch-field-label" for="tf-req">名称<span class="ch-field-req" aria-hidden="true">*</span></label>
+      <div class="ch-input"><input id="tf-req" type="text" required placeholder="例如：登录接口规范" aria-describedby="tf-req-hint"></div>
+      <div class="ch-field-foot"><p class="ch-field-hint" id="tf-req-hint">Tab 进来再离开，看错误出现</p></div>
+    </div>
+    <div class="ch-field">
+      <label class="ch-field-label" for="tf-url">访问地址<span class="ch-field-req" aria-hidden="true">*</span></label>
+      <div class="ch-input"><input id="tf-url" type="text" required value="http://hub.example.com:7420" aria-invalid="true" aria-describedby="tf-url-err"></div>
+      <div class="ch-field-foot"><p class="ch-field-error" id="tf-url-err">{{i circle-alert 13}}地址要以 https:// 开头。服务器只接受加密连接。</p></div>
+    </div>
+  </div>
+</demo>
+
+<demo title="前后缀与图标" note="只放固定不变的部分；单位不写进输入值" layout="stack">
+  <div class="g-text-field-pair">
+    <div class="ch-field">
+      <label class="ch-field-label" for="tf-host">服务器地址</label>
+      <div class="ch-input"><span class="ch-input-affix ch-input-affix--sep">https://</span><input id="tf-host" type="text" placeholder="hub.example.com"></div>
+    </div>
+    <div class="ch-field">
+      <label class="ch-field-label" for="tf-file">文件名</label>
+      <div class="ch-input"><input id="tf-file" type="text" value="错误码对照表"><span class="ch-input-affix ch-input-affix--sep">.xlsx</span></div>
+    </div>
+    <div class="ch-field">
+      <label class="ch-field-label" for="tf-mail">通知邮箱<span class="ch-field-opt">可选</span></label>
+      <div class="ch-input">{{i at-sign 14}}<input id="tf-mail" type="email" placeholder="name@example.com"></div>
+    </div>
+    <div class="ch-field">
+      <label class="ch-field-label" for="tf-keep">记录保留</label>
+      <div class="ch-input"><input id="tf-keep" type="text" inputmode="numeric" value="90"><span class="ch-input-affix">天</span></div>
+    </div>
+  </div>
+</demo>
+
+<demo title="字数" note="接近上限变注意色，超出变失败色，只播报一次" layout="stack">
+  <div class="ch-field">
+    <label class="ch-field-label" for="tf-sum">一句话说明</label>
+    <div class="ch-input"><input id="tf-sum" type="text" value="登录接口在会话过期时返回 401，客户端刷新令牌后重试" data-max="40" aria-describedby="tf-sum-hint"></div>
+    <div class="ch-field-foot"><p class="ch-field-hint" id="tf-sum-hint">显示在列表里的那一行</p><span class="ch-field-count" data-max="40"></span></div>
+  </div>
+</demo>
+
+<demo title="只读与不可用" note="只读的值可以选中复制；悬停不可用的输入框看原因" layout="stack">
+  <div class="g-text-field-pair">
+    <div class="ch-field">
+      <label class="ch-field-label" for="tf-ro">创建者</label>
+      <div class="ch-input"><input id="tf-ro" type="text" readonly value="张三 · Circle 1.22.0 · 12-04 09:40"></div>
+    </div>
+    <div class="ch-field">
+      <label class="ch-field-label" for="tf-dis">团队服务器</label>
+      <div class="ch-input is-disabled" interestfor="tf-dis-why"><input id="tf-dis" type="text" disabled value="hub.example.com"></div>
+      <div popover="hint" id="tf-dis-why" class="ch-tooltip">由管理员统一设置，在这里不能修改</div>
+    </div>
+  </div>
+</demo>
+
+<demo title="横排与尺寸" note="设置页把标签放左侧；小号输入框用在工具栏和表格行里" layout="stack">
+  <div class="ch-field ch-field--inline">
+    <label class="ch-field-label" for="tf-in1">显示名称</label>
+    <div class="ch-field-control">
+      <div class="ch-input"><input id="tf-in1" type="text" value="张三"></div>
+      <div class="ch-field-foot"><p class="ch-field-hint">团队成员看到的名字</p></div>
+    </div>
+  </div>
+  <div class="ch-field ch-field--inline">
+    <label class="ch-field-label" for="tf-in2">产品线</label>
+    <div class="ch-field-control">
+      <div class="ch-input ch-input--select"><select id="tf-in2"><option>apv 10.5</option><option>apv 10.5.1</option><option>apv 10.4.6</option></select>{{i chevron-down 14}}</div>
+    </div>
+  </div>
+  <div class="g-row">
+    <div class="ch-input ch-input--sm g-text-field-sm">{{i list-filter 14}}<input type="text" aria-label="筛选列" placeholder="筛选列"></div>
+    <span class="g-note">小号 · 30</span>
+  </div>
+</demo>

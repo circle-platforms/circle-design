@@ -1,0 +1,45 @@
+/* The connections page: one client per row, columns aligned across rows. */
+.ch-clientrow-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: auto minmax(180px, 1fr) auto auto auto;
+  container-type: inline-size;
+}
+.ch-clientrow {
+  position: relative;
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  align-items: center;
+  column-gap: 20px;
+  min-height: 60px;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  transition: background-color var(--dur-fast) var(--ease-standard);
+}
+.ch-clientrow + .ch-clientrow::before { content: ""; position: absolute; top: 0; left: 12px; right: 12px; height: 1px; background: var(--line-hairline); }
+.ch-clientrow:hover { background: var(--surface-hover); }
+.ch-clientrow:hover::before, .ch-clientrow:hover + .ch-clientrow::before { opacity: 0; }
+
+.ch-clientrow-main { display: flex; flex-direction: column; min-width: 0; }
+.ch-clientrow-name { display: inline-flex; align-items: baseline; gap: 6px; min-width: 0; font: 500 14px/22px var(--font-sans); color: var(--text-primary); }
+a.ch-clientrow-name:hover { color: var(--text-link); text-decoration: none; }
+.ch-clientrow-ver { font: var(--t-num-small); font-weight: 400; font-variant-numeric: tabular-nums; color: var(--text-tertiary); }
+.ch-clientrow-sub { font: var(--t-caption); color: var(--text-tertiary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ch-clientrow:hover .ch-clientrow-sub { color: var(--text-secondary); }
+.ch-clientrow-state { white-space: nowrap; }
+.ch-clientrow-time { font: var(--t-num-small); font-variant-numeric: tabular-nums; color: var(--text-tertiary); white-space: nowrap; text-align: right; }
+.ch-clientrow-actions { display: inline-flex; gap: 2px; justify-self: end; }
+
+.ch-clientrow.is-off > :not(.ch-clientrow-actions) { opacity: .55; }
+
+@container (width < 600px) {
+  .ch-clientrow { grid-template-columns: auto minmax(0, 1fr) auto; row-gap: 2px; }
+  .ch-clientrow > :first-child { grid-column: 1; grid-row: 1 / span 2; }
+  .ch-clientrow-main { grid-column: 2; grid-row: 1; }
+  .ch-clientrow-state { grid-column: 2; grid-row: 2; }
+  .ch-clientrow-time { display: none; }
+  .ch-clientrow-actions { grid-column: 3; grid-row: 1 / span 2; }
+}

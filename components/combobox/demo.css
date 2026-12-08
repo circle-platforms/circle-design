@@ -1,0 +1,4 @@
+.g-combo-wrap { display: flex; flex-direction: column; gap: 10px; }
+.g-combo-field { width: 100%; max-width: 360px; }
+.g-combo-card { display: grid; gap: 4px; width: 228px; }
+.g-combo-card-list { width: 100%; min-width: 0; }

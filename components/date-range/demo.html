@@ -1,0 +1,55 @@
+<demo title="时间范围" note="快捷项点了就生效；自定义：在日历上先点开始、再点结束，然后点“应用”。今天之后的日子不能选（还没有记录）" layout="stack" height="200">
+  <div class="g-col g-daterange-demo">
+    <button type="button" id="dr-t1" class="ch-btn ch-btn--secondary ch-btn--sm ch-menu-trigger" commandfor="dr-1" command="toggle-popover" aria-label="时间范围：近 14 天，11-25 – 12-08 · 14 天">{{i calendar 14}}<span data-ch-dr-label>近 14 天</span><span class="ch-daterange-span" data-ch-dr-span>11-25 – 12-08</span>{{i chevron-down 14 ch-menu-chev}}</button>
+    <div id="dr-1" popover="auto" class="ch-float ch-daterange" role="dialog" aria-label="选择时间范围" data-ch-daterange data-today="2026-12-08" data-start="2026-11-25" data-end="2026-12-08">
+      <div class="ch-daterange-presets" role="group" aria-label="快捷">
+        <button type="button" data-days="1">今天</button>
+        <button type="button" data-days="7">近 7 天</button>
+        <button type="button" data-days="14">近 14 天</button>
+        <button type="button" data-days="30">近 30 天</button>
+        <button type="button" data-preset="month">本月</button>
+        <button type="button" data-preset="last-month">上个月</button>
+      </div>
+      <div class="ch-daterange-cal">
+        <div class="ch-daterange-head">
+          <button type="button" class="ch-icon-btn ch-icon-btn--sm" data-ch-dr-nav="-1" aria-label="上个月">{{i chevron-left 14}}</button>
+          <span class="ch-daterange-title" data-ch-dr-title aria-live="polite">2026 年 12 月</span>
+          <button type="button" class="ch-icon-btn ch-icon-btn--sm" data-ch-dr-nav="1" aria-label="下个月">{{i chevron-right 14}}</button>
+        </div>
+        <table class="ch-daterange-days"></table>
+      </div>
+      <div class="ch-daterange-foot">
+        <span class="ch-daterange-summary" data-ch-dr-summary>11-25 – 12-08 · 14 天</span>
+        <button type="button" class="ch-btn ch-btn--ghost ch-btn--sm" data-ch-dr-cancel>取消</button>
+        <button type="button" class="ch-btn ch-btn--primary ch-btn--sm" data-ch-dr-apply disabled>应用</button>
+      </div>
+    </div>
+    <p class="g-note" data-g-dr-out>近 14 天 · 本页的图表、统计和表格都按这个范围</p>
+  </div>
+</demo>
+
+<demo title="打开时的样子" note="快捷项高亮当前范围；范围是一条淡色带，两端实心；今天下方有一个小点" layout="center" height="400">
+  <div class="ch-float ch-daterange g-daterange-static" aria-hidden="true" data-ch-daterange data-today="2026-12-08" data-start="2026-11-25" data-end="2026-12-08">
+    <div class="ch-daterange-presets">
+      <button type="button" data-days="1" tabindex="-1">今天</button>
+      <button type="button" data-days="7" tabindex="-1">近 7 天</button>
+      <button type="button" data-days="14" tabindex="-1">近 14 天</button>
+      <button type="button" data-days="30" tabindex="-1">近 30 天</button>
+      <button type="button" data-preset="month" tabindex="-1">本月</button>
+      <button type="button" data-preset="last-month" tabindex="-1">上个月</button>
+    </div>
+    <div class="ch-daterange-cal">
+      <div class="ch-daterange-head">
+        <button type="button" class="ch-icon-btn ch-icon-btn--sm" data-ch-dr-nav="-1" tabindex="-1" aria-label="上个月">{{i chevron-left 14}}</button>
+        <span class="ch-daterange-title" data-ch-dr-title>2026 年 12 月</span>
+        <button type="button" class="ch-icon-btn ch-icon-btn--sm" data-ch-dr-nav="1" tabindex="-1" aria-label="下个月">{{i chevron-right 14}}</button>
+      </div>
+      <table class="ch-daterange-days"></table>
+    </div>
+    <div class="ch-daterange-foot">
+      <span class="ch-daterange-summary" data-ch-dr-summary>11-25 – 12-08 · 14 天</span>
+      <button type="button" class="ch-btn ch-btn--ghost ch-btn--sm" data-ch-dr-cancel tabindex="-1">取消</button>
+      <button type="button" class="ch-btn ch-btn--primary ch-btn--sm" data-ch-dr-apply tabindex="-1" disabled>应用</button>
+    </div>
+  </div>
+</demo>

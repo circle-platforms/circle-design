@@ -1,0 +1,5 @@
+.g-spinner-col { align-items: center; gap: 16px; }
+.g-spinner-frame { border-radius: var(--radius-lg); box-shadow: inset 0 0 0 1px var(--line-hairline); background: var(--surface-1); min-height: 160px; }
+.g-spinner-brand { --g-min: 200px; align-items: center; }
+.g-spinner-card { display: flex; flex-direction: column; align-items: center; gap: 18px; }
+.g-spinner-card .g-row { gap: 18px; }

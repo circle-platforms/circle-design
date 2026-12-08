@@ -1,0 +1,11 @@
+/* Combobox: the field is a ch-input; the list is a ch-menu as wide as the field. */
+.ch-combo { position: relative; padding-right: 4px; }
+.ch-combo.is-open { box-shadow: inset 0 0 0 1px var(--focus-ring), 0 0 0 3px color-mix(in srgb, var(--focus-ring) 22%, transparent); }
+.ch-combo-toggle { display: grid; place-items: center; width: 26px; height: 26px; flex: none; margin-left: auto; padding: 0; border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--text-tertiary); cursor: pointer; transition: background-color var(--dur-fast) var(--ease-standard), color var(--dur-fast) var(--ease-standard); }
+.ch-combo-toggle:hover { background: var(--surface-hover); color: var(--text-primary); }
+.ch-combo-toggle > .ch-i { transition: rotate var(--dur-base) var(--ease-standard); }
+.ch-combo.is-open .ch-combo-toggle > .ch-i { rotate: 180deg; }
+.ch-combo-list[popover] { min-width: anchor-size(width); max-height: min(300px, calc(100dvh - 32px)); }
+.ch-combo-empty[hidden] { display: none; }
+.ch-combo-create { color: var(--text-link); }
+.ch-combo-create > .ch-i { color: currentColor; }

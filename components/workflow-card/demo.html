@@ -1,0 +1,44 @@
+<demo title="工作流与通用技能" note="卡片依次浮上来，最近 10 次的小格从底边逐个长出，次数滚到实际值；整张可点，Tab 只停在名字和“更多操作”上" layout="fill" replay>
+  <ul class="ch-flows ch-m-stagger" aria-label="工作流">
+    <li><article class="ch-flow">
+      <header class="ch-flow-head">
+        <span class="ch-flow-icon">{{i workflow 16}}</span>
+        <div class="ch-flow-names"><h3 class="ch-flow-name"><a class="ch-flow-link" href="#">生成测试用例</a></h3><span class="ch-flow-kind">工作流 · 团队</span></div>
+        <button type="button" class="ch-icon-btn ch-icon-btn--sm ch-flow-more" aria-label="生成测试用例的更多操作">{{i ellipsis 14}}</button>
+      </header>
+      <p class="ch-flow-desc">从需求或缺陷生成测试用例，逐条对照验收检查后交付。</p>
+      <dl class="ch-flow-facts"><div><dt>验收</dt><dd>7 项检查</dd></div><div><dt>近 30 天</dt><dd><span data-count-to="42">42</span> 次</dd></div><div><dt>最近</dt><dd>今天 10:24</dd></div></dl>
+      <div class="ch-flow-runs"><span class="ch-flow-cells" role="img" aria-label="最近 10 次：8 次通过，1 次未通过，1 次正在运行"><span class="ch-flow-cell" data-r="pass" title="11-30 · 已通过"></span><span class="ch-flow-cell" data-r="pass" title="12-01 · 已通过"></span><span class="ch-flow-cell" data-r="fail" title="12-02 · 未通过"></span><span class="ch-flow-cell" data-r="pass" title="12-03 · 已通过"></span><span class="ch-flow-cell" data-r="pass" title="12-04 · 已通过"></span><span class="ch-flow-cell" data-r="pass" title="12-05 · 已通过"></span><span class="ch-flow-cell" data-r="pass" title="12-06 · 已通过"></span><span class="ch-flow-cell" data-r="pass" title="12-07 · 已通过"></span><span class="ch-flow-cell" data-r="pass" title="今天 09:12 · 已通过"></span><span class="ch-flow-cell" data-r="run" title="今天 10:24 · 正在运行"></span></span><span class="ch-flow-runs-note">通过 <b data-count-to="8">8</b> / 10</span></div>
+    </article></li>
+    <li><article class="ch-flow">
+      <header class="ch-flow-head">
+        <span class="ch-flow-icon">{{i list-checks 16}}</span>
+        <div class="ch-flow-names"><h3 class="ch-flow-name"><a class="ch-flow-link" href="#">回归范围评估</a></h3><span class="ch-flow-kind">工作流 · 团队</span></div>
+        <button type="button" class="ch-icon-btn ch-icon-btn--sm ch-flow-more" aria-label="回归范围评估的更多操作">{{i ellipsis 14}}</button>
+      </header>
+      <p class="ch-flow-desc">根据这次的改动列出要回归的原始用例，并说明为什么要回归。</p>
+      <dl class="ch-flow-facts"><div><dt>验收</dt><dd>4 项检查</dd></div><div><dt>近 30 天</dt><dd><span data-count-to="9">9</span> 次</dd></div><div><dt>最近</dt><dd>12-05</dd></div></dl>
+      <div class="ch-flow-runs"><span class="ch-flow-cells" role="img" aria-label="最近 10 次里有 9 次记录：7 次通过，2 次未通过"><span class="ch-flow-cell" title="没有记录"></span><span class="ch-flow-cell" data-r="pass" title="11-12 · 已通过"></span><span class="ch-flow-cell" data-r="pass" title="11-14 · 已通过"></span><span class="ch-flow-cell" data-r="fail" title="11-19 · 未通过"></span><span class="ch-flow-cell" data-r="fail" title="11-19 · 未通过"></span><span class="ch-flow-cell" data-r="pass" title="11-21 · 已通过"></span><span class="ch-flow-cell" data-r="pass" title="11-26 · 已通过"></span><span class="ch-flow-cell" data-r="pass" title="12-01 · 已通过"></span><span class="ch-flow-cell" data-r="pass" title="12-03 · 已通过"></span><span class="ch-flow-cell" data-r="pass" title="12-05 · 已通过"></span></span><span class="ch-flow-runs-note">通过 <b data-count-to="7">7</b> / 9</span></div>
+    </article></li>
+    <li><article class="ch-flow ch-flow--skill">
+      <header class="ch-flow-head">
+        <span class="ch-flow-icon">{{i puzzle 16}}</span>
+        <div class="ch-flow-names"><h3 class="ch-flow-name"><a class="ch-flow-link" href="#">用例写作规范</a></h3><span class="ch-flow-kind">通用技能 · 团队</span></div>
+        <button type="button" class="ch-icon-btn ch-icon-btn--sm ch-flow-more" aria-label="用例写作规范的更多操作">{{i ellipsis 14}}</button>
+      </header>
+      <p class="ch-flow-desc">每一步写清操作和预期结果；预期结果写可以核对的值，不写“正常”。</p>
+      <dl class="ch-flow-facts"><div><dt>文件</dt><dd>3 个</dd></div><div><dt>近 30 天读取</dt><dd><span data-count-to="18">18</span> 次</dd></div><div><dt>更新</dt><dd>11-02</dd></div></dl>
+      <div class="ch-flow-foot">没有验收，只供读取</div>
+    </article></li>
+    <li><article class="ch-flow">
+      <header class="ch-flow-head">
+        <span class="ch-flow-icon">{{i workflow 16}}</span>
+        <div class="ch-flow-names"><h3 class="ch-flow-name"><a class="ch-flow-link" href="#">测试环境巡检</a></h3><span class="ch-flow-kind">工作流 · 我的</span></div>
+        <button type="button" class="ch-icon-btn ch-icon-btn--sm ch-flow-more" aria-label="测试环境巡检的更多操作">{{i ellipsis 14}}</button>
+      </header>
+      <p class="ch-flow-desc">逐台检查测试环境能否连上、版本是否一致，写出不一致的地方。</p>
+      <dl class="ch-flow-facts"><div><dt>验收</dt><dd>3 项检查</dd></div><div><dt>近 30 天</dt><dd>0 次</dd></div><div><dt>最近</dt><dd>—</dd></div></dl>
+      <div class="ch-flow-foot">还没有运行过</div>
+    </article></li>
+  </ul>
+</demo>

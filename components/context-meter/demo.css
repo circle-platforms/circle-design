@@ -1,0 +1,5 @@
+.g-ctx-demo { display: flex; flex-direction: column; gap: 14px; max-width: 356px; margin: 0 auto; }
+.g-ctx-range { display: flex; align-items: center; gap: 12px; }
+.g-ctx-range input { flex: 1; accent-color: var(--status-info); }
+.g-ctx-three { max-width: 356px; margin: 0 auto; gap: 10px; }
+.g-ctx-card { width: 100%; max-width: 250px; }

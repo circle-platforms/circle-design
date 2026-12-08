@@ -1,0 +1,25 @@
+/* The composer's model button and its menu (a ch-menu with three groups). */
+.ch-model {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: var(--control-height-xs);
+  padding: 0 6px 0 8px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-secondary);
+  font: 500 12px/1 var(--font-sans);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-standard), color var(--dur-fast) var(--ease-standard);
+}
+.ch-model:hover { background: var(--surface-hover); color: var(--text-primary); }
+.ch-model-effort { color: var(--text-tertiary); font-weight: 400; }
+.ch-model-effort::before { content: "·"; margin-right: 6px; }
+.ch-model-fast { width: 12px; height: 12px; color: var(--status-warn); }
+.ch-model:not([data-fast]) .ch-model-fast { display: none; }
+
+/* The menu opens upward: the composer lives at the bottom of the window. */
+.ch-model-menu[popover] { --origin: bottom left; position-area: block-start span-inline-end; position-try-fallbacks: flip-block, flip-inline; min-width: 300px; }
+.ch-model-note { margin: 4px -4px -4px; padding: 8px 12px; box-shadow: inset 0 1px 0 var(--line-hairline); font: var(--t-caption); color: var(--text-tertiary); }

@@ -1,0 +1,57 @@
+.ch-memories { display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; }
+
+.ch-memory {
+  --flash: color-mix(in srgb, var(--area-knowledge) 14%, transparent);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 12px;
+  padding: 12px 10px 12px 12px;
+  border-radius: var(--radius-md);
+  transition: background-color var(--dur-fast) var(--ease-standard);
+}
+.ch-memories > .ch-memory + .ch-memory { box-shadow: inset 0 1px 0 var(--line-hairline); }
+.ch-memory:hover { background: var(--surface-hover); }
+
+.ch-memory-main { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.ch-memory-text { margin: 0; font: var(--t-small); color: var(--text-primary); text-wrap: pretty; overflow-wrap: break-word; }
+.ch-memory-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 0; font: var(--t-caption); color: var(--text-tertiary); }
+.ch-memory-meta > * { white-space: nowrap; }
+.ch-memory-meta > * + *::before { content: "·"; margin: 0 7px; color: var(--text-tertiary); }
+.ch-memory:hover .ch-memory-meta { color: var(--text-secondary); }
+
+/* Scope: mine or the team's. */
+.ch-memory-scope { display: inline-flex; align-items: center; gap: 4px; height: 18px; padding: 0 7px; border-radius: var(--radius-pill); box-shadow: inset 0 0 0 1px var(--line-control); color: var(--text-secondary); font: 500 11px/1 var(--font-sans); }
+.ch-memory-scope > .ch-i { width: 11px; height: 11px; }
+.ch-memory-meta > .ch-memory-scope + *::before { margin-left: 8px; }
+
+/* Loaded into this session (the workbench only). */
+.ch-memory-load { display: inline-flex; align-items: center; gap: 5px; }
+.ch-memory-load > .ch-dot { background: var(--status-info); }
+.ch-memory-load > .ch-memory-words { display: inline-flex; align-items: center; gap: 5px; }
+/* Written down by Circle itself: Circle's ring before the words. */
+.ch-memory-by { display: inline-flex; align-items: center; gap: 5px; }
+.ch-memory-by > .ch-logo { --s: 12px; }
+.ch-memory-load > .ch-memory-words > .ch-dot { background: var(--status-info); }
+.ch-memory-load.is-off > .ch-memory-words > .ch-dot { display: none; }
+.ch-memory-load[data-load="none"] .ch-dot { background: transparent; box-shadow: inset 0 0 0 1.5px var(--status-muted); }
+
+.ch-memory-actions { display: flex; align-items: flex-start; gap: 2px; opacity: 0; transition: opacity var(--dur-fast) var(--ease-standard); }
+.ch-memory:hover .ch-memory-actions, .ch-memory:focus-within .ch-memory-actions, .ch-memory[data-state="off"] .ch-memory-actions { opacity: 1; }
+
+/* Switched off: kept, stepped back. */
+.ch-memory[data-state="off"] .ch-memory-text { color: var(--text-tertiary); }
+.ch-memory[data-state="off"] .ch-memory-scope { opacity: .7; }
+
+/* Someone else changed it first. */
+.ch-memory-note { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin: 4px 0 0; padding: 6px 10px; border-radius: var(--radius-md); background: var(--status-warn-bg); color: var(--status-warn-text); font: var(--t-caption); }
+.ch-memory-note > .ch-i { width: 13px; height: 13px; flex: none; }
+.ch-memory-note a { margin-left: auto; font-weight: 500; }
+
+/* Editing in place. */
+.ch-memory-edit { grid-column: 1 / -1; display: flex; flex-direction: column; gap: 8px; }
+.ch-memory-edit[hidden] { display: none; }
+.ch-memory-edit textarea { width: 100%; min-height: 64px; padding: 8px 10px; border: 0; border-radius: var(--radius-md); background: var(--surface-sunken); box-shadow: inset 0 0 0 1px var(--line-control); color: var(--text-primary); font: var(--t-small); resize: vertical; field-sizing: content; transition: box-shadow var(--dur-fast) var(--ease-standard); }
+.ch-memory-edit textarea:focus { outline: none; box-shadow: inset 0 0 0 1px var(--focus-ring), 0 0 0 3px color-mix(in srgb, var(--focus-ring) 22%, transparent); }
+.ch-memory-edit-foot { display: flex; align-items: center; justify-content: flex-end; gap: 8px; }
+.ch-memory-edit-foot > .ch-memory-hint { margin-right: auto; font: var(--t-num-small); color: var(--text-tertiary); }
+.ch-memory.is-editing .ch-memory-main, .ch-memory.is-editing .ch-memory-actions { display: none; }

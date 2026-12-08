@@ -1,0 +1,72 @@
+<demo title="四种语气" note="粗体写事实，后面接说明；图标用状态色，文字一律用文字色" layout="stack" replay>
+  <div class="ch-banner ch-banner--info ch-banner--working">
+    <div class="ch-banner-in">
+      {{i loader-circle 16 ch-banner-icon ch-spinning}}
+      <p class="ch-banner-body"><strong class="ch-banner-title">正在导入 错误码对照表.xlsx</strong><span class="ch-banner-text">完成后会出现在“接口规范”文件夹里。</span></p>
+      <div class="ch-banner-actions"><button type="button" class="ch-btn ch-btn--ghost ch-btn--xs">查看进度</button></div>
+    </div>
+  </div>
+  <div class="ch-banner ch-banner--warn">
+    <div class="ch-banner-in">
+      {{i triangle-alert 16 ch-banner-icon}}
+      <p class="ch-banner-body"><strong class="ch-banner-title">2 条来源待验证</strong><span class="ch-banner-text">验证后才能分享到公共空间。</span></p>
+      <div class="ch-banner-actions"><button type="button" class="ch-btn ch-btn--ghost ch-btn--xs">去验证</button></div>
+      <button type="button" class="ch-icon-btn ch-icon-btn--sm ch-banner-close" aria-label="关闭提示">{{i x 14}}</button>
+    </div>
+  </div>
+  <div class="ch-banner ch-banner--fail">
+    <div class="ch-banner-in">
+      {{i circle-x 16 ch-banner-icon}}
+      <p class="ch-banner-body"><strong class="ch-banner-title">同步服务器拒绝了：令牌已过期。</strong><span class="ch-banner-text">重新登录后会自动继续同步，本机的修改都已保存。</span></p>
+      <div class="ch-banner-actions"><button type="button" class="ch-btn ch-btn--ghost ch-btn--xs">重新登录</button></div>
+    </div>
+  </div>
+  <div class="ch-banner ch-banner--pass">
+    <div class="ch-banner-in">
+      {{i circle-check 16 ch-banner-icon}}
+      <p class="ch-banner-body"><strong class="ch-banner-title">接口规范 › 认证 已验证</strong><span class="ch-banner-text">团队成员现在都能看到这条知识。</span></p>
+      <button type="button" class="ch-icon-btn ch-icon-btn--sm ch-banner-close" aria-label="关闭提示">{{i x 14}}</button>
+    </div>
+  </div>
+</demo>
+
+<demo title="贴边：整页顶部" note="影响整页的情况放在页头下面，去掉圆角，左右与主区对齐；情况恢复后自动消失" layout="fill" pad="none" grid="none">
+  <div class="g-banner-pane">
+    <div class="g-banner-head"><strong>知识库</strong><span class="g-note">128 条 · 今天 10:24 更新</span></div>
+    <div class="ch-banner ch-banner--warn ch-banner--page">
+      <div class="ch-banner-in">
+        {{i triangle-alert 16 ch-banner-icon}}
+        <p class="ch-banner-body"><strong class="ch-banner-title">连接已断开 · 正在重连</strong><span class="ch-banner-text">本机的修改都已保存，连上后自动同步。</span></p>
+        <div class="ch-banner-actions"><button type="button" class="ch-btn ch-btn--ghost ch-btn--xs">仅保存在本机</button></div>
+      </div>
+    </div>
+    <div class="g-banner-rows" aria-hidden="true"><span></span><span></span><span></span></div>
+  </div>
+</demo>
+
+<demo title="关闭与再出现" note="关闭时退出并让出位置；点“再显示一次”看浮现进入" layout="stack" data-g-banner-demo>
+  <div class="g-banner-slot" data-g-banner-slot>
+    <div class="ch-banner ch-banner--warn">
+      <div class="ch-banner-in">
+        {{i triangle-alert 16 ch-banner-icon}}
+        <p class="ch-banner-body"><strong class="ch-banner-title">即将超额</strong><span class="ch-banner-text">本月已用 92% 的读取次数，超过后新的读取会排队等待。</span></p>
+        <div class="ch-banner-actions"><button type="button" class="ch-btn ch-btn--ghost ch-btn--xs">查看用量</button></div>
+        <button type="button" class="ch-icon-btn ch-icon-btn--sm ch-banner-close" aria-label="关闭提示">{{i x 14}}</button>
+      </div>
+    </div>
+  </div>
+  <div class="g-row"><button type="button" class="ch-btn ch-btn--secondary ch-btn--sm" data-g-banner-again>再显示一次</button></div>
+</demo>
+
+<demo title="窄面板里" note="详情栏宽 380：操作落到第二行，关闭按钮留在右上" surface="2" layout="center">
+  <div class="g-banner-narrow">
+    <div class="ch-banner ch-banner--fail">
+      <div class="ch-banner-in">
+        {{i circle-x 16 ch-banner-icon}}
+        <p class="ch-banner-body"><strong class="ch-banner-title">3 条来源读不到</strong><span class="ch-banner-text">原文已被移动或删除，这条知识暂时不能分享到公共空间。</span></p>
+        <div class="ch-banner-actions"><button type="button" class="ch-btn ch-btn--ghost ch-btn--xs">查看来源</button><button type="button" class="ch-btn ch-btn--ghost ch-btn--xs">重新选择…</button></div>
+        <button type="button" class="ch-icon-btn ch-icon-btn--sm ch-banner-close" aria-label="关闭提示">{{i x 14}}</button>
+      </div>
+    </div>
+  </div>
+</demo>

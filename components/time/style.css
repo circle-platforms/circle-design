@@ -1,0 +1,7 @@
+/* When something happened, or how long it took. */
+.ch-when { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ch-when--mono { font: var(--t-num-small); font-variant-numeric: tabular-nums; color: var(--text-tertiary); }
+/* A time with the full timestamp behind it: a dotted underline appears on hover. */
+.ch-when[tabindex] { cursor: default; border-radius: 2px; text-decoration: underline dotted transparent; text-underline-offset: 3px; transition: text-decoration-color var(--dur-fast) var(--ease-standard); }
+.ch-when[tabindex]:hover, .ch-when[tabindex]:focus-visible { text-decoration-color: currentColor; }
+.ch-when--elapsed { font: var(--t-num-small); font-variant-numeric: tabular-nums; color: var(--text-secondary); }

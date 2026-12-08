@@ -1,0 +1,7 @@
+/* The slash command list: a ch-menu that opens at the caret. Command names in mono, one line of purpose. */
+.ch-slash { width: 340px; }
+.ch-slash[popover] { --origin: top left; margin: 0; }
+.ch-slash-cmd { flex: none; width: 112px; font: 500 12px/18px var(--font-sans); color: var(--text-primary); }
+.ch-slash-desc { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: var(--t-caption); color: var(--text-tertiary); }
+.ch-slash :is(:hover, .is-active) > .ch-slash-desc { color: var(--text-secondary); }
+.ch-slash-arg { font: var(--t-num-small); color: var(--text-tertiary); }

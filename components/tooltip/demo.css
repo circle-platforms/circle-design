@@ -1,0 +1,2 @@
+.g-tooltip-field { display: inline-flex; align-items: center; gap: 4px; font: var(--t-small); color: var(--text-secondary); }
+.g-tooltip-card { align-items: center; gap: 8px; }

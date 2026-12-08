@@ -1,0 +1,58 @@
+/* Something could not be done: the fact first, then what to do about it. */
+.ch-error {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+  min-width: 0;
+  padding: var(--space-8) var(--space-6);
+}
+.ch-error--center { align-items: center; text-align: center; padding: var(--space-10) var(--space-6); }
+.ch-error--framed { border-radius: var(--radius-lg); box-shadow: inset 0 0 0 1px var(--line-hairline); }
+
+/* Inside a block: an icon and the words beside it. */
+.ch-error--inline { flex-direction: row; align-items: flex-start; gap: 10px; padding: var(--space-3) var(--space-4); }
+.ch-error-icon { flex: none; width: 16px; height: 16px; margin-top: 3px; color: var(--status-fail); }
+.ch-error-body { display: flex; flex-direction: column; align-items: inherit; gap: 4px; min-width: 0; flex: 1; }
+.ch-error--inline .ch-error-title { font: 500 14px/22px var(--font-sans); }
+.ch-error--inline .ch-error-actions { margin-top: var(--space-2); }
+
+.ch-error-art { display: flex; margin-bottom: var(--space-3); }
+.ch-error-title { margin: 0; display: flex; align-items: center; gap: 8px; font: var(--t-section-title); color: var(--text-primary); text-wrap: balance; }
+.ch-error-title > .ch-i { color: var(--status-fail); }
+.ch-error-text { margin: 0; max-width: 52ch; font: var(--t-small); color: var(--text-secondary); text-wrap: pretty; }
+.ch-error-fix { margin: 0; max-width: 52ch; font: 500 13px/20px var(--font-sans); color: var(--text-primary); text-wrap: pretty; }
+
+/* What the server said, word for word, set apart from our own words. */
+.ch-error-server { margin: 2px 0; width: 100%; max-width: 60ch; display: flex; flex-direction: column; gap: 4px; padding: 10px 12px; border-radius: var(--radius-md); background: var(--surface-sunken); text-align: start; }
+.ch-error-server-label { font: var(--t-label); letter-spacing: var(--t-label-ls); color: var(--text-tertiary); }
+.ch-error-server > p { margin: 0; font: var(--t-small); color: var(--text-primary); overflow-wrap: anywhere; }
+
+/* Partial failure: the items that failed, each with its reason. */
+.ch-error-list { list-style: none; margin: 6px 0 0; padding: 0; width: 100%; max-width: 600px; display: flex; flex-direction: column; border-radius: var(--radius-lg); box-shadow: inset 0 0 0 1px var(--line-hairline); text-align: start; }
+.ch-error-list > li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; padding: 9px 12px; font: var(--t-small); }
+.ch-error-list > li + li { box-shadow: inset 0 1px 0 var(--line-hairline); }
+.ch-error-list code { font: 400 12px/18px var(--font-sans); color: var(--text-primary); overflow-wrap: anywhere; }
+.ch-error-list span { color: var(--text-secondary); }
+
+.ch-error-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin-top: var(--space-3); }
+.ch-error--center .ch-error-actions { justify-content: center; }
+
+/* Technical details: folded away, monospace, selectable. */
+.ch-error-more { margin-top: var(--space-2); width: 100%; max-width: 60ch; font: var(--t-caption); color: var(--text-tertiary); text-align: start; }
+.ch-error--center .ch-error-more { display: flex; flex-direction: column; align-items: center; }
+.ch-error-more > summary { display: inline-flex; align-items: center; gap: 4px; width: fit-content; padding: 2px 6px; margin-left: -6px; border-radius: var(--radius-sm); list-style: none; cursor: pointer; color: var(--text-tertiary); transition: color var(--dur-fast), background-color var(--dur-fast); }
+.ch-error--center .ch-error-more > summary { margin-left: 0; }
+.ch-error-more > summary::-webkit-details-marker { display: none; }
+.ch-error-more > summary:hover { color: var(--text-primary); background: var(--surface-hover); }
+.ch-error-more > summary > .ch-i { width: 12px; height: 12px; transition: rotate var(--dur-base) var(--ease-standard); }
+.ch-error-more[open] > summary > .ch-i { rotate: 90deg; }
+.ch-error-more::details-content { interpolate-size: allow-keywords; overflow: clip; contain: layout; transition: block-size var(--dur-slow) var(--ease-standard), content-visibility var(--dur-slow); transition-behavior: allow-discrete; }
+.ch-error-more:not([open])::details-content { block-size: 0; }
+.ch-error-more dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 4px 14px; margin: 8px 0 0; padding: 10px 12px; border-radius: var(--radius-md); background: var(--surface-sunken); text-align: start; user-select: text; }
+.ch-error-more dt { font: var(--t-caption); color: var(--text-tertiary); }
+.ch-error-more dd { margin: 0; font: var(--t-num-small); color: var(--text-secondary); overflow-wrap: anywhere; }
+
+/* Failing again after a retry: the block gives a short shake, so the repeat is noticed. */
+.ch-error.is-again { animation: ch-error-nudge var(--dur-emph) var(--ease-standard); }
+@keyframes ch-error-nudge { 18% { translate: -6px 0; } 38% { translate: 5px 0; } 58% { translate: -3px 0; } 78% { translate: 2px 0; } }

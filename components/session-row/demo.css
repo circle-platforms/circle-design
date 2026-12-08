@@ -1,0 +1,3 @@
+.g-session-row-live { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+.g-session-row-live > ul { width: 100%; }
+.g-session-row-card { width: 100%; }

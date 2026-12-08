@@ -1,0 +1,34 @@
+<demo title="进行中到结束" note="进行中只露最新一行；结束后收成“思考了 12 秒”，点开看全文；点右上角重播" layout="stack" height="200" replay>
+  <details class="ch-think" data-state="active" data-g-thinking-live>
+    <summary><span class="ch-think-label">正在思考</span><span class="ch-think-line">先读出登录接口现有的错误码</span>{{i chevron-right 14 ch-think-chev}}</summary>
+    <div class="ch-think-body">
+      <p>先读出登录接口现有的错误码，确认 401 已经在别处用过，格式是什么。</p>
+      <p>刷新令牌过期时，<code>refreshSession()</code> 抛出的是普通 Error，全局处理把它归成未知错误，所以返回 500。</p>
+      <p>规范要求 401 加 <code>AUTH_REFRESH_EXPIRED</code>，那么改动应该集中在 refresh.ts，不需要动全局处理。</p>
+      <p>先补测试，复现 500，再改实现。</p>
+    </div>
+  </details>
+</demo>
+
+<demo title="收起与展开" note="结束后默认收起；展开后正文用辅助文字色，左侧一条细线" layout="stack">
+  <details class="ch-think" data-state="done">
+    <summary><span class="ch-think-label">思考了 12 秒</span>{{i chevron-right 14 ch-think-chev}}</summary>
+    <div class="ch-think-body"><p>先读出登录接口现有的错误码，确认 401 已经在别处用过。</p><p>刷新令牌过期时抛出的是普通 Error，所以返回 500。</p></div>
+  </details>
+  <details class="ch-think" data-state="done" open>
+    <summary><span class="ch-think-label">思考了 1 分 5 秒</span>{{i chevron-right 14 ch-think-chev}}</summary>
+    <div class="ch-think-body">
+      <p>两份文件对“会话过期”的说法不一样：错误码对照表把它算作 401，接口规范里写的是“刷新失败时返回 401，令牌格式错误返回 400”。</p>
+      <p>现在的实现把三种情况都当成异常抛出。需要先分清过期、吊销、格式错误，再分别返回。</p>
+      <p>格式错误保持 400 不变，避免影响已经在用的客户端。</p>
+    </div>
+  </details>
+</demo>
+
+<demo title="在会话里" note="思考在工具调用和回复之前，比它们都轻" layout="stack">
+  <div class="g-col g-thinking-flow">
+    <details class="ch-think" data-state="done"><summary><span class="ch-think-label">思考了 8 秒</span>{{i chevron-right 14 ch-think-chev}}</summary><div class="ch-think-body"><p>先看 refresh.ts 里抛异常的地方。</p></div></details>
+    <div class="ch-toolcall" data-state="done"><div class="ch-toolcall-row">{{i file-text 14 ch-toolcall-icon}}<span class="ch-toolcall-verb">读取</span><code class="ch-toolcall-obj">src/auth/refresh.ts</code><span class="ch-toolcall-meta">第 1–120 行</span><span class="ch-toolcall-end"><span class="ch-toolcall-time">0.4 秒</span></span></div></div>
+    <p class="g-thinking-reply">原因找到了：刷新令牌过期时直接抛出异常，被当成未知错误返回了 500。</p>
+  </div>
+</demo>

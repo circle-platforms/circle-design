@@ -1,0 +1,30 @@
+<demo title="行内复制" note="紧跟在值后面；复制的是完整的值，不是省略后的文字" layout="stack">
+  <dl class="g-copy-kv">
+    <dt>位置</dt>
+    <dd><span class="ch-copy-value"><span>接口规范 › 认证 › 刷新令牌</span><button type="button" class="ch-copy" aria-label="复制位置" data-copy-what="位置"><span class="ch-copy-marks">{{i copy 14 ch-copy-idle}}{{i check 14 ch-copy-done}}</span></button></span></dd>
+    <dt>访问地址</dt>
+    <dd><span class="ch-copy-value"><code data-full="https://hub.example.com/console/runs/2026-12-08-login-expiry">https://hub.example.com/console/runs/2026-12-08…</code><button type="button" class="ch-copy" aria-label="复制访问地址" data-copy-what="访问地址"><span class="ch-copy-marks">{{i copy 14 ch-copy-idle}}{{i check 14 ch-copy-done}}</span></button></span></dd>
+    <dt>运行编号</dt>
+    <dd><span class="ch-copy-value"><code>run_9f2c1a7e0b</code><button type="button" class="ch-copy" aria-label="复制运行编号" data-copy-what="运行编号"><span class="ch-copy-marks">{{i copy 14 ch-copy-idle}}{{i check 14 ch-copy-done}}</span></button></span></dd>
+  </dl>
+</demo>
+
+<demo title="带文字" note="点一下：图标画成对勾，文字变成“已复制”，1.5 秒后复原；宽度不跳">
+  <button type="button" class="ch-copy ch-copy--md ch-copy--label" data-copy="https://hub.example.com/s/k7Qa8" data-copy-what="链接"><span class="ch-copy-marks">{{i copy 14 ch-copy-idle}}{{i check 14 ch-copy-done}}</span><span class="ch-copy-label"><span>复制链接</span><span class="is-copied">已复制</span></span></button>
+  <button type="button" class="ch-copy ch-copy--md ch-copy--label" data-copy="npm test -- auth" data-copy-what="命令"><span class="ch-copy-marks">{{i copy 14 ch-copy-idle}}{{i check 14 ch-copy-done}}</span><span class="ch-copy-label"><span>复制命令</span><span class="is-copied">已复制</span></span></button>
+</demo>
+
+<demo title="代码块角落" note="悬停或聚焦到代码块时出现在右上角；触屏上一直显示" layout="stack">
+  <div class="g-copy-code">
+<pre id="g-copy-code-1">curl -H "Authorization: Bearer $HUB_TOKEN" \
+  https://hub.example.com/api/knowledge/接口规范/认证</pre>
+    <button type="button" class="ch-copy ch-copy--corner" aria-label="复制代码" data-copy-target="#g-copy-code-1" data-copy-what="代码"><span class="ch-copy-marks">{{i copy 14 ch-copy-idle}}{{i check 14 ch-copy-done}}</span></button>
+  </div>
+</demo>
+
+<demo title="浏览器不让写剪贴板时" note="这个按钮模拟被拒绝：改为选中原文，提示按 ⌘C 复制" layout="stack">
+  <div class="g-row">
+    <span class="ch-copy-value"><code id="g-copy-refused-value">chp_demo_9f2Kx7Lm4Qa8</code></span>
+    <button type="button" class="ch-copy ch-copy--md ch-copy--label" data-g-copy-refused data-copy-target="#g-copy-refused-value"><span class="ch-copy-marks">{{i copy 14 ch-copy-idle}}{{i check 14 ch-copy-done}}</span><span class="ch-copy-label"><span>复制</span><span class="is-copied">已复制</span><span class="is-selected">按 ⌘C 复制</span></span></button>
+  </div>
+</demo>

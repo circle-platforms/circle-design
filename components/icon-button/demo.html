@@ -1,0 +1,31 @@
+<demo title="常见操作" note="悬停或聚焦看提示；名字写动作">
+  <button type="button" class="ch-icon-btn" aria-label="复制" interestfor="ib-t1">{{i copy}}</button>
+  <div popover="hint" id="ib-t1" class="ch-tooltip">复制</div>
+  <button type="button" class="ch-icon-btn" aria-label="刷新" interestfor="ib-t2">{{i rotate-ccw}}</button>
+  <div popover="hint" id="ib-t2" class="ch-tooltip">刷新</div>
+  <button type="button" class="ch-icon-btn" aria-label="更多操作" interestfor="ib-t3">{{i ellipsis}}</button>
+  <div popover="hint" id="ib-t3" class="ch-tooltip">更多操作</div>
+  <button type="button" class="ch-icon-btn" aria-label="关闭" interestfor="ib-t4">{{i x}}</button>
+  <div popover="hint" id="ib-t4" class="ch-tooltip">关闭<kbd>Esc</kbd></div>
+  <span class="g-sep"></span>
+  <button type="button" class="ch-icon-btn ch-icon-btn--danger" aria-label="删除" interestfor="ib-t5">{{i trash-2}}</button>
+  <div popover="hint" id="ib-t5" class="ch-tooltip">删除…</div>
+</demo>
+
+<demo title="切换与提醒" note="点详情栏按钮切换按下状态；铃铛上的小点表示有新内容">
+  <button type="button" class="ch-icon-btn" aria-label="显示详情栏" aria-pressed="true" data-ch-demo-toggle interestfor="ib-t6">{{i panel-right}}</button>
+  <div popover="hint" id="ib-t6" class="ch-tooltip">显示详情栏<kbd>⌘I</kbd></div>
+  <button type="button" class="ch-icon-btn" aria-label="筛选" aria-pressed="false" data-ch-demo-toggle interestfor="ib-t7">{{i list-filter}}</button>
+  <div popover="hint" id="ib-t7" class="ch-tooltip">筛选</div>
+  <button type="button" class="ch-icon-btn" aria-label="通知，有 3 条新消息" interestfor="ib-t8">{{i bell}}<span class="ch-icon-btn-dot ch-m-blip"></span></button>
+  <div popover="hint" id="ib-t8" class="ch-tooltip">通知 · 3 条新消息</div>
+</demo>
+
+<demo title="尺寸与边框" note="30 像素用于工具栏和面板角落；26 像素用于列表行里的操作">
+  <div class="g-grid">
+    <div class="g-ex"><button type="button" class="ch-icon-btn" aria-label="更多操作">{{i ellipsis}}</button><span class="g-ex-label">标准 · 30</span></div>
+    <div class="g-ex"><button type="button" class="ch-icon-btn ch-icon-btn--sm" aria-label="更多操作">{{i ellipsis 14}}</button><span class="g-ex-label">紧凑 · 26</span></div>
+    <div class="g-ex"><button type="button" class="ch-icon-btn ch-icon-btn--bordered" aria-label="筛选">{{i list-filter}}</button><span class="g-ex-label">带边框</span></div>
+    <div class="g-ex"><button type="button" class="ch-icon-btn" aria-label="复制" aria-disabled="true">{{i copy}}</button><span class="g-ex-label">不可用</span></div>
+  </div>
+</demo>

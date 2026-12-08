@@ -1,0 +1,49 @@
+<demo title="令牌列表" note="点“收回…”看确认；确认后这一行保留并写明谁在什么时候收回；点右上角重播" layout="fill" height="340" replay>
+  <ul class="ch-creds" aria-label="令牌" data-g-creds>
+    <li class="ch-cred" data-state="ok">
+      <span class="ch-cred-icon">{{i key-round 16}}</span>
+      <div class="ch-cred-main"><span class="ch-cred-name">张三 · MacBook · Circle</span><span class="ch-cred-scopes"><span>读取知识</span><span>运行工作流</span></span></div>
+      <dl class="ch-cred-facts"><div><dt>签发</dt><dd>王五 · 11-02</dd></div><div><dt>最近使用</dt><dd>今天 10:24</dd></div><div><dt>到期</dt><dd>2027-01-01</dd></div></dl>
+      <div class="ch-cred-actions">
+        <button type="button" class="ch-btn ch-btn--danger ch-btn--xs" commandfor="g-cred-1" command="toggle-popover" aria-label="收回 张三 · MacBook · Circle…">收回…</button>
+        <dialog id="g-cred-1" popover="auto" class="ch-float ch-cred-confirm" aria-labelledby="g-cred-1t">
+          <p class="ch-cred-confirm-title" id="g-cred-1t">收回这把令牌？</p>
+          <p class="ch-cred-confirm-text">用它连接的客户端会立刻断开，需要重新登录。不能撤销。</p>
+          <div class="ch-cred-confirm-foot"><button type="button" class="ch-btn ch-btn--ghost ch-btn--sm" commandfor="g-cred-1" command="hide-popover" autofocus>取消</button><button type="button" class="ch-btn ch-btn--danger ch-btn--sm" data-g-cred-revoke>确认收回</button></div>
+        </dialog>
+      </div>
+    </li>
+    <li class="ch-cred" data-state="ok">
+      <span class="ch-cred-icon">{{i key-round 16}}</span>
+      <div class="ch-cred-main"><span class="ch-cred-name">李四 · 测试机 · Cursor</span><span class="ch-cred-scopes"><span>读取知识</span></span></div>
+      <dl class="ch-cred-facts"><div><dt>签发</dt><dd>王五 · 10-20</dd></div><div><dt>最近使用</dt><dd class="is-warn">{{i triangle-alert 13}}9 天未使用</dd></div><div><dt>到期</dt><dd>2027-04-20</dd></div></dl>
+      <div class="ch-cred-actions">
+        <button type="button" class="ch-btn ch-btn--danger ch-btn--xs" commandfor="g-cred-2" command="toggle-popover" aria-label="收回 李四 · 测试机 · Cursor…">收回…</button>
+        <dialog id="g-cred-2" popover="auto" class="ch-float ch-cred-confirm" aria-labelledby="g-cred-2t">
+          <p class="ch-cred-confirm-title" id="g-cred-2t">收回这把令牌？</p>
+          <p class="ch-cred-confirm-text">用它连接的客户端会立刻断开，需要重新登录。不能撤销。</p>
+          <div class="ch-cred-confirm-foot"><button type="button" class="ch-btn ch-btn--ghost ch-btn--sm" commandfor="g-cred-2" command="hide-popover" autofocus>取消</button><button type="button" class="ch-btn ch-btn--danger ch-btn--sm" data-g-cred-revoke>确认收回</button></div>
+        </dialog>
+      </div>
+    </li>
+    <li class="ch-cred" data-state="ok">
+      <span class="ch-cred-icon">{{i key-round 16}}</span>
+      <div class="ch-cred-main"><span class="ch-cred-name">构建服务器 · 夜间巡检</span><span class="ch-cred-scopes"><span>运行工作流</span></span></div>
+      <dl class="ch-cred-facts"><div><dt>签发</dt><dd>赵六 · 06-15</dd></div><div><dt>最近使用</dt><dd>今天 03:00</dd></div><div><dt>到期</dt><dd class="is-warn">{{i triangle-alert 13}}12-15 到期</dd></div></dl>
+      <div class="ch-cred-actions">
+        <button type="button" class="ch-btn ch-btn--danger ch-btn--xs" commandfor="g-cred-3" command="toggle-popover" aria-label="收回 构建服务器 · 夜间巡检…">收回…</button>
+        <dialog id="g-cred-3" popover="auto" class="ch-float ch-cred-confirm" aria-labelledby="g-cred-3t">
+          <p class="ch-cred-confirm-title" id="g-cred-3t">收回这把令牌？</p>
+          <p class="ch-cred-confirm-text">用它连接的客户端会立刻断开，需要重新登录。不能撤销。</p>
+          <div class="ch-cred-confirm-foot"><button type="button" class="ch-btn ch-btn--ghost ch-btn--sm" commandfor="g-cred-3" command="hide-popover" autofocus>取消</button><button type="button" class="ch-btn ch-btn--danger ch-btn--sm" data-g-cred-revoke>确认收回</button></div>
+        </dialog>
+      </div>
+    </li>
+    <li class="ch-cred" data-state="revoked">
+      <span class="ch-cred-icon">{{i key-round 16}}</span>
+      <div class="ch-cred-main"><span class="ch-cred-name">王五 · 旧笔记本 · Claude Code</span><span class="ch-cred-scopes"><span>读取知识</span><span>管理成员</span></span></div>
+      <dl class="ch-cred-facts"><div><dt>签发</dt><dd>王五 · 03-02</dd></div><div><dt>最近使用</dt><dd class="is-muted">09-30</dd></div><div><dt>到期</dt><dd class="is-muted">已过期</dd></div></dl>
+      <div class="ch-cred-actions"><span class="ch-cred-revoked">已收回 · 王五 · 10-08</span></div>
+    </li>
+  </ul>
+</demo>

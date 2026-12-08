@@ -1,0 +1,74 @@
+<demo title="一条知识的改动" note="勾选两条点“对比”：结果模糊交叉切换出现，改动依次标出；换一对再点“对比”同样切换" layout="stack" surface="2" replay>
+  <div class="ch-versions" data-ch-versions data-g-versions>
+    <div class="ch-versions-bar"><span class="ch-versions-count">7 次改动</span><span data-ch-versions-hint>勾选两条对比</span><button type="button" class="ch-btn ch-btn--secondary ch-btn--xs" data-ch-versions-compare aria-disabled="true">{{i git-compare 13}}对比</button></div>
+    <ol class="ch-versions-list">
+      <li class="ch-versions-item is-current">
+        <label class="ch-versions-pick"><input type="checkbox" aria-label="选择 今天 10:24 张三的改动"></label>
+        <span class="ch-versions-rail" aria-hidden="true"><span class="ch-versions-dot"></span></span>
+        <div class="ch-versions-body">
+          <div class="ch-versions-head"><span class="ch-versions-what">更新了来源</span><span class="ch-versions-now">当前</span></div>
+          <span class="ch-versions-who">张三 · Cursor · 今天 10:24</span>
+          <p class="ch-versions-note">来源换成 <q>错误码对照表.xlsx · 第 12–14 行</q></p>
+        </div>
+        <div class="ch-versions-actions"><button type="button" class="ch-icon-btn ch-icon-btn--sm" aria-label="更多操作">{{i ellipsis 14}}</button></div>
+      </li>
+      <li class="ch-versions-item">
+        <label class="ch-versions-pick"><input type="checkbox" aria-label="选择 今天 09:40 李四的改动"></label>
+        <span class="ch-versions-rail" aria-hidden="true"><span class="ch-versions-dot"></span></span>
+        <div class="ch-versions-body">
+          <div class="ch-versions-head"><span class="ch-versions-what">验证通过</span></div>
+          <span class="ch-versions-who">李四 · Circle · 今天 09:40</span>
+        </div>
+        <div class="ch-versions-actions"><button type="button" class="ch-btn ch-btn--ghost ch-btn--xs">恢复成这个版本…</button></div>
+      </li>
+      <li class="ch-versions-item">
+        <label class="ch-versions-pick"><input type="checkbox" aria-label="选择 11-02 王五的改动"></label>
+        <span class="ch-versions-rail" aria-hidden="true"><span class="ch-versions-dot"></span></span>
+        <div class="ch-versions-body">
+          <div class="ch-versions-head"><span class="ch-versions-what">更新了正文</span></div>
+          <span class="ch-versions-who">王五 · Claude Code · 11-02 16:05</span>
+          <p class="ch-versions-note">有效期改为 15 分钟，过期时返回 403</p>
+        </div>
+        <div class="ch-versions-actions"><button type="button" class="ch-btn ch-btn--ghost ch-btn--xs">恢复成这个版本…</button></div>
+      </li>
+      <li class="ch-versions-item">
+        <label class="ch-versions-pick"><input type="checkbox" aria-label="选择 10-30 张三的改动"></label>
+        <span class="ch-versions-rail" aria-hidden="true"><span class="ch-versions-dot"></span></span>
+        <div class="ch-versions-body">
+          <div class="ch-versions-head"><span class="ch-versions-what">分享到公共空间</span></div>
+          <span class="ch-versions-who">张三 · 客户端 · 10-30 11:20</span>
+          <p class="ch-versions-note">放进 <q>团队 › 接口规范 › 认证</q></p>
+        </div>
+        <div class="ch-versions-actions"><button type="button" class="ch-btn ch-btn--ghost ch-btn--xs">恢复成这个版本…</button></div>
+      </li>
+      <li class="ch-versions-item">
+        <label class="ch-versions-pick"><input type="checkbox" aria-label="选择 10-29 张三的改动"></label>
+        <span class="ch-versions-rail" aria-hidden="true"><span class="ch-versions-dot"></span></span>
+        <div class="ch-versions-body">
+          <div class="ch-versions-head"><span class="ch-versions-what">新建</span></div>
+          <span class="ch-versions-who">张三 · Circle · 10-29 17:48</span>
+        </div>
+      </li>
+    </ol>
+    <button type="button" class="ch-versions-older">更早的 2 次改动</button>
+    <section class="ch-versions-compare ch-m-rise" hidden data-g-versions-panel aria-labelledby="g-vh-cmp">
+      <div class="ch-versions-compare-head"><h4 class="ch-versions-compare-title" id="g-vh-cmp" tabindex="-1">对比两次改动</h4><button type="button" class="ch-icon-btn ch-icon-btn--sm" aria-label="关闭对比" data-ch-versions-close>{{i x 14}}</button></div>
+      <div class="ch-versions-sides">
+        <div class="ch-versions-side"><span class="ch-versions-side-label" data-g-vh-side="a">11-02 · 王五</span><p>会话令牌的有效期是 <del>15</del> 分钟。过期后接口返回 <del>403</del>；客户端先用刷新令牌换取新令牌。</p></div>
+        <div class="ch-versions-side"><span class="ch-versions-side-label" data-g-vh-side="b">今天 10:24 · 张三</span><p>会话令牌的有效期是 <ins>30</ins> 分钟。过期后接口返回 <ins>401</ins><ins>，响应体里给出 E1042</ins>；客户端先用刷新令牌换取新令牌<ins>，刷新令牌也过期时回到登录页</ins>。</p></div>
+      </div>
+      <div class="ch-versions-legend"><span><del>划掉的</del> 是删去的文字</span><span><ins>标出的</ins> 是加上的文字</span></div>
+    </section>
+  </div>
+</demo>
+
+<demo title="对比的样子" note="删去的划线标淡红，加上的标淡绿；窄屏上下排" layout="stack" surface="2">
+  <div class="ch-versions">
+    <section class="ch-versions-compare" aria-label="对比两次改动">
+      <div class="ch-versions-sides">
+        <div class="ch-versions-side"><span class="ch-versions-side-label">11-02 · 王五</span><p>会话令牌的有效期是 <del>15</del> 分钟。过期后接口返回 <del>403</del>。</p></div>
+        <div class="ch-versions-side"><span class="ch-versions-side-label">今天 10:24 · 张三</span><p>会话令牌的有效期是 <ins>30</ins> 分钟。过期后接口返回 <ins>401</ins>。</p></div>
+      </div>
+    </section>
+  </div>
+</demo>

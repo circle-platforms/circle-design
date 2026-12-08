@@ -1,0 +1,17 @@
+/* The lockup in the top-left corner: the mark, the lowercase wordmark, and in the workbench the product name. */
+.ch-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--text-primary);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.ch-brand:hover { text-decoration: none; }
+.ch-brand-word { font: 600 16px/1 var(--font-sans); letter-spacing: -.01em; }
+.ch-brand-sub { margin-left: 3px; font: 500 11px/16px var(--font-sans); letter-spacing: .12em; color: var(--text-tertiary); }
+
+/* Larger, for sign-in and about pages. */
+.ch-brand--lg { gap: 14px; }
+.ch-brand--lg .ch-brand-word { font-size: 28px; letter-spacing: -.015em; }
+.ch-brand--lg .ch-brand-sub { font-size: 13px; line-height: 20px; margin-left: 6px; }

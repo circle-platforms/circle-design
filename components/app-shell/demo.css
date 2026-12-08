@@ -1,0 +1,7 @@
+.g-shell { display: flex; flex-direction: column; gap: 14px; }
+.g-shell-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.g-shell-view { position: relative; overflow: hidden; border-radius: 12px; box-shadow: inset 0 0 0 1px var(--line-hairline), 0 0 0 1px var(--line-hairline); }
+.g-shell-app { position: absolute; top: 0; left: 0; transform-origin: 0 0; overflow: hidden; }
+.g-shell-thumb-view { width: 238px; height: 132px; overflow: hidden; border-radius: 8px; box-shadow: 0 0 0 1px var(--line-hairline); position: relative; }
+.g-shell-thumb { --app-h: 800px; position: absolute; top: 0; left: 0; width: 1440px; height: 800px; transform: scale(.1653); transform-origin: 0 0; }
+.g-shell-field { flex: 1; min-width: 0; height: 1em; }

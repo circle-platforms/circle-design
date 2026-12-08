@@ -1,0 +1,125 @@
+<div class="g-wbs-thumb-view" inert>
+  <div class="ch-wb g-wbs-thumb">
+    <div class="ch-wb-layout">
+      <div class="ch-wb-nav" id="wbc-nav">
+        <nav class="ch-wb-side" aria-label="Circle">
+          <div class="ch-wb-side-top">
+            <button type="button" class="ch-wb-sitem">{{i plus}}新会话</button>
+            <a class="ch-wb-sitem" href="#">{{i messages-square}}所有会话</a>
+          </div>
+          <div class="ch-wb-side-scroll">
+            <p class="ch-wb-side-label">Circle</p>
+            <a class="ch-wb-sitem" href="#">{{i book-open}}知识库</a>
+            <a class="ch-wb-sitem" href="#">{{i brain}}记忆</a>
+            <a class="ch-wb-sitem" href="#">{{i workflow}}工作流</a>
+            <p class="ch-wb-side-label">最近</p>
+            <a class="ch-wb-session" href="#" aria-current="page"><span class="ch-wb-session-name">补上刷新令牌过期的处理</span><span class="ch-wb-session-state"><span class="ch-logo is-working" data-size="16"></span><span class="ch-visually-hidden">，正在运行</span></span></a>
+            <a class="ch-wb-session" href="#"><span class="ch-wb-session-name">登录页的错误提示改成中文</span><span class="ch-wb-session-state"><span class="ch-dot ch-dot--warn"></span><span class="ch-visually-hidden">，等待回应中</span></span></a>
+            <a class="ch-wb-session" href="#"><span class="ch-wb-session-name">分页参数的上限是多少</span></a>
+            <a class="ch-wb-session" href="#"><span class="ch-wb-session-name">把会话列表按项目分组</span></a>
+            <a class="ch-wb-session" href="#"><span class="ch-wb-session-name">升级登录页依赖</span></a>
+            <button type="button" class="ch-wb-more">再显示 2 个</button>
+            <p class="ch-wb-side-label">{{i folder 14}}circle-auth</p>
+            <a class="ch-wb-session" href="#" aria-current="page"><span class="ch-wb-session-name">补上刷新令牌过期的处理</span></a>
+            <a class="ch-wb-session" href="#"><span class="ch-wb-session-name">登录页的错误提示改成中文</span></a>
+            <p class="ch-wb-side-label">{{i folder 14}}docs-site</p>
+            <a class="ch-wb-session" href="#"><span class="ch-wb-session-name">整理接口规范的章节</span></a>
+          </div>
+          <div class="ch-wb-side-foot">
+            <button type="button" class="ch-wb-update">{{i download}}更新到 1.22.0</button>
+            <div class="ch-wb-brand">{{logo circle 20}}<span class="ch-wb-word">circle</span><button type="button" class="ch-icon-btn ch-icon-btn--sm" aria-label="搜索">{{i search 16}}</button><button type="button" class="ch-icon-btn ch-icon-btn--sm" aria-label="设置">{{i sliders-horizontal 16}}</button><button type="button" class="ch-icon-btn ch-icon-btn--sm ch-wb-navbtn" data-ch-wb-open="nav" aria-controls="wbc-nav" aria-label="侧栏">{{i panel-left 16}}</button></div>
+          </div>
+        </nav>
+      </div>
+      <main class="ch-wb-main" aria-label="当前会话">
+        <header class="ch-wb-head">
+          <button type="button" class="ch-icon-btn ch-icon-btn--sm ch-wb-navbtn" data-ch-wb-open="nav" aria-controls="wbc-nav" aria-label="侧栏">{{i panel-left 16}}</button>
+          <button type="button" class="ch-wb-title" aria-haspopup="menu"><span class="ch-wb-title-text">补上刷新令牌过期的处理</span>{{i chevron-down 14}}</button>
+          <button type="button" class="ch-wb-where" aria-label="位置：circle-auth，分支 feature/login">{{i folder 14}}circle-auth{{i git-branch 14}}feature/login{{i chevron-down 12}}</button>
+          <button type="button" class="ch-icon-btn ch-wb-toggle ch-wb-head-end" data-ch-wb-open="drawer" aria-controls="wbc-drawer" aria-label="概览">{{i layout-grid}}</button>
+        </header>
+        <div class="ch-wb-convo">
+          <div class="ch-wb-thread">
+            <article class="ch-msg" aria-label="我的消息 · 10:24"><div class="ch-msg-bubble"><p class="ch-msg-text">刷新令牌过期时接口返回 500，应该是 401。补上处理，再跑一遍测试。</p></div></article>
+            <details class="ch-think" data-state="done"><summary><span class="ch-think-label">思考了 6 秒</span>{{i chevron-right 14 ch-think-chev}}</summary><div class="ch-think-body"><p>过期时直接抛出了普通 Error，被当成未知错误。改成返回 401，再补一条测试。</p></div></details>
+            <article class="ch-reply" aria-label="Circle 的回复 · 10:25"><div class="ch-reply-body"><p>原因找到了：刷新令牌过期时直接抛出异常，被当成了未知错误。先改成返回 401，再补一条测试。</p></div></article>
+            <div class="ch-toolcalls">
+              <div class="ch-toolcall" data-state="done"><div class="ch-toolcall-row">{{i file-text 14 ch-toolcall-icon}}<span class="ch-toolcall-verb">读取</span><code class="ch-toolcall-obj">src/auth/refresh.ts</code><span class="ch-toolcall-end"><span class="ch-toolcall-time">0.4 秒</span></span></div></div>
+              <div class="ch-toolcall" data-state="done"><div class="ch-toolcall-row">{{i pencil 14 ch-toolcall-icon}}<span class="ch-toolcall-verb">编辑</span><code class="ch-toolcall-obj">src/auth/refresh.ts</code><span class="ch-toolcall-end"><span class="ch-toolcall-diff"><span class="is-add">+12</span> <span class="is-del">−3</span></span></span></div></div>
+              <div class="ch-toolcall" data-state="running"><div class="ch-toolcall-row">{{i square-terminal 14 ch-toolcall-icon}}<span class="ch-toolcall-verb">正在运行</span><code class="ch-toolcall-obj">npm test -- auth</code><span class="ch-toolcall-end"><span class="ch-toolcall-spin" aria-hidden="true"></span></span></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="ch-wb-compose">
+          <div class="ch-composer" data-state="working">
+            <textarea class="ch-composer-input" rows="1" aria-label="给 Circle 发消息" placeholder="补充说明，这一步做完后发送"></textarea>
+            <button type="button" class="ch-composer-send" aria-label="停止">{{i arrow-up 16 ch-composer-go}}{{i square 12 ch-composer-stop}}</button>
+          </div>
+          <div class="ch-composer-bar">
+            <button type="button" class="ch-icon-btn ch-icon-btn--sm" aria-label="添加附件">{{i plus 16}}</button>
+            <button type="button" class="ch-composer-chip ch-composer-mode" aria-label="权限模式：手动">{{i hand}}手动{{i chevron-down 12}}</button>
+            <span class="ch-composer-hint">Esc 停止</span>
+            <button type="button" class="ch-composer-chip" aria-label="模型：gpt-6.1-terra"><span class="ch-composer-dot"></span>gpt-6.1-terra{{i chevron-down 12}}</button>
+            <button type="button" class="ch-composer-chip" aria-label="推理强度：高">高{{i chevron-down 12}}</button>
+          </div>
+        </div>
+      </main>
+      <aside class="ch-wb-drawer" id="wbc-drawer" aria-label="概览">
+        <button type="button" class="ch-icon-btn ch-icon-btn--sm ch-wb-close" data-ch-wb-close aria-label="关闭概览">{{i x 14}}</button>
+        <div class="ch-overview">
+          <div class="ch-overview-tabs" role="tablist" aria-label="工作抽屉">
+            <button type="button" class="ch-overview-tab" role="tab" aria-selected="true" aria-label="概览" data-value="overview">{{i layout-grid}}</button>
+            <span class="ch-overview-sep" aria-hidden="true"></span>
+            <button type="button" class="ch-overview-tab" role="tab" aria-selected="false" aria-label="文件" data-value="files">{{i folder}}</button>
+            <button type="button" class="ch-overview-tab" role="tab" aria-selected="false" aria-label="改动" data-value="diff">{{i file-diff}}</button>
+            <button type="button" class="ch-overview-tab" role="tab" aria-selected="false" aria-label="网页" data-value="web">{{i globe}}</button>
+            <button type="button" class="ch-overview-tab" role="tab" aria-selected="false" aria-label="智能体" data-value="agents">{{i bot}}</button>
+            <button type="button" class="ch-overview-tab" role="tab" aria-selected="false" aria-label="活动" data-value="activity">{{i activity}}</button>
+            <button type="button" class="ch-overview-tab" role="tab" aria-selected="false" aria-label="终端" data-value="terminal">{{i square-terminal}}</button>
+          </div>
+          <div class="ch-overview-list">
+            <details class="ch-overview-card" open>
+              <summary class="ch-overview-head">环境{{i chevron-down 14 ch-overview-chev}}</summary>
+              <div class="ch-overview-body">
+                <div class="ch-overview-row">{{i laptop}}<span class="ch-overview-name">本机</span></div>
+                <div class="ch-overview-row">{{i folder}}<span class="ch-overview-name">circle-auth</span><span class="ch-overview-path">~/code/circle-auth</span></div>
+                <div class="ch-overview-row">{{i git-branch}}<span class="ch-overview-name">feature/login</span></div>
+              </div>
+            </details>
+            <details class="ch-overview-card ch-ctx" data-ctx="34">
+              <summary class="ch-overview-head">上下文{{i chevron-down 14 ch-overview-chev}}<span class="ch-overview-summary"><span class="ch-ctx-pct">34%</span><span class="ch-ctx-meter" data-vars="--v:34%" role="img" aria-label="上下文已用 34%"></span></span></summary>
+              <div class="ch-overview-body">
+                <dl class="ch-overview-facts"><dt>用量</dt><dd>68K / 200K</dd><dt>费用</dt><dd>约 $0.31</dd><dt>缓存</dt><dd>命中 61%</dd><dt>指令</dt><dd>CLAUDE.md · AGENTS.md</dd><dt>本会话记忆</dt><dd>3 条 · 我的 2 · 团队 1</dd></dl>
+              </div>
+            </details>
+            <details class="ch-overview-card" open>
+              <summary class="ch-overview-head">进行中{{i chevron-down 14 ch-overview-chev}}<span class="ch-overview-summary">计划 2/4</span></summary>
+              <div class="ch-overview-body">
+                <div class="ch-overview-row is-done" data-ov-step><span class="ch-overview-dot" data-state="done"></span><span class="ch-overview-name">读出刷新令牌过期时的处理</span><span class="ch-overview-end"><span class="ch-overview-tag" hidden>计划</span></span></div>
+                <div class="ch-overview-row is-done" data-ov-step><span class="ch-overview-dot" data-state="done"></span><span class="ch-overview-name">改成返回 401，带上错误码</span><span class="ch-overview-end"><span class="ch-overview-tag" hidden>计划</span></span></div>
+                <div class="ch-overview-row" data-ov-step><span class="ch-overview-dot" data-state="run"></span><span class="ch-overview-name">补一条测试并运行</span><span class="ch-overview-end"><span class="ch-overview-tag">计划</span></span></div>
+                <div class="ch-overview-row" data-ov-step><span class="ch-overview-dot"></span><span class="ch-overview-name">汇总改动</span><span class="ch-overview-end"><span class="ch-overview-tag" hidden>计划</span></span></div>
+              </div>
+            </details>
+            <details class="ch-overview-card ch-jobs" open>
+              <summary class="ch-overview-head">后台任务{{i chevron-down 14 ch-overview-chev}}<span class="ch-overview-summary">1 个运行中</span></summary>
+              <div class="ch-overview-body">
+                <button type="button" class="ch-overview-row">{{i square-terminal}}<span class="ch-overview-name">npm run dev</span><span class="ch-overview-detail">localhost:5173</span><span class="ch-overview-end"><span class="ch-overview-dot" data-state="run"></span><span data-ov-word>12 分 4 秒</span></span></button>
+              </div>
+            </details>
+            <details class="ch-overview-card ch-changes" open>
+              <summary class="ch-overview-head">改动{{i chevron-down 14 ch-overview-chev}}</summary>
+              <div class="ch-overview-body">
+                <div class="ch-overview-row ch-changes-repo">{{i file-diff}}<span class="ch-overview-name">circle-auth</span><span class="ch-changes-n"><span class="is-add">+<b>60</b></span><span class="is-del">−<b>3</b></span></span><span class="ch-overview-end"><button type="button" class="ch-btn ch-btn--secondary ch-btn--xs">创建 PR</button></span></div>
+                <button type="button" class="ch-overview-row">{{i file-text}}<span class="ch-overview-name">refresh.ts</span><span class="ch-overview-path">src/auth</span><span class="ch-overview-end"><span class="ch-overview-letter" data-letter="M">M</span><span class="ch-changes-n"><span class="is-add">+12</span><span class="is-del">−3</span></span></span></button>
+                <button type="button" class="ch-overview-row">{{i file-plus}}<span class="ch-overview-name">refresh.test.ts</span><span class="ch-overview-path">tests/auth</span><span class="ch-overview-end"><span class="ch-overview-letter" data-letter="A">A</span><span class="ch-changes-n"><span class="is-add">+48</span><span class="is-del">−0</span></span></span></button>
+                <div class="ch-overview-row ch-changes-pr">{{i git-pull-request}}<span class="ch-overview-two"><span class="ch-overview-name">Show the refresh error in the sign-in page</span><span class="ch-overview-sub">circle-auth #41 · 已合并</span></span><span class="ch-overview-end"><button type="button" class="ch-icon-btn ch-icon-btn--sm" aria-label="更多操作">{{i ellipsis-vertical 14}}</button></span></div>
+              </div>
+            </details>
+          </div>
+        </div>
+      </aside>
+      <div class="ch-wb-scrim" aria-hidden="true"></div>
+    </div>
+  </div>
+</div>

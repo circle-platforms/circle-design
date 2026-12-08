@@ -1,0 +1,20 @@
+/* ── 分享到公共空间 ── */
+.g-sh-app { --app-h: 100%; }
+/* One row the height of the window: a tall page or a long detail column scrolls inside, it never stretches the frame. */
+.g-sh-app .ch-app-layout { grid-template-rows: minmax(0, 1fr); }
+.g-sh-app .ch-app-pane > * { flex: none; }
+.g-sh-side > .ch-inspector { min-height: 100%; }
+/* The preflight, inside the details: what stays, what is written, where, and the checks. */
+.g-sh-pre { display: flex; flex-direction: column; gap: 12px; padding: 14px 16px 16px; border-radius: var(--radius-lg); background: var(--surface-1); box-shadow: inset 0 0 0 1px var(--line-hairline); }
+.g-sh-dest { display: flex; flex-direction: column; gap: 4px; }
+.g-sh-dest-row { display: flex; gap: 8px; }
+.g-sh-dest-row > .ch-input { flex: 1; min-width: 0; }
+.g-sh-confirm { align-self: flex-start; }
+.g-sh-spin { display: inline-flex; align-items: center; height: 22px; color: var(--status-info); }
+.g-sh-merged { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
+.g-sh-out { animation: ch-out var(--dur-base) var(--ease-exit) forwards; }
+/* The checks: a name and its state a line, the header in label type. */
+.g-sh-checks { display: flex; flex-direction: column; }
+.g-sh-checks-head { display: flex; justify-content: space-between; padding: 0 0 6px; font: var(--t-label); letter-spacing: var(--t-label-ls); color: var(--text-tertiary); }
+.g-sh-checks ul { margin: 0; padding: 0; list-style: none; }
+.g-sh-checks li { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 34px; font: var(--t-small); color: var(--text-primary); box-shadow: inset 0 1px 0 var(--line-hairline); }

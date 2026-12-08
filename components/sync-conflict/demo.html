@@ -1,0 +1,44 @@
+<demo title="选一个版本，或合并" note="点一栏选中它，按钮写出要做的事；点“合并…”编辑合起来的内容；点右上角重播" layout="stack" replay>
+  <section class="ch-conflict" data-ch-conflict data-g-conflict aria-labelledby="g-cf-t">
+    <header class="ch-conflict-head">
+      <span class="ch-conflict-state" data-g-conflict-state><span class="ch-badge ch-badge--warn">{{i triangle-alert 12}}有冲突</span></span>
+      <h3 class="ch-conflict-title" id="g-cf-t">访问令牌有效期 30 分钟</h3>
+      <p class="ch-conflict-sub">本机和团队服务器上都改过这一条。选一个版本保留，或者合并后保存；没选的版本会存进版本记录。</p>
+    </header>
+    <div class="ch-conflict-sides" role="radiogroup" aria-label="保留哪个版本">
+      <label class="ch-conflict-side">
+        <input type="radio" name="g-cf" value="local" data-action="保留本机版本">
+        <span class="ch-conflict-side-head"><span class="ch-conflict-where">{{i laptop 14}}本机</span><span class="ch-conflict-who">张三 · Circle · 今天 10:24</span></span>
+        <p class="ch-conflict-text">访问令牌有效期 30 分钟，<del>到期前 5 分钟</del><ins>过期后</ins>客户端用刷新令牌换取新令牌。刷新令牌有效期 14 天。</p>
+        <span class="ch-conflict-diffs">2 处不同</span>
+      </label>
+      <label class="ch-conflict-side">
+        <input type="radio" name="g-cf" value="server" data-action="使用团队服务器的版本">
+        <span class="ch-conflict-side-head"><span class="ch-conflict-where">{{i cloud 14}}团队服务器</span><span class="ch-conflict-who">李四 · Cursor · 今天 10:31</span></span>
+        <p class="ch-conflict-text">访问令牌有效期 30 分钟，到期前 5 分钟客户端用刷新令牌换取新令牌。刷新令牌有效期 <del>14</del><ins>7</ins> 天。</p>
+        <span class="ch-conflict-diffs">2 处不同</span>
+      </label>
+    </div>
+    <div class="ch-conflict-merge" hidden>
+      <label for="g-cf-merge">合并后的内容</label>
+      <textarea id="g-cf-merge">访问令牌有效期 30 分钟，过期后客户端用刷新令牌换取新令牌。刷新令牌有效期 7 天。</textarea>
+    </div>
+    <p class="ch-conflict-done" hidden data-g-conflict-done>{{i circle-check 16 ch-m-draw}}<span data-g-conflict-done-text>已保留本机版本 · 团队服务器的版本已存进版本记录</span></p>
+    <footer class="ch-conflict-foot" data-g-conflict-foot>
+      <span class="ch-conflict-note">解决之前，Circle 读到的是团队服务器上的版本</span>
+      <button type="button" class="ch-btn ch-btn--ghost ch-btn--sm" aria-expanded="false" data-ch-conflict-merge>合并…</button>
+      <button type="button" class="ch-btn ch-btn--primary ch-btn--sm" aria-disabled="true" data-ch-conflict-apply>选一个版本</button>
+    </footer>
+  </section>
+</demo>
+
+<demo title="窄屏" note="两栏上下排，其他不变" layout="stack">
+  <div class="g-conflict-narrow">
+    <section class="ch-conflict" aria-label="同步冲突">
+      <div class="ch-conflict-sides" role="radiogroup" aria-label="保留哪个版本">
+        <label class="ch-conflict-side"><input type="radio" name="g-cf2" value="local" checked><span class="ch-conflict-side-head"><span class="ch-conflict-where">{{i laptop 14}}本机</span><span class="ch-conflict-who">张三 · 今天 10:24</span></span><p class="ch-conflict-text">刷新令牌有效期 <del>7</del><ins>14</ins> 天。</p></label>
+        <label class="ch-conflict-side"><input type="radio" name="g-cf2" value="server"><span class="ch-conflict-side-head"><span class="ch-conflict-where">{{i cloud 14}}团队服务器</span><span class="ch-conflict-who">李四 · 今天 10:31</span></span><p class="ch-conflict-text">刷新令牌有效期 <del>14</del><ins>7</ins> 天。</p></label>
+      </div>
+    </section>
+  </div>
+</demo>

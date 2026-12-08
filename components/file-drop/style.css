@@ -1,0 +1,67 @@
+/* The drop zone: a dashed control line around an icon, a sentence and the limits. */
+.ch-drop { --drop-accent: var(--area-knowledge); display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.area-knowledge .ch-drop, .area-workflow .ch-drop, .area-task .ch-drop { --drop-accent: var(--area); }
+.ch-drop-zone {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 132px;
+  padding: 20px;
+  border: 1px dashed var(--line-control);
+  border-radius: var(--radius-lg);
+  background: var(--surface-sunken);
+  color: var(--text-secondary);
+  font: var(--t-small);
+  text-align: center;
+  cursor: pointer;
+  transition: background-color var(--dur-base) var(--ease-standard), border-color var(--dur-base) var(--ease-standard), color var(--dur-base) var(--ease-standard);
+}
+.ch-drop-zone:hover { border-color: var(--text-tertiary); color: var(--text-primary); }
+.ch-drop-zone:has(:focus-visible), .ch-drop:has(> input:focus-visible) .ch-drop-zone { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.ch-drop-icon { display: grid; place-items: center; width: 36px; height: 36px; margin-bottom: 4px; border-radius: 50%; background: var(--surface-hover); color: var(--text-secondary); transition: translate var(--dur-slow) var(--ease-pop), scale var(--dur-slow) var(--ease-pop), background-color var(--dur-base), color var(--dur-base); }
+/* A light travels round the zone while something is held over it. */
+.ch-drop-zone::before { content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 1.5px; background: conic-gradient(from var(--beam-angle), transparent 0 55%, color-mix(in srgb, var(--drop-accent) 40%, transparent) 72%, var(--drop-accent) 86%, transparent 97%); -webkit-mask: linear-gradient(black, black) content-box, linear-gradient(black, black); -webkit-mask-composite: xor; mask: linear-gradient(black, black) content-box exclude, linear-gradient(black, black); opacity: 0; transition: opacity var(--dur-base) var(--ease-standard); pointer-events: none; }
+.ch-drop.is-over .ch-drop-zone::before { opacity: 1; animation: ch-beam calc(var(--dur-beam) * .6) linear infinite; }
+.ch-drop-icon > .ch-i { width: 18px; height: 18px; }
+.ch-drop-title { color: var(--text-primary); font-weight: 500; }
+.ch-drop-pick { color: var(--text-link); text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 38%, transparent); text-underline-offset: 3px; }
+.ch-drop-hint { font: var(--t-caption); color: var(--text-tertiary); }
+.ch-drop-over { display: none; color: var(--drop-accent); font-weight: 500; }
+
+/* Something is being dragged over: the zone takes the area colour and says what will happen. */
+.ch-drop.is-over .ch-drop-zone { border-color: color-mix(in srgb, var(--drop-accent) 45%, transparent); background: color-mix(in srgb, var(--drop-accent) 8%, var(--surface-sunken)); }
+.ch-drop.is-over .ch-drop-icon { translate: 0 calc(var(--rise) * -.75); scale: 1.12; background: color-mix(in srgb, var(--drop-accent) 16%, transparent); color: var(--drop-accent); }
+.ch-drop.is-over .ch-drop-over { animation: ch-swap-in var(--dur-slow) var(--ease-enter) both; }
+.ch-drop.is-over .ch-drop-title, .ch-drop.is-over .ch-drop-hint { display: none; }
+.ch-drop.is-over .ch-drop-over { display: block; }
+
+/* Compact: one line, for composers and forms. */
+.ch-drop--compact .ch-drop-zone { flex-direction: row; min-height: 44px; padding: 8px 14px; gap: 10px; justify-content: flex-start; text-align: left; }
+.ch-drop--compact .ch-drop-icon { width: 24px; height: 24px; margin: 0; }
+.ch-drop--compact .ch-drop-icon > .ch-i { width: 14px; height: 14px; }
+.ch-drop--compact .ch-drop-hint { margin-left: auto; }
+
+/* One row per file. */
+.ch-drop-list { display: flex; flex-direction: column; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.ch-drop-file { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; column-gap: 10px; row-gap: 2px; padding: 9px 10px; border-radius: var(--radius-md); background: var(--surface-2); overflow: hidden; }
+.ch-drop-file > .ch-i { grid-row: span 2; width: 16px; height: 16px; color: var(--text-tertiary); }
+.ch-drop-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: var(--t-small); color: var(--text-primary); }
+.ch-drop-meta { grid-column: 2; display: flex; gap: 8px; min-width: 0; font: var(--t-caption); color: var(--text-tertiary); }
+.ch-drop-meta .ch-drop-size { font: var(--t-num-small); line-height: 18px; font-variant-numeric: tabular-nums; }
+.ch-drop-end { grid-column: 3; grid-row: 1 / span 2; display: inline-flex; align-items: center; gap: 4px; }
+.ch-drop-pct { font: var(--t-num-small); font-variant-numeric: tabular-nums; color: var(--text-secondary); }
+.ch-drop-bar { position: absolute; left: 0; bottom: 0; height: 2px; width: 100%; background: var(--line-hairline); }
+.ch-drop-bar > span { display: block; height: 100%; width: calc(var(--p, 0) * 1%); background: linear-gradient(90deg, var(--drop-accent) 0 38%, color-mix(in srgb, var(--drop-accent) 50%, var(--text-primary)) 50%, var(--drop-accent) 62% 100%) 0 0 / 250% 100% no-repeat; animation: ch-sheen var(--dur-sheen) linear infinite; transition: width var(--dur-slow) var(--ease-standard); }
+.ch-drop-file.is-done { --flash: var(--status-pass-bg); animation: ch-flash var(--dur-flash) var(--ease-standard); }
+.ch-drop-ok { width: 14px; height: 14px; color: var(--status-pass); }
+.ch-drop-ok :is(path, polyline) { stroke-dasharray: 24; animation: ch-draw var(--dur-slow) var(--ease-enter) both; }
+.ch-drop-file[data-state="failed"] { background: color-mix(in srgb, var(--status-fail) 6%, var(--surface-2)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--status-fail) 30%, transparent); }
+.ch-drop-file[data-state="failed"] > .ch-i { color: var(--status-fail); }
+.ch-drop-file[data-state="failed"] .ch-drop-meta { color: var(--status-fail-text); }
+.ch-drop-act { display: inline-grid; place-items: center; height: 24px; padding: 0 8px; border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--text-secondary); font: 500 12px/1 var(--font-sans); cursor: pointer; transition: background-color var(--dur-fast), color var(--dur-fast); }
+.ch-drop-act:hover { background: var(--surface-hover); color: var(--text-primary); }
+.ch-drop-act--icon { width: 24px; padding: 0; color: var(--text-tertiary); }
+.ch-drop-act > .ch-i { width: 13px; height: 13px; }

@@ -1,0 +1,18 @@
+/* One hue, light to dark: the area colour mixed into the ground in five steps; an empty hour in the grid colour. */
+.ch-heat-cell, .ch-heat-key { --heat: var(--chart-grid); }
+.ch-heat-cell[data-l="1"], .ch-heat-key[data-l="1"] { --heat: color-mix(in oklab, var(--area-chart) 24%, var(--chart-ground, var(--surface-1))); }
+.ch-heat-cell[data-l="2"], .ch-heat-key[data-l="2"] { --heat: color-mix(in oklab, var(--area-chart) 42%, var(--chart-ground, var(--surface-1))); }
+.ch-heat-cell[data-l="3"], .ch-heat-key[data-l="3"] { --heat: color-mix(in oklab, var(--area-chart) 60%, var(--chart-ground, var(--surface-1))); }
+.ch-heat-cell[data-l="4"], .ch-heat-key[data-l="4"] { --heat: color-mix(in oklab, var(--area-chart) 80%, var(--chart-ground, var(--surface-1))); }
+.ch-heat-cell[data-l="5"], .ch-heat-key[data-l="5"] { --heat: var(--area-chart); }
+.ch-heat-cell { fill: var(--heat); }
+.ch-heat-key { width: 10px; height: 10px; border-radius: 2px; background: var(--heat); list-style: none; }
+.ch-heat-hot { fill: none; stroke: var(--text-primary); stroke-width: 1.5; pointer-events: none; }
+
+@media (forced-colors: active) {
+  .ch-heat-cell { forced-color-adjust: none; }
+  .ch-heat-hot { stroke: Highlight; }
+}
+
+/* The first time it is seen the grid lights up from the top-left corner, a diagonal at a time. */
+.ch-heat-cell.is-in { transform-box: fill-box; transform-origin: center; animation: ch-pop var(--dur-slow) var(--ease-pop) both; animation-delay: calc(var(--i, 0) * var(--stagger) * .3); }

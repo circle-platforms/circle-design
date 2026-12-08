@@ -1,0 +1,7 @@
+/* Added and removed line counts, and the pull request rows of the changes card. */
+.ch-changes-n { display: inline-flex; flex: none; gap: 6px; font: var(--t-small); }
+.ch-changes-n .is-add { color: var(--status-pass-text); }
+.ch-changes-n .is-del { color: var(--status-fail-text); }
+.ch-changes-n b { font-weight: inherit; }
+.ch-changes-pr > .ch-i { color: var(--area-workflow); }
+.ch-changes-state--fail { color: var(--status-fail-text); }

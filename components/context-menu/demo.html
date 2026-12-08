@@ -1,0 +1,38 @@
+<demo title="文件上的右键菜单" note="在任意一行上点右键；用键盘聚焦到行上按菜单键或 Shift + F10。顶部写明作用对象" layout="stack" height="260">
+  <div class="g-ctx-list" role="list" aria-label="改动的文件">
+    <div class="g-ctx-row" role="listitem" tabindex="0" data-ch-ctx="cm-file" data-ctx-title="src/auth/login.ts">{{i file-text 14}}<span>src/auth/login.ts</span><span class="g-ctx-meta">M</span></div>
+    <div class="g-ctx-row" role="listitem" tabindex="0" data-ch-ctx="cm-file" data-ctx-title="src/auth/refresh.ts">{{i file-text 14}}<span>src/auth/refresh.ts</span><span class="g-ctx-meta">M</span></div>
+    <div class="g-ctx-row" role="listitem" tabindex="0" data-ch-ctx="cm-file" data-ctx-title="tests/auth/refresh.test.ts">{{i file-text 14}}<span>tests/auth/refresh.test.ts</span><span class="g-ctx-meta">A</span></div>
+  </div>
+  <div id="cm-file" popover="auto" class="ch-float ch-menu ch-ctxmenu" data-ch-menu>
+    <div class="ch-menu-list" focusgroup="menu nomemory" aria-label="文件操作">
+      <div class="ch-menu-heading ch-ctxmenu-title" aria-hidden="true" data-ch-ctx-title>文件</div>
+      <button type="button" class="ch-menu-item">{{i file-text 14}}<span class="ch-menu-label">打开</span><kbd class="ch-menu-kbd">Enter</kbd></button>
+      <button type="button" class="ch-menu-item">{{i panel-right 14}}<span class="ch-menu-label">在旁边打开</span><kbd class="ch-menu-kbd">⌘Enter</kbd></button>
+      <button type="button" class="ch-menu-item">{{i file-diff 14}}<span class="ch-menu-label">查看改动</span></button>
+      <button type="button" class="ch-menu-item">{{i copy 14}}<span class="ch-menu-label">复制路径</span><kbd class="ch-menu-kbd">⌘⇧C</kbd></button>
+      <button type="button" class="ch-menu-item">{{i folder-open 14}}<span class="ch-menu-label">在文件夹中显示</span></button>
+      <hr class="ch-menu-sep">
+      <button type="button" class="ch-menu-item">{{i undo-2 14}}<span class="ch-menu-label">撤销这个文件的改动…</span></button>
+      <button type="button" class="ch-menu-item ch-menu-item--danger">{{i trash-2 14}}<span class="ch-menu-label">删除文件…</span></button>
+    </div>
+  </div>
+</demo>
+
+<demo title="会话上的右键菜单" note="同一个菜单底子，项按对象换；可勾选项照样能用" layout="stack" height="220">
+  <div class="g-ctx-list" role="list" aria-label="会话">
+    <div class="g-ctx-row" role="listitem" tabindex="0" data-ch-ctx="cm-session" data-ctx-title="修复刷新令牌过期后的 500">{{i message-square 14}}<span>修复刷新令牌过期后的 500</span><span class="g-ctx-meta">今天 10:24</span></div>
+    <div class="g-ctx-row" role="listitem" tabindex="0" data-ch-ctx="cm-session" data-ctx-title="整理接口规范 › 认证">{{i message-square 14}}<span>整理接口规范 › 认证</span><span class="g-ctx-meta">昨天</span></div>
+  </div>
+  <div id="cm-session" popover="auto" class="ch-float ch-menu ch-ctxmenu" data-ch-menu>
+    <div class="ch-menu-list" focusgroup="menu nomemory" aria-label="会话操作">
+      <div class="ch-menu-heading ch-ctxmenu-title" aria-hidden="true" data-ch-ctx-title>会话</div>
+      <button type="button" class="ch-menu-item">{{i message-square 14}}<span class="ch-menu-label">打开会话</span></button>
+      <button type="button" class="ch-menu-item">{{i pencil 14}}<span class="ch-menu-label">重命名</span><kbd class="ch-menu-kbd">F2</kbd></button>
+      <button type="button" class="ch-menu-item" role="menuitemcheckbox" aria-checked="false"><span class="ch-menu-label">固定在顶部</span></button>
+      <hr class="ch-menu-sep">
+      <button type="button" class="ch-menu-item">{{i archive 14}}<span class="ch-menu-label">归档</span></button>
+      <button type="button" class="ch-menu-item ch-menu-item--danger">{{i trash-2 14}}<span class="ch-menu-label">删除会话…</span></button>
+    </div>
+  </div>
+</demo>

@@ -1,0 +1,24 @@
+<demo title="空状态" note="说清楚这里会出现什么，主操作下方一片很淡的光" pad="none" grid="none" layout="fill">
+  <div class="ch-floor g-floor-empty">
+    <div class="g-floor-body">
+      <span class="g-floor-icon">{{i messages-square 22}}</span>
+      <h3>还没有会话</h3>
+      <p>连上 Circle 或其他客户端后，每次对话都会出现在这里：谁、在哪个客户端、做了几件事、结果如何。</p>
+      <div class="g-row"><button type="button" class="ch-btn ch-btn--primary">{{i plus 14}}连接客户端…</button><button type="button" class="ch-btn ch-btn--ghost">查看说明</button></div>
+    </div>
+  </div>
+</demo>
+
+<demo title="正在工作" note="点按钮切换：工作时光亮起来，结束后安静下来" pad="none" grid="none" layout="fill" replay>
+  <div class="ch-floor ch-floor--low g-floor-work" data-g-floor>
+    <div class="g-floor-status"><span class="ch-m-sheen" data-g-floor-text>正在运行 npm test</span><button type="button" class="ch-btn ch-btn--secondary ch-btn--sm" data-g-floor-toggle>完成</button></div>
+  </div>
+</demo>
+
+<demo title="三种颜色" pad="none" grid="none" layout="fill">
+  <div class="g-floor-grid">
+    <div class="ch-floor g-floor-tile"><span class="g-floor-tag">默认</span></div>
+    <div class="ch-floor ch-floor--knowledge g-floor-tile"><span class="g-floor-tag">知识库</span></div>
+    <div class="ch-floor ch-floor--task g-floor-tile"><span class="g-floor-tag">任务</span></div>
+  </div>
+</demo>

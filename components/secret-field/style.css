@@ -1,0 +1,28 @@
+/* A secret: a read-only well in mono, a show toggle and a copy button at the end. */
+.ch-secret { padding-right: 4px; gap: 6px; }
+.ch-secret > input { font: 400 12px/18px var(--font-sans); letter-spacing: .02em; color: var(--text-primary); }
+.ch-secret > input[type="password"] { letter-spacing: .18em; }
+/* Decoding: the real field is hidden under a layer of characters that settle from left to right. */
+.ch-secret.is-decoding > input { color: transparent; }
+.ch-secret-scramble { position: absolute; overflow: hidden; pointer-events: none; font: 400 12px/18px var(--font-sans); letter-spacing: .02em; color: var(--text-primary); white-space: pre; }
+.ch-secret-noise { color: var(--text-tertiary); }
+.ch-secret-toggle { display: inline-grid; place-items: center; flex: none; width: 26px; height: 26px; padding: 0; border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--text-tertiary); cursor: pointer; transition: background-color var(--dur-fast), color var(--dur-fast); }
+.ch-secret-toggle:hover { background: var(--surface-hover); color: var(--text-primary); }
+.ch-secret-toggle[aria-pressed="true"] { color: var(--text-primary); background: var(--surface-pressed); }
+.ch-secret-toggle > .ch-i { width: 14px; height: 14px; }
+.ch-secret-toggle .ch-secret-hide { display: none; }
+.ch-secret-toggle[aria-pressed="true"] .ch-secret-show { display: none; }
+.ch-secret-toggle[aria-pressed="true"] .ch-secret-hide { display: inline-block; }
+
+/* "Only this once": a note in the warning colours above the value. */
+.ch-secret-once { display: flex; align-items: flex-start; gap: 8px; margin: 0; padding: 10px 12px; border-radius: var(--radius-md); background: var(--status-warn-bg); color: var(--status-warn-text); font: var(--t-small); text-wrap: pretty; }
+.ch-secret-once > .ch-i { width: 14px; height: 14px; margin-top: 3px; }
+.ch-secret-once strong { font-weight: 600; }
+
+/* What the token can do and when it ends. */
+.ch-secret-facts { display: flex; flex-wrap: wrap; gap: 4px 12px; margin: 0; font: var(--t-caption); color: var(--text-tertiary); }
+
+/* A stored secret: only the last four characters, never shown again. */
+.ch-secret-tail { display: inline-flex; align-items: center; gap: 6px; font: 400 12px/18px var(--font-sans); color: var(--text-secondary); white-space: nowrap; }
+.ch-secret-tail > .ch-i { width: 13px; height: 13px; color: var(--text-tertiary); }
+.ch-secret-tail b { font-weight: 500; color: var(--text-primary); }

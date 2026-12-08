@@ -1,0 +1,56 @@
+<demo title="选择成员" note="输入就筛选，匹配的字高亮；↑↓ 移动，Enter 选中，Esc 先关列表、再清空。拼音首字母也能找到" layout="stack" height="260">
+  <div class="g-combo-wrap"><div class="ch-field g-combo-field">
+    <label class="ch-field-label" for="cb-owner">负责人</label>
+    <div class="ch-input ch-combo" data-ch-combo="cb-owner-list">
+      {{i user 14}}
+      <input id="cb-owner" type="text" autocomplete="off" spellcheck="false" placeholder="输入姓名或拼音首字母">
+      <button type="button" class="ch-combo-toggle" tabindex="-1" aria-label="显示全部成员">{{i chevron-down 14}}</button>
+    </div>
+    <div id="cb-owner-list" popover="manual" class="ch-float ch-menu ch-combo-list" aria-label="成员">
+      <div class="ch-menu-item" role="option" aria-selected="false" data-value="zhangsan" data-search="zhangsan zs"><span class="ch-avatar ch-avatar--xs" data-name="张三" aria-hidden="true"></span><span class="ch-menu-label">张三</span><span class="ch-menu-meta">管理员</span></div>
+      <div class="ch-menu-item" role="option" aria-selected="false" data-value="lisi" data-search="lisi ls"><span class="ch-avatar ch-avatar--xs" data-name="李四" aria-hidden="true"></span><span class="ch-menu-label">李四</span><span class="ch-menu-meta">成员</span></div>
+      <div class="ch-menu-item" role="option" aria-selected="false" data-value="wangwu" data-search="wangwu ww"><span class="ch-avatar ch-avatar--xs" data-name="王五" aria-hidden="true"></span><span class="ch-menu-label">王五</span><span class="ch-menu-meta">成员</span></div>
+      <div class="ch-menu-item" role="option" aria-selected="false" data-value="zhaoliu" data-search="zhaoliu zl"><span class="ch-avatar ch-avatar--xs" data-name="赵六" aria-hidden="true"></span><span class="ch-menu-label">赵六</span><span class="ch-menu-meta">成员</span></div>
+      <div class="ch-menu-item" role="option" aria-selected="false" data-value="sunqi" data-search="sunqi sq"><span class="ch-avatar ch-avatar--xs" data-name="孙七" aria-hidden="true"></span><span class="ch-menu-label">孙七</span><span class="ch-menu-meta">成员 · 7 天未登录</span></div>
+      <div class="ch-menu-empty ch-combo-empty" hidden><strong>没有叫“<span data-ch-combo-q></span>”的成员</strong>换个写法，或用拼音首字母</div>
+    </div>
+  </div>
+  <p class="g-note" data-g-combo-out>还没有选择</p></div>
+</demo>
+
+<demo title="分组与说明" note="选项多时分组；右侧写一句帮助判断的事实" layout="stack" height="300">
+  <div class="g-combo-wrap"><div class="ch-field g-combo-field">
+    <label class="ch-field-label" for="cb-manual">产品手册</label>
+    <div class="ch-input ch-combo" data-ch-combo="cb-manual-list">
+      {{i book-open 14}}
+      <input id="cb-manual" type="text" autocomplete="off" spellcheck="false" placeholder="输入版本号，例如 10.5">
+      <button type="button" class="ch-combo-toggle" tabindex="-1" aria-label="显示全部手册">{{i chevron-down 14}}</button>
+    </div>
+    <div id="cb-manual-list" popover="manual" class="ch-float ch-menu ch-combo-list" aria-label="产品手册">
+      <div class="ch-menu-group" role="group" aria-labelledby="cb-g1">
+        <div class="ch-menu-heading" id="cb-g1">apv 10.5</div>
+        <div class="ch-menu-item" role="option" aria-selected="false" data-value="10.5.1">{{i book-open 14}}<span class="ch-menu-label">apv 10.5.1</span><span class="ch-menu-meta">最新</span></div>
+        <div class="ch-menu-item" role="option" aria-selected="true" data-value="10.5">{{i book-open 14}}<span class="ch-menu-label">apv 10.5</span><span class="ch-menu-meta">1,284 条</span></div>
+      </div>
+      <div class="ch-menu-group" role="group" aria-labelledby="cb-g2">
+        <div class="ch-menu-heading" id="cb-g2">apv 10.4</div>
+        <div class="ch-menu-item" role="option" aria-selected="false" data-value="10.4.6">{{i book-open 14}}<span class="ch-menu-label">apv 10.4.6</span><span class="ch-menu-meta">1,190 条</span></div>
+        <div class="ch-menu-item" role="option" aria-selected="false" data-value="10.4.5">{{i book-open 14}}<span class="ch-menu-label">apv 10.4.5</span><span class="ch-menu-meta">1,176 条</span></div>
+        <div class="ch-menu-item" role="option" aria-selected="false" data-value="10.4.2">{{i book-open 14}}<span class="ch-menu-label">apv 10.4.2</span><span class="ch-menu-meta">1,102 条</span></div>
+      </div>
+      <div class="ch-menu-empty ch-combo-empty" hidden><strong>没有“<span data-ch-combo-q></span>”这个版本的手册</strong>服务器上有 10.4.2 到 10.5.1</div>
+    </div>
+  </div></div>
+</demo>
+
+<demo title="样子" note="匹配的字用淡底加粗；没有匹配时写明找的是什么、怎么换个找法" layout="row">
+  <div class="ch-float ch-menu" aria-hidden="true">
+    <div class="ch-menu-list">
+      <div class="ch-menu-item is-active"><span class="ch-avatar ch-avatar--xs" data-name="张三"></span><span class="ch-menu-label"><mark>张</mark>三</span><span class="ch-menu-meta">管理员</span></div>
+      <div class="ch-menu-item"><span class="ch-avatar ch-avatar--xs" data-name="张小明"></span><span class="ch-menu-label"><mark>张</mark>小明</span><span class="ch-menu-meta">成员</span></div>
+    </div>
+  </div>
+  <div class="ch-float ch-menu" aria-hidden="true">
+    <div class="ch-menu-empty"><strong>没有叫“钱九”的成员</strong>换个写法，或用拼音首字母</div>
+  </div>
+</demo>

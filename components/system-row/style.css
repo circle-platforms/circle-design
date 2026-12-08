@@ -1,0 +1,41 @@
+/* A business system the Hub reads from: name and use, its state in words, three numbers, a trend. */
+.ch-system-list { container-type: inline-size; display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; border-radius: var(--radius-lg); box-shadow: inset 0 0 0 1px var(--line-hairline); }
+.ch-system { position: relative; display: grid; grid-template-columns: 32px minmax(0, 1fr) 104px minmax(232px, auto) 96px; align-items: center; gap: 4px 16px; min-height: 64px; padding: 10px 16px; transition: background-color var(--dur-fast) var(--ease-standard); }
+.ch-system + .ch-system { box-shadow: inset 0 1px 0 var(--line-hairline); }
+.ch-system:hover { background: var(--surface-hover); }
+.ch-system:first-child { border-radius: var(--radius-lg) var(--radius-lg) 0 0; }
+.ch-system:last-child { border-radius: 0 0 var(--radius-lg) var(--radius-lg); }
+.ch-system-icon { display: grid; place-items: center; width: 32px; height: 32px; border-radius: var(--radius-md); background: var(--surface-sunken); color: var(--text-secondary); }
+.ch-system-main { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.ch-system-name { font: 500 14px/22px var(--font-sans); color: var(--text-primary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ch-system-name::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.ch-system-name:hover { text-decoration: none; }
+.ch-system-name:focus-visible { outline: none; }
+.ch-system:has(.ch-system-name:focus-visible) { outline: 2px solid var(--focus-ring); outline-offset: -2px; }
+.ch-system-meta { font: var(--t-caption); color: var(--text-tertiary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ch-system:hover .ch-system-meta { color: var(--text-secondary); }
+.ch-system-alert { grid-column: 2 / -1; margin: 0; font: var(--t-caption); color: var(--status-fail-text); }
+.ch-system-alert.is-warn { color: var(--status-warn-text); }
+.ch-system-nums { display: grid; grid-template-columns: repeat(3, minmax(64px, auto)); gap: 0 16px; margin: 0; }
+.ch-system-nums > div { display: flex; flex-direction: column; min-width: 0; }
+.ch-system-nums dt { font: var(--t-caption); color: var(--text-tertiary); white-space: nowrap; }
+.ch-system-nums dd { margin: 0; font: var(--t-num); font-variant-numeric: tabular-nums; color: var(--text-primary); white-space: nowrap; }
+.ch-system-nums dd.is-bad { color: var(--status-fail-text); }
+.ch-system-nums dd.is-warn { color: var(--status-warn-text); }
+.ch-system-nums dd small { margin-left: 4px; font: var(--t-num-small); color: var(--text-tertiary); }
+.ch-system-trend { display: block; justify-self: end; width: 96px; }
+
+/* Narrow: the numbers move under the name and the trend steps aside. */
+@container (width < 760px) {
+  .ch-system { grid-template-columns: 32px minmax(0, 1fr) auto; }
+  .ch-system-nums { grid-column: 2 / -1; grid-row: 2; }
+  .ch-system-trend { display: none; }
+  .ch-system-alert { grid-row: 3; }
+}
+@container (width < 420px) {
+  .ch-system-nums { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 8px; }
+}
+
+/* First sight: the rows rise in one after another. */
+.ch-system-list.is-armed > .ch-system { animation: ch-rise var(--dur-slow) var(--ease-enter) both paused; animation-delay: calc(var(--i, 0) * var(--stagger)); }
+.ch-system-list.is-seen > .ch-system { animation-play-state: running; }

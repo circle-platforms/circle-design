@@ -1,0 +1,6 @@
+.g-roll-stats { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 20px 40px; }
+.g-roll-stat { display: flex; flex-direction: column; gap: 2px; }
+.g-roll-big { font: var(--t-stat-value); font-size: 32px; line-height: 40px; font-variant-numeric: tabular-nums; }
+.g-roll-mid { font: 600 20px/28px var(--font-sans); font-variant-numeric: tabular-nums; }
+.g-roll-live { display: inline-flex; align-items: center; gap: 10px; padding: 10px 16px; border-radius: var(--radius-pill); background: var(--surface-2); font: var(--t-small); color: var(--text-secondary); }
+.g-roll-card { font: 600 40px/48px var(--font-sans); letter-spacing: -.01em; }

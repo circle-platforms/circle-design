@@ -1,0 +1,6 @@
+.g-cite-reading { display: flex; flex-direction: column; gap: 20px; }
+.g-cite-text { margin: 0; font: var(--t-body); color: var(--text-primary); max-width: 60ch; text-wrap: pretty; }
+.g-cite-sources { padding-top: 14px; box-shadow: inset 0 1px 0 var(--line-hairline); }
+.g-cite-static { margin-top: 8px; }
+.g-cite-card { display: flex; flex-direction: column; gap: 10px; width: 100%; max-width: 250px; }
+.g-cite-card-pop { width: 100%; }

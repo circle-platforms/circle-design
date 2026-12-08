@@ -1,0 +1,44 @@
+<demo title="选择位置" note="点开在树里挑文件夹，点一下就选中；可以先在上方输入筛选。键盘：↑↓ 移动，→ 展开，← 收起，Enter 选中" layout="stack" height="240">
+  <div class="g-pathpick-wrap">
+    <div class="ch-field">
+      <span class="ch-field-label" id="pk-label">位置</span>
+      <button type="button" id="pk-t1" class="ch-pathpick" commandfor="pk-1" command="toggle-popover" aria-labelledby="pk-label pk-value">{{i folder 14}}<span class="ch-pathpick-value" id="pk-value" data-ch-path-value>接口规范 › 认证</span>{{i chevron-down 14}}</button>
+      <div id="pk-1" popover="auto" class="ch-float ch-pathpick-pop" role="dialog" aria-label="选择文件夹" data-ch-pathpick>
+        <div class="ch-input ch-input--sm ch-pathpick-filter">{{i search 14}}<input type="text" autocomplete="off" placeholder="筛选文件夹" aria-label="筛选文件夹"></div>
+        <ul class="ch-pathpick-tree" role="tree" aria-label="知识库文件夹">
+          <li role="treeitem" aria-expanded="true" aria-selected="false" data-name="接口规范" data-search="jiekouguifan jkgf">
+            <div class="ch-pathpick-row"><span class="ch-pathpick-twisty">{{i chevron-right 12}}</span>{{i folder 14 ch-pathpick-icon}}<span class="ch-pathpick-name">接口规范</span><span class="ch-pathpick-count">12</span></div>
+            <ul role="group">
+              <li role="treeitem" aria-selected="true" data-name="认证" data-search="renzheng rz"><div class="ch-pathpick-row"><span class="ch-pathpick-twisty is-leaf">{{i chevron-right 12}}</span>{{i folder 14 ch-pathpick-icon}}<span class="ch-pathpick-name">认证</span><span class="ch-pathpick-count">5</span></div></li>
+              <li role="treeitem" aria-selected="false" data-name="订单" data-search="dingdan dd"><div class="ch-pathpick-row"><span class="ch-pathpick-twisty is-leaf">{{i chevron-right 12}}</span>{{i folder 14 ch-pathpick-icon}}<span class="ch-pathpick-name">订单</span><span class="ch-pathpick-count">4</span></div></li>
+              <li role="treeitem" aria-selected="false" data-name="支付" data-search="zhifu zf"><div class="ch-pathpick-row"><span class="ch-pathpick-twisty is-leaf">{{i chevron-right 12}}</span>{{i folder 14 ch-pathpick-icon}}<span class="ch-pathpick-name">支付</span><span class="ch-pathpick-count">3</span></div></li>
+            </ul>
+          </li>
+          <li role="treeitem" aria-expanded="false" aria-selected="false" data-name="产品手册" data-search="chanpinshouce cpsc">
+            <div class="ch-pathpick-row"><span class="ch-pathpick-twisty">{{i chevron-right 12}}</span>{{i folder 14 ch-pathpick-icon}}<span class="ch-pathpick-name">产品手册</span><span class="ch-pathpick-count">5</span></div>
+            <ul role="group">
+              <li role="treeitem" aria-expanded="false" aria-selected="false" data-name="apv 10.5">
+                <div class="ch-pathpick-row"><span class="ch-pathpick-twisty">{{i chevron-right 12}}</span>{{i folder 14 ch-pathpick-icon}}<span class="ch-pathpick-name">apv 10.5</span></div>
+                <ul role="group">
+                  <li role="treeitem" aria-selected="false" data-name="配置指南" data-search="peizhi pz"><div class="ch-pathpick-row"><span class="ch-pathpick-twisty is-leaf">{{i chevron-right 12}}</span>{{i folder 14 ch-pathpick-icon}}<span class="ch-pathpick-name">配置指南</span></div></li>
+                  <li role="treeitem" aria-selected="false" data-name="命令参考" data-search="mingling ml"><div class="ch-pathpick-row"><span class="ch-pathpick-twisty is-leaf">{{i chevron-right 12}}</span>{{i folder 14 ch-pathpick-icon}}<span class="ch-pathpick-name">命令参考</span></div></li>
+                </ul>
+              </li>
+              <li role="treeitem" aria-selected="false" data-name="apv 10.4.6"><div class="ch-pathpick-row"><span class="ch-pathpick-twisty is-leaf">{{i chevron-right 12}}</span>{{i folder 14 ch-pathpick-icon}}<span class="ch-pathpick-name">apv 10.4.6</span></div></li>
+            </ul>
+          </li>
+          <li role="treeitem" aria-expanded="false" aria-selected="false" data-name="测试用例" data-search="ceshiyongli csyl">
+            <div class="ch-pathpick-row"><span class="ch-pathpick-twisty">{{i chevron-right 12}}</span>{{i folder 14 ch-pathpick-icon}}<span class="ch-pathpick-name">测试用例</span><span class="ch-pathpick-count">38</span></div>
+            <ul role="group">
+              <li role="treeitem" aria-selected="false" data-name="登录" data-search="denglu dl"><div class="ch-pathpick-row"><span class="ch-pathpick-twisty is-leaf">{{i chevron-right 12}}</span>{{i folder 14 ch-pathpick-icon}}<span class="ch-pathpick-name">登录</span></div></li>
+              <li role="treeitem" aria-selected="false" data-name="回归" data-search="huigui hg"><div class="ch-pathpick-row"><span class="ch-pathpick-twisty is-leaf">{{i chevron-right 12}}</span>{{i folder 14 ch-pathpick-icon}}<span class="ch-pathpick-name">回归</span></div></li>
+            </ul>
+          </li>
+          <li role="treeitem" aria-selected="false" data-name="会议纪要" data-search="huiyijiyao hyjy"><div class="ch-pathpick-row"><span class="ch-pathpick-twisty is-leaf">{{i chevron-right 12}}</span>{{i folder 14 ch-pathpick-icon}}<span class="ch-pathpick-name">会议纪要</span><span class="ch-pathpick-count">9</span></div></li>
+        </ul>
+        <p class="ch-pathpick-empty" hidden>没有叫“<span data-ch-q></span>”的文件夹</p>
+        <div class="ch-pathpick-foot"><button type="button" class="ch-btn ch-btn--ghost ch-btn--xs">{{i folder-plus 13}}新建文件夹…</button><span>Enter 选择</span></div>
+      </div>
+    </div>
+  </div>
+</demo>

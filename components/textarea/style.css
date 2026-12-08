@@ -1,0 +1,15 @@
+/* A multi-line well: grows with its content from 3 to 10 lines, then scrolls inside. */
+.ch-textarea { --ta-min: 3; --ta-max: 10; align-items: stretch; padding: 7px 10px; }
+.ch-textarea > textarea {
+  height: auto;
+  min-height: calc(var(--ta-min) * 20px);
+  max-height: calc(var(--ta-max) * 20px);
+  resize: none;
+  font: var(--t-small);
+  line-height: 20px;
+  field-sizing: content;
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+  scrollbar-gutter: stable;
+}
+.ch-textarea--short { --ta-min: 2; --ta-max: 6; }

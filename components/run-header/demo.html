@@ -1,0 +1,69 @@
+<demo title="正在运行" note="细条一段段长出，正在处理的那段有品牌色流光；做完一条，数字滚到新值、细条平滑挪一格；点右上角重播" layout="fill" replay>
+  <header class="ch-run" data-g-run>
+    <nav class="ch-run-where" aria-label="位置"><a href="#">会话</a><span aria-hidden="true">›</span><a href="#">张三 · Circle · 今天 13:09</a></nav>
+    <div class="ch-run-top">
+      <h1 class="ch-run-title"><span class="ch-run-verb">生成用例</span>登录接口在会话过期时返回 401</h1>
+      <span class="ch-run-state" data-g-run-state><span class="ch-badge ch-badge--info">{{i loader-circle 12 ch-spinning}}正在运行</span></span>
+    </div>
+    <p class="ch-run-facts"><span>张三</span><span>Circle 1.22.0</span><span>今天 13:09 开始</span><span data-g-run-time>已用 47 分钟</span></p>
+    <div class="ch-run-progress">
+      <div class="ch-run-bar" role="progressbar" aria-label="已处理 12 / 17 条" aria-valuemin="0" aria-valuemax="17" aria-valuenow="12" data-g-run-bar>
+        <span class="ch-run-seg is-pass" data-vars="--n:11"></span><span class="ch-run-seg is-fail" data-vars="--n:1"></span><span class="ch-run-seg is-run" data-vars="--n:1"></span><span class="ch-run-seg" data-vars="--n:4"></span>
+      </div>
+      <div class="ch-run-counts" data-g-run-counts><span class="ch-run-total">12 / 17 条</span><span><i class="ch-run-key is-pass"></i>已交付 11</span><span><i class="ch-run-key is-fail"></i>未通过 1</span><span><i class="ch-run-key is-run"></i>正在处理 1</span><span><i class="ch-run-key"></i>未开始 4</span></div>
+    </div>
+    <ol class="ch-run-steps" aria-label="步骤" data-g-run-steps>
+      <li class="ch-run-step" data-step="done"><span class="ch-run-step-mark">{{i check 12}}</span>读取来源</li>
+      <li class="ch-run-step" data-step="done"><span class="ch-run-step-mark">{{i check 12}}</span>生成</li>
+      <li class="ch-run-step" data-step="current" aria-current="step"><span class="ch-run-step-mark"><span class="ch-dot ch-dot--info ch-m-pulse"></span></span>提交</li>
+      <li class="ch-run-step"><span class="ch-run-step-mark"><span class="ch-dot ch-dot--pending"></span></span>验收</li>
+      <li class="ch-run-step"><span class="ch-run-step-mark"><span class="ch-dot ch-dot--pending"></span></span>交付</li>
+    </ol>
+  </header>
+</demo>
+
+<demo title="等待回应中" note="在等谁、在哪里回应、已等多久" layout="fill">
+  <header class="ch-run">
+    <div class="ch-run-top">
+      <h1 class="ch-run-title"><span class="ch-run-verb">回归范围评估</span>订单接口改动 · 12 月第 1 周</h1>
+      <span class="ch-run-state"><span class="ch-badge ch-badge--warn">{{i triangle-alert 12}}等待回应中</span></span>
+    </div>
+    <p class="ch-run-facts"><span>李四</span><span>Cursor</span><span>今天 10:02 开始</span><span>已用 1 小时 6 分</span></p>
+    <p class="ch-run-note ch-run-note--wait">{{i hourglass 14}}<span>等待 李四 在 Cursor 中回应：两个原始用例写的预期结果不一致，要选一个 · 已等 12 分钟</span></p>
+    <ol class="ch-run-steps" aria-label="步骤">
+      <li class="ch-run-step" data-step="done"><span class="ch-run-step-mark">{{i check 12}}</span>读取来源</li>
+      <li class="ch-run-step" data-step="waiting" aria-current="step"><span class="ch-run-step-mark"><span class="ch-dot ch-dot--warn"></span></span>生成</li>
+      <li class="ch-run-step"><span class="ch-run-step-mark"><span class="ch-dot ch-dot--pending"></span></span>提交</li>
+      <li class="ch-run-step"><span class="ch-run-step-mark"><span class="ch-dot ch-dot--pending"></span></span>验收</li>
+    </ol>
+  </header>
+</demo>
+
+<demo title="已交付与失败" note="交付后进度条走满；失败写原因，并说从哪一步继续" layout="fill">
+  <div class="g-col g-run-pair">
+    <header class="ch-run">
+      <div class="ch-run-top">
+        <h1 class="ch-run-title"><span class="ch-run-verb">生成用例</span>刷新令牌过期后要求重新登录</h1>
+        <span class="ch-run-state"><span class="ch-badge ch-badge--pass">{{i check 12}}已交付</span></span>
+      </div>
+      <p class="ch-run-facts"><span>王五</span><span>Claude Code</span><span>12-05 13:09 开始</span><span>用时 2 小时 47 分</span></p>
+      <div class="ch-run-progress">
+        <div class="ch-run-bar" role="progressbar" aria-label="已处理 17 / 17 条" aria-valuemin="0" aria-valuemax="17" aria-valuenow="17"><span class="ch-run-seg is-pass" data-vars="--n:17"></span></div>
+        <div class="ch-run-counts"><span class="ch-run-total">17 / 17 条</span><span><i class="ch-run-key is-pass"></i>已交付 17</span></div>
+      </div>
+    </header>
+    <header class="ch-run">
+      <div class="ch-run-top">
+        <h1 class="ch-run-title"><span class="ch-run-verb">测试环境巡检</span>测试环境 B</h1>
+        <span class="ch-run-state"><span class="ch-badge ch-badge--fail">{{i x 12}}失败</span></span>
+      </div>
+      <p class="ch-run-facts"><span>赵六</span><span>客户端</span><span>今天 08:30 开始</span><span>用时 4 分</span></p>
+      <p class="ch-run-note ch-run-note--fail">{{i circle-x 14}}<span>测试环境 B 连不上，验收没法运行。环境恢复后从“验收”继续，前面的结果会保留。</span><a href="#">查看测试环境</a></p>
+      <ol class="ch-run-steps" aria-label="步骤">
+        <li class="ch-run-step" data-step="done"><span class="ch-run-step-mark">{{i check 12}}</span>读取来源</li>
+        <li class="ch-run-step" data-step="failed" aria-current="step"><span class="ch-run-step-mark">{{i x 12}}</span>验收</li>
+        <li class="ch-run-step"><span class="ch-run-step-mark"><span class="ch-dot ch-dot--pending"></span></span>交付</li>
+      </ol>
+    </header>
+  </div>
+</demo>

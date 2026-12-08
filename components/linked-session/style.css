@@ -1,0 +1,47 @@
+/* A session opened from this one: a card that is one link. */
+.ch-linked { position: relative; display: flex; align-items: flex-start; gap: 12px; min-width: 0; padding: 10px 12px; border-radius: var(--radius-lg); background: var(--surface-2); color: var(--text-primary); text-decoration: none; transition: background-color var(--dur-fast) var(--ease-standard), box-shadow var(--dur-fast) var(--ease-standard); }
+.ch-linked:hover { text-decoration: none; background-image: linear-gradient(var(--surface-hover), var(--surface-hover)); }
+.ch-linked:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.ch-linked-icon { display: grid; place-items: center; flex: none; width: 28px; height: 28px; border-radius: var(--radius-md); background: var(--surface-1); box-shadow: inset 0 0 0 1px var(--line-hairline); color: var(--text-secondary); }
+.ch-linked-icon > .ch-i { width: 15px; height: 15px; }
+.ch-linked-main { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
+.ch-linked-title { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: var(--t-body-strong); }
+.ch-linked-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; min-width: 0; font: var(--t-caption); color: var(--text-tertiary); }
+.ch-linked-meta code { font: var(--t-num-small); color: var(--text-secondary); }
+.ch-linked-step { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ch-linked[data-state="working"] .ch-linked-step { color: transparent; background: linear-gradient(90deg, var(--text-tertiary) 0 38%, var(--text-primary) 50%, var(--text-tertiary) 62% 100%) 0 0 / 250% 100% no-repeat; -webkit-background-clip: text; background-clip: text; animation: ch-sheen var(--dur-sheen) linear infinite; }
+.ch-linked[data-state="waiting"] .ch-linked-step { color: var(--status-warn-text); }
+.ch-linked-diff .is-add { color: var(--status-pass-text); }
+.ch-linked-diff .is-del { color: var(--status-fail-text); }
+.ch-linked-diff { font: var(--t-num-small); }
+.ch-linked-end { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; flex: none; color: var(--text-tertiary); }
+.ch-linked-end > .ch-i { width: 14px; height: 14px; transition: translate var(--dur-fast) var(--ease-standard); }
+.ch-linked:hover .ch-linked-end > .ch-i { translate: 2px 0; color: var(--text-secondary); }
+.ch-linked[data-state="waiting"] { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--status-warn) 45%, transparent); }
+
+/* One line per session, for a list of them. */
+.ch-linked--row { align-items: center; gap: 10px; padding: 6px 10px; border-radius: var(--radius-md); background: transparent; }
+.ch-linked--row .ch-linked-icon { width: 22px; height: 22px; border-radius: var(--radius-sm); }
+.ch-linked--row .ch-linked-icon > .ch-i { width: 13px; height: 13px; }
+.ch-linked--row .ch-linked-title { font: var(--t-small); font-weight: 500; }
+.ch-linked--row .ch-linked-main { flex-direction: row; align-items: center; gap: 10px; }
+.ch-linked--row .ch-linked-end { flex-direction: row; align-items: center; gap: 8px; }
+.ch-linked-list { display: flex; flex-direction: column; gap: 1px; padding: 4px; border-radius: var(--radius-lg); box-shadow: inset 0 0 0 1px var(--line-hairline); }
+
+/* Working: a light in the brand colours travels round the card's frame, once every 3.2 seconds. */
+.ch-linked[data-state="working"]:not(.ch-linked--row) { box-shadow: inset 0 0 0 1px var(--line-hairline); }
+.ch-linked[data-state="working"]:not(.ch-linked--row)::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: conic-gradient(from var(--beam-angle), transparent 0 56%, var(--brand-blue) 70%, var(--brand-violet) 80%, var(--brand-red) 89%, var(--brand-orange) 95%, transparent);
+  -webkit-mask: linear-gradient(black, black) content-box, linear-gradient(black, black);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(black, black) content-box exclude, linear-gradient(black, black);
+  animation: ch-beam var(--dur-beam) linear infinite;
+  pointer-events: none;
+}
+/* A state that just changed: the new words come into focus. */
+.ch-linked-meta.is-new { animation: ch-swap-in var(--dur-slow) var(--ease-enter) both; }

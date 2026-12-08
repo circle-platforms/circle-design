@@ -1,0 +1,50 @@
+<demo title="成功与失败" note="退出码写在右上；输出里只保留成功、失败、警告三种颜色和灰色" layout="stack">
+  <figure class="ch-term" data-state="done">
+    <figcaption class="ch-term-head"><span class="ch-term-prompt">$</span><code class="ch-term-cmd">npm run build</code><span class="ch-term-cwd">~/work/circle-auth</span><span class="ch-term-end"><span class="ch-term-state">退出码 0</span><span class="ch-time">8.4 秒</span><button type="button" class="ch-icon-btn ch-icon-btn--sm" aria-label="复制输出" data-ch-term-copy>{{i copy 14}}</button></span></figcaption>
+<pre class="ch-term-out" tabindex="0"><span class="ch-term-dim">&gt; circle-auth@2.4.0 build</span>
+<span class="ch-term-dim">&gt; tsc -p tsconfig.build.json</span>
+
+<span class="ch-term-ok">✔</span> 编译完成：48 个文件，用时 8.1 秒</pre>
+  </figure>
+  <figure class="ch-term" data-state="failed">
+    <figcaption class="ch-term-head"><span class="ch-term-prompt">$</span><code class="ch-term-cmd">npm test -- auth</code><span class="ch-term-cwd">~/work/circle-auth</span><span class="ch-term-end"><span class="ch-term-state">退出码 1</span><span class="ch-time">12.8 秒</span><button type="button" class="ch-icon-btn ch-icon-btn--sm" aria-label="复制输出" data-ch-term-copy>{{i copy 14}}</button></span></figcaption>
+<pre class="ch-term-out" tabindex="0"><span class="ch-term-ok">✔</span> 登录成功后返回令牌 <span class="ch-term-dim">(38 ms)</span>
+<span class="ch-term-ok">✔</span> 会话过期时返回 401 <span class="ch-term-dim">(12 ms)</span>
+<span class="ch-term-err">✖</span> 刷新令牌过期后要求重新登录 <span class="ch-term-dim">(9 ms)</span>
+  <span class="ch-term-err">预期 401，实际 500</span>
+  <span class="ch-term-dim">at tests/auth/refresh.test.ts:24:18</span>
+<span class="ch-term-warn">!</span> 1 个测试用了已弃用的 createSession()
+
+<span class="ch-term-hi">共 3 项 · 通过 2 · 失败 1</span></pre>
+  </figure>
+</demo>
+
+<demo title="长输出" note="只露最后 12 行，上方写前面收起了多少行；展开后在框内滚动" layout="stack">
+  <figure class="ch-term" data-state="done">
+    <figcaption class="ch-term-head"><span class="ch-term-prompt">$</span><code class="ch-term-cmd">npm install</code><span class="ch-term-end"><span class="ch-term-state">退出码 0</span><span class="ch-time">1 分 4 秒</span></span></figcaption>
+    <button type="button" class="ch-term-more" aria-expanded="false">{{i chevrons-up-down 12}}前面 236 行已收起 · 展开</button>
+<pre class="ch-term-out" tabindex="0"><span class="ch-term-earlier"><span class="ch-term-dim">npm http fetch GET 200 https://registry.example.com/typescript 412ms</span>
+<span class="ch-term-dim">npm http fetch GET 200 https://registry.example.com/zod 96ms</span>
+<span class="ch-term-dim">npm http fetch GET 200 https://registry.example.com/undici 188ms</span>
+<span class="ch-term-dim">npm http fetch GET 200 https://registry.example.com/jose 74ms</span>
+<span class="ch-term-dim">……（共 236 行）</span>
+</span><span class="ch-term-dim">npm http fetch GET 200 https://registry.example.com/pino 102ms</span>
+<span class="ch-term-dim">npm http fetch GET 200 https://registry.example.com/fastify 133ms</span>
+<span class="ch-term-warn">npm warn deprecated</span> inflight@1.0.6: 不再维护
+<span class="ch-term-warn">npm warn deprecated</span> glob@7.2.3: 请升级到 9 以上
+
+added 412 packages, and audited 413 packages in 1m
+
+68 packages are looking for funding
+  run `npm fund` for details
+
+<span class="ch-term-ok">found 0 vulnerabilities</span></pre>
+  </figure>
+</demo>
+
+<demo title="运行中" note="新行淡入，末尾光标闪；点右上角重播" layout="stack" replay>
+  <figure class="ch-term" data-state="running" data-g-terminal-live>
+    <figcaption class="ch-term-head"><span class="ch-term-prompt">$</span><code class="ch-term-cmd">npm test -- auth</code><span class="ch-term-end"><span class="ch-term-state" data-g-terminal-state><span class="ch-term-spin" aria-hidden="true"></span>运行中</span><span class="ch-time" data-g-terminal-time></span></span></figcaption>
+    <pre class="ch-term-out" tabindex="0" data-g-terminal-out></pre>
+  </figure>
+</demo>

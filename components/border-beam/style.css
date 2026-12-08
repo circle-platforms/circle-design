@@ -1,0 +1,23 @@
+/* A light in the brand colours travelling round the frame of something live. */
+.ch-beam { --beam-w: 1.5px; --beam-glow: .4; position: relative; isolation: isolate; }
+.ch-beam::before, .ch-beam::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: conic-gradient(from var(--beam-angle), transparent 0deg 232deg, color-mix(in srgb, var(--brand-blue) 0%, transparent) 240deg, var(--brand-blue) 284deg, var(--brand-violet) 312deg, var(--brand-red) 336deg, var(--brand-orange) 352deg, transparent 360deg);
+  animation: ch-beam var(--dur-beam) linear infinite;
+}
+/* The line itself: the gradient shown only in the frame. */
+.ch-beam::after {
+  padding: var(--beam-w);
+  -webkit-mask: linear-gradient(white 0 0) content-box, linear-gradient(white 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(white 0 0) content-box exclude, linear-gradient(white 0 0);
+}
+/* Its glow, behind the box. */
+.ch-beam::before { z-index: -1; inset: -1px; filter: blur(10px); opacity: var(--beam-glow); }
+.ch-beam--quiet { --beam-w: 1px; --beam-glow: 0; }
+.ch-beam.is-done::before, .ch-beam.is-done::after { opacity: 0; transition: opacity var(--dur-emph) var(--ease-standard); }
+@media (forced-colors: active) { .ch-beam::before, .ch-beam::after { display: none; } }

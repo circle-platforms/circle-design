@@ -1,0 +1,77 @@
+<demo title="带文件名" note="行号不会被复制；强调的行用区域色淡底和左侧细线；试试折行与复制" layout="stack">
+  <figure class="ch-code">
+    <figcaption class="ch-code-head">{{i file-code 14 ch-code-icon}}<span class="ch-code-name">src/auth/refresh.ts</span><span class="ch-code-lang">TypeScript</span>
+      <span class="ch-code-tools">
+        <button type="button" class="ch-icon-btn ch-icon-btn--sm" aria-label="自动折行" aria-pressed="false" data-ch-code-wrap interestfor="cb-t1">{{i wrap-text 14}}</button>
+        <div popover="hint" id="cb-t1" class="ch-tooltip">自动折行</div>
+        <button type="button" class="ch-icon-btn ch-icon-btn--sm ch-code-copy" aria-label="复制代码" interestfor="cb-t2">{{i copy 14 is-idle}}{{i check 14 is-done}}</button>
+        <div popover="hint" id="cb-t2" class="ch-tooltip">复制代码</div>
+      </span>
+    </figcaption>
+    <pre class="ch-code-body" tabindex="0"><code>
+<span class="ch-code-line"><span class="ch-code-kw">import</span> <span class="ch-code-pun">{</span> unauthorized <span class="ch-code-pun">}</span> <span class="ch-code-kw">from</span> <span class="ch-code-str">'./errors'</span><span class="ch-code-pun">;</span></span>
+<span class="ch-code-line"><span class="ch-code-kw">import type</span> <span class="ch-code-pun">{</span> <span class="ch-code-ty">Session</span> <span class="ch-code-pun">}</span> <span class="ch-code-kw">from</span> <span class="ch-code-str">'./session'</span><span class="ch-code-pun">;</span></span>
+<span class="ch-code-line"></span>
+<span class="ch-code-line"><span class="ch-code-com">// 刷新令牌过期或被吊销时，按规范返回 401，并提示重新登录</span></span>
+<span class="ch-code-line"><span class="ch-code-kw">export async function</span> <span class="ch-code-fn">refreshSession</span><span class="ch-code-pun">(</span>token<span class="ch-code-pun">:</span> <span class="ch-code-ty">string</span><span class="ch-code-pun">):</span> <span class="ch-code-ty">Promise</span><span class="ch-code-pun">&lt;</span><span class="ch-code-ty">Session</span><span class="ch-code-pun">&gt;</span> <span class="ch-code-pun">{</span></span>
+<span class="ch-code-line">  <span class="ch-code-kw">const</span> record <span class="ch-code-pun">=</span> <span class="ch-code-kw">await</span> tokens<span class="ch-code-pun">.</span><span class="ch-code-fn">find</span><span class="ch-code-pun">(</span>token<span class="ch-code-pun">);</span></span>
+<span class="ch-code-line is-hl">  <span class="ch-code-kw">if</span> <span class="ch-code-pun">(!</span>record <span class="ch-code-pun">||</span> record<span class="ch-code-pun">.</span>revokedAt <span class="ch-code-pun">||</span> <span class="ch-code-fn">isExpired</span><span class="ch-code-pun">(</span>record<span class="ch-code-pun">,</span> <span class="ch-code-num">30</span> <span class="ch-code-pun">*</span> <span class="ch-code-num">24</span> <span class="ch-code-pun">*</span> <span class="ch-code-num">3600</span><span class="ch-code-pun">))</span> <span class="ch-code-pun">{</span></span>
+<span class="ch-code-line is-hl">    <span class="ch-code-kw">return</span> <span class="ch-code-fn">unauthorized</span><span class="ch-code-pun">(</span><span class="ch-code-str">'AUTH_REFRESH_EXPIRED'</span><span class="ch-code-pun">,</span> <span class="ch-code-str">'请重新登录'</span><span class="ch-code-pun">);</span></span>
+<span class="ch-code-line is-hl">  <span class="ch-code-pun">}</span></span>
+<span class="ch-code-line">  <span class="ch-code-kw">return</span> <span class="ch-code-fn">issueSession</span><span class="ch-code-pun">(</span>record<span class="ch-code-pun">.</span>userId<span class="ch-code-pun">,</span> <span class="ch-code-pun">{</span> rotate<span class="ch-code-pun">:</span> <span class="ch-code-kw">true</span><span class="ch-code-pun">,</span> reason<span class="ch-code-pun">:</span> <span class="ch-code-str">'refresh'</span><span class="ch-code-pun">,</span> ttlSeconds<span class="ch-code-pun">:</span> <span class="ch-code-num">3600</span> <span class="ch-code-pun">});</span></span>
+<span class="ch-code-line"><span class="ch-code-pun">}</span></span>
+</code></pre>
+  </figure>
+</demo>
+
+<demo title="命令与配置" note="只有命令时省掉文件名，用提示符开头；配置文件只写语言" layout="stack">
+  <figure class="ch-code ch-code--plain">
+    <figcaption class="ch-code-head"><span class="ch-code-lang">命令</span><span class="ch-code-tools"><button type="button" class="ch-icon-btn ch-icon-btn--sm ch-code-copy" aria-label="复制代码">{{i copy 14 is-idle}}{{i check 14 is-done}}</button></span></figcaption>
+    <pre class="ch-code-body" tabindex="0"><code>
+<span class="ch-code-line"><span class="ch-code-pr">$ </span>npm test -- auth --reporter=spec</span>
+<span class="ch-code-line"><span class="ch-code-pr">$ </span>git switch -c wp/refresh-tests</span>
+</code></pre>
+  </figure>
+  <figure class="ch-code">
+    <figcaption class="ch-code-head">{{i file-code 14 ch-code-icon}}<span class="ch-code-name">config/auth.yaml</span><span class="ch-code-lang">YAML</span><span class="ch-code-tools"><button type="button" class="ch-icon-btn ch-icon-btn--sm ch-code-copy" aria-label="复制代码">{{i copy 14 is-idle}}{{i check 14 is-done}}</button></span></figcaption>
+    <pre class="ch-code-body" tabindex="0"><code>
+<span class="ch-code-line"><span class="ch-code-key">refresh</span><span class="ch-code-pun">:</span></span>
+<span class="ch-code-line">  <span class="ch-code-key">ttl_days</span><span class="ch-code-pun">:</span> <span class="ch-code-num">30</span></span>
+<span class="ch-code-line">  <span class="ch-code-key">rotate</span><span class="ch-code-pun">:</span> <span class="ch-code-kw">true</span></span>
+<span class="ch-code-line">  <span class="ch-code-key">on_expired</span><span class="ch-code-pun">:</span> <span class="ch-code-str">"AUTH_REFRESH_EXPIRED"</span>  <span class="ch-code-com"># 与错误码对照表第 12 行一致</span></span>
+</code></pre>
+  </figure>
+</demo>
+
+<demo title="长代码收起" note="超过 20 行只露前 12 行，底部一条展开" layout="stack">
+  <figure class="ch-code is-clipped">
+    <figcaption class="ch-code-head">{{i file-code 14 ch-code-icon}}<span class="ch-code-name">tests/auth/refresh.test.ts</span><span class="ch-code-lang">TypeScript</span><span class="ch-code-tools"><button type="button" class="ch-icon-btn ch-icon-btn--sm ch-code-copy" aria-label="复制代码">{{i copy 14 is-idle}}{{i check 14 is-done}}</button></span></figcaption>
+    <pre class="ch-code-body" tabindex="0"><code>
+<span class="ch-code-line"><span class="ch-code-kw">import</span> <span class="ch-code-pun">{</span> test <span class="ch-code-pun">}</span> <span class="ch-code-kw">from</span> <span class="ch-code-str">'node:test'</span><span class="ch-code-pun">;</span></span>
+<span class="ch-code-line"><span class="ch-code-kw">import</span> assert <span class="ch-code-kw">from</span> <span class="ch-code-str">'node:assert/strict'</span><span class="ch-code-pun">;</span></span>
+<span class="ch-code-line"><span class="ch-code-kw">import</span> <span class="ch-code-pun">{</span> refreshSession <span class="ch-code-pun">}</span> <span class="ch-code-kw">from</span> <span class="ch-code-str">'../../src/auth/refresh'</span><span class="ch-code-pun">;</span></span>
+<span class="ch-code-line"></span>
+<span class="ch-code-line"><span class="ch-code-fn">test</span><span class="ch-code-pun">(</span><span class="ch-code-str">'刷新令牌过期后要求重新登录'</span><span class="ch-code-pun">,</span> <span class="ch-code-kw">async</span> <span class="ch-code-pun">()</span> <span class="ch-code-pun">=&gt;</span> <span class="ch-code-pun">{</span></span>
+<span class="ch-code-line">  <span class="ch-code-kw">const</span> res <span class="ch-code-pun">=</span> <span class="ch-code-kw">await</span> <span class="ch-code-fn">refreshSession</span><span class="ch-code-pun">(</span>expiredToken<span class="ch-code-pun">);</span></span>
+<span class="ch-code-line">  assert<span class="ch-code-pun">.</span><span class="ch-code-fn">equal</span><span class="ch-code-pun">(</span>res<span class="ch-code-pun">.</span>status<span class="ch-code-pun">,</span> <span class="ch-code-num">401</span><span class="ch-code-pun">);</span></span>
+<span class="ch-code-line">  assert<span class="ch-code-pun">.</span><span class="ch-code-fn">equal</span><span class="ch-code-pun">(</span>res<span class="ch-code-pun">.</span>code<span class="ch-code-pun">,</span> <span class="ch-code-str">'AUTH_REFRESH_EXPIRED'</span><span class="ch-code-pun">);</span></span>
+<span class="ch-code-line"><span class="ch-code-pun">});</span></span>
+<span class="ch-code-line"></span>
+<span class="ch-code-line"><span class="ch-code-fn">test</span><span class="ch-code-pun">(</span><span class="ch-code-str">'刷新令牌被吊销时返回 401'</span><span class="ch-code-pun">,</span> <span class="ch-code-kw">async</span> <span class="ch-code-pun">()</span> <span class="ch-code-pun">=&gt;</span> <span class="ch-code-pun">{</span></span>
+<span class="ch-code-line">  <span class="ch-code-kw">const</span> res <span class="ch-code-pun">=</span> <span class="ch-code-kw">await</span> <span class="ch-code-fn">refreshSession</span><span class="ch-code-pun">(</span>revokedToken<span class="ch-code-pun">);</span></span>
+<span class="ch-code-line">  assert<span class="ch-code-pun">.</span><span class="ch-code-fn">equal</span><span class="ch-code-pun">(</span>res<span class="ch-code-pun">.</span>status<span class="ch-code-pun">,</span> <span class="ch-code-num">401</span><span class="ch-code-pun">);</span></span>
+<span class="ch-code-line"><span class="ch-code-pun">});</span></span>
+<span class="ch-code-line"></span>
+<span class="ch-code-line"><span class="ch-code-fn">test</span><span class="ch-code-pun">(</span><span class="ch-code-str">'格式错误的令牌返回 400'</span><span class="ch-code-pun">,</span> <span class="ch-code-kw">async</span> <span class="ch-code-pun">()</span> <span class="ch-code-pun">=&gt;</span> <span class="ch-code-pun">{</span></span>
+<span class="ch-code-line">  <span class="ch-code-kw">const</span> res <span class="ch-code-pun">=</span> <span class="ch-code-kw">await</span> <span class="ch-code-fn">refreshSession</span><span class="ch-code-pun">(</span><span class="ch-code-str">'not-a-token'</span><span class="ch-code-pun">);</span></span>
+<span class="ch-code-line">  assert<span class="ch-code-pun">.</span><span class="ch-code-fn">equal</span><span class="ch-code-pun">(</span>res<span class="ch-code-pun">.</span>status<span class="ch-code-pun">,</span> <span class="ch-code-num">400</span><span class="ch-code-pun">);</span></span>
+<span class="ch-code-line"><span class="ch-code-pun">});</span></span>
+<span class="ch-code-line"></span>
+<span class="ch-code-line"><span class="ch-code-fn">test</span><span class="ch-code-pun">(</span><span class="ch-code-str">'日志里不出现令牌原文'</span><span class="ch-code-pun">,</span> <span class="ch-code-kw">async</span> <span class="ch-code-pun">()</span> <span class="ch-code-pun">=&gt;</span> <span class="ch-code-pun">{</span></span>
+<span class="ch-code-line">  <span class="ch-code-kw">const</span> lines <span class="ch-code-pun">=</span> <span class="ch-code-kw">await</span> <span class="ch-code-fn">captureLogs</span><span class="ch-code-pun">(()</span> <span class="ch-code-pun">=&gt;</span> <span class="ch-code-fn">refreshSession</span><span class="ch-code-pun">(</span>expiredToken<span class="ch-code-pun">));</span></span>
+<span class="ch-code-line">  assert<span class="ch-code-pun">.</span><span class="ch-code-fn">ok</span><span class="ch-code-pun">(!</span>lines<span class="ch-code-pun">.</span><span class="ch-code-fn">some</span><span class="ch-code-pun">((</span>l<span class="ch-code-pun">)</span> <span class="ch-code-pun">=&gt;</span> l<span class="ch-code-pun">.</span><span class="ch-code-fn">includes</span><span class="ch-code-pun">(</span>expiredToken<span class="ch-code-pun">)));</span></span>
+<span class="ch-code-line"><span class="ch-code-pun">});</span></span>
+</code></pre>
+    <button type="button" class="ch-code-more">{{i chevron-down 12}}展开全部 23 行</button>
+  </figure>
+</demo>

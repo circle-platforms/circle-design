@@ -1,0 +1,32 @@
+/* The marker in running text: a small mono number on a soft pill, sitting slightly above the baseline. */
+.ch-cite {
+  display: inline-grid;
+  place-items: center;
+  min-width: 16px;
+  height: 16px;
+  margin: 0 1px 0 2px;
+  padding: 0 4px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-pressed);
+  color: var(--text-secondary);
+  font: 500 10px/1 var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  vertical-align: 2px;
+  text-decoration: none;
+  transition: background-color var(--dur-fast) var(--ease-standard), color var(--dur-fast) var(--ease-standard);
+}
+.ch-cite:hover, .ch-cite:focus-visible { background: color-mix(in srgb, var(--area-knowledge) 24%, transparent); color: var(--text-primary); text-decoration: none; }
+.ch-cite:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 1px; }
+.ch-cite--pending { background: transparent; border: 1px dashed var(--line-control); }
+
+/* The preview card that hovering a marker brings up. */
+.ch-cite-card { display: flex; flex-direction: column; gap: 8px; width: 320px; max-width: calc(100vw - 24px); padding: 12px; }
+.ch-cite-card[popover] { --origin: top left; position-area: block-end span-inline-end; position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline; margin: 6px 0; }
+.ch-cite-card[data-side="top"] { --origin: bottom left; }
+.ch-cite-card-head { display: flex; align-items: center; gap: 8px; min-width: 0; font: var(--t-small); }
+.ch-cite-card-no { flex: none; display: inline-grid; place-items: center; min-width: 16px; height: 16px; padding: 0 4px; border-radius: var(--radius-pill); background: var(--surface-pressed); color: var(--text-secondary); font: 500 10px/1 var(--font-sans); }
+.ch-cite-card-file { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-primary); font-weight: 500; }
+.ch-cite-card-at { flex: none; color: var(--text-tertiary); font: var(--t-caption); white-space: nowrap; }
+.ch-cite-card-quote { margin: 0; padding-left: 10px; box-shadow: inset 2px 0 0 color-mix(in srgb, var(--line-control) 45%, transparent); color: var(--text-secondary); font: 400 13px/20px var(--font-sans); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }
+.ch-cite-card-quote mark { padding: 0 2px; border-radius: 3px; background: color-mix(in srgb, var(--area-knowledge) 20%, transparent); color: var(--text-primary); }
+.ch-cite-card-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font: var(--t-caption); color: var(--text-tertiary); }

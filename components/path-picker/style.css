@@ -1,0 +1,53 @@
+/* Path picker: the value reads "接口规范 › 认证"; the popover holds a small folder tree. */
+.ch-pathpick {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  height: var(--control-height);
+  padding: 0 8px 0 10px;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: var(--surface-sunken);
+  box-shadow: inset 0 0 0 1px var(--line-control);
+  color: var(--text-primary);
+  font: var(--t-small);
+  text-align: start;
+  cursor: pointer;
+  transition: box-shadow var(--dur-fast) var(--ease-standard);
+}
+.ch-pathpick:hover { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--line-control) 55%, var(--text-secondary)); }
+.ch-pathpick[aria-expanded="true"] { box-shadow: inset 0 0 0 1px var(--focus-ring), 0 0 0 3px color-mix(in srgb, var(--focus-ring) 22%, transparent); }
+.ch-pathpick > .ch-i:first-child { color: var(--text-tertiary); }
+.ch-pathpick > .ch-i:last-child { margin-left: auto; color: var(--text-tertiary); transition: rotate var(--dur-base) var(--ease-standard); }
+.ch-pathpick[aria-expanded="true"] > .ch-i:last-child { rotate: 180deg; }
+.ch-pathpick-value { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.ch-pathpick-pop { width: 300px; padding: 6px; }
+.ch-pathpick-pop[popover] { margin: 4px 0; position-area: block-end span-inline-end; position-try-fallbacks: flip-block, flip-inline; }
+.ch-pathpick-pop:not([popover]), .ch-pathpick-pop:popover-open { display: flex; flex-direction: column; gap: 6px; }
+.ch-pathpick-tree, .ch-pathpick-tree ul { list-style: none; margin: 0; padding: 0; }
+.ch-pathpick-tree { max-height: 260px; overflow-y: auto; overscroll-behavior: contain; padding: 2px; }
+.ch-pathpick-tree ul { padding-left: 16px; }
+.ch-pathpick-tree [aria-expanded="false"] > ul, .ch-pathpick-tree [hidden] { display: none; }
+.ch-pathpick-tree [role="treeitem"] { outline: none; }
+.ch-pathpick-row { display: flex; align-items: center; gap: 6px; min-height: 30px; padding: 0 8px 0 2px; border-radius: var(--radius-sm); color: var(--text-primary); font: var(--t-small); cursor: pointer; transition: background-color var(--dur-fast) var(--ease-standard); }
+.ch-pathpick-row:hover { background: var(--surface-pressed); }
+[role="treeitem"]:focus-visible > .ch-pathpick-row { outline: 2px solid var(--focus-ring); outline-offset: -2px; background: var(--surface-pressed); }
+[role="treeitem"][aria-selected="true"] > .ch-pathpick-row { background: color-mix(in srgb, var(--area-knowledge) 14%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--area-knowledge) 30%, transparent); font-weight: 500; }
+.ch-pathpick-twisty { display: grid; place-items: center; width: 18px; height: 18px; flex: none; border-radius: var(--radius-xs); color: var(--text-tertiary); }
+.ch-pathpick-twisty:hover { background: var(--surface-hover); color: var(--text-primary); }
+.ch-pathpick-twisty > .ch-i { transition: rotate var(--dur-base) var(--ease-standard); }
+[aria-expanded="true"] > .ch-pathpick-row .ch-pathpick-twisty > .ch-i { rotate: 90deg; }
+.ch-pathpick-twisty.is-leaf { visibility: hidden; }
+.ch-pathpick-icon { color: var(--text-tertiary); }
+.ch-pathpick-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ch-pathpick-name mark { background: color-mix(in srgb, var(--focus-ring) 22%, transparent); color: var(--text-primary); font-weight: 600; border-radius: 2px; }
+.ch-pathpick-count { font: var(--t-num-small); color: var(--text-tertiary); }
+.ch-pathpick-empty { padding: 12px 8px; font: var(--t-small); color: var(--text-tertiary); text-align: center; }
+.ch-pathpick-empty[hidden] { display: none; }
+.ch-pathpick-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin: 0 -6px -6px; padding: 6px 6px 6px 10px; box-shadow: inset 0 1px 0 var(--line-hairline); font: var(--t-caption); color: var(--text-tertiary); }
+.ch-pathpick-opening > li { animation: ch-rise var(--dur-slow) var(--ease-enter) both; }
+.ch-pathpick-opening > li:nth-child(2) { animation-delay: var(--stagger); }
+.ch-pathpick-opening > li:nth-child(3) { animation-delay: calc(var(--stagger) * 2); }
+.ch-pathpick-opening > li:nth-child(n+4) { animation-delay: calc(var(--stagger) * 3); }

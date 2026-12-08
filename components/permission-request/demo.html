@@ -1,0 +1,44 @@
+<demo title="运行一条命令" note="点按钮或按数字键 1 / 2 / 3 选择；选完收成一行，点右上角重播" layout="stack" replay>
+  <div class="ch-request" role="group" aria-label="权限请求" data-g-permission-request-live>
+    <div class="ch-request-head">{{i shield-alert 16}}Circle 想运行一条命令</div>
+    <pre class="ch-request-what"><span class="ch-request-pr">$ </span>npm test -- auth</pre>
+    <p class="ch-request-impact"><span>{{i folder 12}}~/work/circle-auth</span><span>{{i clock 12}}约 15 秒</span><span>不改文件</span></p>
+    <div class="ch-request-acts">
+      <button type="button" class="ch-btn ch-btn--primary ch-btn--sm" data-ch-request="allowed" data-ch-key="1" aria-label="允许一次（1）">允许一次<span class="ch-request-key" aria-hidden="true">1</span></button>
+      <button type="button" class="ch-btn ch-btn--secondary ch-btn--sm" data-ch-request="always" data-ch-key="2" aria-label="总是允许 npm test（2）">总是允许 npm test<span class="ch-request-key" aria-hidden="true">2</span></button>
+      <button type="button" class="ch-btn ch-btn--ghost ch-btn--sm" data-ch-request="denied" data-ch-key="3" aria-label="拒绝（3）">拒绝<span class="ch-request-key" aria-hidden="true">3</span></button>
+    </div>
+    <div class="ch-request-done">{{i check 14 ch-request-yes}}{{i ban 14 ch-request-no}}<b data-ch-request-word>已允许一次</b><code>npm test -- auth</code></div>
+  </div>
+</demo>
+
+<demo title="改文件与连网" note="改文件时写出增删的行数；连网时写出完整网址" layout="stack">
+  <div class="ch-request" role="group" aria-label="权限请求">
+    <div class="ch-request-head">{{i file-pen-line 16}}Circle 想修改 1 个文件</div>
+    <pre class="ch-request-what">src/auth/refresh.ts  <span class="ch-request-diff"><span class="is-add">+12</span> <span class="is-del">−3</span></span></pre>
+    <p class="ch-request-impact"><span>只改这一个文件</span><span>可以撤销</span></p>
+    <div class="ch-request-acts">
+      <button type="button" class="ch-btn ch-btn--primary ch-btn--sm" data-ch-request="allowed" data-ch-key="1" aria-label="允许一次（1）">允许一次<span class="ch-request-key" aria-hidden="true">1</span></button>
+      <button type="button" class="ch-btn ch-btn--secondary ch-btn--sm" data-ch-request="always" data-ch-key="2" aria-label="本会话里都允许改 auth 文件夹（2）">本会话里都允许改 auth 文件夹<span class="ch-request-key" aria-hidden="true">2</span></button>
+      <button type="button" class="ch-btn ch-btn--ghost ch-btn--sm" data-ch-request="denied" data-ch-key="3" aria-label="拒绝（3）">拒绝<span class="ch-request-key" aria-hidden="true">3</span></button>
+    </div>
+    <div class="ch-request-done">{{i check 14 ch-request-yes}}{{i ban 14 ch-request-no}}<b data-ch-request-word>已允许一次</b><code>src/auth/refresh.ts</code></div>
+  </div>
+  <div class="ch-request" role="group" aria-label="权限请求">
+    <div class="ch-request-head">{{i globe 16}}Circle 想打开一个网页</div>
+    <pre class="ch-request-what">https://developer.example.com/docs/oauth/refresh-token-rotation</pre>
+    <div class="ch-request-acts">
+      <button type="button" class="ch-btn ch-btn--primary ch-btn--sm" data-ch-request="allowed" data-ch-key="1" aria-label="允许一次（1）">允许一次<span class="ch-request-key" aria-hidden="true">1</span></button>
+      <button type="button" class="ch-btn ch-btn--secondary ch-btn--sm" data-ch-request="always" data-ch-key="2" aria-label="总是允许 developer.example.com（2）">总是允许 developer.example.com<span class="ch-request-key" aria-hidden="true">2</span></button>
+      <button type="button" class="ch-btn ch-btn--ghost ch-btn--sm" data-ch-request="denied" data-ch-key="3" aria-label="拒绝（3）">拒绝<span class="ch-request-key" aria-hidden="true">3</span></button>
+    </div>
+    <div class="ch-request-done">{{i check 14 ch-request-yes}}{{i ban 14 ch-request-no}}<b data-ch-request-word>已允许一次</b><code>developer.example.com</code></div>
+  </div>
+</demo>
+
+<demo title="处理之后与提示条" note="处理过的请求收成一行；不在视野里的请求在输入区上方用一行提示" layout="stack">
+  <div class="ch-request" data-state="allowed"><div class="ch-request-done">{{i check 14}}<b>已允许一次</b><code>npm test -- auth</code></div></div>
+  <div class="ch-request" data-state="always"><div class="ch-request-done">{{i check 14}}<b>已总是允许</b><code>npm test</code></div></div>
+  <div class="ch-request" data-state="denied"><div class="ch-request-done">{{i ban 14 ch-request-no}}<b>已拒绝</b><code>git push origin feature/login</code></div></div>
+  <div class="ch-request-bar" role="status"><span class="ch-dot"></span>2 个请求等待处理<button type="button" class="ch-btn ch-btn--ghost ch-btn--xs">查看{{i arrow-up 12}}</button></div>
+</demo>

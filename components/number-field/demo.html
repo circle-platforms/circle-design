@@ -1,0 +1,59 @@
+<demo title="基本" note="直接输入，或点加减、按 ↑ ↓；Shift 加 ↑ ↓ 一次十天；按住加号会连续加" layout="stack">
+  <div class="g-number-pair">
+    <div class="ch-field">
+      <label class="ch-field-label" for="nf-1">记录保留</label>
+      <div class="ch-input ch-number">
+        <button type="button" class="ch-number-step" data-step="-1" aria-label="减少 1 天">{{i minus 14}}</button>
+        <input id="nf-1" type="text" inputmode="numeric" value="90" data-min="1" data-max="365" data-unit="天" aria-describedby="nf-1-hint">
+        <span class="ch-input-affix">天</span>
+        <button type="button" class="ch-number-step" data-step="1" aria-label="增加 1 天">{{i plus 14}}</button>
+      </div>
+      <div class="ch-field-foot"><p class="ch-field-hint" id="nf-1-hint">1–365 天，到期的运行记录自动清理</p></div>
+    </div>
+    <div class="ch-field">
+      <label class="ch-field-label" for="nf-2">读取超时</label>
+      <div class="ch-input ch-number">
+        <button type="button" class="ch-number-step" data-step="-1" aria-label="减少 5 秒">{{i minus 14}}</button>
+        <input id="nf-2" type="text" inputmode="numeric" value="30" data-min="5" data-max="120" data-step="5" data-unit="秒">
+        <span class="ch-input-affix">秒</span>
+        <button type="button" class="ch-number-step" data-step="1" aria-label="增加 5 秒">{{i plus 14}}</button>
+      </div>
+      <div class="ch-field-foot"><p class="ch-field-hint">5–120 秒，每次加减 5 秒</p></div>
+    </div>
+  </div>
+</demo>
+
+<demo title="到达上下限与超出范围" note="到头的按钮不可用；离开字段时检查范围" layout="stack">
+  <div class="g-number-pair">
+    <div class="ch-field">
+      <label class="ch-field-label" for="nf-3">同时运行</label>
+      <div class="ch-input ch-number">
+        <button type="button" class="ch-number-step" data-step="-1" aria-label="减少 1 个">{{i minus 14}}</button>
+        <input id="nf-3" type="text" inputmode="numeric" value="8" data-min="1" data-max="8" data-unit="个">
+        <span class="ch-input-affix">个</span>
+        <button type="button" class="ch-number-step" data-step="1" aria-label="增加 1 个">{{i plus 14}}</button>
+      </div>
+      <div class="ch-field-foot"><p class="ch-field-hint">最多 8 个，由测试环境数量决定</p></div>
+    </div>
+    <div class="ch-field">
+      <label class="ch-field-label" for="nf-4">记录保留</label>
+      <div class="ch-input ch-number">
+        <button type="button" class="ch-number-step" data-step="-1" aria-label="减少 1 天">{{i minus 14}}</button>
+        <input id="nf-4" type="text" inputmode="numeric" value="500" data-min="1" data-max="365" data-unit="天" aria-invalid="true" aria-describedby="nf-4-err">
+        <span class="ch-input-affix">天</span>
+        <button type="button" class="ch-number-step" data-step="1" aria-label="增加 1 天">{{i plus 14}}</button>
+      </div>
+      <div class="ch-field-foot"><p class="ch-field-error" id="nf-4-err">{{i circle-alert 13}}只能是 1–365 天</p></div>
+    </div>
+  </div>
+</demo>
+
+<demo title="紧凑" note="工具栏和表格行里用小号，宽度够放下最长的值即可">
+  <span class="g-note">每页</span>
+  <div class="ch-input ch-input--sm ch-number ch-number--compact">
+    <button type="button" class="ch-number-step" data-step="-1" aria-label="减少 25 条">{{i minus 14}}</button>
+    <input type="text" inputmode="numeric" value="50" data-min="25" data-max="200" data-step="25" data-unit="条" aria-label="每页条数">
+    <span class="ch-input-affix">条</span>
+    <button type="button" class="ch-number-step" data-step="1" aria-label="增加 25 条">{{i plus 14}}</button>
+  </div>
+</demo>

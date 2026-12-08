@@ -1,0 +1,4 @@
+.g-slider-sample { --g-size: 14px; padding: 14px 16px; border-radius: var(--radius-lg); background: var(--surface-2); }
+.g-slider-sample-title { font-size: calc(var(--g-size) + 1px); line-height: 1.5; font-weight: 600; color: var(--text-primary); transition: font-size var(--dur-base) var(--ease-standard); }
+.g-slider-sample-body { margin-top: 4px; font-size: var(--g-size); line-height: 1.6; color: var(--text-secondary); transition: font-size var(--dur-base) var(--ease-standard); }
+.g-slider-card { width: 236px; }

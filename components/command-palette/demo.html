@@ -1,0 +1,53 @@
+<demo title="打开命令面板" note="点按钮，或在这一页按 ⌘K / Ctrl K。输入筛选，↑↓ 选择，Enter 打开，Esc 或点外面关闭" layout="stack" height="180">
+  <div class="g-col g-cmdk-demo">
+    <button type="button" class="ch-btn ch-btn--secondary g-cmdk-open" command="show-modal" commandfor="cmdk-1">{{i search 14}}搜索或运行命令<kbd>⌘K</kbd></button>
+    <p class="g-note" data-g-cmdk-out>还没有运行</p>
+  </div>
+  <dialog id="cmdk-1" class="ch-cmdk" closedby="any" aria-label="命令面板" data-ch-cmdk data-ch-cmdk-hotkey>
+    <div class="ch-cmdk-search">{{i search 16}}<input type="text" autofocus autocomplete="off" spellcheck="false" placeholder="搜索页面、知识与操作" aria-label="搜索页面、知识与操作"><kbd class="ch-cmdk-key">Esc</kbd></div>
+    <div class="ch-cmdk-results" aria-label="结果">
+      <div class="ch-menu-group" role="group" aria-labelledby="ck-g1">
+        <div class="ch-menu-heading" id="ck-g1">最近</div>
+        <div class="ch-menu-item" role="option" data-search="denglu dl 401">{{i file-text 14}}<span class="ch-menu-label">登录接口在会话过期时返回 401</span><span class="ch-menu-meta">接口规范 › 认证</span></div>
+        <div class="ch-menu-item" role="option" data-search="cuowuma cwm">{{i file-spreadsheet 14}}<span class="ch-menu-label">错误码对照表.xlsx</span><span class="ch-menu-meta">来源</span></div>
+        <div class="ch-menu-item" role="option" data-search="xiufu xf huihua">{{i message-square 14}}<span class="ch-menu-label">修复刷新令牌过期后的 500</span><span class="ch-menu-meta">会话 · 张三</span></div>
+      </div>
+      <div class="ch-menu-group" role="group" aria-labelledby="ck-g2">
+        <div class="ch-menu-heading" id="ck-g2">页面</div>
+        <div class="ch-menu-item" role="option" data-search="zonglan zl overview">{{i house 14}}<span class="ch-menu-label">总览</span><kbd class="ch-menu-kbd">G O</kbd></div>
+        <div class="ch-menu-item" role="option" data-search="zhishiku zsk knowledge">{{i book-open 14}}<span class="ch-menu-label">知识库</span><kbd class="ch-menu-kbd">G K</kbd></div>
+        <div class="ch-menu-item" role="option" data-search="gongzuoliu gzl workflow">{{i workflow 14}}<span class="ch-menu-label">工作流</span><kbd class="ch-menu-kbd">G W</kbd></div>
+        <div class="ch-menu-item" role="option" data-search="huihua hh session">{{i message-square 14}}<span class="ch-menu-label">会话</span><kbd class="ch-menu-kbd">G S</kbd></div>
+        <div class="ch-menu-item" role="option" data-search="tuandui td team">{{i users 14}}<span class="ch-menu-label">团队</span></div>
+        <div class="ch-menu-item" role="option" data-search="shezhi sz settings">{{i settings 14}}<span class="ch-menu-label">设置</span></div>
+      </div>
+      <div class="ch-menu-group" role="group" aria-labelledby="ck-g3">
+        <div class="ch-menu-heading" id="ck-g3">操作</div>
+        <div class="ch-menu-item" role="option" data-search="xinjian xj new">{{i plus 14}}<span class="ch-menu-label">新建知识条目…</span><kbd class="ch-menu-kbd">N</kbd></div>
+        <div class="ch-menu-item" role="option" data-search="fenxiang fx share">{{i share-2 14}}<span class="ch-menu-label">分享到公共空间…</span></div>
+        <div class="ch-menu-item" role="option" data-search="lianjie lj link">{{i link 14}}<span class="ch-menu-label">复制当前页链接</span></div>
+        <div class="ch-menu-item" role="option" data-search="zhuti zt shense ss theme">{{i moon 14}}<span class="ch-menu-label">切换到深色主题</span></div>
+      </div>
+      <div class="ch-menu-empty" hidden><strong>没有找到“<span data-ch-q></span>”</strong>试试更短的词；知识的正文可以到知识库里搜索</div>
+    </div>
+    <div class="ch-cmdk-foot"><span><kbd>↑↓</kbd> 选择</span><span><kbd>Enter</kbd> 打开</span><span><kbd>Esc</kbd> 关闭</span><span>拼音首字母也能找到</span></div>
+  </dialog>
+</demo>
+
+<demo title="样子" note="输入框在最上，结果分组，底部写明按键；匹配的字高亮" layout="center" height="420" surface="0">
+  <div class="ch-cmdk g-cmdk-static" aria-hidden="true">
+    <div class="ch-cmdk-search">{{i search 16}}<span class="g-cmdk-q">分享</span><kbd class="ch-cmdk-key">Esc</kbd></div>
+    <div class="ch-cmdk-results">
+      <div class="ch-menu-group">
+        <div class="ch-menu-heading">操作</div>
+        <div class="ch-menu-item is-active">{{i share-2 14}}<span class="ch-menu-label"><mark>分享</mark>到团队…</span></div>
+        <div class="ch-menu-item">{{i users 14}}<span class="ch-menu-label">查看<mark>分享</mark>给我的知识</span><span class="ch-menu-meta">与我共享</span></div>
+      </div>
+      <div class="ch-menu-group">
+        <div class="ch-menu-heading">最近</div>
+        <div class="ch-menu-item">{{i file-text 14}}<span class="ch-menu-label">接口规范的<mark>分享</mark>设置</span><span class="ch-menu-meta">知识库</span></div>
+      </div>
+    </div>
+    <div class="ch-cmdk-foot"><span><kbd>↑↓</kbd> 选择</span><span><kbd>Enter</kbd> 打开</span><span><kbd>Esc</kbd> 关闭</span></div>
+  </div>
+</demo>

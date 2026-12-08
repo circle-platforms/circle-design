@@ -1,0 +1,105 @@
+/* A faint ring with a bright arc that fades out behind its head, turning. Colour follows the text. */
+.ch-spinner {
+  --s: 16px;
+  --bw: 2px;
+  display: inline-block;
+  flex: none;
+  width: var(--s);
+  height: var(--s);
+  border-radius: 50%;
+  color: var(--text-tertiary);
+  background: conic-gradient(transparent 0 22%, currentColor), color-mix(in srgb, currentColor 16%, transparent);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - var(--bw) - .5px), black calc(100% - var(--bw)));
+  mask: radial-gradient(farthest-side, transparent calc(100% - var(--bw) - .5px), black calc(100% - var(--bw)));
+  vertical-align: -0.2em;
+  animation: ch-spin var(--dur-spin) linear infinite;
+}
+.ch-spinner--sm { --s: 12px; --bw: 1.5px; }
+.ch-spinner--lg { --s: 24px; --bw: 2.5px; }
+.ch-spinner--accent { color: var(--status-info); }
+
+/* circle-hub at work: the orbit mark come alive — four satellites travel, each trailing a comet tail in its own colour
+   and breathing as it goes; the hub stays still in the middle. */
+.ch-spinner--orbit {
+  --s: 28px;
+  position: relative;
+  background: none;
+  -webkit-mask: none;
+  mask: none;
+  color: var(--text-primary);
+  animation: ch-spin var(--dur-orbit) linear infinite;
+}
+.ch-spinner--orbit::before {
+  content: "";
+  position: absolute;
+  inset: 17%;
+  border-radius: 50%;
+  background:
+    conic-gradient(transparent 0 12%, var(--brand-violet) 25%, transparent 25% 37%, var(--brand-red) 50%, transparent 50% 62%, var(--brand-orange) 75%, transparent 75% 87%, var(--brand-blue)),
+    color-mix(in srgb, currentColor 16%, transparent);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2.5px), black calc(100% - 2px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 2.5px), black calc(100% - 2px));
+}
+.ch-spinner--orbit::after { content: ""; position: absolute; inset: 37.5%; border-radius: 50%; background: currentColor; }
+.ch-spinner--orbit > i {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 20%;
+  height: 20%;
+  margin: -10% 0 0 -10%;
+  border-radius: 50%;
+  transform: rotate(var(--a)) translateY(-160%);
+  animation: ch-spinner-breathe calc(var(--dur-orbit) * .5) var(--ease-standard) infinite;
+}
+.ch-spinner--orbit > i:nth-child(1) { --a: 0deg; background: var(--brand-blue); }
+.ch-spinner--orbit > i:nth-child(2) { --a: 90deg; background: var(--brand-violet); animation-delay: calc(var(--dur-orbit) * -.125); }
+.ch-spinner--orbit > i:nth-child(3) { --a: 180deg; background: var(--brand-red); animation-delay: calc(var(--dur-orbit) * -.25); }
+.ch-spinner--orbit > i:nth-child(4) { --a: 270deg; background: var(--brand-orange); animation-delay: calc(var(--dur-orbit) * -.375); }
+@keyframes ch-spinner-breathe { 0%, 100% { scale: .78; } 50% { scale: 1.12; } }
+.ch-spinner--orbit.ch-spinner--sm { --s: 16px; }
+.ch-spinner--orbit.ch-spinner--lg { --s: 40px; }
+
+/* Circle at work: the colour ring turning, with a soft halo of its own colours. */
+.ch-spinner--ring {
+  --s: 28px;
+  position: relative;
+  isolation: isolate;
+  background: none;
+  -webkit-mask: none;
+  mask: none;
+  animation: ch-spin calc(var(--dur-spin) * 1.5) linear infinite;
+}
+.ch-spinner--ring::before, .ch-spinner--ring::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(var(--brand-blue), var(--brand-violet) 30%, var(--brand-red) 62%, var(--brand-orange) 85%, var(--brand-blue));
+}
+.ch-spinner--ring::before {
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(68% - .5px), black 68%);
+  mask: radial-gradient(farthest-side, transparent calc(68% - .5px), black 68%);
+}
+.ch-spinner--ring::after {
+  z-index: -1;
+  inset: -20%;
+  filter: blur(5px);
+  opacity: .45;
+  -webkit-mask: radial-gradient(farthest-side, transparent 38%, black 56%, black 72%, transparent);
+  mask: radial-gradient(farthest-side, transparent 38%, black 56%, black 72%, transparent);
+}
+.ch-spinner--ring.ch-spinner--sm { --s: 16px; }
+.ch-spinner--ring.ch-spinner--lg { --s: 40px; }
+
+/* Spinner and words on one line. */
+.ch-spinner-line { display: inline-flex; align-items: center; gap: 8px; font: var(--t-small); color: var(--text-secondary); white-space: nowrap; }
+.ch-spinner-line--sm { gap: 6px; font: var(--t-caption); color: var(--text-tertiary); }
+
+/* In the middle of an area that has nothing to show yet. */
+.ch-spinner-block { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; min-height: 120px; font: var(--t-small); color: var(--text-secondary); text-align: center; }
+
+@media (forced-colors: active) {
+  .ch-spinner { background: CanvasText; }
+  .ch-spinner--orbit::before, .ch-spinner--ring::after { display: none; }
+}

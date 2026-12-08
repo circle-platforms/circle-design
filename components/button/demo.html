@@ -1,0 +1,41 @@
+<demo title="类型" note="主要按钮每个区域最多一个；危险按钮只在会影响他人或无法撤销时用">
+  <div class="g-grid">
+    <div class="g-ex"><button type="button" class="ch-btn ch-btn--primary">确认分享到公共空间</button><span class="g-ex-label">主要</span></div>
+    <div class="g-ex"><button type="button" class="ch-btn ch-btn--secondary">分享…</button><span class="g-ex-label">次要</span></div>
+    <div class="g-ex"><button type="button" class="ch-btn ch-btn--ghost">取消</button><span class="g-ex-label">幽灵</span></div>
+    <div class="g-ex"><button type="button" class="ch-btn ch-btn--danger">收回分享</button><span class="g-ex-label">危险</span></div>
+  </div>
+</demo>
+
+<demo title="带图标" note="图标 14 像素，跟随文字颜色；外部跳转的箭头放在文字后">
+  <button type="button" class="ch-btn ch-btn--primary">{{i plus 14}}新建</button>
+  <button type="button" class="ch-btn ch-btn--secondary">{{i share-2 14}}分享到公共空间…</button>
+  <button type="button" class="ch-btn ch-btn--secondary">{{i download 14}}导出</button>
+  <a class="ch-btn ch-btn--ghost" href="#">打开原文{{i external-link 14}}</a>
+  <button type="button" class="ch-btn ch-btn--danger">{{i trash-2 14}}删除…</button>
+</demo>
+
+<demo title="尺寸" note="标准 34 像素用于页头与对话框；小号 30 像素用于工具栏；紧凑 26 像素只用于行内操作">
+  <div class="g-grid">
+    <div class="g-ex"><button type="button" class="ch-btn ch-btn--secondary">{{i plus 14}}新建</button><span class="g-ex-label">标准 · 34</span></div>
+    <div class="g-ex"><button type="button" class="ch-btn ch-btn--secondary ch-btn--sm">{{i plus 14}}新建</button><span class="g-ex-label">小 · 30</span></div>
+    <div class="g-ex"><button type="button" class="ch-btn ch-btn--secondary ch-btn--xs">{{i plus 14}}新建</button><span class="g-ex-label">紧凑 · 26</span></div>
+    <div class="g-ex"><button type="button" class="ch-btn ch-btn--secondary ch-btn--sm">搜索<kbd>⌘K</kbd></button><span class="g-ex-label">带快捷键</span></div>
+  </div>
+</demo>
+
+<demo title="提交与不可用" note="点“保存”看提交过程；悬停或用 Tab 聚焦到不可用的按钮看原因">
+  <button type="button" class="ch-btn ch-btn--primary" data-ch-demo-submit="已保存">{{i check 14}}保存</button>
+  <button type="button" class="ch-btn ch-btn--secondary" aria-busy="true">{{i share-2 14}}正在分享</button>
+  <button type="button" class="ch-btn ch-btn--primary" aria-disabled="true" interestfor="btn-why">确认分享到公共空间</button>
+  <div popover="hint" id="btn-why" class="ch-tooltip">2 条来源待验证，验证后才能分享到公共空间</div>
+</demo>
+
+<demo title="在页头里" note="次要操作在左，唯一的主操作在最右" layout="stack" surface="1">
+  <div class="g-button-head">
+    <div class="g-col g-button-head-title"><strong>接口规范</strong><span class="g-note">12 条 · 张三 · 今天 10:24 更新</span></div>
+    <button type="button" class="ch-btn ch-btn--ghost ch-btn--sm">{{i download 14}}导出</button>
+    <button type="button" class="ch-btn ch-btn--secondary ch-btn--sm">分享…</button>
+    <button type="button" class="ch-btn ch-btn--primary ch-btn--sm">{{i plus 14}}新建</button>
+  </div>
+</demo>

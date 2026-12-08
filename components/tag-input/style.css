@@ -1,0 +1,24 @@
+/* People picker: chips of chosen members and a field, in one ch-input frame that grows to more lines. */
+.ch-people { flex-wrap: wrap; gap: 4px; height: auto; min-height: var(--control-height); padding: 4px 6px; align-items: center; }
+.ch-people > input { flex: 1 0 120px; min-width: 120px; height: 24px; margin-left: 4px; padding: 0; border: 0; outline: 0; background: transparent; color: var(--text-primary); font: var(--t-small); }
+.ch-people > input::placeholder { color: var(--text-tertiary); }
+.ch-people-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 24px;
+  padding: 0 2px 0 3px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-pressed);
+  color: var(--text-primary);
+  font: 500 12px/1 var(--font-sans);
+  white-space: nowrap;
+  transition: background-color var(--dur-fast) var(--ease-standard), box-shadow var(--dur-fast) var(--ease-standard);
+}
+.ch-people-chip.is-pending { box-shadow: inset 0 0 0 1px var(--focus-ring); background: color-mix(in srgb, var(--focus-ring) 14%, transparent); }
+.ch-people-chip.is-invalid { background: var(--status-fail-bg); color: var(--status-fail-text); padding-left: 8px; }
+.ch-people-remove { display: grid; place-items: center; width: 18px; height: 18px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: inherit; opacity: .6; cursor: pointer; transition: opacity var(--dur-fast), background-color var(--dur-fast); }
+.ch-people-remove:hover { opacity: 1; background: var(--surface-hover); }
+.ch-people-list[popover] { min-width: anchor-size(width); max-height: min(280px, calc(100dvh - 32px)); }
+.ch-people-count { font-variant-numeric: tabular-nums; }
+.ch-people-error[hidden] { display: none; }

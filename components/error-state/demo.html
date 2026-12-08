@@ -1,0 +1,75 @@
+<demo title="整页：无法连接" note="插图画出，文字依次由虚到实浮上来；点“重试”：仍然失败时整块轻轻一晃，最后一次尝试的时间模糊切换" replay>
+  <div class="ch-error ch-error--center ch-m-stagger" data-g-error-page>
+    <span class="ch-error-art ch-illo-slot" data-illo="offline"></span>
+    <h3 class="ch-error-title">无法连接到同步服务器</h3>
+    <p class="ch-error-text">团队服务器从 10:24 起没有回应。检查网络连接后重试；本机的修改都已保存，连上后会自动同步。</p>
+    <div class="ch-error-actions">
+      <button type="button" class="ch-btn ch-btn--primary" data-g-error-retry>{{i rotate-cw 14}}重试</button>
+      <button type="button" class="ch-btn ch-btn--ghost">仅保存在本机，继续</button>
+    </div>
+    <details class="ch-error-more">
+      <summary>{{i chevron-right 12}}技术详情</summary>
+      <dl>
+        <dt>地址</dt><dd>https://hub.example.com/mcp</dd>
+        <dt>最后一次成功</dt><dd>2026-12-08 10:24:37</dd>
+        <dt>最后一次尝试</dt><dd data-g-error-last>2026-12-08 10:31:02</dd>
+        <dt>代码</dt><dd>ECONNREFUSED</dd>
+      </dl>
+    </details>
+  </div>
+</demo>
+
+<demo title="服务器拒绝" note="服务器的说明原样放在灰底里，不改写；我们自己的话只写修正办法" layout="stack" replay>
+  <div class="ch-error ch-error--framed ch-m-stagger">
+    <h3 class="ch-error-title">{{i circle-alert 16}}提交没有被接收</h3>
+    <div class="ch-error-server">
+      <span class="ch-error-server-label">服务器拒绝了</span>
+      <p>引用的原文找不到：接口规范 › 认证 的第 3 段已被删除。</p>
+    </div>
+    <p class="ch-error-fix">重新选择引用的段落后再提交。</p>
+    <div class="ch-error-actions">
+      <button type="button" class="ch-btn ch-btn--secondary ch-btn--sm">重新选择段落…</button>
+      <button type="button" class="ch-btn ch-btn--ghost ch-btn--sm">查看提交内容</button>
+    </div>
+    <details class="ch-error-more">
+      <summary>{{i chevron-right 12}}技术详情</summary>
+      <dl>
+        <dt>代码</dt><dd>REFERENCE_UNRESOLVED</dd>
+        <dt>时间</dt><dd>2026-12-08 10:21:07</dd>
+      </dl>
+    </details>
+  </div>
+</demo>
+
+<demo title="部分失败" note="列出失败的那几项和原因，只重试失败的" layout="stack" replay>
+  <div class="ch-error ch-error--framed ch-m-stagger">
+    <h3 class="ch-error-title">{{i circle-alert 16}}读取了 40 个文件，3 个没有读到</h3>
+    <ul class="ch-error-list">
+      <li><code>config/production.yaml</code><span>文件不存在</span></li>
+      <li><code>docs/接口规范.pdf</code><span>超过 20 MB 的上限</span></li>
+      <li><code>scripts/deploy.sh</code><span>没有读取权限</span></li>
+    </ul>
+    <div class="ch-error-actions">
+      <button type="button" class="ch-btn ch-btn--secondary ch-btn--sm">{{i rotate-cw 14}}重试这 3 个</button>
+      <button type="button" class="ch-btn ch-btn--ghost ch-btn--sm">跳过，继续</button>
+    </div>
+  </div>
+</demo>
+
+<demo title="区块内" note="详情栏、抽屉里的小块：图标 + 一句话 + 一个操作" surface="2" layout="stack" replay>
+  <div class="ch-error ch-error--inline">
+    {{i circle-alert 16 ch-error-icon}}
+    <div class="ch-error-body ch-m-stagger">
+      <p class="ch-error-title">没有读到 错误码对照表.xlsx</p>
+      <p class="ch-error-text">文件已被移动或删除。重新选择文件后再试。</p>
+      <div class="ch-error-actions"><button type="button" class="ch-btn ch-btn--secondary ch-btn--xs">重新选择…</button></div>
+    </div>
+  </div>
+  <div class="ch-error ch-error--inline">
+    {{i circle-alert 16 ch-error-icon}}
+    <div class="ch-error-body ch-m-stagger">
+      <p class="ch-error-title">没有权限打开 接口规范 › 认证</p>
+      <p class="ch-error-text">这条知识仅张三可见，需要张三分享后才能打开。</p>
+    </div>
+  </div>
+</demo>

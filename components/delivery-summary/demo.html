@@ -1,0 +1,52 @@
+<demo title="全部交付" note="画面的主角：主数字用品牌渐变、从 0 滚到 17，整块由虚到实浮上来，圆勾描出对勾；点右上角重播" layout="stack" replay>
+  <section class="ch-delivery ch-m-emph" data-outcome="all" aria-labelledby="g-dl-1">
+    <header class="ch-delivery-head">
+      <span class="ch-delivery-mark" aria-hidden="true">{{i circle-check 20 ch-m-draw}}</span>
+      <div class="ch-delivery-titles"><h3 class="ch-delivery-title" id="g-dl-1">已交付 17 条</h3><p class="ch-delivery-sub">生成用例 · 今天 15:56 完成 · 用时 2 小时 47 分</p></div>
+    </header>
+    <div class="ch-delivery-hero">
+      <p class="ch-delivery-main"><span class="ch-delivery-big ch-gradtext" data-count-to="17">17</span><span class="ch-delivery-of">/ 17 条已交付</span></p>
+      <dl class="ch-delivery-nums"><div><dt><i class="ch-delivery-key is-fail"></i>未通过</dt><dd>0</dd></div></dl>
+    </div>
+    <div class="ch-delivery-bar" aria-hidden="true"><span class="is-pass" data-vars="--n:17"></span></div>
+    <div class="ch-delivery-out">
+      <div class="ch-delivery-path">{{i folder 16}}<span>测试用例 › 认证 › 会话过期</span><small>17 个文件 · 1.4 MB</small></div>
+      <div class="ch-delivery-actions"><button type="button" class="ch-btn ch-btn--secondary ch-btn--sm">打开</button><button type="button" class="ch-copy" aria-label="复制位置" data-copy="测试用例 › 认证 › 会话过期" data-copy-what="位置"><span class="ch-copy-marks">{{i copy 14 ch-copy-idle}}{{i check 14 ch-copy-done}}</span></button></div>
+    </div>
+  </section>
+</demo>
+
+<demo title="部分交付" note="主数字仍是交付的条数；未通过的逐条写名字和原因，原因原样取自检查结果" layout="stack" replay>
+  <section class="ch-delivery ch-m-emph" data-outcome="partial" aria-labelledby="g-dl-2">
+    <header class="ch-delivery-head">
+      <span class="ch-delivery-mark" aria-hidden="true">{{i triangle-alert 20}}</span>
+      <div class="ch-delivery-titles"><h3 class="ch-delivery-title" id="g-dl-2">交付 15 条，2 条未通过</h3><p class="ch-delivery-sub">生成用例 · 今天 15:56 完成 · 用时 2 小时 47 分</p></div>
+    </header>
+    <div class="ch-delivery-hero">
+      <p class="ch-delivery-main"><span class="ch-delivery-big ch-gradtext" data-count-to="15">15</span><span class="ch-delivery-of">/ 17 条已交付</span></p>
+      <dl class="ch-delivery-nums"><div><dt><i class="ch-delivery-key is-fail"></i>未通过</dt><dd class="is-fail"><span data-count-to="2">2</span></dd></div></dl>
+    </div>
+    <div class="ch-delivery-bar" aria-hidden="true"><span class="is-pass" data-vars="--n:15"></span><span class="is-fail" data-vars="--n:2"></span></div>
+    <div class="ch-delivery-fails">
+      <h4 class="ch-delivery-label">未通过的 2 条</h4>
+      <ul>
+        <li><span class="ch-delivery-name">刷新令牌过期后要求重新登录</span><span class="ch-delivery-why">预期 401，实际 500</span></li>
+        <li><span class="ch-delivery-name">退出登录后旧令牌立即失效</span><span class="ch-delivery-why">用例里没有写退出后的令牌状态</span></li>
+      </ul>
+    </div>
+    <div class="ch-delivery-out">
+      <div class="ch-delivery-path">{{i folder 16}}<span>测试用例 › 认证 › 会话过期</span><small>15 个文件 · 1.2 MB</small></div>
+      <div class="ch-delivery-actions"><button type="button" class="ch-btn ch-btn--secondary ch-btn--sm">打开</button><button type="button" class="ch-copy" aria-label="复制位置" data-copy="测试用例 › 认证 › 会话过期" data-copy-what="位置"><span class="ch-copy-marks">{{i copy 14 ch-copy-idle}}{{i check 14 ch-copy-done}}</span></button></div>
+    </div>
+  </section>
+</demo>
+
+<demo title="没有交付" note="写原因和处理办法；没有输出就不写输出位置" layout="stack">
+  <section class="ch-delivery" data-outcome="none" aria-labelledby="g-dl-3">
+    <header class="ch-delivery-head">
+      <span class="ch-delivery-mark" aria-hidden="true">{{i circle-x 20}}</span>
+      <div class="ch-delivery-titles"><h3 class="ch-delivery-title" id="g-dl-3">没有交付</h3><p class="ch-delivery-sub">测试环境巡检 · 今天 08:34 停止 · 用时 4 分</p></div>
+    </header>
+    <p class="ch-delivery-fix">{{i circle-x 14}}<span>测试环境 B 连不上，3 项检查都没法运行。环境恢复后重新运行这个工作流。</span></p>
+  </section>
+</demo>

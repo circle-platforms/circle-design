@@ -1,0 +1,17 @@
+<demo title="概览里的改动卡" note="点“创建 PR”：按钮转圈，PR 行浮现进来；文件行点开是差异" layout="stack" surface="1" replay>
+  <div class="g-changes-demo" data-g-changes>
+    <details class="ch-overview-card ch-changes" open>
+      <summary class="ch-overview-head">改动{{i chevron-down 14 ch-overview-chev}}</summary>
+      <div class="ch-overview-body" data-g-changes-body>
+        <div class="ch-overview-row ch-changes-repo">{{i file-diff}}<span class="ch-overview-name">circle-auth</span><span class="ch-changes-n"><span class="is-add">+120</span><span class="is-del">−18</span></span><span class="ch-overview-end"><button type="button" class="ch-btn ch-btn--secondary ch-btn--xs" data-g-changes-pr>创建 PR</button></span></div>
+        <button type="button" class="ch-overview-row" aria-label="refresh.ts，修改，增加 12 行，删除 3 行">{{i file-text}}<span class="ch-overview-name">refresh.ts</span><span class="ch-overview-path">src/auth</span><span class="ch-overview-end"><span class="ch-overview-letter" data-letter="M">M</span><span class="ch-changes-n"><span class="is-add">+12</span><span class="is-del">−3</span></span></span></button>
+        <button type="button" class="ch-overview-row" aria-label="refresh.test.ts，新增，增加 48 行">{{i file-plus}}<span class="ch-overview-name">refresh.test.ts</span><span class="ch-overview-path">tests/auth</span><span class="ch-overview-end"><span class="ch-overview-letter" data-letter="A">A</span><span class="ch-changes-n"><span class="is-add">+48</span><span class="is-del">−0</span></span></span></button>
+        <button type="button" class="ch-overview-row" aria-label="errors.ts，修改">{{i file-text}}<span class="ch-overview-name">errors.ts</span><span class="ch-overview-path">src/auth</span><span class="ch-overview-end"><span class="ch-overview-letter" data-letter="M">M</span><span class="ch-changes-n"><span class="is-add">+60</span><span class="is-del">−2</span></span></span></button>
+        <button type="button" class="ch-overview-row" aria-label="legacy-refresh.ts，删除 13 行">{{i file-minus}}<span class="ch-overview-name">legacy-refresh.ts</span><span class="ch-overview-path">src/auth/old</span><span class="ch-overview-end"><span class="ch-overview-letter" data-letter="D">D</span><span class="ch-changes-n"><span class="is-add">+0</span><span class="is-del">−13</span></span></span></button>
+        <div class="ch-overview-row ch-changes-pr">{{i git-pull-request}}<span class="ch-overview-two"><span class="ch-overview-name">Show the refresh error in the sign-in page</span><span class="ch-overview-sub">circle-auth #41 · 已合并</span></span><span class="ch-overview-end"><button type="button" class="ch-icon-btn ch-icon-btn--sm" aria-label="更多操作">{{i ellipsis-vertical 14}}</button></span></div>
+        <div class="ch-overview-row ch-changes-pr">{{i git-pull-request}}<span class="ch-overview-two"><span class="ch-overview-name">Group the session list by project</span><span class="ch-overview-sub">circle-auth #39 · <span class="ch-changes-state--fail">检查未通过</span></span></span><span class="ch-overview-end"><button type="button" class="ch-icon-btn ch-icon-btn--sm" aria-label="更多操作">{{i ellipsis-vertical 14}}</button></span></div>
+        <button type="button" class="ch-overview-more">再显示 3 个</button>
+      </div>
+    </details>
+  </div>
+</demo>

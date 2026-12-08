@@ -1,0 +1,6 @@
+.g-wbs { display: flex; flex-direction: column; gap: 14px; }
+.g-wbs-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.g-wbs-view { position: relative; overflow: hidden; border-radius: 12px; box-shadow: 0 0 0 1px var(--line-hairline); }
+.g-wbs-app { position: absolute; top: 0; left: 0; transform-origin: 0 0; }
+.g-wbs-thumb-view { position: relative; width: 238px; height: 126px; overflow: hidden; border-radius: 8px; box-shadow: 0 0 0 1px var(--line-hairline); }
+.g-wbs-thumb { --wb-h: 760px; position: absolute; top: 0; left: 0; width: 1440px; height: 760px; transform: scale(.1653); transform-origin: 0 0; }

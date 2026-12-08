@@ -1,0 +1,78 @@
+/* The Circle workbench: the side column · the conversation · the overview. Like the console frame it answers to
+   its own width. The conversation and the overview share one ground; only the side column has a line. */
+.ch-wb { container: ch-wb / inline-size; --wb-h: 100vh; --wb-drawer-w: var(--inspector-width); min-width: 0; background: var(--surface-1); color: var(--text-primary); font: var(--t-body); }
+.ch-wb-layout { position: relative; display: grid; grid-template-columns: var(--nav-width) minmax(0, 1fr) var(--wb-drawer-w); height: var(--wb-h); overflow: hidden; transition: grid-template-columns var(--dur-slow) var(--ease-glide); }
+.ch-wb.is-nav-folded .ch-wb-layout { grid-template-columns: 0 minmax(0, 1fr) var(--wb-drawer-w); }
+.ch-wb.is-nav-folded .ch-wb-nav { visibility: hidden; transition: visibility var(--dur-slow) step-end; }
+
+/* The side column: new and all sessions, the Circle areas, recent sessions and sessions by project folder, then
+   the update button and the footer with the wordmark. */
+.ch-wb-nav { display: flex; flex-direction: column; min-width: 0; min-height: 0; overflow: hidden; background: var(--surface-0); box-shadow: inset -1px 0 0 var(--line-hairline); }
+.ch-wb-side { display: flex; flex-direction: column; flex: 1; min-height: 0; width: var(--nav-width); }
+.ch-wb-side-top { display: flex; flex-direction: column; gap: 2px; padding: 10px 10px 4px; }
+.ch-wb-side-scroll { display: flex; flex-direction: column; gap: 2px; flex: 1; min-height: 0; padding: 0 10px 10px; overflow-y: auto; scrollbar-width: thin; }
+.ch-wb-sitem { display: flex; align-items: center; gap: 10px; width: 100%; height: 32px; padding: 0 10px; border: 0; border-radius: var(--radius-md); background: none; color: var(--text-primary); font: var(--t-small); text-align: left; text-decoration: none; white-space: nowrap; cursor: pointer; transition: background-color var(--dur-fast); }
+.ch-wb-sitem > .ch-i { flex: none; width: 16px; height: 16px; color: var(--text-secondary); }
+.ch-wb-sitem:hover, .ch-wb-session:hover { background: var(--surface-hover); }
+.ch-wb-side-label { display: flex; align-items: center; gap: 6px; min-height: 30px; margin: 10px 0 0; padding: 0 10px; color: var(--text-tertiary); font: var(--t-caption); }
+.ch-wb-side-label > .ch-i { width: 14px; height: 14px; }
+.ch-wb-session { display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 10px 0 22px; border-radius: var(--radius-md); color: var(--text-primary); font: var(--t-small); text-decoration: none; transition: background-color var(--dur-fast); }
+.ch-wb-session-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ch-wb-session-state { display: inline-flex; flex: none; align-items: center; }
+.ch-wb-session[aria-current] { background: var(--surface-pressed); font-weight: 500; }
+.ch-wb-more { align-self: flex-start; height: 26px; padding: 0 10px 0 22px; border: 0; background: none; color: var(--text-tertiary); font: var(--t-caption); cursor: pointer; }
+.ch-wb-more:hover { color: var(--text-secondary); }
+.ch-wb-sitem:focus-visible, .ch-wb-session:focus-visible, .ch-wb-more:focus-visible, .ch-wb-update:focus-visible, .ch-wb-title:focus-visible, .ch-wb-where:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -2px; }
+.ch-wb-side-foot { display: flex; flex-direction: column; gap: 10px; padding: 8px 10px 10px; }
+.ch-wb-update { display: flex; align-items: center; gap: 8px; height: 30px; padding: 0 10px; border: 1px solid var(--line-control); border-radius: var(--radius-md); background: var(--surface-1); color: var(--text-primary); font: var(--t-small); cursor: pointer; transition: background-color var(--dur-fast); }
+.ch-wb-update > .ch-i { width: 14px; height: 14px; color: var(--status-info); }
+.ch-wb-update:hover { background: var(--surface-hover); }
+.ch-wb-brand { display: flex; align-items: center; gap: 8px; height: 32px; padding-left: 4px; }
+.ch-wb-word { flex: 1; font: 600 16px/1 var(--font-sans); letter-spacing: -.01em; }
+
+/* The conversation: a head with the session title and where it runs, the thread, the composer at the bottom. */
+.ch-wb-main { display: flex; flex-direction: column; min-width: 0; min-height: 0; background: var(--surface-1); }
+.ch-wb-head { display: flex; align-items: center; gap: 8px; height: 48px; flex: none; padding: 0 12px 0 14px; }
+.ch-wb-title { display: inline-flex; align-items: center; gap: 6px; min-width: 0; height: 32px; margin: 0 0 0 2px; padding: 0 6px; border: 0; border-radius: var(--radius-md); background: none; color: var(--text-primary); font: var(--t-section-title); cursor: pointer; }
+.ch-wb-title-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ch-wb-title > .ch-i { flex: none; width: 14px; height: 14px; color: var(--text-tertiary); }
+.ch-wb-title:hover { background: var(--surface-hover); }
+.ch-wb-where { display: inline-flex; flex: none; align-items: center; gap: 6px; height: 26px; padding: 0 8px; border: 0; border-radius: var(--radius-md); background: var(--surface-2); color: var(--text-secondary); font: var(--t-caption); white-space: nowrap; cursor: pointer; }
+.ch-wb-where > .ch-i { width: 13px; height: 13px; color: var(--text-tertiary); }
+.ch-wb-where > .ch-i:not(:first-child) { margin-left: 4px; }
+.ch-wb-where:hover { color: var(--text-primary); }
+.ch-wb-head-end { margin-left: auto; }
+/* The side column button says whether the column shows, but it is not a menu: it never looks pressed. */
+.ch-wb .ch-wb-navbtn[aria-expanded="true"]:not(:hover) { background: transparent; color: var(--text-tertiary); }
+.ch-wb-convo { flex: 1; min-height: 0; overflow-y: auto; padding: 12px 28px 24px; }
+.ch-wb-thread { display: flex; flex-direction: column; gap: 16px; max-width: 760px; margin: 0 auto; }
+.ch-wb-compose { flex: none; padding: 0 28px 10px; }
+.ch-wb-compose > * { max-width: 760px; margin-inline: auto; }
+
+/* The overview column: same ground as the conversation, no line between them. */
+.ch-wb-drawer { display: flex; flex-direction: column; min-width: 0; min-height: 0; background: var(--surface-1); }
+.ch-wb-drawer > * { flex: 1; min-height: 0; }
+.ch-wb-close { position: absolute; z-index: 1; top: 11px; right: 10px; }
+.ch-wb-toggle, .ch-wb-close { display: none; }
+.ch-wb-scrim { display: none; }
+
+/* Under 1180 px the overview becomes a button in the conversation head and slides in over the conversation. */
+@container ch-wb (width < 1180px) {
+  .ch-wb-layout { grid-template-columns: var(--nav-width) minmax(0, 1fr); }
+  .ch-wb.is-nav-folded .ch-wb-layout { grid-template-columns: 0 minmax(0, 1fr); }
+  .ch-wb-toggle, .ch-wb-close { display: inline-grid; }
+  .ch-wb-scrim { display: block; position: absolute; inset: 0; z-index: 2; background: var(--scrim); opacity: 0; visibility: hidden; transition: opacity var(--dur-slow) var(--ease-standard), visibility var(--dur-slow) step-end; }
+  .ch-wb.is-drawer-open .ch-wb-scrim, .ch-wb.is-nav-open .ch-wb-scrim { opacity: 1; visibility: visible; transition: opacity var(--dur-slow) var(--ease-standard), visibility var(--dur-slow) step-start; }
+  .ch-wb-drawer { position: absolute; z-index: 3; top: 0; right: 0; bottom: 0; width: min(var(--wb-drawer-w), 88%); box-shadow: var(--shadow-dialog); translate: 100% 0; visibility: hidden; transition: translate calc(var(--dur-slow) * .67) var(--ease-exit), visibility calc(var(--dur-slow) * .67) step-end; }
+  .ch-wb.is-drawer-open .ch-wb-drawer { translate: 0 0; visibility: visible; transition: translate var(--dur-slow) var(--ease-glide), visibility var(--dur-slow) step-start; }
+}
+/* Under 760 px the side column folds into the same head button and slides in from the left. */
+@container ch-wb (width < 760px) {
+  .ch-wb-layout, .ch-wb.is-nav-folded .ch-wb-layout { grid-template-columns: minmax(0, 1fr); }
+  .ch-wb-head { padding-left: 8px; }
+  .ch-wb-where { display: none; }
+  .ch-wb-nav { position: absolute; z-index: 3; top: 0; left: 0; bottom: 0; width: min(var(--nav-width), 88%); box-shadow: var(--shadow-dialog); translate: -100% 0; visibility: hidden; transition: translate calc(var(--dur-slow) * .67) var(--ease-exit), visibility calc(var(--dur-slow) * .67) step-end; }
+  .ch-wb.is-nav-open .ch-wb-nav { translate: 0 0; visibility: visible; transition: translate var(--dur-slow) var(--ease-glide), visibility var(--dur-slow) step-start; }
+  .ch-wb-convo { padding: 12px 16px 16px; }
+  .ch-wb-compose { padding: 0 12px 8px; }
+}

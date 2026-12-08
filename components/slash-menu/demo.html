@@ -1,0 +1,32 @@
+<demo title="在输入区里" note="在行首输入 / 打开；继续输入筛选（拼音也行），↑↓ 选择，Enter 或 Tab 填入，Esc 关闭。不在行首的 / 不会打开" layout="stack" height="300">
+  <div class="g-slash-composer">
+    <textarea class="g-slash-ta" rows="3" aria-label="给 Circle 发消息" placeholder="输入 / 使用命令，@ 提及文件或助手" data-ch-slash="sm-list"></textarea>
+    <div class="g-slash-foot"><span>{{i corner-down-left 12}} 发送</span><span>⇧ {{i corner-down-left 12}} 换行</span></div>
+  </div>
+  <div id="sm-list" popover="manual" class="ch-float ch-menu ch-slash" aria-label="命令">
+    <div class="ch-menu-group" role="group" aria-labelledby="sm-g1">
+      <div class="ch-menu-heading" id="sm-g1">命令</div>
+      <div class="ch-menu-item" role="option" data-value="plan" data-search="jihua">{{i list-checks 14}}<span class="ch-menu-label ch-slash-cmd">/plan</span><span class="ch-slash-desc">进入计划模式，先定计划再动手</span></div>
+      <div class="ch-menu-item" role="option" data-value="review" data-search="shencha">{{i file-diff 14}}<span class="ch-menu-label ch-slash-cmd">/review</span><span class="ch-slash-desc">审查这次会话改过的文件</span></div>
+      <div class="ch-menu-item" role="option" data-value="compact" data-search="yasuo zhengli">{{i brain 14}}<span class="ch-menu-label ch-slash-cmd">/compact</span><span class="ch-slash-desc">把前面的对话整理成摘要，腾出上下文</span></div>
+      <div class="ch-menu-item" role="option" data-value="model" data-search="moxing">{{i sparkles 14}}<span class="ch-menu-label ch-slash-cmd">/model</span><span class="ch-slash-desc">切换模型与推理强度</span></div>
+      <div class="ch-menu-item" role="option" data-value="clear" data-search="xinhuihua qingkong">{{i plus 14}}<span class="ch-menu-label ch-slash-cmd">/clear</span><span class="ch-slash-desc">开始新会话</span></div>
+    </div>
+    <div class="ch-menu-group" role="group" aria-labelledby="sm-g2">
+      <div class="ch-menu-heading" id="sm-g2">技能</div>
+      <div class="ch-menu-item" role="option" data-value="release-notes" data-search="fabu shuoming">{{i file-text 14}}<span class="ch-menu-label ch-slash-cmd">/release-notes</span><span class="ch-slash-desc">按提交记录写发布说明</span></div>
+      <div class="ch-menu-item" role="option" data-value="deploy-test" data-search="bushu ceshi">{{i square-terminal 14}}<span class="ch-menu-label ch-slash-cmd">/deploy-test</span><span class="ch-slash-desc">部署到测试环境并跑冒烟测试</span></div>
+    </div>
+    <div class="ch-menu-empty" hidden><strong>没有“<span data-ch-q></span>”这个命令</strong>删掉 / 就是普通文字</div>
+    <div class="ch-menu-foot"><span><kbd>↑↓</kbd> 选择</span><span><kbd>Enter</kbd> 填入</span><span><kbd>Esc</kbd> 关闭</span></div>
+  </div>
+</demo>
+
+<demo title="样子" note="命令名用等宽字，后面一句用途；正在输入的部分高亮" layout="row">
+  <div class="ch-float ch-menu ch-slash" aria-hidden="true">
+    <div class="ch-menu-heading">命令</div>
+    <div class="ch-menu-item is-active">{{i list-checks 14}}<span class="ch-menu-label ch-slash-cmd">/<mark>pl</mark>an</span><span class="ch-slash-desc">进入计划模式，先定计划再动手</span></div>
+    <div class="ch-menu-item">{{i file-text 14}}<span class="ch-menu-label ch-slash-cmd">/release-notes</span><span class="ch-slash-desc">按提交记录写发布说明</span></div>
+    <div class="ch-menu-foot"><span><kbd>↑↓</kbd> 选择</span><span><kbd>Enter</kbd> 填入</span><span><kbd>Esc</kbd> 关闭</span></div>
+  </div>
+</demo>

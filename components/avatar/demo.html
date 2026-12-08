@@ -1,0 +1,57 @@
+<demo title="尺寸" note="20 与 24 只放一个字；中文名取最后两个字，英文名取首字母">
+  <div class="g-grid">
+    <div class="g-ex"><span class="ch-avatar ch-avatar--lg" data-name="张三" aria-hidden="true"></span><span class="g-ex-label">32 · 名片</span></div>
+    <div class="g-ex"><span class="ch-avatar" data-name="欧阳娜娜" aria-hidden="true"></span><span class="g-ex-label">28 · 默认</span></div>
+    <div class="g-ex"><span class="ch-avatar ch-avatar--sm" data-name="王五" aria-hidden="true"></span><span class="g-ex-label">24 · 行里</span></div>
+    <div class="g-ex"><span class="ch-avatar ch-avatar--xs" data-name="赵六" aria-hidden="true"></span><span class="g-ex-label">20 · 紧凑</span></div>
+    <div class="g-ex"><span class="ch-avatar" data-name="Alex Chen" aria-hidden="true"></span><span class="g-ex-label">英文名</span></div>
+    <div class="g-ex"><span class="ch-avatar ch-avatar--me" data-name="李四" aria-hidden="true"></span><span class="g-ex-label">我</span></div>
+  </div>
+</demo>
+
+<demo title="叠放与 +N" note="指向一组头像，它们滑开露出每一张；悬停单个看名字，点 +3 看全部名单" height="220">
+  <div class="g-col g-avatar-groups">
+    <div class="g-row">
+      <span class="ch-avatars">
+        <a class="ch-avatar" href="#" data-name="张三"></a>
+        <a class="ch-avatar" href="#" data-name="李四"></a>
+        <a class="ch-avatar" href="#" data-name="王五"></a>
+        <a class="ch-avatar" href="#" data-name="赵六"></a>
+        <button type="button" class="ch-avatar ch-avatar--more" aria-label="另外 3 人" aria-expanded="false" commandfor="av-more" command="toggle-popover">+3</button>
+      </span>
+      <div popover id="av-more" class="ch-float ch-avatars-list" aria-label="另外 3 人">
+        <ul>
+          <li><span class="ch-avatar ch-avatar--sm" data-name="孙七" aria-hidden="true"></span>孙七<span>成员</span></li>
+          <li><span class="ch-avatar ch-avatar--sm" data-name="周八" aria-hidden="true"></span>周八<span>成员</span></li>
+          <li><span class="ch-avatar ch-avatar--sm" data-name="吴九" aria-hidden="true"></span>吴九<span>已停用</span></li>
+        </ul>
+      </div>
+      <span class="g-note">已分享给 7 人</span>
+    </div>
+    <div class="g-row">
+      <span class="ch-avatars" role="img" aria-label="张三、李四、王五">
+        <span class="ch-avatar ch-avatar--sm" data-name="张三"></span>
+        <span class="ch-avatar ch-avatar--sm" data-name="李四"></span>
+        <span class="ch-avatar ch-avatar--sm" data-name="王五"></span>
+      </span>
+      <span class="g-note">不能点时整组作一张图读出名单</span>
+    </div>
+  </div>
+</demo>
+
+<demo title="在 surface-2 上" note="详情栏里叠放：描边换成详情栏的底色" surface="2">
+  <span class="ch-avatars g-avatar-on2" role="img" aria-label="张三、李四、王五、赵六">
+    <span class="ch-avatar" data-name="张三"></span>
+    <span class="ch-avatar" data-name="李四"></span>
+    <span class="ch-avatar" data-name="王五"></span>
+    <span class="ch-avatar" data-name="赵六"></span>
+  </span>
+</demo>
+
+<demo title="与名字并排" note="旁边写了名字，头像对读屏隐藏" layout="stack">
+  <div class="g-avatar-names">
+    <span class="ch-avatar-name"><span class="ch-avatar ch-avatar--sm ch-avatar--me" data-name="李四" aria-hidden="true"></span><span>李四（我）</span></span>
+    <span class="ch-avatar-name"><span class="ch-avatar ch-avatar--sm" data-name="张三" aria-hidden="true"></span><span>张三</span></span>
+    <span class="ch-avatar-name"><span class="ch-avatar ch-avatar--sm ch-avatar--off" data-name="吴九" aria-hidden="true"></span><span>吴九 · 已停用</span></span>
+  </div>
+</demo>

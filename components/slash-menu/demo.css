@@ -1,0 +1,11 @@
+.g-slash-composer { display: flex; flex-direction: column; gap: 6px; padding: 12px 12px 8px 14px; border-radius: var(--radius-lg); background: var(--surface-sunken); box-shadow: inset 0 0 0 1px var(--line-control); transition: box-shadow var(--dur-fast) var(--ease-standard); }
+.g-slash-composer:focus-within { box-shadow: inset 0 0 0 1px var(--focus-ring); }
+.g-slash-ta { min-height: 66px; padding: 0; border: 0; outline: 0; resize: none; background: transparent; color: var(--text-primary); font: var(--t-body); field-sizing: content; }
+.g-slash-ta::placeholder { color: var(--text-tertiary); }
+.g-slash-foot { display: flex; justify-content: flex-end; gap: 14px; font: var(--t-num-small); color: var(--text-tertiary); }
+.g-slash-foot > span { display: inline-flex; align-items: center; gap: 4px; }
+.g-slash-card { display: grid; gap: 6px; width: 250px; }
+.g-slash-card-ta { padding: 8px 10px; border-radius: var(--radius-md); background: var(--surface-sunken); box-shadow: inset 0 0 0 1px var(--focus-ring); font: var(--t-small); color: var(--text-primary); }
+.g-slash-card-ta b { font: 500 12px var(--font-sans); }
+.g-slash-card-ta i { display: inline-block; width: 1px; height: 14px; margin-left: 1px; vertical-align: -2px; background: var(--text-primary); }
+.g-slash-card-menu { width: 100%; }

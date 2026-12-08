@@ -1,0 +1,45 @@
+<demo title="偏好列表" note="悬停或聚焦一行看操作；点“编辑”原位修改（Esc 取消、⌘Enter 保存），点“停用”切换" layout="stack" surface="2">
+  <ul class="ch-memories" aria-label="偏好">
+    <li class="ch-memory" data-state="on">
+      <div class="ch-memory-main">
+        <p class="ch-memory-text">回复用中文；代码、命令和报错原文保持英文。</p>
+        <div class="ch-memory-meta"><span class="ch-memory-scope">我的</span><span>张三 · Circle · 11-02 设定</span><span class="ch-memory-load" data-ch-memory-state><span class="ch-dot"></span>本会话已加载</span></div>
+      </div>
+      <div class="ch-memory-actions"><button type="button" class="ch-btn ch-btn--ghost ch-btn--xs" data-ch-memory-edit>编辑</button><button type="button" class="ch-btn ch-btn--ghost ch-btn--xs" aria-pressed="false" aria-label="停用这条偏好" data-ch-memory-toggle>停用</button></div>
+      <form class="ch-memory-edit" hidden><textarea aria-label="编辑偏好"></textarea><div class="ch-memory-edit-foot"><span class="ch-memory-hint">⌘Enter 保存 · Esc 取消</span><button type="button" class="ch-btn ch-btn--ghost ch-btn--sm" data-ch-memory-cancel>取消</button><button type="submit" class="ch-btn ch-btn--primary ch-btn--sm">保存</button></div></form>
+    </li>
+    <li class="ch-memory" data-state="on">
+      <div class="ch-memory-main">
+        <p class="ch-memory-text">写测试用例时，每一步都写清预期结果，不写“检查是否正常”。</p>
+        <div class="ch-memory-meta"><span class="ch-memory-scope">{{i users 11}}团队</span><span>王五 维护 · 10-28</span><span class="ch-memory-load"><span class="ch-dot"></span>本会话已加载</span></div>
+      </div>
+    </li>
+    <li class="ch-memory" data-state="on">
+      <div class="ch-memory-main">
+        <p class="ch-memory-text">测试环境优先用 apv 10.5.1 的那一套；那一套离线时再用 10.5。</p>
+        <div class="ch-memory-meta"><span class="ch-memory-scope">我的</span><span class="ch-memory-by">{{logo circle 16}}Circle 在会话中记下 · 11-05</span><span class="ch-memory-load" data-load="none" data-ch-memory-state><span class="ch-dot"></span>未加载</span></div>
+      </div>
+      <div class="ch-memory-actions"><button type="button" class="ch-btn ch-btn--ghost ch-btn--xs" data-ch-memory-edit>编辑</button><button type="button" class="ch-btn ch-btn--ghost ch-btn--xs" aria-pressed="false" aria-label="停用这条偏好" data-ch-memory-toggle>停用</button></div>
+      <form class="ch-memory-edit" hidden><textarea aria-label="编辑偏好"></textarea><div class="ch-memory-edit-foot"><span class="ch-memory-hint">⌘Enter 保存 · Esc 取消</span><button type="button" class="ch-btn ch-btn--ghost ch-btn--sm" data-ch-memory-cancel>取消</button><button type="submit" class="ch-btn ch-btn--primary ch-btn--sm">保存</button></div></form>
+    </li>
+    <li class="ch-memory" data-state="off">
+      <div class="ch-memory-main">
+        <p class="ch-memory-text">提交信息用英文。</p>
+        <div class="ch-memory-meta"><span class="ch-memory-scope">我的</span><span>张三 · Cursor · 09-14 设定</span><span data-ch-memory-state>已停用</span></div>
+      </div>
+      <div class="ch-memory-actions"><button type="button" class="ch-btn ch-btn--ghost ch-btn--xs" aria-pressed="true" aria-label="启用这条偏好" data-ch-memory-toggle>启用</button></div>
+    </li>
+  </ul>
+</demo>
+
+<demo title="别人先改过" note="保存时发现李四刚更新过这条：写明谁、什么时候，给出对比" layout="stack" surface="2">
+  <ul class="ch-memories" aria-label="偏好">
+    <li class="ch-memory" data-state="on">
+      <div class="ch-memory-main">
+        <p class="ch-memory-text">接口返回的错误码写进用例的预期结果里。</p>
+        <div class="ch-memory-meta"><span class="ch-memory-scope">{{i users 11}}团队</span><span>王五 维护 · 11-01</span></div>
+      </div>
+      <p class="ch-memory-note">{{i triangle-alert 13}}<span>李四 · Cursor · 今天 10:31 已更新；这里的修改还没保存</span><a href="#">对比两个版本</a></p>
+    </li>
+  </ul>
+</demo>

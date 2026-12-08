@@ -1,0 +1,46 @@
+/* A structure, level by level. Monospace values, hairline guides, no boxes. */
+.ch-json { position: relative; font: var(--t-code-small); line-height: 22px; color: var(--text-primary); font-variant-numeric: tabular-nums; }
+.ch-json-tools { display: flex; justify-content: flex-end; gap: 4px; margin-bottom: 4px; }
+.ch-json-all { height: 24px; padding: 0 8px; border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--text-tertiary); font: var(--t-caption); cursor: pointer; transition: color var(--dur-fast), background-color var(--dur-fast); }
+.ch-json-all:hover { color: var(--text-primary); background: var(--surface-hover); }
+
+.ch-json-node > summary, .ch-json-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 24px;
+  padding: 0 2px;
+  border-radius: var(--radius-sm);
+  min-width: 0;
+}
+.ch-json-node > summary { list-style: none; cursor: pointer; user-select: none; }
+.ch-json-node > summary::-webkit-details-marker { display: none; }
+.ch-json-node > summary:hover, .ch-json-row:hover { background: var(--surface-hover); }
+.ch-json-node > summary:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 0; }
+.ch-json-chev { width: 12px; height: 12px; flex: none; color: var(--text-tertiary); transition: rotate var(--dur-base) var(--ease-standard); }
+.ch-json-node[open] > summary .ch-json-chev { rotate: 90deg; }
+.ch-json-row { padding-left: 20px; }
+
+.ch-json-key { color: var(--text-secondary); white-space: nowrap; }
+.ch-json-key::after { content: ":"; color: var(--text-tertiary); }
+.ch-json-index { color: var(--text-tertiary); white-space: nowrap; }
+.ch-json-index::after { content: ":"; }
+.ch-json-str { min-width: 0; overflow-wrap: anywhere; color: var(--text-primary); }
+.ch-json-num, .ch-json-bool { color: var(--text-link); }
+.ch-json-null { color: var(--text-tertiary); }
+.ch-json-hidden { display: inline-flex; align-items: center; height: 18px; padding: 0 7px; border-radius: var(--radius-pill); background: var(--surface-pressed); color: var(--text-tertiary); font: var(--t-caption); }
+.ch-json-meta { color: var(--text-tertiary); font: var(--t-caption); white-space: nowrap; }
+.ch-json-node[open] > summary .ch-json-meta { opacity: 0; }
+
+.ch-json-children { margin-left: 7px; padding-left: 11px; box-shadow: inset 1px 0 0 var(--line-hairline); }
+.ch-json-node::details-content { interpolate-size: allow-keywords; overflow: clip; contain: layout; transition: block-size var(--dur-base) var(--ease-standard), content-visibility var(--dur-base); transition-behavior: allow-discrete; }
+.ch-json-node:not([open])::details-content { block-size: 0; }
+
+/* Row actions: copy the value, copy the path, at the row's right end (all rows end at the same edge). */
+.ch-json-actions { display: inline-flex; gap: 2px; margin-left: auto; padding-left: 12px; flex: none; opacity: 0; transition: opacity var(--dur-fast) var(--ease-standard); }
+.ch-json-row:hover > .ch-json-actions, .ch-json-node > summary:hover > .ch-json-actions, .ch-json-actions:focus-within, .ch-json-actions:has(.is-done) { opacity: 1; }
+.ch-json-copy { display: inline-grid; place-items: center; width: 22px; height: 22px; padding: 0; border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--text-tertiary); cursor: pointer; transition: color var(--dur-fast), background-color var(--dur-fast); }
+.ch-json-copy:hover { color: var(--text-primary); background: var(--surface-pressed); }
+.ch-json-copy > .ch-i { width: 13px; height: 13px; }
+.ch-json-copy.is-done { color: var(--status-pass); }

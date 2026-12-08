@@ -1,0 +1,34 @@
+<demo title="一次运行里的调用" note="点任意一行看参数和结果；令牌显示为“已隐藏”" layout="fill">
+  <ul class="ch-calls" aria-label="调用记录">
+    <li class="ch-calls-head" aria-hidden="true"><span>时间</span><span>调用</span><span>谁</span><span>结果</span><span>用时</span><span></span></li>
+    <li><details class="ch-call" data-result="ok" open>
+      <summary><span class="ch-call-time">14:02:17</span><span class="ch-call-what"><span class="ch-call-verb">读取知识</span><span class="ch-call-obj">接口规范 › 认证</span></span><span class="ch-call-who">张三 · Circle</span><span class="ch-call-result"><span class="ch-dot"></span>成功</span><span class="ch-call-dur">0.4 秒</span>{{i chevron-right 14 ch-call-chev}}</summary>
+      <div class="ch-call-body">
+        <div><span class="ch-call-label">参数</span><dl class="ch-call-args"><div><dt>位置</dt><dd>接口规范 › 认证</dd></div><div><dt>搜索</dt><dd>“401 过期”</dd></div><div><dt>令牌</dt><dd class="is-hidden">{{i eye-off 12}}已隐藏</dd></div></dl></div>
+        <p class="ch-call-out">返回 3 条知识 · 2.1 KB</p>
+        <details class="ch-tech"><summary>{{i chevron-right 12 ch-tech-chev}}技术详情</summary><div class="ch-tech-body"><dl class="ch-tech-list"><div><dt>工具</dt><dd>get_nodes</dd><button type="button" class="ch-tech-copy" aria-label="复制 工具">{{i copy 13}}</button></div><div><dt>调用编号</dt><dd>call_4c7e1a90d2f3</dd><button type="button" class="ch-tech-copy" aria-label="复制 调用编号">{{i copy 13}}</button></div></dl></div></details>
+      </div>
+    </details></li>
+    <li><details class="ch-call" data-result="refused">
+      <summary><span class="ch-call-time">14:02:31</span><span class="ch-call-what"><span class="ch-call-verb">提交结果</span><span class="ch-call-obj">17 条用例</span></span><span class="ch-call-who">张三 · Circle</span><span class="ch-call-result"><span class="ch-dot"></span>被拒绝</span><span class="ch-call-dur">1.2 秒</span>{{i chevron-right 14 ch-call-chev}}</summary>
+      <div class="ch-call-body">
+        <p class="ch-refusal-text"><b>服务器拒绝了：</b>引用的原文找不到：接口规范 › 认证 › 第 4 段。<span class="ch-refusal-fix">先读取这一段，再引用读到的地址；其余 16 条不用改。</span></p>
+        <div><span class="ch-call-label">参数</span><dl class="ch-call-args"><div><dt>条目</dt><dd>17 条</dd></div><div><dt>引用</dt><dd>接口规范 › 认证 › 第 4 段</dd></div></dl></div>
+      </div>
+    </details></li>
+    <li><details class="ch-call" data-result="error">
+      <summary><span class="ch-call-time">13:41:30</span><span class="ch-call-what"><span class="ch-call-verb">读取缺陷</span><span class="ch-call-obj">缺陷系统 · 10427</span></span><span class="ch-call-who">李四 · Cursor</span><span class="ch-call-result"><span class="ch-dot"></span>超时</span><span class="ch-call-dur">30.0 秒</span>{{i chevron-right 14 ch-call-chev}}</summary>
+      <div class="ch-call-body"><p class="ch-call-out">缺陷系统 30 秒内没有响应。稍后重试同一个请求。</p></div>
+    </details></li>
+    <li><details class="ch-call" data-result="running">
+      <summary><span class="ch-call-time">14:03:02</span><span class="ch-call-what"><span class="ch-call-verb">开始运行</span><span class="ch-call-obj">生成用例</span></span><span class="ch-call-who">王五 · Claude Code</span><span class="ch-call-result"><span class="ch-dot ch-m-pulse"></span>正在处理</span><span class="ch-call-dur">—</span>{{i chevron-right 14 ch-call-chev}}</summary>
+      <div class="ch-call-body"><div><span class="ch-call-label">参数</span><dl class="ch-call-args"><div><dt>工作流</dt><dd>生成用例</dd></div><div><dt>需求</dt><dd>需求 › 认证 › 会话过期</dd></div></dl></div></div>
+    </details></li>
+  </ul>
+</demo>
+
+<demo title="实时" note="新来的调用从顶部进入，整行淡蓝高亮一次；点右上角重播" layout="fill" replay>
+  <ul class="ch-calls" aria-label="最新调用" data-g-calls-live>
+    <li><details class="ch-call" data-result="ok"><summary><span class="ch-call-time">14:01:55</span><span class="ch-call-what"><span class="ch-call-verb">读取知识</span><span class="ch-call-obj">错误码 › E1042</span></span><span class="ch-call-who">张三 · Circle</span><span class="ch-call-result"><span class="ch-dot"></span>成功</span><span class="ch-call-dur">0.3 秒</span>{{i chevron-right 14 ch-call-chev}}</summary><div class="ch-call-body"><p class="ch-call-out">返回 1 条知识</p></div></details></li>
+  </ul>
+</demo>

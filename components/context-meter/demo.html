@@ -1,0 +1,19 @@
+<demo title="概览里的上下文卡" note="点标题展开看事实；拖动下面的滑块看量条与百分比怎么变，80% 起变注意色，95% 起变失败色" layout="stack" surface="1" replay>
+  <div class="g-ctx-demo" data-g-ctx>
+    <details class="ch-overview-card ch-ctx" data-ctx="20">
+      <summary class="ch-overview-head">上下文{{i chevron-down 14 ch-overview-chev}}<span class="ch-overview-summary"><span class="ch-ctx-pct">20%</span><span class="ch-ctx-meter" role="img" aria-label="上下文已用 20%"></span></span></summary>
+      <div class="ch-overview-body">
+        <dl class="ch-overview-facts"><dt>用量</dt><dd data-g-ctx-used>40K / 200K</dd><dt>费用</dt><dd>约 $0.42</dd><dt>缓存</dt><dd>命中 62%</dd><dt>指令</dt><dd>CLAUDE.md · AGENTS.md</dd><dt>本会话记忆</dt><dd>3 条 · 我的 2 · 团队 1</dd></dl>
+      </div>
+    </details>
+    <label class="g-ctx-range"><span class="g-note">模拟用量</span><input type="range" min="0" max="100" value="20" data-g-ctx-range aria-label="模拟上下文用量"></label>
+  </div>
+</demo>
+
+<demo title="三种程度" note="同一张卡在 20%、84%、97% 时" layout="stack" surface="1">
+  <div class="g-col g-ctx-three">
+    <details class="ch-overview-card ch-ctx" data-ctx="20"><summary class="ch-overview-head">上下文{{i chevron-down 14 ch-overview-chev}}<span class="ch-overview-summary"><span class="ch-ctx-pct">20%</span><span class="ch-ctx-meter" role="img"></span></span></summary></details>
+    <details class="ch-overview-card ch-ctx" data-ctx="84"><summary class="ch-overview-head">上下文{{i chevron-down 14 ch-overview-chev}}<span class="ch-overview-summary"><span class="ch-ctx-pct">84%</span><span class="ch-ctx-meter" role="img"></span></span></summary></details>
+    <details class="ch-overview-card ch-ctx" data-ctx="97"><summary class="ch-overview-head">上下文{{i chevron-down 14 ch-overview-chev}}<span class="ch-overview-summary"><span class="ch-ctx-pct">97%</span><span class="ch-ctx-meter" role="img"></span></span></summary></details>
+  </div>
+</demo>

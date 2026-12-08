@@ -1,0 +1,61 @@
+.ch-btn {
+  --btn-h: var(--control-height);
+  --btn-px: var(--space-3);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: var(--btn-h);
+  padding: 0 var(--btn-px);
+  border: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--text-secondary);
+  font: 500 13px/1 var(--font-sans);
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color var(--dur-fast) var(--ease-standard), color var(--dur-fast) var(--ease-standard), box-shadow var(--dur-fast) var(--ease-standard), scale var(--dur-fast) var(--ease-standard);
+}
+.ch-btn:hover { text-decoration: none; }
+.ch-btn:has(> .ch-i:first-child) { padding-left: calc(var(--btn-px) - 2px); }
+.ch-btn:has(> .ch-i:last-child) { padding-right: calc(var(--btn-px) - 2px); }
+.ch-btn > .ch-i { width: 14px; height: 14px; }
+.ch-btn:active:not([aria-disabled="true"], [disabled], [aria-busy="true"]) { scale: .985; }
+
+.ch-btn--primary { background: var(--inverse-surface); color: var(--text-inverse); font-weight: 600; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--inverse-surface) 80%, var(--text-inverse)); }
+.ch-btn--primary:hover { background: color-mix(in srgb, var(--inverse-surface) 88%, var(--surface-1)); }
+.ch-btn--secondary { box-shadow: inset 0 0 0 1px var(--line-control); }
+.ch-btn--secondary:hover { background: var(--surface-hover); color: var(--text-primary); }
+.ch-btn--secondary:active { background: var(--surface-pressed); box-shadow: inset 0 0 0 1px var(--focus-ring); }
+.ch-btn--ghost:hover { background: var(--surface-hover); color: var(--text-primary); }
+.ch-btn--ghost:active { background: var(--surface-pressed); }
+.ch-btn--danger { color: var(--status-fail-text); box-shadow: inset 0 0 0 1px var(--line-control); }
+.ch-btn--danger:hover { background: var(--status-fail-bg); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--status-fail) 55%, transparent); }
+
+.ch-btn--sm { --btn-h: var(--control-height-sm); --btn-px: 10px; font-size: 12px; gap: 5px; }
+.ch-btn--xs { --btn-h: var(--control-height-xs); --btn-px: 8px; font-size: 12px; gap: 4px; border-radius: var(--radius-sm); }
+.ch-btn--xs > .ch-i { width: 13px; height: 13px; }
+.ch-btn--block { display: flex; width: 100%; }
+
+/* A shortcut hint inside the button, after the label. */
+.ch-btn > kbd { margin-left: 2px; font: var(--t-num-small); color: inherit; opacity: .6; }
+
+/* Busy: a spinner takes the leading icon's place; the label stays and the width does not jump. */
+.ch-btn[aria-busy="true"] { cursor: progress; }
+.ch-btn[aria-busy="true"] > .ch-i:first-child { display: none; }
+.ch-btn[aria-busy="true"]::before { content: ""; width: 12px; height: 12px; flex: none; border-radius: 50%; border: 1.5px solid currentColor; border-right-color: transparent; animation: ch-spin var(--dur-spin) linear infinite; }
+
+/* Unavailable. aria-disabled keeps it focusable, so its tooltip can say why. */
+.ch-btn[disabled], .ch-btn[aria-disabled="true"] { opacity: .45; cursor: not-allowed; }
+.ch-btn[disabled]:hover, .ch-btn[aria-disabled="true"]:hover { background: transparent; color: var(--text-secondary); }
+.ch-btn--primary[disabled]:hover, .ch-btn--primary[aria-disabled="true"]:hover { background: var(--inverse-surface); color: var(--text-inverse); }
+.ch-btn--danger[aria-disabled="true"]:hover, .ch-btn--danger[disabled]:hover { color: var(--status-fail-text); }
+
+@media (forced-colors: active) {
+  .ch-btn { border: 1px solid ButtonText; }
+  .ch-btn[aria-disabled="true"], .ch-btn[disabled] { color: GrayText; border-color: GrayText; }
+}

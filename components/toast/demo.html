@@ -1,0 +1,67 @@
+<demo title="弹出提示" note="提示从右下角弹出；连续几条会叠成一摞，指针移上去展开。试试“撤销”和“进行中 → 完成”">
+  <button type="button" class="ch-btn ch-btn--secondary ch-btn--sm" data-g-toast="pass">成功</button>
+  <button type="button" class="ch-btn ch-btn--secondary ch-btn--sm" data-g-toast="undo">带撤销</button>
+  <button type="button" class="ch-btn ch-btn--secondary ch-btn--sm" data-g-toast="progress">进行中 → 完成</button>
+  <button type="button" class="ch-btn ch-btn--secondary ch-btn--sm" data-g-toast="fail">失败</button>
+  <button type="button" class="ch-btn ch-btn--ghost ch-btn--sm" data-g-toast="many">连续三条</button>
+</demo>
+
+<demo title="堆叠" note="新的在最前，后面的缩小下沉、只露出一条边；指针移上去或用 Tab 聚焦时展开成列表，计时一起暂停" layout="fill" replay>
+  <div class="g-toast-pile">
+    <div class="ch-toasts ch-toasts--inline is-stacked">
+      <div class="ch-toast" data-tone="pass">
+        {{i circle-check 16 ch-toast-icon}}
+        <div class="ch-toast-body"><p class="ch-toast-text">已验证 接口规范 › 认证</p></div>
+        <button type="button" class="ch-icon-btn ch-icon-btn--sm ch-toast-close" aria-label="关闭通知">{{i x 14}}</button>
+      </div>
+      <div class="ch-toast" data-tone="neutral">
+        <div class="ch-toast-body"><p class="ch-toast-text">已导出 42 条记录</p><p class="ch-toast-hint">保存在 下载 › 运行记录-12-08.xlsx</p></div>
+        <button type="button" class="ch-btn ch-btn--ghost ch-btn--xs ch-toast-action">打开</button>
+        <button type="button" class="ch-icon-btn ch-icon-btn--sm ch-toast-close" aria-label="关闭通知">{{i x 14}}</button>
+      </div>
+      <div class="ch-toast" data-tone="pass">
+        {{i circle-check 16 ch-toast-icon}}
+        <div class="ch-toast-body"><p class="ch-toast-text">已分享给 李四、王五</p></div>
+        <button type="button" class="ch-icon-btn ch-icon-btn--sm ch-toast-close" aria-label="关闭通知">{{i x 14}}</button>
+        <span class="ch-toast-timer is-frozen" data-vars="--toast-timeout:3000ms" aria-hidden="true"></span>
+      </div>
+    </div>
+  </div>
+</demo>
+
+<demo title="四种样子" note="成功 · 普通加撤销 · 进行中 · 失败。进行中的边框上有一道流光；底部细条是剩余时间，失败和进行中没有" layout="center" replay>
+  <div class="ch-toasts ch-toasts--inline g-toast-stack">
+    <div class="ch-toast" data-tone="pass">
+      {{i circle-check 16 ch-toast-icon}}
+      <div class="ch-toast-body"><p class="ch-toast-text">已分享给 李四、王五</p></div>
+      <button type="button" class="ch-icon-btn ch-icon-btn--sm ch-toast-close" aria-label="关闭通知">{{i x 14}}</button>
+      <span class="ch-toast-timer is-frozen" data-vars="--toast-timeout:3000ms" aria-hidden="true"></span>
+    </div>
+    <div class="ch-toast" data-tone="neutral">
+      <div class="ch-toast-body"><p class="ch-toast-text">已删除 接口规范 › 认证</p></div>
+      <button type="button" class="ch-btn ch-btn--ghost ch-btn--xs ch-toast-action">撤销</button>
+      <button type="button" class="ch-icon-btn ch-icon-btn--sm ch-toast-close" aria-label="关闭通知">{{i x 14}}</button>
+      <span class="ch-toast-timer is-frozen" data-vars="--toast-timeout:6000ms" aria-hidden="true"></span>
+    </div>
+    <div class="ch-toast" data-tone="info">
+      {{i loader-circle 16 ch-toast-icon ch-spinning}}
+      <div class="ch-toast-body"><p class="ch-toast-text">正在导出 42 条记录</p></div>
+      <button type="button" class="ch-icon-btn ch-icon-btn--sm ch-toast-close" aria-label="关闭通知">{{i x 14}}</button>
+    </div>
+    <div class="ch-toast" data-tone="fail">
+      {{i circle-x 16 ch-toast-icon}}
+      <div class="ch-toast-body"><p class="ch-toast-text">分享到公共空间没有完成</p><p class="ch-toast-hint">服务器拒绝了：2 条来源在公共空间里读不到。把这两条来源分享到公共空间后再试。</p></div>
+      <button type="button" class="ch-icon-btn ch-icon-btn--sm ch-toast-close" aria-label="关闭通知">{{i x 14}}</button>
+    </div>
+  </div>
+</demo>
+
+<demo title="原地更新" note="进行中的提示完成后原地换成结果：图标和文字由模糊交叉切换，边框流光随之停下" layout="center" replay>
+  <div class="ch-toasts ch-toasts--inline g-toast-stack" data-g-toast-morph>
+    <div class="ch-toast" data-tone="info">
+      {{i loader-circle 16 ch-toast-icon ch-spinning}}
+      <div class="ch-toast-body"><p class="ch-toast-text">正在导出 42 条记录</p></div>
+      <button type="button" class="ch-icon-btn ch-icon-btn--sm ch-toast-close" aria-label="关闭通知">{{i x 14}}</button>
+    </div>
+  </div>
+</demo>

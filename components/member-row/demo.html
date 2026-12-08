@@ -1,0 +1,67 @@
+<demo title="团队成员" note="各列在所有行里对齐；“我”、邀请中、已停用三种情况" layout="fill">
+  <ul class="ch-member-list" aria-label="团队成员">
+    <li class="ch-member">
+      <span class="ch-avatar ch-avatar--lg ch-avatar--me" data-name="李四" aria-hidden="true"></span>
+      <div class="ch-member-main"><a class="ch-member-name" href="#">李四<span class="ch-member-me">我</span></a><span class="ch-member-sub">今天 10:41 · 开始了 检查测试环境</span></div>
+      <span class="ch-tag ch-tag--soft ch-member-role">管理员</span>
+      <span class="ch-member-clients"><span class="ch-client ch-client--sm"><span class="ch-client-mark ch-client-mark--16" data-client-mark="Claude Code"></span><span class="ch-client-name">Claude Code</span></span><span class="ch-client ch-client--sm"><span class="ch-client-mark ch-client-mark--16" data-client-mark="Circle"></span><span class="ch-client-name">Circle</span></span></span>
+      <span class="ch-member-stat">31 次会话</span>
+      <span class="ch-member-actions"><button type="button" class="ch-icon-btn ch-icon-btn--sm" aria-label="李四 的更多操作">{{i ellipsis 14}}</button></span>
+    </li>
+    <li class="ch-member">
+      <span class="ch-avatar ch-avatar--lg" data-name="张三" aria-hidden="true"></span>
+      <div class="ch-member-main"><a class="ch-member-name" href="#">张三</a><span class="ch-member-sub">今天 10:24 · 更新了 接口规范 › 认证</span></div>
+      <span class="ch-tag ch-tag--soft ch-member-role">管理员</span>
+      <span class="ch-member-clients"><span class="ch-client ch-client--sm"><span class="ch-client-mark ch-client-mark--16" data-client-mark="Circle"></span><span class="ch-client-name">Circle</span></span><span class="ch-client ch-client--sm"><span class="ch-client-mark ch-client-mark--16" data-client-mark="Cursor"></span><span class="ch-client-name">Cursor</span></span></span>
+      <span class="ch-member-stat">24 次会话</span>
+      <span class="ch-member-actions"><button type="button" class="ch-icon-btn ch-icon-btn--sm" aria-label="张三 的更多操作">{{i ellipsis 14}}</button></span>
+    </li>
+    <li class="ch-member">
+      <span class="ch-avatar ch-avatar--lg" data-name="王五" aria-hidden="true"></span>
+      <div class="ch-member-main"><a class="ch-member-name" href="#">王五</a><span class="ch-member-sub">昨天 16:20 · 查阅了产品手册 apv 10.5</span></div>
+      <span class="ch-tag ch-tag--soft ch-member-role">成员</span>
+      <span class="ch-member-clients"><span class="ch-client ch-client--sm"><span class="ch-client-mark ch-client-mark--16" data-client-mark="Cursor"></span><span class="ch-client-name">Cursor</span></span></span>
+      <span class="ch-member-stat">12 次会话</span>
+      <span class="ch-member-actions"><button type="button" class="ch-icon-btn ch-icon-btn--sm" aria-label="王五 的更多操作">{{i ellipsis 14}}</button></span>
+    </li>
+    <li class="ch-member">
+      <span class="ch-avatar ch-avatar--lg" data-name="赵六" aria-hidden="true"></span>
+      <div class="ch-member-main"><span class="ch-member-name">赵六</span><span class="ch-member-sub">12-06 发出邀请</span></div>
+      <span class="ch-tag ch-tag--soft ch-member-role">成员</span>
+      <span class="ch-member-clients"><span class="ch-status ch-status--info"><span class="ch-dot"></span>等待接受邀请中</span></span>
+      <span class="ch-member-stat">—</span>
+      <span class="ch-member-actions"><button type="button" class="ch-btn ch-btn--ghost ch-btn--xs">重新发送邀请</button></span>
+    </li>
+    <li class="ch-member is-off">
+      <span class="ch-avatar ch-avatar--lg" data-name="吴九" aria-hidden="true"></span>
+      <div class="ch-member-main"><a class="ch-member-name" href="#">吴九</a><span class="ch-member-sub">已停用 · 11-02 由 张三 停用</span></div>
+      <span class="ch-tag ch-tag--soft ch-member-role">成员</span>
+      <span class="ch-member-clients"><span class="ch-client ch-client--sm"><span class="ch-client-mark ch-client-mark--16" data-client-mark="Zed"></span><span class="ch-client-name">Zed</span></span></span>
+      <span class="ch-member-stat">0 次会话</span>
+      <span class="ch-member-actions"><button type="button" class="ch-btn ch-btn--ghost ch-btn--xs">重新启用</button></span>
+    </li>
+  </ul>
+</demo>
+
+<demo title="窄宽度" note="窄于 640 像素时收起客户端与会话数，角色移到名字下方" layout="stack">
+  <div class="g-member-narrow">
+    <ul class="ch-member-list" aria-label="团队成员">
+      <li class="ch-member">
+        <span class="ch-avatar ch-avatar--lg" data-name="张三" aria-hidden="true"></span>
+        <div class="ch-member-main"><a class="ch-member-name" href="#">张三</a><span class="ch-member-sub">今天 10:24 · 更新了 接口规范 › 认证</span></div>
+        <span class="ch-tag ch-tag--soft ch-tag--sm ch-member-role">管理员</span>
+        <span class="ch-member-clients"></span>
+        <span class="ch-member-stat">24 次会话</span>
+        <span class="ch-member-actions"><button type="button" class="ch-icon-btn ch-icon-btn--sm" aria-label="张三 的更多操作">{{i ellipsis 14}}</button></span>
+      </li>
+      <li class="ch-member">
+        <span class="ch-avatar ch-avatar--lg" data-name="王五" aria-hidden="true"></span>
+        <div class="ch-member-main"><a class="ch-member-name" href="#">王五</a><span class="ch-member-sub">昨天 16:20 · 查阅了产品手册</span></div>
+        <span class="ch-tag ch-tag--soft ch-tag--sm ch-member-role">成员</span>
+        <span class="ch-member-clients"></span>
+        <span class="ch-member-stat">12 次会话</span>
+        <span class="ch-member-actions"><button type="button" class="ch-icon-btn ch-icon-btn--sm" aria-label="王五 的更多操作">{{i ellipsis 14}}</button></span>
+      </li>
+    </ul>
+  </div>
+</demo>

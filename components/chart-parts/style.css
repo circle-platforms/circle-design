@@ -1,0 +1,97 @@
+/* Series colours travel on data-s: 1–4 are the chart palette in fixed order, the rest are states with words. */
+[data-s="1"] { --s: var(--chart-1); }
+[data-s="2"] { --s: var(--chart-2); }
+[data-s="3"] { --s: var(--chart-3); }
+[data-s="4"] { --s: var(--chart-4); }
+[data-s="pass"] { --s: var(--status-pass); }
+[data-s="fail"] { --s: var(--status-fail); }
+[data-s="warn"] { --s: var(--status-warn); }
+[data-s="info"] { --s: var(--status-info); }
+[data-s="muted"] { --s: var(--status-muted); }
+[data-s="other"] { --s: var(--text-tertiary); }
+[data-s="area"] { --s: var(--area-chart); }
+
+/* Figure: title and note, legend, plot, table view. */
+.ch-figure { --chart-ground: var(--ground, var(--surface-1)); display: flex; flex-direction: column; gap: var(--space-2); margin: 0; min-width: 0; }
+.ch-figure--raised { --chart-ground: var(--surface-2); }
+.ch-figure-head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; min-width: 0; min-height: 30px; }
+.ch-figure-title { font: 600 13px/20px var(--font-sans); color: var(--text-primary); }
+.ch-figure-note { font: var(--t-caption); color: var(--text-tertiary); }
+.ch-figure-head > .ch-legend, .ch-legend--end { margin-left: auto; }
+.ch-figure-plot { position: relative; min-width: 0; border-radius: var(--radius-sm); transition: opacity var(--dur-base) var(--ease-standard); }
+.ch-figure-plot:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 4px; }
+.ch-figure.is-loading .ch-figure-plot { opacity: .5; }
+.ch-figure-svg { display: block; width: 100%; overflow: visible; font-variant-numeric: tabular-nums; user-select: none; }
+.ch-figure-grid, .ch-figure-base { stroke: var(--chart-grid); stroke-width: 1; shape-rendering: crispEdges; }
+.ch-figure-tick { fill: var(--chart-axis); font: 400 11px var(--font-sans); font-variant-numeric: tabular-nums; }
+.ch-figure-label { fill: var(--text-secondary); font: 500 11px var(--font-sans); font-variant-numeric: tabular-nums; }
+.ch-figure-name { fill: var(--text-secondary); font: 400 12px var(--font-sans); }
+.ch-figure-cross { stroke: var(--line-control); stroke-width: 1; shape-rendering: crispEdges; }
+.ch-figure-dot { fill: var(--s, var(--area-chart)); stroke: var(--chart-ground); stroke-width: 2; }
+
+/* [图表 | 表格] at the end of the title row; both views share one place and cross-fade, the box eases between heights. */
+.ch-figure-switch { flex: none; margin-left: auto; }
+.ch-legend + .ch-figure-switch { margin-left: 14px; }
+.ch-figure-body { display: grid; min-width: 0; transition: height var(--dur-slow) var(--ease-standard); }
+.ch-figure-body > * { grid-area: 1 / 1; min-width: 0; }
+.ch-figure-body > [hidden] { display: none; }
+.ch-figure-body.is-switching { overflow: clip; overflow-clip-margin: 8px; }
+.ch-figure-body > .is-entering { animation: ch-swap-in var(--dur-slow) var(--ease-enter) both; }
+.ch-figure-body > .is-leaving { animation: ch-swap-out var(--dur-slow) var(--ease-exit) both; pointer-events: none; }
+.ch-figure-tableview { align-self: start; }
+
+/* Legend: squares for bars and areas, short strokes for lines, hatched and hollow keys for verdicts. */
+.ch-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; margin: 0; padding: 0; list-style: none; font: var(--t-caption); color: var(--text-secondary); }
+.ch-legend-item { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.ch-legend-item::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 2px; background: var(--s, var(--area-chart)); }
+.ch-legend--line .ch-legend-item::before { width: 12px; height: 2px; border-radius: 1px; }
+.ch-legend-item.is-hatched::before { background: repeating-linear-gradient(135deg, var(--s) 0 1.5px, color-mix(in srgb, var(--s) 28%, transparent) 1.5px 3px); }
+.ch-legend-item.is-hollow::before { background: transparent; box-shadow: inset 0 0 0 1.5px var(--s); }
+.ch-legend-item.is-tick::before { width: 2px; height: 9px; border-radius: 1px; }
+.ch-legend-item.is-diamond::before { width: 7px; height: 7px; border-radius: 1px; background: var(--chart-ground, var(--surface-1)); box-shadow: inset 0 0 0 1.5px var(--text-primary); rotate: 45deg; }
+.ch-legend-item.is-line::before { width: 12px; height: 2px; border-radius: 1px; }
+.ch-legend-item b { font: 500 12px/18px var(--font-sans); font-variant-numeric: tabular-nums; color: var(--text-primary); }
+.ch-legend-item small { font: var(--t-num-small); color: var(--text-tertiary); }
+/* A sequential scale: 少 ▢▢▢▢▢ 多 */
+.ch-legend--scale { gap: 3px; }
+.ch-legend--scale .ch-legend-item::before { display: none; }
+.ch-legend--scale .ch-legend-step { width: 10px; height: 10px; border-radius: 2px; background: var(--step, var(--chart-grid)); }
+.ch-legend--scale .ch-legend-item:first-child { margin-right: 3px; }
+.ch-legend--scale .ch-legend-item:last-child { margin-left: 3px; }
+
+/* The tip: value first, then the name. One per page, in the top layer. */
+.ch-charttip {
+  position: fixed;
+  inset: auto;
+  z-index: var(--z-popover);
+  min-width: 120px;
+  max-width: 280px;
+  margin: 0;
+  padding: 8px 10px;
+  overflow: visible;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: var(--surface-3);
+  color: var(--text-secondary);
+  box-shadow: var(--shadow-popover), inset 0 1px 0 var(--edge-light);
+  font: var(--t-caption);
+  pointer-events: none;
+}
+.ch-charttip:popover-open { opacity: 1; transition: opacity var(--dur-fast) var(--ease-standard); }
+@starting-style { .ch-charttip:popover-open { opacity: 0; } }
+.ch-charttip-when { margin-bottom: 4px; font: var(--t-num-small); color: var(--text-tertiary); }
+.ch-charttip-head { margin-bottom: 2px; color: var(--text-primary); font-weight: 500; }
+.ch-charttip-line { color: var(--text-secondary); }
+.ch-charttip-row { display: flex; align-items: center; gap: 8px; }
+.ch-charttip-row::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 2px; background: var(--s, var(--area-chart)); }
+.ch-charttip--line .ch-charttip-row::before { width: 10px; height: 2px; border-radius: 1px; }
+.ch-charttip-row.is-hatched::before { background: repeating-linear-gradient(135deg, var(--s) 0 1.5px, color-mix(in srgb, var(--s) 28%, transparent) 1.5px 3px); }
+.ch-charttip-row.is-hollow::before { background: transparent; box-shadow: inset 0 0 0 1.5px var(--s); }
+.ch-charttip-row.is-plain::before { display: none; }
+.ch-charttip-val { min-width: 3ch; color: var(--text-primary); font: 600 12px/18px var(--font-sans); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ch-charttip-name { color: var(--text-secondary); }
+.ch-charttip-foot { margin-top: 4px; padding-top: 4px; box-shadow: inset 0 1px 0 var(--line-hairline); color: var(--text-tertiary); }
+
+@media (forced-colors: active) {
+  .ch-legend-item::before, .ch-charttip-row::before { forced-color-adjust: none; }
+}

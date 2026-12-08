@@ -1,0 +1,23 @@
+<demo title="悬停与聚焦" note="指针停留约半秒出现，用 Tab 聚焦立即出现；Esc 关闭" height="200">
+  <button type="button" class="ch-icon-btn" aria-label="复制链接" interestfor="tt-1">{{i copy}}</button>
+  <div popover="hint" id="tt-1" class="ch-tooltip">复制链接</div>
+  <button type="button" class="ch-btn ch-btn--secondary ch-btn--sm" interestfor="tt-2">搜索</button>
+  <div popover="hint" id="tt-2" class="ch-tooltip">在全部知识里搜索<kbd>⌘K</kbd></div>
+  <span class="ch-time" tabindex="0" interestfor="tt-3">今天 10:24</span>
+  <div popover="hint" id="tt-3" class="ch-tooltip">2026-12-08 10:24:37</div>
+  <button type="button" class="ch-btn ch-btn--primary ch-btn--sm" aria-disabled="true" interestfor="tt-4">确认分享到公共空间</button>
+  <div popover="hint" id="tt-4" class="ch-tooltip">2 条来源待验证，验证后才能分享到公共空间</div>
+</demo>
+
+<demo title="说明按钮（点开）" note="需要读完的说明放在问号后面：悬停预览，点击固定，点别处关闭" height="220">
+  <p class="g-note g-tooltip-field">用时中位数
+    <button type="button" class="ch-toggletip-btn" aria-label="用时中位数怎么算" interestfor="tt-5" popovertarget="tt-5" popovertargetaction="show">{{i circle-help 14}}</button>
+  </p>
+  <div popover="hint" id="tt-5" class="ch-toggletip">把近 30 天里每次读取的用时从短到长排好，取正中间那次。比平均数更不受偶尔几次很慢的读取影响。</div>
+</demo>
+
+<demo title="外观" note="弹出层底色 surface-3、浮层阴影；文字用次要色，快捷键用等宽辅助色" layout="row">
+  <span class="ch-tooltip">复制链接</span>
+  <span class="ch-tooltip">关闭<kbd>Esc</kbd></span>
+  <span class="ch-tooltip">2 条来源待验证，验证后才能分享到公共空间</span>
+</demo>

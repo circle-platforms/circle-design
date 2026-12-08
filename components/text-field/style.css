@@ -1,0 +1,86 @@
+/* Field: a label above, the control, then a hint or an error. */
+.ch-field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.ch-field-label { display: flex; align-items: center; gap: 4px; min-height: 20px; font: 500 13px/20px var(--font-sans); color: var(--text-secondary); }
+.ch-field-req { color: var(--status-fail-text); font-weight: 500; }
+.ch-field-opt { margin-left: 2px; font: var(--t-caption); color: var(--text-tertiary); font-weight: 400; }
+.ch-field-foot { display: flex; align-items: flex-start; gap: 12px; min-width: 0; }
+.ch-field-hint { margin: 0; font: var(--t-caption); color: var(--text-tertiary); text-wrap: pretty; }
+.ch-field-error { display: flex; align-items: flex-start; gap: 6px; margin: 0; font: var(--t-caption); color: var(--status-fail-text); text-wrap: pretty; }
+.ch-field-error > .ch-i { width: 13px; height: 13px; margin-top: 2.5px; }
+.ch-field-count { margin-left: auto; flex: none; font: var(--t-num-small); font-variant-numeric: tabular-nums; color: var(--text-tertiary); }
+.ch-field-count.is-near { color: var(--status-warn-text); }
+.ch-field-count.is-over { color: var(--status-fail-text); }
+
+/* Side-by-side: label on the left, used on settings pages. */
+.ch-field--inline { flex-direction: row; align-items: flex-start; gap: 16px; }
+.ch-field--inline > .ch-field-label { flex: none; width: var(--field-label-w, 120px); min-height: var(--control-height); }
+.ch-field-control { flex: 1; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+
+/* The input box: a sunken well with a control line. Inputs, textareas and selects sit inside it. */
+.ch-input {
+  --input-h: var(--control-height);
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: var(--input-h);
+  padding: 0 10px;
+  border-radius: var(--radius-md);
+  background: var(--surface-sunken);
+  box-shadow: inset 0 0 0 1px var(--line-control);
+  color: var(--text-tertiary);
+  cursor: text;
+  transition: box-shadow var(--dur-base) var(--ease-enter), background-color var(--dur-fast) var(--ease-standard), opacity var(--dur-fast);
+}
+.ch-input:hover { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--line-control) 55%, var(--text-secondary)); }
+.ch-input:focus-within { box-shadow: inset 0 0 0 1px var(--focus-ring), 0 0 0 3px color-mix(in srgb, var(--focus-ring) 22%, transparent); }
+.ch-input > input, .ch-input > textarea, .ch-input > select {
+  flex: 1;
+  min-width: 0;
+  height: calc(var(--input-h) - 2px);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--text-primary);
+  font: var(--t-small);
+  font-variant-numeric: tabular-nums;
+}
+.ch-input > input::placeholder, .ch-input > textarea::placeholder { color: var(--text-tertiary); opacity: 1; }
+.ch-input > .ch-i { width: 14px; height: 14px; color: var(--text-tertiary); }
+.ch-input:focus-within > .ch-i { color: var(--text-secondary); }
+
+/* Fixed parts before or after the value: a scheme, a file extension, a unit. */
+.ch-input-affix { flex: none; font: var(--t-small); color: var(--text-tertiary); white-space: nowrap; user-select: none; }
+.ch-input-affix--sep { align-self: stretch; display: flex; align-items: center; margin-left: -10px; padding: 0 10px; border-radius: var(--radius-md) 0 0 var(--radius-md); background: var(--surface-hover); box-shadow: inset -1px 0 0 var(--line-hairline); }
+.ch-input-affix--sep:last-child { margin: 0 -10px 0 0; border-radius: 0 var(--radius-md) var(--radius-md) 0; box-shadow: inset 1px 0 0 var(--line-hairline); }
+
+/* Invalid: a fail-coloured line, also while focused. */
+.ch-input:has(> [aria-invalid="true"]), .ch-input:has(> :user-invalid) { box-shadow: inset 0 0 0 1px var(--status-fail); }
+.ch-input:has(> [aria-invalid="true"]):focus-within, .ch-input:has(> :user-invalid):focus-within { box-shadow: inset 0 0 0 1px var(--status-fail), 0 0 0 3px color-mix(in srgb, var(--status-fail) 20%, transparent); }
+
+/* Read-only: no well, still selectable. Unavailable: faded, says why on hover. */
+.ch-input:has(> [readonly]) { background: transparent; box-shadow: inset 0 0 0 1px var(--line-hairline); cursor: default; }
+.ch-input:has(> [readonly]):focus-within { box-shadow: inset 0 0 0 1px var(--focus-ring); }
+.ch-input:has(> :disabled), .ch-input.is-disabled { opacity: .45; cursor: not-allowed; }
+.ch-input:has(> :disabled):hover, .ch-input.is-disabled:hover { box-shadow: inset 0 0 0 1px var(--line-control); }
+.ch-input > :disabled { cursor: not-allowed; }
+
+.ch-input--sm { --input-h: var(--control-height-sm); padding: 0 8px; gap: 6px; }
+.ch-input--sm > input, .ch-input--sm > select { font: var(--t-caption); font-size: 12px; }
+
+/* A native select inside the box: the chevron is drawn by an icon that lets clicks through. */
+.ch-input--select { padding: 0; cursor: pointer; }
+.ch-input--select > select { appearance: none; height: calc(var(--input-h) - 2px); padding: 0 32px 0 10px; cursor: pointer; }
+.ch-input--select > .ch-i:last-child { position: absolute; right: 10px; top: 50%; translate: 0 -50%; pointer-events: none; }
+.ch-input--select > select option { background: var(--surface-3); color: var(--text-primary); }
+
+/* An error found on submit: the field shakes once, side to side, settling fast. */
+.ch-input.is-shaking { animation: ch-input-shake calc(var(--dur-slow) * 1.4) var(--ease-standard); }
+@keyframes ch-input-shake { 15% { translate: -5px 0; } 35% { translate: 4px 0; } 55% { translate: -3px 0; } 75% { translate: 1.5px 0; } }
+
+@media (forced-colors: active) {
+  .ch-input { border: 1px solid ButtonText; }
+  .ch-input:focus-within { outline: 2px solid Highlight; }
+}

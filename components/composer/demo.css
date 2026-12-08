@@ -1,0 +1,7 @@
+.g-composer-demo { display: flex; flex-direction: column; align-items: stretch; gap: 14px; }
+.g-composer-demo > [role="radiogroup"] { align-self: flex-start; }
+.g-composer-demo > .g-note { min-height: 18px; }
+.g-composer-unit { width: 100%; }
+.g-composer-grid { --g-min: 320px; }
+.g-composer-grid .g-ex > :first-child { width: 100%; }
+.g-composer-card { width: 100%; max-width: 252px; }

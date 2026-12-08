@@ -1,0 +1,39 @@
+/* Light rising from the bottom edge: two blurred layers of the brand colours drifting and changing shape. */
+.ch-floor {
+  --floor-a: light-dark(color-mix(in srgb, var(--brand-blue) 34%, transparent), color-mix(in srgb, var(--brand-blue) 62%, transparent));
+  --floor-b: light-dark(color-mix(in srgb, var(--brand-violet) 30%, transparent), color-mix(in srgb, var(--brand-violet) 58%, transparent));
+  --floor-c: light-dark(color-mix(in srgb, var(--brand-red) 22%, transparent), color-mix(in srgb, var(--brand-red) 46%, transparent));
+  --floor-d: light-dark(color-mix(in srgb, var(--brand-orange) 26%, transparent), color-mix(in srgb, var(--brand-orange) 48%, transparent));
+  --floor-h: 70%;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.ch-floor::before, .ch-floor::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: -15%;
+  right: -15%;
+  bottom: calc(var(--floor-h) * -.55);
+  height: var(--floor-h);
+  border-radius: 50%;
+  filter: blur(46px);
+  pointer-events: none;
+}
+.ch-floor::before {
+  background: radial-gradient(42% 62% at 28% 58%, var(--floor-a), transparent 72%), radial-gradient(38% 56% at 66% 52%, var(--floor-b), transparent 72%);
+  animation: ch-floor-a var(--dur-drape) ease-in-out infinite alternate;
+}
+.ch-floor::after {
+  background: radial-gradient(36% 52% at 52% 70%, var(--floor-c), transparent 72%), radial-gradient(32% 48% at 84% 62%, var(--floor-d), transparent 72%);
+  animation: ch-floor-b calc(var(--dur-drape) * .76) ease-in-out infinite alternate;
+}
+.ch-floor--knowledge { --floor-c: light-dark(color-mix(in srgb, var(--chart-3) 24%, transparent), color-mix(in srgb, var(--chart-3) 46%, transparent)); --floor-d: var(--floor-a); }
+.ch-floor--task { --floor-a: light-dark(color-mix(in srgb, var(--brand-orange) 30%, transparent), color-mix(in srgb, var(--brand-orange) 56%, transparent)); --floor-b: light-dark(color-mix(in srgb, var(--brand-red) 24%, transparent), color-mix(in srgb, var(--brand-red) 48%, transparent)); }
+.ch-floor--low { --floor-h: 46%; }
+/* The glow breathes in when the work starts and settles when it ends. */
+.ch-floor.is-quiet::before, .ch-floor.is-quiet::after { opacity: .35; transition: opacity var(--dur-emph) var(--ease-standard); }
+.ch-floor::before, .ch-floor::after { transition: opacity var(--dur-emph) var(--ease-standard); }
+@keyframes ch-floor-a { 0% { transform: translateX(-4%) scale(1, 1); } 100% { transform: translateX(6%) scale(1.12, .9); } }
+@keyframes ch-floor-b { 0% { transform: translateX(5%) scale(1.05, .95); } 100% { transform: translateX(-6%) scale(.92, 1.1); } }

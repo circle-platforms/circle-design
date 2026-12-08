@@ -1,0 +1,35 @@
+<demo title="单选" note="推荐项在第一个；数字键 1–3 选择，回车提交；选“其他”可以直接写" layout="stack" replay>
+  <form class="ch-ask" aria-label="Circle 的提问" data-g-question-card-live>
+    <div class="ch-ask-head">{{i circle-help 14}}Circle 想确认</div>
+    <p class="ch-ask-q" id="ask-q1">刷新令牌过期后应该怎么处理？</p>
+    <div class="ch-ask-opts" role="radiogroup" aria-labelledby="ask-q1">
+      <label class="ch-ask-opt"><input type="radio" name="ask1" value="a"><span class="ch-ask-mark"></span><span class="ch-ask-text"><span class="ch-ask-label">返回 401，要求重新登录</span><span class="ch-ask-desc">与登录接口一致，客户端需要处理跳转</span></span><span class="ch-ask-rec">推荐</span><span class="ch-ask-key" aria-hidden="true">1</span></label>
+      <label class="ch-ask-opt"><input type="radio" name="ask1" value="b"><span class="ch-ask-mark"></span><span class="ch-ask-text"><span class="ch-ask-label">用长期令牌自动续期</span><span class="ch-ask-desc">用户无感，但长期令牌泄露的风险更大</span></span><span class="ch-ask-key" aria-hidden="true">2</span></label>
+      <label class="ch-ask-opt"><input type="radio" name="ask1" value="other"><span class="ch-ask-mark"></span><span class="ch-ask-text"><span class="ch-ask-label">其他</span></span><span class="ch-ask-key" aria-hidden="true">3</span></label>
+      <div class="ch-ask-other"><input type="text" aria-label="其他答案" placeholder="直接写出想要的处理方式"></div>
+    </div>
+    <div class="ch-ask-foot"><span class="ch-ask-hint">回车提交</span><button type="button" class="ch-btn ch-btn--ghost ch-btn--sm" data-ch-ask="skip">跳过</button><button type="button" class="ch-btn ch-btn--primary ch-btn--sm" data-ch-ask="submit" aria-disabled="true">提交回答</button></div>
+    <div class="ch-ask-done">{{i check 14}}已回答：<b data-ch-ask-answer></b><button type="button" class="ch-btn ch-btn--ghost ch-btn--xs" data-ch-ask="change">修改</button></div>
+  </form>
+</demo>
+
+<demo title="多选" note="标题旁写“可多选”，选项是方框，勾选时描出对勾" layout="stack">
+  <form class="ch-ask ch-ask--multi" aria-label="Circle 的提问">
+    <div class="ch-ask-head">{{i circle-help 14}}Circle 想确认<span class="ch-ask-multi">可多选</span></div>
+    <p class="ch-ask-q" id="ask-q2">这次要补哪几种测试？</p>
+    <div class="ch-ask-opts" role="group" aria-labelledby="ask-q2">
+      <label class="ch-ask-opt"><input type="checkbox" value="expired" checked><span class="ch-ask-mark">{{i check 12}}</span><span class="ch-ask-text"><span class="ch-ask-label">刷新令牌过期</span></span><span class="ch-ask-rec">推荐</span><span class="ch-ask-key" aria-hidden="true">1</span></label>
+      <label class="ch-ask-opt"><input type="checkbox" value="revoked" checked><span class="ch-ask-mark">{{i check 12}}</span><span class="ch-ask-text"><span class="ch-ask-label">刷新令牌被吊销</span></span><span class="ch-ask-key" aria-hidden="true">2</span></label>
+      <label class="ch-ask-opt"><input type="checkbox" value="malformed"><span class="ch-ask-mark">{{i check 12}}</span><span class="ch-ask-text"><span class="ch-ask-label">令牌格式错误</span><span class="ch-ask-desc">现在已经返回 400，只补测试不改实现</span></span><span class="ch-ask-key" aria-hidden="true">3</span></label>
+    </div>
+    <div class="ch-ask-foot"><button type="button" class="ch-btn ch-btn--ghost ch-btn--sm" data-ch-ask="skip">跳过</button><button type="button" class="ch-btn ch-btn--primary ch-btn--sm" data-ch-ask="submit">提交回答</button></div>
+    <div class="ch-ask-done">{{i check 14}}已回答：<b data-ch-ask-answer></b><button type="button" class="ch-btn ch-btn--ghost ch-btn--xs" data-ch-ask="change">修改</button></div>
+  </form>
+</demo>
+
+<demo title="答完之后" note="收成一行，可以改答案" layout="stack">
+  <form class="ch-ask is-answered" aria-label="Circle 的提问">
+    <p class="ch-ask-q">刷新令牌过期后应该怎么处理？</p>
+    <div class="ch-ask-done">{{i check 14}}已回答：<b>返回 401，要求重新登录</b><button type="button" class="ch-btn ch-btn--ghost ch-btn--xs" data-ch-ask="change">修改</button></div>
+  </form>
+</demo>

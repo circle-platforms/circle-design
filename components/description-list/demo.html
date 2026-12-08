@@ -1,0 +1,37 @@
+<demo title="详情栏的概况" note="名称用辅助色；值可以是文字、状态、头像加名字或链接" surface="2" layout="stack">
+  <dl class="ch-kv g-kv-panel">
+    <div><dt>类型</dt><dd>知识条目</dd></div>
+    <div><dt>位置</dt><dd><a href="#">接口规范 › 认证</a></dd></div>
+    <div><dt>状态</dt><dd><span class="ch-badge ch-badge--pass">{{i check 12}}已验证</span></dd></div>
+    <div><dt>更新</dt><dd>张三 · Cursor · 今天 10:24</dd></div>
+    <div><dt>分享</dt><dd><span class="ch-kv-inline"><span class="ch-avatars g-kv-on2" role="img" aria-label="李四、王五"><span class="ch-avatar ch-avatar--xs" data-name="李四"></span><span class="ch-avatar ch-avatar--xs" data-name="王五"></span></span>已分享给李四、王五</span></dd></div>
+    <div><dt>来源</dt><dd>错误码对照表.xlsx · 第 12–14 行</dd></div>
+    <div><dt>被引用</dt><dd><span class="ch-kv-mono">38</span> 次 · 近 30 天</dd></div>
+  </dl>
+</demo>
+
+<demo title="可以复制的值" note="悬停一行出现复制按钮；复制后对勾描出来，1.5 秒后复原" layout="stack">
+  <dl class="ch-kv ch-kv--wide">
+    <div><dt>服务器网址</dt><dd class="ch-kv-mono">https://hub.example.com/mcp</dd><button type="button" class="ch-kv-copy" aria-label="复制 服务器网址">{{i copy 14}}</button></div>
+    <div><dt>令牌名称</dt><dd>测试机 · 张三</dd><button type="button" class="ch-kv-copy" aria-label="复制 令牌名称">{{i copy 14}}</button></div>
+    <div><dt>本地路径</dt><dd class="ch-kv-mono">~/Documents/接口规范/认证/登录接口.md</dd><button type="button" class="ch-kv-copy" aria-label="复制 本地路径">{{i copy 14}}</button></div>
+    <div><dt>同步</dt><dd>同步到服务器 · 团队服务器</dd></div>
+  </dl>
+</demo>
+
+<demo title="长值折行" note="值在自己的列里折行，名称列不被挤窄" layout="stack">
+  <dl class="ch-kv">
+    <div><dt>说明</dt><dd>会话过期后，登录接口返回 401 和错误码 4011；客户端应先用刷新令牌换取新的访问令牌，刷新令牌也过期时再要求用户重新登录。</dd></div>
+    <div><dt>适用版本</dt><dd>apv 10.5、apv 10.5.1</dd></div>
+  </dl>
+</demo>
+
+<demo title="上下排列" note="窄的地方名称在上、值在下" layout="stack">
+  <div class="g-kv-narrow">
+    <dl class="ch-kv ch-kv--stacked">
+      <div><dt>位置</dt><dd>接口规范 › 认证</dd></div>
+      <div><dt>服务器网址</dt><dd class="ch-kv-mono">https://hub.example.com/mcp</dd><button type="button" class="ch-kv-copy" aria-label="复制 服务器网址">{{i copy 14}}</button></div>
+      <div><dt>更新</dt><dd>张三 · Cursor · 今天 10:24</dd></div>
+    </dl>
+  </div>
+</demo>

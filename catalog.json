@@ -1,0 +1,1203 @@
+{
+  "foundations": [
+    {
+      "id": "colors",
+      "name": "颜色",
+      "en": "Color"
+    },
+    {
+      "id": "type",
+      "name": "文字",
+      "en": "Typography"
+    },
+    {
+      "id": "space",
+      "name": "间距与圆角",
+      "en": "Spacing & radius"
+    },
+    {
+      "id": "elevation",
+      "name": "层级与阴影",
+      "en": "Surfaces & elevation"
+    },
+    {
+      "id": "icons",
+      "name": "图标",
+      "en": "Icons"
+    },
+    {
+      "id": "motion",
+      "name": "动效",
+      "en": "Motion"
+    },
+    {
+      "id": "logos",
+      "name": "标志",
+      "en": "Logos"
+    },
+    {
+      "id": "changes",
+      "name": "规范变化",
+      "en": "What changed"
+    }
+  ],
+  "groups": [
+    {
+      "id": "actions",
+      "name": "操作",
+      "en": "Actions",
+      "items": [
+        {
+          "id": "button",
+          "name": "按钮",
+          "en": "Button",
+          "products": "wc",
+          "brief": "主要/次要/幽灵/危险；标准与小号；带图标；加载中转圈并禁止重复提交；不可用并在悬停提示里说原因；一个区域最多一个主按钮"
+        },
+        {
+          "id": "icon-button",
+          "name": "图标按钮",
+          "en": "Icon button",
+          "products": "wc",
+          "brief": "30/26 两档；必有 aria-label 与悬停提示；按下态（aria-pressed）；危险；带提醒小点"
+        },
+        {
+          "id": "button-group",
+          "name": "按钮组",
+          "en": "Button group",
+          "products": "wc",
+          "brief": "相连的按钮组；拆分按钮（主操作 + 下拉）；工具栏里的成组按钮"
+        },
+        {
+          "id": "copy-button",
+          "name": "复制按钮",
+          "en": "Copy button",
+          "products": "wc",
+          "brief": "复制 → 描线画出对勾“已复制” → 1.5 秒后复原；行内、代码块角落、技术详情里三种位置"
+        },
+        {
+          "id": "link",
+          "name": "链接",
+          "en": "Link",
+          "products": "wc",
+          "brief": "正文链接、外部链接（箭头图标）、“打开原文”、次要链接、链接式按钮"
+        },
+        {
+          "id": "kbd",
+          "name": "快捷键",
+          "en": "Keyboard key",
+          "products": "wc",
+          "brief": "单键、组合键 ⌘K / Ctrl K 按系统显示、菜单与提示里的位置"
+        },
+        {
+          "id": "toggle-button",
+          "name": "切换按钮",
+          "en": "Toggle button",
+          "products": "wc",
+          "brief": "按下/未按下（aria-pressed），如“计划模式”“只看失败”；带图标与文字两种"
+        }
+      ]
+    },
+    {
+      "id": "inputs",
+      "name": "输入",
+      "en": "Inputs",
+      "items": [
+        {
+          "id": "text-field",
+          "name": "文本框",
+          "en": "Text field",
+          "products": "wc",
+          "brief": "标签、说明、字段下方的错误、前后缀、只读、不可用、必填、字数"
+        },
+        {
+          "id": "textarea",
+          "name": "多行文本",
+          "en": "Textarea",
+          "products": "wc",
+          "brief": "随内容长高（field-sizing）、字数、错误"
+        },
+        {
+          "id": "search-field",
+          "name": "搜索框",
+          "en": "Search field",
+          "products": "wc",
+          "brief": "⌘K 提示、清除、搜索中转圈、结果数“找到 12 条”"
+        },
+        {
+          "id": "number-field",
+          "name": "数字输入",
+          "en": "Number field",
+          "products": "c",
+          "brief": "加减按钮、单位“天”、范围错误"
+        },
+        {
+          "id": "select",
+          "name": "下拉选择",
+          "en": "Select",
+          "products": "wc",
+          "brief": "可定制的 select（appearance: base-select）带对勾与分组，不支持时退回原生；不可用的选项"
+        },
+        {
+          "id": "combobox",
+          "name": "组合框",
+          "en": "Combobox",
+          "products": "wc",
+          "brief": "输入即筛选、匹配文字高亮、上下键移动、回车选中、没有匹配时写清楚"
+        },
+        {
+          "id": "tag-input",
+          "name": "多人选择",
+          "en": "People picker",
+          "products": "c",
+          "brief": "分享时添加成员（张三 ×）、粘贴多个、无效项标红并说明"
+        },
+        {
+          "id": "checkbox",
+          "name": "复选框",
+          "en": "Checkbox",
+          "products": "wc",
+          "brief": "勾选/未勾选/部分勾选/不可用（悬停说明原因）；勾选时描线"
+        },
+        {
+          "id": "radio",
+          "name": "单选",
+          "en": "Radio group",
+          "products": "wc",
+          "brief": "带说明的选项，如“同步到服务器 / 仅保存在本机”；卡片式单选"
+        },
+        {
+          "id": "switch",
+          "name": "开关",
+          "en": "Switch",
+          "products": "wc",
+          "brief": "开/关、带说明、不可用、保存中"
+        },
+        {
+          "id": "segmented",
+          "name": "分段选择",
+          "en": "Segmented control",
+          "products": "wc",
+          "brief": "选中块滑移到新位置；纯文字、带图标、小号；“跟随系统 / 浅色 / 深色”"
+        },
+        {
+          "id": "filter-chip",
+          "name": "筛选标签",
+          "en": "Filter chip",
+          "products": "wc",
+          "brief": "可按下的筛选、带数量、已生效筛选可移除、“清除筛选”"
+        },
+        {
+          "id": "slider",
+          "name": "滑块",
+          "en": "Slider",
+          "products": "w",
+          "brief": "界面字号四档（小/默认/大/更大）、拖动时显示数值"
+        },
+        {
+          "id": "date-range",
+          "name": "时间范围",
+          "en": "Date range",
+          "products": "c",
+          "brief": "近 7 / 14 / 30 天快捷项 + 自定义日历范围（弹出层）"
+        },
+        {
+          "id": "file-drop",
+          "name": "上传文件",
+          "en": "File drop",
+          "products": "wc",
+          "brief": "拖入区域、上传中进度、完成、失败并写明原因与处理办法"
+        },
+        {
+          "id": "secret-field",
+          "name": "令牌",
+          "en": "Secret field",
+          "products": "c",
+          "brief": "遮住的令牌、显示/隐藏、复制、“只显示这一次”提示"
+        },
+        {
+          "id": "path-picker",
+          "name": "位置选择",
+          "en": "Path picker",
+          "products": "c",
+          "brief": "文件夹树弹出层，选中后显示为“接口规范 › 认证”"
+        },
+        {
+          "id": "form",
+          "name": "表单",
+          "en": "Form",
+          "products": "c",
+          "brief": "分组、分区标题、主按钮在最右的操作行、提交后的字段错误与汇总"
+        }
+      ]
+    },
+    {
+      "id": "navigation",
+      "name": "导航",
+      "en": "Navigation",
+      "items": [
+        {
+          "id": "sidebar",
+          "name": "侧边导航",
+          "en": "Sidebar",
+          "products": "wc",
+          "brief": "控制台：区域圆点、数量、当前区域展开文件夹；工作台：会话列表；选中项滑移"
+        },
+        {
+          "id": "breadcrumb",
+          "name": "面包屑",
+          "en": "Breadcrumb",
+          "products": "c",
+          "brief": "“ › ”分隔、过长时中间折叠为“…”、当前页"
+        },
+        {
+          "id": "tabs",
+          "name": "标签页",
+          "en": "Tabs",
+          "products": "wc",
+          "brief": "下划线滑移到新标签、带数量、放不下时横向滚动、键盘左右切换"
+        },
+        {
+          "id": "pagination",
+          "name": "分页",
+          "en": "Pagination",
+          "products": "c",
+          "brief": "“显示 1–100 / 共 342”、上一页下一页、页码、加载更多"
+        },
+        {
+          "id": "stepper",
+          "name": "步骤条",
+          "en": "Stepper",
+          "products": "c",
+          "brief": "已完成/当前/未开始/失败的步骤，横向与纵向"
+        },
+        {
+          "id": "command-palette",
+          "name": "命令面板",
+          "en": "Command palette",
+          "products": "wc",
+          "brief": "⌘K 打开；页面/操作/最近分组；上下键、回车；快捷键；无结果时说清楚"
+        },
+        {
+          "id": "tree-view",
+          "name": "树",
+          "en": "Tree view",
+          "products": "wc",
+          "brief": "文件夹展开收起、改动标记 M/A/D、选中、键盘上下左右"
+        },
+        {
+          "id": "toc",
+          "name": "页内目录",
+          "en": "On this page",
+          "products": "c",
+          "brief": "长详情页右侧目录，滚动时高亮当前分区"
+        },
+        {
+          "id": "page-header",
+          "name": "页头",
+          "en": "Page header",
+          "products": "c",
+          "brief": "位置、标题与事实行、操作在标题右侧且最多一个主按钮、下方可接标签页"
+        }
+      ]
+    },
+    {
+      "id": "data",
+      "name": "数据展示",
+      "en": "Data display",
+      "items": [
+        {
+          "id": "badge",
+          "name": "状态标签",
+          "en": "Status badge",
+          "products": "wc",
+          "brief": "通过/失败/注意/进行中/待定，图标 + 文字 + 淡底；只有圆点的紧凑版；状态改变时跳变"
+        },
+        {
+          "id": "count",
+          "name": "计数",
+          "en": "Count",
+          "products": "wc",
+          "brief": "导航计数、未读、99+、数字变化淡入替换"
+        },
+        {
+          "id": "tag",
+          "name": "类型标签",
+          "en": "Tag",
+          "products": "wc",
+          "brief": "类型（工作流/通用技能）、可移除、区域色圆点"
+        },
+        {
+          "id": "avatar",
+          "name": "头像",
+          "en": "Avatar",
+          "products": "wc",
+          "brief": "姓名首字、三档尺寸、头像组叠放与 +N、悬停显示全名"
+        },
+        {
+          "id": "client-mark",
+          "name": "客户端标识",
+          "en": "Client mark",
+          "products": "c",
+          "brief": "按名字生成的单色像素标识（Circle、Claude Code、Cursor…），名字 + 版本；没报名字写“客户端”"
+        },
+        {
+          "id": "list-row",
+          "name": "列表行",
+          "en": "List row",
+          "products": "wc",
+          "brief": "标题 + 事实行 + 状态 + 时间；悬停；选中（区域色淡底与细描边）；勾选；悬停出现的行内操作"
+        },
+        {
+          "id": "data-table",
+          "name": "数据表格",
+          "en": "Data table",
+          "products": "c",
+          "brief": "可排序、多选与批量操作条、表头吸顶、数字右对齐等宽、占位行、窄屏折为卡片"
+        },
+        {
+          "id": "description-list",
+          "name": "字段列表",
+          "en": "Description list",
+          "products": "wc",
+          "brief": "键值对两列、长值折行、可复制的值"
+        },
+        {
+          "id": "stat",
+          "name": "统计数字",
+          "en": "Stat",
+          "products": "c",
+          "brief": "数值 + 名称 + 时段 + 迷你柱 + 与上期相比；一行多个；数字可点进详情"
+        },
+        {
+          "id": "meter",
+          "name": "用量条",
+          "en": "Meter",
+          "products": "wc",
+          "brief": "用量与上限、接近上限变注意色、超出变失败色，文字写明"
+        },
+        {
+          "id": "progress",
+          "name": "进度条",
+          "en": "Progress",
+          "products": "wc",
+          "brief": "确定进度（正在读取 12 / 40）、不确定进度、分段步骤进度"
+        },
+        {
+          "id": "timeline",
+          "name": "时间线",
+          "en": "Timeline",
+          "products": "wc",
+          "brief": "纵向事件、圆点与连线、状态、时间在右"
+        },
+        {
+          "id": "activity-feed",
+          "name": "活动记录",
+          "en": "Activity feed",
+          "products": "c",
+          "brief": "句子式：“张三 · Cursor 更新了 接口规范 › 认证”，按天分组，头像"
+        },
+        {
+          "id": "code-block",
+          "name": "代码块",
+          "en": "Code block",
+          "products": "wc",
+          "brief": "语法高亮（灰阶为主）、行号、复制、文件名、折行开关、高亮行"
+        },
+        {
+          "id": "diff",
+          "name": "差异",
+          "en": "Diff",
+          "products": "w",
+          "brief": "统一视图的增删行、+12 −3、收起未改动的部分"
+        },
+        {
+          "id": "source-block",
+          "name": "来源块",
+          "en": "Source block",
+          "products": "wc",
+          "brief": "引文 + 位置（错误码对照表.xlsx · 第 12–14 行）+ 打开原文 + 验证状态"
+        },
+        {
+          "id": "citation",
+          "name": "引用标注",
+          "en": "Citation",
+          "products": "wc",
+          "brief": "正文里的小号编号，悬停出现来源卡片"
+        },
+        {
+          "id": "file-chip",
+          "name": "文件",
+          "en": "File chip",
+          "products": "wc",
+          "brief": "文件名 + 类型 + 大小；上传中、失败两种状态"
+        },
+        {
+          "id": "tech-details",
+          "name": "技术详情",
+          "en": "Technical details",
+          "products": "wc",
+          "brief": "折叠起来的编号、哈希、调用号，等宽，可复制；页面主体不出现这些"
+        },
+        {
+          "id": "time",
+          "name": "时间",
+          "en": "Time",
+          "products": "wc",
+          "brief": "今天 10:24 / 昨天 / 10-30 / 2025-12-01，悬停显示完整时间；用时“2 分 13 秒”"
+        },
+        {
+          "id": "hover-card",
+          "name": "名片",
+          "en": "Hover card",
+          "products": "c",
+          "brief": "悬停成员或客户端时的预览：角色、最近活动、所在客户端"
+        },
+        {
+          "id": "accordion",
+          "name": "折叠面板",
+          "en": "Accordion",
+          "products": "wc",
+          "brief": "details 展开收起带高度动画、箭头转动、全部展开"
+        },
+        {
+          "id": "json-view",
+          "name": "结构化数据",
+          "en": "Structured data",
+          "products": "wc",
+          "brief": "工具调用参数的树形查看，折叠、复制路径与值"
+        }
+      ]
+    },
+    {
+      "id": "feedback",
+      "name": "反馈",
+      "en": "Feedback",
+      "items": [
+        {
+          "id": "toast",
+          "name": "消息提示",
+          "en": "Toast",
+          "products": "wc",
+          "brief": "成功 3 秒后消失（带细进度）、失败不自动消失并写明处理办法、带“撤销”、多条堆叠"
+        },
+        {
+          "id": "banner",
+          "name": "提示条",
+          "en": "Banner",
+          "products": "wc",
+          "brief": "进行中/注意/失败/通过的整行提示，带操作与关闭"
+        },
+        {
+          "id": "empty-state",
+          "name": "空状态",
+          "en": "Empty state",
+          "products": "wc",
+          "brief": "说清楚这里会出现什么、怎样得到第一条，配一个主操作与线条插图"
+        },
+        {
+          "id": "error-state",
+          "name": "出错",
+          "en": "Error state",
+          "products": "wc",
+          "brief": "出了什么问题、怎样处理；服务器拒绝时原样显示服务器的说明"
+        },
+        {
+          "id": "skeleton",
+          "name": "占位",
+          "en": "Skeleton",
+          "products": "wc",
+          "brief": "保留原布局的占位行与扫光；重新加载时保留原内容并变淡"
+        },
+        {
+          "id": "spinner",
+          "name": "转圈",
+          "en": "Spinner",
+          "products": "wc",
+          "brief": "三档尺寸、按钮里、Hub 轨道转圈（卫星绕行）"
+        },
+        {
+          "id": "live-indicator",
+          "name": "实时更新",
+          "en": "Live indicator",
+          "products": "c",
+          "brief": "脉冲圆点“实时更新 · 截至 10:24”、暂停/继续、断开后写明"
+        },
+        {
+          "id": "waiting",
+          "name": "等待状态",
+          "en": "Waiting",
+          "products": "wc",
+          "brief": "超过 10 秒写“等待××中”与已等时间、可取消；“正在××”与“等待××中”的区别"
+        },
+        {
+          "id": "confirm-dialog",
+          "name": "确认",
+          "en": "Confirm dialog",
+          "products": "wc",
+          "brief": "写明后果、按钮文字就是动作（确认分享到公共空间）、危险动作、预检清单"
+        }
+      ]
+    },
+    {
+      "id": "overlays",
+      "name": "浮层",
+      "en": "Overlays",
+      "items": [
+        {
+          "id": "dialog",
+          "name": "对话框",
+          "en": "Dialog",
+          "products": "wc",
+          "brief": "原生 dialog 模态、标题/正文/操作三段、长内容内部滚动、关闭按钮"
+        },
+        {
+          "id": "drawer",
+          "name": "抽屉",
+          "en": "Drawer",
+          "products": "wc",
+          "brief": "从右侧滑入的面板（窄屏详情、工作台抽屉），内含标签页"
+        },
+        {
+          "id": "tooltip",
+          "name": "悬停提示",
+          "en": "Tooltip",
+          "products": "wc",
+          "brief": "popover=hint + interestfor，上下翻转，带快捷键，键盘聚焦也显示"
+        },
+        {
+          "id": "popover",
+          "name": "弹出层",
+          "en": "Popover",
+          "products": "wc",
+          "brief": "锚定在按钮上的面板（筛选、说明），点外面关闭"
+        },
+        {
+          "id": "dropdown-menu",
+          "name": "下拉菜单",
+          "en": "Dropdown menu",
+          "products": "wc",
+          "brief": "带图标与快捷键的菜单项、分组、可勾选项、子菜单、危险项"
+        },
+        {
+          "id": "context-menu",
+          "name": "右键菜单",
+          "en": "Context menu",
+          "products": "w",
+          "brief": "在文件树或会话列表上右键，在指针处打开"
+        },
+        {
+          "id": "inspector",
+          "name": "详情栏",
+          "en": "Inspector",
+          "products": "c",
+          "brief": "右侧 380px：标题、分区、来源、分享、活动、底部操作；无选中时显示概况"
+        }
+      ]
+    },
+    {
+      "id": "layout",
+      "name": "框架",
+      "en": "Layout",
+      "items": [
+        {
+          "id": "card",
+          "name": "卡片",
+          "en": "Card",
+          "products": "c",
+          "brief": "控制台的卡片：标题行（标题、说明、右侧链接）、正文、底部链接；总览的数字卡"
+        },
+        {
+          "id": "app-shell",
+          "name": "控制台框架",
+          "en": "Console shell",
+          "products": "c",
+          "brief": "导航 · 主区 · 详情三栏，1180 与 760 两个断点的变化"
+        },
+        {
+          "id": "workbench-shell",
+          "name": "工作台框架",
+          "en": "Workbench shell",
+          "products": "w",
+          "brief": "导航 · 会话 · 抽屉，抽屉收起为按钮"
+        },
+        {
+          "id": "toolbar",
+          "name": "工具栏",
+          "en": "Toolbar",
+          "products": "c",
+          "brief": "时间范围 + 筛选 + 搜索 + 视图选项 + 主操作，一行放下"
+        },
+        {
+          "id": "bulk-bar",
+          "name": "批量操作条",
+          "en": "Bulk action bar",
+          "products": "c",
+          "brief": "勾选后出现“已选 3 条”+ 操作 + 取消选择，浮现进入"
+        },
+        {
+          "id": "split-pane",
+          "name": "分栏",
+          "en": "Split pane",
+          "products": "w",
+          "brief": "可拖动的分隔线，键盘左右调整，双击复原"
+        },
+        {
+          "id": "section",
+          "name": "分区",
+          "en": "Section",
+          "products": "wc",
+          "brief": "分区标签 + 数量 + 右侧操作；何时用块、何时只用标题"
+        }
+      ]
+    },
+    {
+      "id": "conversation",
+      "name": "会话",
+      "en": "Conversation",
+      "items": [
+        {
+          "id": "user-message",
+          "name": "用户消息",
+          "en": "User message",
+          "products": "w",
+          "brief": "靠右的 surface-2 圆角块、附件、悬停出现复制与编辑、时间"
+        },
+        {
+          "id": "response",
+          "name": "回复",
+          "en": "Response",
+          "products": "w",
+          "brief": "不加框的回复正文：标题、列表、代码、表格、引用的排版"
+        },
+        {
+          "id": "streaming",
+          "name": "流式输出",
+          "en": "Streaming",
+          "products": "w",
+          "brief": "逐段淡入、末尾光标、停止生成"
+        },
+        {
+          "id": "thinking",
+          "name": "思考",
+          "en": "Thinking",
+          "products": "w",
+          "brief": "进行中“思考”标签扫光；结束后收起为“思考了 12 秒”，可展开"
+        },
+        {
+          "id": "tool-call",
+          "name": "工具调用",
+          "en": "Tool call",
+          "products": "w",
+          "brief": "一行写动作、对象、用时；运行中扫光、完成、失败可展开、等待批准"
+        },
+        {
+          "id": "tool-group",
+          "name": "工具调用组",
+          "en": "Tool call group",
+          "products": "w",
+          "brief": "“读取了 12 个文件 · 运行了 2 条命令”，展开后是带连线的明细"
+        },
+        {
+          "id": "plan",
+          "name": "计划",
+          "en": "Plan",
+          "products": "w",
+          "brief": "步骤、当前步骤紫色圆点、已完成、收起"
+        },
+        {
+          "id": "todo-list",
+          "name": "任务清单",
+          "en": "Task list",
+          "products": "w",
+          "brief": "固定在回复下方的清单，3 / 6，完成时描线"
+        },
+        {
+          "id": "permission-request",
+          "name": "权限请求",
+          "en": "Permission request",
+          "products": "w",
+          "brief": "“Circle 想运行 npm test”+ 允许一次 / 总是允许 / 拒绝 + 快捷键"
+        },
+        {
+          "id": "question-card",
+          "name": "提问",
+          "en": "Question card",
+          "products": "w",
+          "brief": "问题 + 选项（推荐项在前）+ 其他；单选与多选"
+        },
+        {
+          "id": "composer",
+          "name": "输入区",
+          "en": "Composer",
+          "products": "w",
+          "brief": "默认/计划模式（紫框）/工作中（色环转动）/等待回应（橙框）四态，附件、模式、发送与停止"
+        },
+        {
+          "id": "overview-panel",
+          "name": "概览",
+          "en": "Overview panel",
+          "products": "w",
+          "brief": "工作台右侧的概览栏：环境、上下文、进行中、后台任务、改动几张卡片，输入区下面原来的状态都在这里"
+        },
+        {
+          "id": "background-tasks",
+          "name": "后台任务",
+          "en": "Background tasks",
+          "products": "w",
+          "brief": "后台任务列表：运行中、完成、失败，已用时"
+        },
+        {
+          "id": "context-meter",
+          "name": "上下文用量",
+          "en": "Context meter",
+          "products": "w",
+          "brief": "上下文窗口分段用量（系统/工具/消息），接近上限提醒"
+        },
+        {
+          "id": "model-picker",
+          "name": "模型选择",
+          "en": "Model picker",
+          "products": "w",
+          "brief": "模型与推理强度的选择菜单"
+        },
+        {
+          "id": "slash-menu",
+          "name": "斜杠命令",
+          "en": "Slash commands",
+          "products": "w",
+          "brief": "输入 / 后出现的命令列表，边输边筛"
+        },
+        {
+          "id": "mention-picker",
+          "name": "提及",
+          "en": "Mention picker",
+          "products": "w",
+          "brief": "@ 文件、@ 智能体，在光标处打开"
+        },
+        {
+          "id": "agent-tree",
+          "name": "智能体树",
+          "en": "Agent tree",
+          "products": "wc",
+          "brief": "主智能体 → 子智能体 → 工具调用，带连线与各自状态"
+        },
+        {
+          "id": "session-row",
+          "name": "会话行",
+          "en": "Session row",
+          "products": "wc",
+          "brief": "标题、成员、客户端、事件数、结果、时间；进行中带脉冲"
+        },
+        {
+          "id": "linked-session",
+          "name": "关联会话",
+          "en": "Linked session",
+          "products": "w",
+          "brief": "从本会话开出的会话卡：工作中/等待中/已完成，点开"
+        },
+        {
+          "id": "terminal",
+          "name": "终端输出",
+          "en": "Terminal output",
+          "products": "w",
+          "brief": "等宽输出块、退出码状态、长输出折叠"
+        },
+        {
+          "id": "file-changes",
+          "name": "文件改动",
+          "en": "File changes",
+          "products": "w",
+          "brief": "改动的文件列表与 +/−，查看改动"
+        }
+      ]
+    },
+    {
+      "id": "runs",
+      "name": "运行与验证",
+      "en": "Runs & verification",
+      "items": [
+        {
+          "id": "session-timeline",
+          "name": "会话时间线",
+          "en": "Session timeline",
+          "products": "c",
+          "brief": "按成员分泳道的会话条、被拒绝刻度、现在线、悬停提示"
+        },
+        {
+          "id": "event-strip",
+          "name": "事件泳道",
+          "en": "Event strip",
+          "products": "c",
+          "brief": "一次会话里的事件按种类分泳道的点、提交标记"
+        },
+        {
+          "id": "check-summary",
+          "name": "检查结果",
+          "en": "Check results",
+          "products": "c",
+          "brief": "分段条：通过/由模型判断通过/未通过/无结论 + 数量 + 图例"
+        },
+        {
+          "id": "requirement-row",
+          "name": "检查项",
+          "en": "Requirement row",
+          "products": "c",
+          "brief": "检查项文字、结果、证据数，展开看证据"
+        },
+        {
+          "id": "evidence",
+          "name": "证据",
+          "en": "Evidence",
+          "products": "c",
+          "brief": "引文 + 位置 + 判定 + 判定方（规则/模型）"
+        },
+        {
+          "id": "refusal",
+          "name": "被拒绝的调用",
+          "en": "Refusal",
+          "products": "wc",
+          "brief": "“服务器拒绝了：{说明}。{修正办法}”，代码进技术详情"
+        },
+        {
+          "id": "delivery-summary",
+          "name": "交付结果",
+          "en": "Delivery summary",
+          "products": "c",
+          "brief": "多少条、成功多少、失败多少及原因、输出在哪"
+        },
+        {
+          "id": "results-matrix",
+          "name": "结果矩阵",
+          "en": "Results matrix",
+          "products": "c",
+          "brief": "条目 × 检查项的状态格子，悬停看详情"
+        },
+        {
+          "id": "run-header",
+          "name": "运行概况",
+          "en": "Run header",
+          "products": "c",
+          "brief": "做的事（动作 + 对象）、谁/客户端/时间、状态、进度、步骤"
+        },
+        {
+          "id": "trace",
+          "name": "调用瀑布",
+          "en": "Trace",
+          "products": "c",
+          "brief": "调用按时间排开的条、嵌套、出错的标红"
+        },
+        {
+          "id": "call-row",
+          "name": "调用记录",
+          "en": "Call row",
+          "products": "c",
+          "brief": "调用写成人话、参数预览（脱敏）、用时、结果"
+        },
+        {
+          "id": "item-row",
+          "name": "条目",
+          "en": "Item row",
+          "products": "c",
+          "brief": "一次运行处理的条目（原始用例/测试环境）及其结果"
+        }
+      ]
+    },
+    {
+      "id": "knowledge",
+      "name": "知识与团队",
+      "en": "Knowledge & team",
+      "items": [
+        {
+          "id": "knowledge-row",
+          "name": "知识条目",
+          "en": "Knowledge entry",
+          "products": "wc",
+          "brief": "标题、位置 a › b、已验证/待验证/有冲突/被取代、谁 · 客户端 · 时间 更新"
+        },
+        {
+          "id": "workflow-card",
+          "name": "工作流",
+          "en": "Workflow card",
+          "products": "c",
+          "brief": "名称、类型（工作流/通用技能）、验收、运行次数、最近结果"
+        },
+        {
+          "id": "version-history",
+          "name": "版本记录",
+          "en": "Version history",
+          "products": "wc",
+          "brief": "版本列表：谁、何时、改了什么，对比两个版本"
+        },
+        {
+          "id": "share-panel",
+          "name": "分享",
+          "en": "Share",
+          "products": "wc",
+          "brief": "仅自己可见/全员可见/指定成员，成员与权限，分享到公共空间前的预检"
+        },
+        {
+          "id": "environment-card",
+          "name": "测试环境",
+          "en": "Environment card",
+          "products": "c",
+          "brief": "名称、空闲/使用中/离线、谁在用、最近检查"
+        },
+        {
+          "id": "system-row",
+          "name": "业务系统",
+          "en": "System row",
+          "products": "c",
+          "brief": "读取次数、错误、用时中位数、趋势、状态"
+        },
+        {
+          "id": "credential-row",
+          "name": "凭据",
+          "en": "Credential row",
+          "products": "c",
+          "brief": "名称、范围、最近使用、“7 天未使用”、收回"
+        },
+        {
+          "id": "member-row",
+          "name": "成员",
+          "en": "Member row",
+          "products": "c",
+          "brief": "头像、姓名、角色、最近活动、用过的客户端"
+        },
+        {
+          "id": "client-row",
+          "name": "客户端",
+          "en": "Client row",
+          "products": "c",
+          "brief": "客户端标识、名字与版本、连接方式、最近连接"
+        },
+        {
+          "id": "audit-row",
+          "name": "审计记录",
+          "en": "Audit row",
+          "products": "c",
+          "brief": "一句话 + 时间 + 技术详情"
+        },
+        {
+          "id": "memory-item",
+          "name": "偏好",
+          "en": "Memory item",
+          "products": "wc",
+          "brief": "偏好条目，范围我的/团队，编辑与停用"
+        },
+        {
+          "id": "sync-conflict",
+          "name": "同步冲突",
+          "en": "Sync conflict",
+          "products": "wc",
+          "brief": "本机与服务器两个版本并排，选一个或合并"
+        }
+      ]
+    },
+    {
+      "id": "charts",
+      "name": "图表",
+      "en": "Charts",
+      "items": [
+        {
+          "id": "bar-chart",
+          "name": "柱状图",
+          "en": "Bar chart",
+          "products": "c",
+          "brief": "单系列区域色、每根柱悬停（命中区比柱宽）、以表格查看"
+        },
+        {
+          "id": "stacked-bar",
+          "name": "堆叠柱状图",
+          "en": "Stacked bar",
+          "products": "c",
+          "brief": "2–4 个系列、图例、2px 间隙、悬停列出各系列"
+        },
+        {
+          "id": "line-chart",
+          "name": "折线图",
+          "en": "Line chart",
+          "products": "c",
+          "brief": "竖向参考线对齐最近日期、多系列、线尾标名"
+        },
+        {
+          "id": "sparkline",
+          "name": "迷你图",
+          "en": "Sparkline",
+          "products": "c",
+          "brief": "迷你柱（当前时段区域色）与迷你线"
+        },
+        {
+          "id": "bar-list",
+          "name": "排行条",
+          "en": "Bar list",
+          "products": "c",
+          "brief": "横向条 + 名称 + 数值，按数值排序"
+        },
+        {
+          "id": "parts-bar",
+          "name": "分段条",
+          "en": "Parts bar",
+          "products": "wc",
+          "brief": "一个整体的组成，细条 + 图例 + 数值"
+        },
+        {
+          "id": "heatmap",
+          "name": "热力图",
+          "en": "Heatmap",
+          "products": "c",
+          "brief": "日期 × 小时的活动格子，单色由浅到深"
+        },
+        {
+          "id": "histogram",
+          "name": "分布图",
+          "en": "Histogram",
+          "products": "c",
+          "brief": "用时分布与中位数标记"
+        },
+        {
+          "id": "chart-parts",
+          "name": "图表部件",
+          "en": "Chart parts",
+          "products": "c",
+          "brief": "图例、悬停提示、坐标轴、以表格查看、重新加载时变淡"
+        }
+      ]
+    },
+    {
+      "id": "marks",
+      "name": "标识与插图",
+      "en": "Marks & illustrations",
+      "items": [
+        {
+          "id": "logo",
+          "name": "标志",
+          "en": "Logo",
+          "products": "wc",
+          "brief": "Circle 色环与 circle-hub 轨道、字标、尺寸、色环转动、轨道转圈"
+        },
+        {
+          "id": "illustration",
+          "name": "插图",
+          "en": "Illustrations",
+          "products": "wc",
+          "brief": "单色线条插图：没有会话、没有结果、无法连接、没有权限、全部通过、上传、搜索无结果、等待中"
+        },
+        {
+          "id": "file-icon",
+          "name": "文件类型",
+          "en": "File type",
+          "products": "wc",
+          "brief": "xlsx/pdf/docx/md/json/代码/文件夹，单色加短类型字"
+        }
+      ]
+    },
+    {
+      "id": "effects",
+      "name": "动效",
+      "en": "Motion",
+      "items": [
+        {
+          "id": "drape",
+          "name": "色绸背景",
+          "en": "Brand drape",
+          "products": "wc",
+          "brief": "四个品牌色折叠流动的背景，实时绘制（WebGL），深浅两版，颜色铺得均匀；离屏暂停，减少动效时定格"
+        },
+        {
+          "id": "glow-floor",
+          "name": "光底",
+          "en": "Glow floor",
+          "products": "wc",
+          "brief": "从底边升起的模糊品牌色光，两层缓慢漂移变形；空状态、欢迎页、工作中的底部"
+        },
+        {
+          "id": "gradient-text",
+          "name": "渐变字",
+          "en": "Gradient text",
+          "products": "wc",
+          "brief": "品牌色在字里流动；第一次看到时扫过一次；模型生成的标题与关键结果"
+        },
+        {
+          "id": "blur-swap",
+          "name": "模糊切换",
+          "en": "Blur swap",
+          "products": "wc",
+          "brief": "内容原地替换时经过一层柔和模糊，盒子平滑变到新内容的尺寸"
+        },
+        {
+          "id": "number-roll",
+          "name": "数字滚动",
+          "en": "Number roll",
+          "products": "wc",
+          "brief": "数字逐位滚到新值（里程表式），千位分隔不动；计数从 0 滚到目标"
+        },
+        {
+          "id": "twinkle",
+          "name": "星闪",
+          "en": "Twinkle",
+          "products": "wc",
+          "brief": "模型刚生成的内容周围闪几颗星，然后安静下来"
+        },
+        {
+          "id": "text-reveal",
+          "name": "逐字浮现",
+          "en": "Text reveal",
+          "products": "wc",
+          "brief": "标题或摘要逐词（中文逐字）由虚到实浮上来"
+        },
+        {
+          "id": "border-beam",
+          "name": "流光边框",
+          "en": "Border beam",
+          "products": "wc",
+          "brief": "一道品牌色的光沿卡片边框绕行，表示正在进行"
+        }
+      ]
+    }
+  ],
+  "showcase": [
+    {
+      "id": "show-share",
+      "name": "分享到公共空间",
+      "en": "Share to the team",
+      "summary": "真实的知识库：从“我的”打开一条知识，点“分享到公共空间…”，预检逐项打勾，确认后消息提示弹出，“分享到公共空间记录”里出现新行，计数滚动。",
+      "product": "c"
+    },
+    {
+      "id": "show-circle",
+      "name": "Circle 正在工作",
+      "en": "Circle at work",
+      "summary": "一次完整的工作：用户提出任务，Circle 思考、读文件、跑命令、请求批准、边写边说；右侧概览里的计划、上下文、后台任务和改动跟着变化，最后创建 PR，输入区的色环转到结束才停下。",
+      "product": "w"
+    },
+    {
+      "id": "show-agents",
+      "name": "多个智能体一起干活",
+      "en": "Agents in parallel",
+      "summary": "主智能体把工作拆给三个子智能体：连线画出，各自的卡片流光绕行，完成一个跳变一个，最后汇总成一句结论逐字浮现。",
+      "product": "wc"
+    },
+    {
+      "id": "show-hub",
+      "name": "Hub 实时总览",
+      "en": "Hub, live",
+      "summary": "真实的总览页：四个数字卡滚到新值，“需要处理”来了新任务并高亮，状态标签跳变，检查项结果条和每日运行柱跟着变化，业务系统读取的一行换了状态。",
+      "product": "c"
+    },
+    {
+      "id": "show-verify",
+      "name": "验证一次运行",
+      "en": "Verifying a run",
+      "summary": "真实的任务详情页：验收要求逐条判定，条目分页切换，任务结果卡里的标签和数字原地更新，最后以“已交付 17 / 17”收尾。",
+      "product": "c"
+    },
+    {
+      "id": "show-cmdk",
+      "name": "⌘K 搜索",
+      "en": "Search with ⌘K",
+      "summary": "按 ⌘K 光标跳进导航里的搜索框，输入关键词回车，页面原地换成搜索结果，换范围时结果重排，点开一条看详情。",
+      "product": "c"
+    }
+  ]
+}

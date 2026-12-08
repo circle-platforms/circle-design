@@ -1,0 +1,66 @@
+/* A reading list: a title, a line of facts, the state and the time beside them. */
+.ch-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 1px; }
+
+.ch-row {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 0;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  transition: background-color var(--dur-fast) var(--ease-standard), box-shadow var(--dur-fast) var(--ease-standard);
+}
+.ch-row:hover { background: var(--surface-hover); }
+.ch-row.is-new { animation: ch-rise var(--dur-slow) var(--ease-enter) both, ch-flash var(--dur-flash) var(--ease-standard); }
+.ch-row.is-selected, .ch-row.is-checked { background: color-mix(in srgb, var(--area) 9%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--area) 30%, transparent); }
+
+/* Selectable lists draw the selection once, as a block that glides from row to row. */
+.ch-list.has-glide { position: relative; isolation: isolate; }
+.ch-list.has-glide::before { content: ""; position: absolute; z-index: -1; top: 0; left: 0; right: 0; height: var(--glide-h, 0); translate: 0 var(--glide-y, 0); border-radius: var(--radius-md); background: color-mix(in srgb, var(--area) 9%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--area) 30%, transparent); opacity: var(--glide-on, 0); transition: translate var(--dur-slow) var(--ease-glide), height var(--dur-slow) var(--ease-glide), opacity var(--dur-fast); pointer-events: none; }
+.ch-list.has-glide.is-instant::before { transition: none; }
+.ch-list.has-glide > .ch-row.is-selected { background: transparent; box-shadow: none; }
+.ch-list.has-glide > .ch-row.is-selected:hover { background: var(--surface-hover); }
+
+/* Leading slot: a checkbox, an icon, an avatar or a file type, aligned with the title line. */
+.ch-row-lead { display: inline-grid; place-items: center; flex: none; min-width: 16px; height: 22px; color: var(--text-tertiary); }
+.ch-row-check { width: 16px; height: 16px; margin: 0; accent-color: var(--area-knowledge); cursor: pointer; position: relative; z-index: 1; }
+
+.ch-row-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.ch-row-title { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-primary); font: 500 14px/22px var(--font-sans); }
+a.ch-row-title:hover { text-decoration: none; }
+/* The title link covers the whole row, so a click anywhere opens or selects it. */
+a.ch-row-title::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+a.ch-row-title:focus-visible { outline: none; }
+.ch-row:has(> .ch-row-body > a.ch-row-title:focus-visible) { outline: 2px solid var(--focus-ring); outline-offset: -2px; }
+.ch-row.is-selected .ch-row-title { font-weight: 600; }
+
+.ch-row-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 12px; min-width: 0; font: var(--t-caption); color: var(--text-tertiary); transition: color var(--dur-fast) var(--ease-standard); }
+.ch-row-meta > * { display: inline-flex; align-items: center; gap: 5px; min-width: 0; }
+.ch-row:hover .ch-row-meta, .ch-row.is-selected .ch-row-meta, .ch-row.is-checked .ch-row-meta { color: var(--text-secondary); }
+
+/* Trailing slot: the state, then the time; on hover and focus the row's actions take the time's place.
+   Both share one grid cell, so the cell is always wide enough and nothing shifts. */
+.ch-row-side { display: flex; align-items: center; gap: 12px; flex: none; min-height: 22px; }
+.ch-row-swap { display: grid; justify-items: end; align-items: center; }
+.ch-row-swap > * { grid-area: 1 / 1; }
+.ch-row-time { font: var(--t-num-small); font-variant-numeric: tabular-nums; color: var(--text-tertiary); white-space: nowrap; transition: opacity var(--dur-fast) var(--ease-standard); }
+.ch-row-actions { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 2px; opacity: 0; visibility: hidden; transition: opacity var(--dur-fast) var(--ease-standard), visibility var(--dur-fast); }
+.ch-row:hover .ch-row-actions, .ch-row:focus-within .ch-row-actions { opacity: 1; visibility: visible; }
+.ch-row:hover .ch-row-swap:has(.ch-row-actions) > .ch-row-time, .ch-row:focus-within .ch-row-swap:has(.ch-row-actions) > .ch-row-time { opacity: 0; }
+
+/* Dense: one line, for files and short items. */
+.ch-list--dense .ch-row { align-items: center; padding: 6px 10px; gap: 8px; }
+.ch-list--dense .ch-row-body { flex-direction: row; align-items: baseline; gap: 10px; }
+.ch-list--dense .ch-row-title { font: var(--t-small); font-weight: 500; flex: 0 1 auto; }
+.ch-list--dense .ch-row-meta { flex-wrap: nowrap; overflow: hidden; }
+.ch-list--dense .ch-row-lead { height: 20px; }
+
+/* Separated: hairlines between rows instead of gaps, for long lists on surface-1. */
+.ch-list--lined { gap: 0; }
+.ch-list--lined > .ch-row + .ch-row::before { content: ""; position: absolute; top: 0; left: 12px; right: 12px; height: 1px; background: var(--line-hairline); }
+.ch-list--lined > .ch-row:hover::before, .ch-list--lined > .ch-row:hover + .ch-row::before, .ch-list--lined > .ch-row.is-selected::before, .ch-list--lined > .ch-row.is-selected + .ch-row::before { opacity: 0; }
+
+@media (forced-colors: active) {
+  .ch-row.is-selected { outline: 2px solid Highlight; }
+}

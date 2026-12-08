@@ -1,0 +1,88 @@
+<demo title="两个标志" note="同一组颜色；轨道的中心点与轨道线随主题用文字色，浅色底上的橙色加深到 3:1" layout="stack" grid="none">
+  <div class="g-logo-grounds">
+    <div class="g-logo-ground" data-theme="dark">
+      <div class="g-ex">{{logo circle 64}}<span class="g-ex-label">Circle · 色环</span></div>
+      <div class="g-ex">{{logo hub 64}}<span class="g-ex-label">circle-hub · 轨道</span></div>
+    </div>
+    <div class="g-logo-ground" data-theme="light">
+      <div class="g-ex">{{logo circle 64}}<span class="g-ex-label">Circle · 色环</span></div>
+      <div class="g-ex">{{logo hub 64}}<span class="g-ex-label">circle-hub · 轨道</span></div>
+    </div>
+  </div>
+</demo>
+
+<demo title="左上角的组合" note="工作台：色环 + circle + 小号“工作台”；控制台：轨道 + circle-hub。字标一律小写；大号字标第一次出现时品牌色从字上扫过一次" replay>
+  <div class="g-grid g-logo-lockups">
+    <div class="g-ex"><a class="ch-brand" href="#" aria-label="circle 工作台">{{logo circle 22}}<span class="ch-brand-word">circle</span><span class="ch-brand-sub">工作台</span></a><span class="g-ex-label">工作台 · 导航里</span></div>
+    <div class="g-ex"><a class="ch-brand" href="#" aria-label="circle-hub 控制台">{{logo hub 22}}<span class="ch-brand-word">circle-hub</span></a><span class="g-ex-label">控制台 · 导航里</span></div>
+    <div class="g-ex"><span class="ch-brand ch-brand--lg">{{logo circle 40}}<span class="ch-brand-word ch-gradtext is-sweep">circle</span></span><span class="g-ex-label">登录页 · 关于</span></div>
+    <div class="g-ex"><span class="ch-brand ch-brand--lg">{{logo hub 40}}<span class="ch-brand-word ch-gradtext is-sweep">circle-hub</span></span><span class="g-ex-label">登录页 · 关于</span></div>
+  </div>
+</demo>
+
+<demo title="尺寸" note="最小 16；导航里 20–22，标题旁 28，登录页 40，图标与关于页 64">
+  <div class="g-logo-sizes">
+    <div class="g-logo-size-row">
+      <div class="g-ex">{{logo circle 16}}<span class="g-ex-label">16</span></div>
+      <div class="g-ex">{{logo circle 20}}<span class="g-ex-label">20</span></div>
+      <div class="g-ex">{{logo circle 22}}<span class="g-ex-label">22</span></div>
+      <div class="g-ex">{{logo circle 28}}<span class="g-ex-label">28</span></div>
+      <div class="g-ex">{{logo circle 40}}<span class="g-ex-label">40</span></div>
+      <div class="g-ex">{{logo circle 64}}<span class="g-ex-label">64</span></div>
+    </div>
+    <div class="g-logo-size-row">
+      <div class="g-ex">{{logo hub 16}}<span class="g-ex-label">16</span></div>
+      <div class="g-ex">{{logo hub 20}}<span class="g-ex-label">20</span></div>
+      <div class="g-ex">{{logo hub 22}}<span class="g-ex-label">22</span></div>
+      <div class="g-ex">{{logo hub 28}}<span class="g-ex-label">28</span></div>
+      <div class="g-ex">{{logo hub 40}}<span class="g-ex-label">40</span></div>
+      <div class="g-ex">{{logo hub 64}}<span class="g-ex-label">64</span></div>
+    </div>
+  </div>
+</demo>
+
+<demo title="留白" note="四周至少留出标志宽度的四分之一：64 的标志留 16">
+  <div class="g-ex"><span class="g-logo-clear">{{logo circle 64}}</span><span class="g-ex-label">≥ 16</span></div>
+  <div class="g-ex"><span class="g-logo-clear">{{logo hub 64}}</span><span class="g-ex-label">≥ 16</span></div>
+</demo>
+
+<demo title="工作中" note="Circle 工作时色环转动，带一圈柔光；circle-hub 处理时四颗卫星沿轨道绕行，拖着各自颜色的彗尾、轻轻呼吸。旁边一定有文字">
+  <div class="g-grid g-logo-working">
+    <div class="g-ex"><span class="ch-spinner ch-spinner--ring ch-spinner--lg" aria-hidden="true"></span><span class="g-ex-label">Circle 正在工作</span></div>
+    <div class="g-ex"><span class="ch-spinner ch-spinner--orbit ch-spinner--lg" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="g-ex-label">circle-hub 正在同步</span></div>
+    <div class="g-ex"><span class="ch-brand">{{logo circle 22}}<span class="ch-brand-word ch-gtext ch-gtext--flow">circle</span><span class="ch-brand-sub">正在工作</span></span><span class="g-ex-label">工作中的字标</span></div>
+  </div>
+</demo>
+
+<demo title="品牌渐变字" note="品牌色只给三种东西：正在工作、模型生成的内容、画面主角。主角标题让颜色在字里缓慢流动；结果标题第一次出现时颜色扫过一次；模型生成的内容用小标签和星闪标出" layout="stack" grid="none" replay>
+  <div class="g-logo-grad">
+    <div class="g-logo-grad-hero ch-floor ch-floor--low">
+      <p class="g-logo-grad-eyebrow">欢迎使用</p>
+      <p class="g-logo-grad-title"><span class="ch-gtext ch-gtext--flow">circle-hub</span></p>
+      <p class="g-logo-grad-sub">团队的知识、工作流和每一次验证，都在这里</p>
+    </div>
+    <div class="g-logo-grad-row">
+      <div class="g-logo-grad-cell">
+        <span class="g-ex-label">结果标题 · 扫过一次</span>
+        <p class="g-logo-grad-result"><span class="ch-gradtext is-sweep">17 条用例全部交付</span></p>
+      </div>
+      <div class="g-logo-grad-cell">
+        <span class="g-ex-label">模型生成的内容</span>
+        <div class="g-logo-grad-gen" data-twinkle="5">
+          <span class="ch-gtext-label">{{i sparkles 13}}<span class="ch-gtext">由模型生成</span></span>
+          <p>登录接口在会话过期时返回 401，刷新令牌过期后要求重新登录；3 条用例覆盖了这两种情况。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</demo>
+
+<demo title="不要这样用" note="不改颜色、不加阴影、不拉伸、不旋转，也不单独拿一种颜色当标志">
+  <div class="g-grid g-logo-donts">
+    <div class="g-ex"><span class="g-logo-bad g-logo-gray">{{logo circle 40}}</span><span class="g-logo-no">{{i x 12}}改成单色</span></div>
+    <div class="g-ex"><span class="g-logo-bad g-logo-shadow">{{logo hub 40}}</span><span class="g-logo-no">{{i x 12}}加阴影</span></div>
+    <div class="g-ex"><span class="g-logo-bad g-logo-stretch">{{logo circle 40}}</span><span class="g-logo-no">{{i x 12}}拉伸</span></div>
+    <div class="g-ex"><span class="g-logo-bad g-logo-turn">{{logo hub 40}}</span><span class="g-logo-no">{{i x 12}}旋转</span></div>
+    <div class="g-ex"><span class="g-logo-bad"><span class="g-logo-dot"></span></span><span class="g-logo-no">{{i x 12}}只用一种颜色</span></div>
+  </div>
+</demo>

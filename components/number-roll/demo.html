@@ -1,0 +1,19 @@
+<demo title="统计数字" note="第一次出现时从 0 滚上来；点“模拟新数据”看逐位滚动" replay>
+  <div class="g-roll-stats" data-g-roll-stats>
+    <div class="g-roll-stat"><span class="g-note">近 30 天被引用</span><strong class="g-roll-big" data-roll="1284"></strong></div>
+    <div class="g-roll-stat"><span class="g-note">本周会话</span><strong class="g-roll-big" data-roll="86"></strong></div>
+    <div class="g-roll-stat"><span class="g-note">交付的用例</span><strong class="g-roll-big" data-roll="12480"></strong></div>
+    <button type="button" class="ch-btn ch-btn--ghost ch-btn--sm" data-g-roll-next>模拟新数据</button>
+  </div>
+</demo>
+
+<demo title="实时计数" note="每次来一个新事件加一；位数变多时新的一位长出来" replay>
+  <div class="g-roll-live" data-g-roll-live><span class="ch-dot ch-dot--info ch-m-pulse"></span><span>今天的事件</span><strong class="g-roll-mid" data-roll="96" data-roll-format="raw"></strong></div>
+</demo>
+
+<demo title="平滑计数" note="小数与百分比用 CH.countUp 平滑地数上去" replay>
+  <div class="g-roll-stats">
+    <div class="g-roll-stat"><span class="g-note">上下文已用</span><strong class="g-roll-big" data-count-to="68" data-count-format="pct"></strong></div>
+    <div class="g-roll-stat"><span class="g-note">数据库</span><strong class="g-roll-big"><span data-count-to="4.1" data-count-format="dec"></span> GB</strong></div>
+  </div>
+</demo>

@@ -1,0 +1,62 @@
+.ch-seg {
+  --seg-h: 28px;
+  --seg-lift: 0 1px 2px color-mix(in srgb, var(--scrim) 30%, transparent);
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: var(--radius-md);
+  background: var(--surface-sunken);
+  box-shadow: inset 0 0 0 1px var(--line-hairline);
+}
+.ch-seg > button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: var(--seg-h);
+  min-width: var(--seg-h);
+  padding: 0 12px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-secondary);
+  font: 500 12px/1 var(--font-sans);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color var(--dur-fast) var(--ease-standard), background-color var(--dur-fast) var(--ease-standard);
+}
+.ch-seg > button:has(> .ch-i:only-child) { padding: 0; }
+.ch-seg > button:hover { color: var(--text-primary); }
+.ch-seg > button[aria-checked="true"] { color: var(--text-primary); }
+.ch-seg > button[aria-disabled="true"] { opacity: .45; cursor: not-allowed; }
+.ch-seg > button:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 1px; }
+
+/* Before the script measures, the checked option carries its own block; after, a single block glides under it. */
+.ch-seg:not(.is-ready) > button[aria-checked="true"] { background: var(--surface-2); box-shadow: 0 0 0 1px var(--line-hairline), var(--seg-lift); }
+.ch-seg.is-ready::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 3px;
+  left: 0;
+  width: var(--seg-w, 0);
+  height: var(--seg-h);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  box-shadow: 0 0 0 1px var(--line-hairline), var(--seg-lift);
+  translate: var(--seg-x, 0) 0;
+  transition: translate var(--dur-slow) var(--ease-glide), width var(--dur-slow) var(--ease-glide);
+}
+.ch-seg.is-ready.is-instant::before { transition: none; }
+
+.ch-seg--sm { --seg-h: 24px; padding: 3px; }
+.ch-seg--sm > button { padding: 0 10px; }
+.ch-seg--block { display: flex; }
+.ch-seg--block > button { flex: 1; }
+
+@media (forced-colors: active) {
+  .ch-seg.is-ready::before { background: Highlight; }
+  .ch-seg > button[aria-checked="true"] { color: HighlightText; }
+}

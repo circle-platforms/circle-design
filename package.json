@@ -1,0 +1,13 @@
+{
+  "name": "circle-design",
+  "private": true,
+  "type": "module",
+  "description": "Circle 工作台与 circle-hub 控制台共用的设计规范、组件库和精选画面",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "dev": "node serve.mjs 8791",
+    "build": "node build.mjs",
+    "lint": "node lint.mjs",
+    "check": "node check.mjs"
+  }
+}

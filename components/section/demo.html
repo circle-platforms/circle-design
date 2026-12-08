@@ -1,0 +1,54 @@
+<demo title="主区里：只用标题" note="分区标题 15 像素，数量紧跟，操作在右；分区之间只有留白" layout="stack">
+  <div class="ch-sections">
+    <section class="ch-section" aria-labelledby="sc-1">
+      <div class="ch-section-head"><h3 class="ch-section-title" id="sc-1">最近的会话<span class="ch-section-count">8</span></h3><div class="ch-section-actions"><a class="ch-section-link" href="#">查看全部</a></div></div>
+      <ul class="g-section-lines">
+        <li><span>张三 · Circle 1.22.0 · 生成用例</span><span class="ch-time">今天 09:40</span></li>
+        <li><span>李四 · Claude Code · 查阅知识</span><span class="ch-time">今天 09:12</span></li>
+        <li><span>王五 · Cursor · 更新条目</span><span class="ch-time">昨天 18:30</span></li>
+      </ul>
+    </section>
+    <section class="ch-section" aria-labelledby="sc-2">
+      <div class="ch-section-head"><h3 class="ch-section-title" id="sc-2">业务系统<span class="ch-section-count">5</span></h3><div class="ch-section-actions"><button type="button" class="ch-btn ch-btn--ghost ch-btn--xs">{{i plus 13}}新建连接</button></div></div>
+      <p class="ch-section-text">近 7 天读取 4,812 次，出错 23 次，用时中位数 0.8 秒。</p>
+    </section>
+  </div>
+</demo>
+
+<demo title="详情栏里：标签" note="12 像素的分区标签，分区之间 22 像素" layout="stack" surface="2">
+  <div class="ch-sections ch-sections--panel">
+    <section class="ch-section" aria-labelledby="sc-3">
+      <div class="ch-section-head"><h4 class="ch-section-label" id="sc-3">来源<span class="ch-section-count">2</span></h4><div class="ch-section-actions"><button type="button" class="ch-icon-btn ch-icon-btn--sm" aria-label="添加来源" interestfor="sc-t1">{{i plus 14}}</button><div popover="hint" id="sc-t1" class="ch-tooltip">添加来源</div></div></div>
+      <p class="ch-section-text">错误码对照表.xlsx · 第 12–14 行<br>接口规范 › 认证 · 第 3 节</p>
+    </section>
+    <section class="ch-section" aria-labelledby="sc-4">
+      <div class="ch-section-head"><h4 class="ch-section-label" id="sc-4">分享</h4></div>
+      <p class="ch-section-text">已分享给李四、王五</p>
+    </section>
+  </div>
+</demo>
+
+<demo title="什么时候用块" note="左：一组设置需要和周围分开，用块；右：块里再套块，不这样做" layout="fill">
+  <div class="g-grid g-section-compare">
+    <div class="g-col">
+      <section class="ch-section ch-section--block" aria-labelledby="sc-5">
+        <div class="ch-section-head"><h4 class="ch-section-label" id="sc-5">同步</h4></div>
+        <p class="ch-section-text">同步到服务器 · 团队服务器<br>上次同步：今天 10:24</p>
+      </section>
+      <section class="ch-section ch-section--block" aria-labelledby="sc-6">
+        <div class="ch-section-head"><h4 class="ch-section-label" id="sc-6">保存位置</h4></div>
+        <p class="ch-section-text">~/circle/knowledge</p>
+      </section>
+      <span class="g-ex-label">推荐 · 同一层都用块</span>
+    </div>
+    <div class="g-col">
+      <div class="g-section-dont" aria-hidden="true">
+        <section class="ch-section ch-section--block">
+          <div class="ch-section-head"><span class="ch-section-label">同步</span></div>
+          <div class="g-section-nested"><p class="ch-section-text">同步到服务器</p><div class="g-section-nested"><p class="ch-section-text">上次同步：今天 10:24</p></div></div>
+        </section>
+      </div>
+      <span class="g-ex-label">不这样做 · 卡片套卡片</span>
+    </div>
+  </div>
+</demo>

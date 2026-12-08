@@ -1,0 +1,37 @@
+/* Search: a text field with a magnifier, a clear button once there is text, a spinner while searching. */
+.ch-search { padding-right: 6px; }
+.ch-search > input::-webkit-search-cancel-button, .ch-search > input::-webkit-search-decoration { -webkit-appearance: none; appearance: none; }
+.ch-search-clear { display: none; place-items: center; width: 22px; height: 22px; flex: none; padding: 0; border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--text-tertiary); cursor: pointer; transition: background-color var(--dur-fast), color var(--dur-fast); }
+.ch-search-clear:hover { background: var(--surface-hover); color: var(--text-primary); }
+.ch-search-clear > .ch-i { width: 14px; height: 14px; }
+.ch-search:has(> input:not(:placeholder-shown)) > .ch-search-clear { display: inline-grid; animation: ch-fade var(--dur-fast) var(--ease-standard); }
+.ch-search-spin { display: none; width: 14px; height: 14px; flex: none; margin: 0 4px; border-radius: 50%; border: 1.5px solid var(--text-tertiary); border-right-color: transparent; animation: ch-spin var(--dur-spin) linear infinite; }
+.ch-search[aria-busy="true"] > .ch-search-spin { display: block; }
+/* While searching, a light travels round the field's frame. */
+.ch-search[aria-busy="true"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: conic-gradient(from var(--beam-angle), transparent 0 62%, color-mix(in srgb, var(--focus-ring) 35%, transparent) 76%, var(--focus-ring) 88%, transparent 96%);
+  -webkit-mask: linear-gradient(black, black) content-box, linear-gradient(black, black);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(black, black) content-box exclude, linear-gradient(black, black);
+  animation: ch-beam calc(var(--dur-beam) * .45) linear infinite;
+  pointer-events: none;
+}
+.ch-search[aria-busy="true"] > .ch-search-clear { display: none; }
+/* The shortcut hint steps aside while the field is in use. */
+.ch-search > kbd { flex: none; margin-right: 2px; }
+.ch-search:focus-within > kbd, .ch-search:has(> input:not(:placeholder-shown)) > kbd { display: none; }
+
+/* The line under the field: how many were found, or what was not. */
+.ch-search-result { margin: 0; font: var(--t-caption); color: var(--text-tertiary); }
+.ch-search-result b { font: 500 12px/18px var(--font-sans); font-variant-numeric: tabular-nums; color: var(--text-secondary); }
+.ch-search-result mark { background: none; color: var(--text-primary); }
+
+/* In a list of results the matched words are marked without colour, by weight and a soft underline. */
+.ch-search-hit { background: none; color: inherit; font-weight: 600; text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--focus-ring) 60%, transparent); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+
+.ch-search--nav { background: var(--surface-1); box-shadow: inset 0 0 0 1px var(--line-hairline); }

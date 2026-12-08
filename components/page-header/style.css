@@ -1,0 +1,36 @@
+/* The top of a console page, as the console draws it: where it is (on detail pages), the title, one line of facts,
+   states under it, the actions at the right on the title's baseline. */
+.ch-page-head { container-type: inline-size; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.ch-page-head-top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 24px; min-width: 0; }
+.ch-page-head-main { display: flex; flex-direction: column; gap: 2px; flex: 1 1 240px; min-width: 0; }
+.ch-page-head-title { margin: 0; font: var(--t-page-title); letter-spacing: .01em; color: var(--text-primary); text-wrap: balance; overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
+.ch-page-head-facts { display: flex; flex-wrap: wrap; align-items: center; gap: 0 6px; margin: 0; font: var(--t-small); color: var(--text-tertiary); }
+.ch-page-head-facts > * { display: inline-flex; align-items: center; gap: 4px; }
+.ch-page-head-facts > :not(:first-child)::before { content: "·" / ""; margin-right: 2px; }
+.ch-page-head-facts b { font-weight: 500; color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+.ch-page-head-state { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 6px; }
+.ch-page-head-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; flex: none; margin: 0 0 0 auto; }
+.ch-page-head-back { display: inline-flex; align-items: center; gap: 4px; width: fit-content; margin-left: -4px; padding: 2px 4px; border-radius: var(--radius-xs); font: var(--t-small); color: var(--text-tertiary); text-decoration: none; }
+.ch-page-head-back:hover { color: var(--text-primary); background: var(--surface-hover); text-decoration: none; }
+
+/* Narrow: the actions take their own line under the title. */
+@container (width < 560px) {
+  .ch-page-head-actions { width: 100%; justify-content: flex-start; }
+}
+
+/* Page tabs and periods: links in one sunken track; the current one is a raised block with a focus-coloured edge,
+   and the block glides when another becomes current. A count follows the name. */
+.ch-page-tabs { position: relative; isolation: isolate; display: inline-flex; align-self: flex-start; gap: 2px; max-width: 100%; padding: 3px; border-radius: var(--radius-md); background: var(--surface-sunken); box-shadow: inset 0 0 0 1px var(--line-hairline); overflow-x: auto; scrollbar-width: none; }
+.ch-page-tabs > a { display: inline-flex; align-items: center; gap: 8px; min-height: 28px; flex: none; padding: 0 12px; border-radius: var(--radius-sm); color: var(--text-secondary); font: 500 12px/1 var(--font-sans); white-space: nowrap; text-decoration: none; transition: color var(--dur-fast) var(--ease-standard); }
+.ch-page-tabs > a:hover { color: var(--text-primary); text-decoration: none; }
+.ch-page-tabs > a[aria-current] { color: var(--text-primary); }
+.ch-page-tabs > a:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -2px; }
+.ch-page-tabs:not(.is-ready) > a[aria-current] { background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--focus-ring); }
+.ch-page-tabs-glide { position: absolute; z-index: -1; top: 3px; left: 0; width: var(--tab-w, 0); height: calc(100% - 6px); border-radius: var(--radius-sm); background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--focus-ring); translate: var(--tab-x, 0) 0; transition: translate var(--dur-slow) var(--ease-glide), width var(--dur-slow) var(--ease-glide), opacity var(--dur-fast); pointer-events: none; }
+.ch-page-tabs-glide.is-instant { transition: none; }
+.ch-page-tabs-count { font: 400 11px/16px var(--font-sans); font-variant-numeric: tabular-nums; color: var(--text-tertiary); }
+.ch-page-tabs > a[aria-current] > .ch-page-tabs-count { color: var(--text-secondary); }
+
+@media (forced-colors: active) {
+  .ch-page-tabs > a[aria-current], .ch-page-tabs-glide { outline: 1px solid Highlight; outline-offset: -1px; }
+}

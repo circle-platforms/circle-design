@@ -1,0 +1,46 @@
+<demo title="统一视图" note="两列行号、+ / − 号和淡状态底；行内真正改动的几个字再深一层；点“展开”看收起的未改动行" layout="stack">
+  <figure class="ch-diff">
+    <figcaption class="ch-diff-head">{{i file-diff 14}}<span class="ch-diff-path"><span class="ch-diff-dir">src/auth/</span>refresh.ts</span><span class="ch-diff-stat"><span class="is-add">+3</span><span class="is-del">−2</span></span>
+      <span class="ch-diff-tools"><button type="button" class="ch-icon-btn ch-icon-btn--sm" aria-label="在编辑器中打开" interestfor="df-t1">{{i external-link 14}}</button><div popover="hint" id="df-t1" class="ch-tooltip">在编辑器中打开</div></span>
+    </figcaption>
+    <div class="ch-diff-body" tabindex="0" aria-label="src/auth/refresh.ts 的改动"><div class="ch-diff-rows">
+      <div class="ch-diff-hunk">第 1 行起</div>
+      <div class="ch-diff-row"><span class="ch-diff-num">1</span><span class="ch-diff-num">1</span><span class="ch-diff-sign"></span><code class="ch-diff-code">import { unauthorized } from './errors';</code></div>
+      <div class="ch-diff-row"><span class="ch-diff-num">2</span><span class="ch-diff-num">2</span><span class="ch-diff-sign"></span><code class="ch-diff-code">import type { Session } from './session';</code></div>
+      <div class="ch-diff-row is-add"><span class="ch-diff-num"></span><span class="ch-diff-num">3</span><span class="ch-diff-sign"><span class="ch-visually-hidden">增加</span>+</span><code class="ch-diff-code">import { isExpired } from './clock';</code></div>
+      <div class="ch-diff-row"><span class="ch-diff-num">3</span><span class="ch-diff-num">4</span><span class="ch-diff-sign"></span><code class="ch-diff-code"> </code></div>
+      <button type="button" class="ch-diff-gap">{{i chevrons-up-down 12}}展开 3 行未改动</button>
+      <div class="ch-diff-fold" hidden>
+        <div class="ch-diff-row"><span class="ch-diff-num">4</span><span class="ch-diff-num">5</span><span class="ch-diff-sign"></span><code class="ch-diff-code">const tokens = createTokenStore();</code></div>
+        <div class="ch-diff-row"><span class="ch-diff-num">5</span><span class="ch-diff-num">6</span><span class="ch-diff-sign"></span><code class="ch-diff-code"> </code></div>
+        <div class="ch-diff-row"><span class="ch-diff-num">6</span><span class="ch-diff-num">7</span><span class="ch-diff-sign"></span><code class="ch-diff-code">// 刷新令牌过期或被吊销时，按规范返回 401</code></div>
+      </div>
+      <div class="ch-diff-hunk">第 7 行起 · <code>refreshSession()</code></div>
+      <div class="ch-diff-row"><span class="ch-diff-num">7</span><span class="ch-diff-num">8</span><span class="ch-diff-sign"></span><code class="ch-diff-code">export async function refreshSession(token: string): Promise&lt;Session&gt; {</code></div>
+      <div class="ch-diff-row"><span class="ch-diff-num">8</span><span class="ch-diff-num">9</span><span class="ch-diff-sign"></span><code class="ch-diff-code">  const record = await tokens.find(token);</code></div>
+      <div class="ch-diff-row is-del"><span class="ch-diff-num">9</span><span class="ch-diff-num"></span><span class="ch-diff-sign"><span class="ch-visually-hidden">删除</span>−</span><code class="ch-diff-code">  if (!record) {</code></div>
+      <div class="ch-diff-row is-del"><span class="ch-diff-num">10</span><span class="ch-diff-num"></span><span class="ch-diff-sign"><span class="ch-visually-hidden">删除</span>−</span><code class="ch-diff-code">    <span class="ch-diff-word">throw new Error('refresh failed')</span>;</code></div>
+      <div class="ch-diff-row is-add"><span class="ch-diff-num"></span><span class="ch-diff-num">10</span><span class="ch-diff-sign"><span class="ch-visually-hidden">增加</span>+</span><code class="ch-diff-code">  if (!record<span class="ch-diff-word"> || record.revokedAt || isExpired(record, 30 * 24 * 3600)</span>) {</code></div>
+      <div class="ch-diff-row is-add"><span class="ch-diff-num"></span><span class="ch-diff-num">11</span><span class="ch-diff-sign"><span class="ch-visually-hidden">增加</span>+</span><code class="ch-diff-code">    <span class="ch-diff-word">return unauthorized('AUTH_REFRESH_EXPIRED', '请重新登录')</span>;</code></div>
+      <div class="ch-diff-row"><span class="ch-diff-num">11</span><span class="ch-diff-num">12</span><span class="ch-diff-sign"></span><code class="ch-diff-code">  }</code></div>
+      <div class="ch-diff-row"><span class="ch-diff-num">12</span><span class="ch-diff-num">13</span><span class="ch-diff-sign"></span><code class="ch-diff-code">  return issueSession(record.userId);</code></div>
+    </div></div>
+  </figure>
+</demo>
+
+<demo title="新文件与删除的文件" note="新文件全是增加的行；删除的文件只留一行说明，需要时再展开" layout="stack">
+  <figure class="ch-diff">
+    <figcaption class="ch-diff-head">{{i file-plus 14}}<span class="ch-diff-path"><span class="ch-diff-dir">tests/auth/</span>clock.test.ts</span><span class="ch-diff-tag">新文件</span><span class="ch-diff-stat"><span class="is-add">+6</span></span></figcaption>
+    <div class="ch-diff-body" tabindex="0" aria-label="tests/auth/clock.test.ts 的改动"><div class="ch-diff-rows">
+      <div class="ch-diff-row is-add"><span class="ch-diff-num"></span><span class="ch-diff-num">1</span><span class="ch-diff-sign"><span class="ch-visually-hidden">增加</span>+</span><code class="ch-diff-code">import { test } from 'node:test';</code></div>
+      <div class="ch-diff-row is-add"><span class="ch-diff-num"></span><span class="ch-diff-num">2</span><span class="ch-diff-sign"><span class="ch-visually-hidden">增加</span>+</span><code class="ch-diff-code">import { isExpired } from '../../src/auth/clock';</code></div>
+      <div class="ch-diff-row is-add"><span class="ch-diff-num"></span><span class="ch-diff-num">3</span><span class="ch-diff-sign"><span class="ch-visually-hidden">增加</span>+</span><code class="ch-diff-code"> </code></div>
+      <div class="ch-diff-row is-add"><span class="ch-diff-num"></span><span class="ch-diff-num">4</span><span class="ch-diff-sign"><span class="ch-visually-hidden">增加</span>+</span><code class="ch-diff-code">test('30 天后过期', () =&gt; {</code></div>
+      <div class="ch-diff-row is-add"><span class="ch-diff-num"></span><span class="ch-diff-num">5</span><span class="ch-diff-sign"><span class="ch-visually-hidden">增加</span>+</span><code class="ch-diff-code">  assert.ok(isExpired({ issuedAt: daysAgo(31) }, 30 * 24 * 3600));</code></div>
+      <div class="ch-diff-row is-add"><span class="ch-diff-num"></span><span class="ch-diff-num">6</span><span class="ch-diff-sign"><span class="ch-visually-hidden">增加</span>+</span><code class="ch-diff-code">});</code></div>
+    </div></div>
+  </figure>
+  <figure class="ch-diff">
+    <figcaption class="ch-diff-head">{{i file-minus 14}}<span class="ch-diff-path"><span class="ch-diff-dir">src/auth/</span>legacy-refresh.ts</span><span class="ch-diff-tag">已删除</span><span class="ch-diff-stat"><span class="is-del">−28</span></span><span class="ch-diff-tools"><button type="button" class="ch-btn ch-btn--ghost ch-btn--xs">显示删除的内容</button></span></figcaption>
+  </figure>
+</demo>

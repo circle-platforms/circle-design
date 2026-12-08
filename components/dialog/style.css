@@ -1,0 +1,43 @@
+/* Dialog: native <dialog> opened as a modal. Title, body, actions; the body scrolls, the ends stay. */
+.ch-dialog {
+  width: min(560px, calc(100vw - 32px));
+  max-height: min(80dvh, 760px);
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-xl);
+  background: var(--surface-3);
+  color: var(--text-primary);
+  box-shadow: var(--shadow-dialog), inset 0 1px 0 var(--edge-light);
+  overflow: hidden;
+}
+dialog.ch-dialog[open], .ch-dialog:not(dialog) { display: flex; flex-direction: column; }
+dialog.ch-dialog:modal { overscroll-behavior: contain; }
+dialog.ch-dialog::backdrop { overflow: hidden; overscroll-behavior: contain; background: var(--scrim); }
+.ch-dialog--sm { width: min(420px, calc(100vw - 32px)); }
+.ch-dialog--lg { width: min(720px, calc(100vw - 32px)); }
+.ch-dialog > form { display: contents; }
+
+/* In: rises, grows with a small spring and comes into focus while the scrim fades in. Out: two thirds of the time. */
+dialog.ch-dialog { opacity: 0; transform: translateY(var(--rise)) scale(var(--pop-scale)); filter: blur(var(--rise-blur)); transition: opacity calc(var(--dur-base) * .67) var(--ease-exit), transform calc(var(--dur-base) * .67) var(--ease-exit), filter calc(var(--dur-base) * .67) var(--ease-exit), display calc(var(--dur-base) * .67), overlay calc(var(--dur-base) * .67); transition-behavior: allow-discrete; }
+dialog.ch-dialog[open] { opacity: 1; transform: none; filter: none; transition: opacity var(--dur-base) var(--ease-enter), transform var(--dur-slow) var(--ease-pop), filter var(--dur-base) var(--ease-enter), display var(--dur-slow), overlay var(--dur-slow); transition-behavior: allow-discrete; }
+@starting-style { dialog.ch-dialog[open] { opacity: 0; transform: translateY(var(--rise)) scale(var(--pop-scale)); filter: blur(var(--rise-blur)); } }
+dialog.ch-dialog::backdrop { opacity: 0; backdrop-filter: blur(0); transition: opacity calc(var(--dur-base) * .67) var(--ease-exit), backdrop-filter calc(var(--dur-base) * .67) var(--ease-exit), display calc(var(--dur-base) * .67), overlay calc(var(--dur-base) * .67); transition-behavior: allow-discrete; }
+dialog.ch-dialog[open]::backdrop { opacity: 1; backdrop-filter: blur(var(--swap-blur)); transition: opacity var(--dur-slow) var(--ease-enter), backdrop-filter var(--dur-slow) var(--ease-enter), display var(--dur-slow), overlay var(--dur-slow); transition-behavior: allow-discrete; }
+@starting-style { dialog.ch-dialog[open]::backdrop { opacity: 0; backdrop-filter: blur(0); } }
+
+.ch-dialog-head { display: flex; align-items: flex-start; gap: 12px; flex: none; padding: 18px 14px 6px 22px; }
+.ch-dialog-titles { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.ch-dialog-title { margin: 0; font: 600 16px/24px var(--font-sans); color: var(--text-primary); text-wrap: balance; }
+.ch-dialog-sub { margin: 0; font: var(--t-caption); color: var(--text-tertiary); }
+.ch-dialog-body { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; gap: 16px; padding: 10px 22px 20px; font: var(--t-small); color: var(--text-secondary); text-wrap: pretty; }
+.ch-dialog-body > p { margin: 0; }
+.ch-dialog--long .ch-dialog-head { padding-bottom: 12px; box-shadow: inset 0 -1px 0 var(--line-hairline); }
+.ch-dialog--long .ch-dialog-body { padding-top: 14px; }
+.ch-dialog-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; flex: none; padding: 14px 22px; box-shadow: inset 0 1px 0 var(--line-hairline); }
+.ch-dialog-note { margin-right: auto; font: var(--t-caption); color: var(--text-tertiary); }
+
+/* Unsaved changes: the warning takes reserved space, so nothing under the pointer moves when it appears. */
+.ch-dialog-guard { display: flex; align-items: center; gap: 8px; margin-right: auto; font: var(--t-caption); color: var(--status-warn-text); visibility: hidden; }
+.ch-dialog-guard.is-shown { visibility: visible; animation: ch-fade var(--dur-base) var(--ease-standard); }
+.ch-dialog-guard > .ch-i { color: var(--status-warn); }

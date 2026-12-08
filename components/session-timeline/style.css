@@ -1,0 +1,59 @@
+/* Sessions over days, one lane per member. A bar runs from a session's start to its end; finished sessions are grey,
+   colour only marks what needs a look (failed, waiting, still running). Refused calls are short red ticks under the bar. */
+.ch-swim { --chart-ground: var(--ground, var(--surface-1)); container-type: inline-size; display: flex; flex-direction: column; gap: 10px; margin: 0; min-width: 0; }
+.ch-swim-head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; min-height: 30px; }
+.ch-swim-title { font: 600 13px/20px var(--font-sans); color: var(--text-primary); }
+.ch-swim-note { font: var(--t-caption); color: var(--text-tertiary); }
+.ch-swim-chart { --who: 72px; position: relative; padding: 22px 0 20px; }
+.ch-swim-layer { position: absolute; top: 0; bottom: 0; left: calc(var(--who) + 12px); right: 0; pointer-events: none; }
+.ch-swim-day { position: absolute; top: 0; bottom: 0; left: var(--x); border-left: 1px solid var(--line-hairline); }
+.ch-swim-day > span { position: absolute; top: 2px; left: 6px; font: var(--t-num-small); color: var(--chart-axis); white-space: nowrap; }
+.ch-swim-day.is-first { border-left-color: transparent; }
+.ch-swim-day.is-first > span { left: 0; }
+.ch-swim-now { position: absolute; top: 18px; bottom: 18px; left: var(--x); border-left: 1px dashed var(--status-info); }
+.ch-swim-now > span { position: absolute; bottom: -18px; left: 0; translate: -50% 0; padding: 0 4px; border-radius: var(--radius-xs); background: var(--chart-ground); font: 500 11px/16px var(--font-sans); color: var(--status-info-text); white-space: nowrap; }
+.ch-swim-lanes { margin: 0; padding: 0; list-style: none; }
+.ch-swim-lane { display: grid; grid-template-columns: var(--who) minmax(0, 1fr); align-items: center; gap: 12px; height: 40px; box-shadow: inset 0 -1px 0 var(--line-hairline); }
+.ch-swim-lane:last-child { box-shadow: none; }
+.ch-swim-who { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: var(--t-small); color: var(--text-secondary); }
+.ch-swim-track { position: relative; height: 100%; }
+.ch-swim-bar {
+  position: absolute;
+  top: 12px;
+  left: var(--x);
+  width: max(8px, var(--w));
+  height: 12px;
+  border-radius: 4px;
+  background: var(--swim, color-mix(in srgb, var(--text-tertiary) 62%, transparent));
+  transition: background-color var(--dur-fast) var(--ease-standard), opacity var(--dur-fast) var(--ease-standard);
+}
+.ch-swim-bar:hover, .ch-swim-bar:focus-visible { --swim: var(--text-secondary); }
+.ch-swim-bar:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.ch-swim-bar[data-state="failed"] { --swim: var(--status-fail); }
+.ch-swim-bar[data-state="waiting"] { --swim: var(--status-warn); }
+.ch-swim-bar[data-state="running"] { --swim: var(--status-info); border-radius: 4px 0 0 4px; }
+.ch-swim-bar[data-state="failed"]:hover, .ch-swim-bar[data-state="waiting"]:hover, .ch-swim-bar[data-state="running"]:hover { filter: brightness(1.12); }
+/* A running session ends in a live dot at "now". */
+.ch-swim-bar[data-state="running"]::before, .ch-swim-bar[data-state="running"]::after { content: ""; position: absolute; top: 50%; right: -4px; width: 8px; height: 8px; margin-top: -4px; border-radius: 50%; background: var(--status-info); }
+.ch-swim-bar[data-state="running"]::after { box-shadow: 0 0 0 2px var(--chart-ground); }
+.ch-swim-bar[data-state="running"]::before { animation: ch-pulse var(--dur-pulse) var(--ease-exit) infinite; }
+.ch-swim-tick { position: absolute; top: 27px; left: var(--x); width: 2px; height: 7px; margin-left: -1px; border-radius: 1px; background: var(--status-fail); }
+.ch-swim-tick::after { content: ""; position: absolute; inset: -5px -5px; }
+.ch-swim.is-dim .ch-swim-bar:not(.is-hot) { opacity: .4; }
+
+@container (width < 560px) {
+  .ch-swim-chart { --who: 44px; }
+  .ch-swim-weekday { display: none; }
+}
+
+@media (forced-colors: active) {
+  .ch-swim-bar { background: CanvasText; forced-color-adjust: none; }
+  .ch-swim-tick { background: CanvasText; }
+}
+
+/* First sight: bars stretch out from their start in time order; ticks drop in once the bars are there. */
+.ch-swim-bar { transition: width var(--dur-slow) var(--ease-standard), background-color var(--dur-fast) var(--ease-standard), opacity var(--dur-fast) var(--ease-standard); }
+.ch-swim.is-armed .ch-swim-bar { transform-origin: 0 50%; animation: ch-grow-x var(--dur-grow) var(--ease-enter) both paused; animation-delay: calc(var(--i, 0) * var(--stagger)); }
+.ch-swim.is-armed .ch-swim-tick { animation: ch-pop var(--dur-slow) var(--ease-pop) both paused; animation-delay: calc(var(--dur-grow) * .7 + var(--i, 0) * var(--stagger)); }
+.ch-swim.is-armed .ch-swim-now { animation: ch-fade var(--dur-slow) var(--ease-standard) both paused; animation-delay: calc(var(--dur-grow) * .5); }
+.ch-swim.is-seen :is(.ch-swim-bar, .ch-swim-tick, .ch-swim-now) { animation-play-state: running; }

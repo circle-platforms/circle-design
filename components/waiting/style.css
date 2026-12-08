@@ -1,0 +1,32 @@
+/* Waiting on something: what, for how long, and a way out. */
+.ch-wait {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: var(--control-height-xs);
+  font: var(--t-small);
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+.ch-wait-mark { display: inline-grid; place-items: center; flex: none; width: 16px; height: 16px; color: var(--text-tertiary); }
+.ch-wait-mark > .ch-i { width: 14px; height: 14px; }
+.ch-wait-text { color: var(--text-secondary); }
+.ch-wait-elapsed { --dur-count: var(--dur-slow); font: var(--t-num-small); font-variant-numeric: tabular-nums; color: var(--text-tertiary); }
+.ch-wait-roll { display: inline-flex; align-items: baseline; gap: .25em; white-space: nowrap; }
+.ch-wait-n { display: inline-flex; }
+.ch-wait-elapsed[hidden] { display: none; }
+.ch-wait-cancel[hidden] { display: none; }
+
+.ch-wait[data-state="waiting"] .ch-wait-mark { color: var(--status-info); }
+.ch-wait[data-state="waiting"] .ch-wait-text { color: var(--status-info-text); }
+.ch-wait[data-state="waiting-user"] .ch-wait-mark { color: var(--status-warn); }
+.ch-wait[data-state="waiting-user"] .ch-wait-text { color: var(--status-warn-text); }
+.ch-wait[data-state="cancelled"] .ch-wait-mark, .ch-wait[data-state="cancelled"] .ch-wait-text { color: var(--text-tertiary); }
+
+/* A whole area waiting: the mark in the middle, what it waits for, how long it usually takes. */
+.ch-wait--block { display: flex; flex-direction: column; justify-content: center; gap: 6px; min-height: 200px; padding: var(--space-8) var(--space-6); white-space: normal; text-align: center; }
+.ch-wait--block .ch-wait-mark { width: auto; height: auto; margin-bottom: 8px; }
+.ch-wait--block .ch-wait-text { font: var(--t-section-title); }
+.ch-wait-note { max-width: 44ch; margin: 0; font: var(--t-small); color: var(--text-secondary); text-wrap: pretty; }
+.ch-wait--block .ch-wait-elapsed { font: var(--t-num); font-variant-numeric: tabular-nums; }
+.ch-wait--block .ch-wait-cancel { margin-top: 8px; }

@@ -1,0 +1,4 @@
+.g-link-prose { max-width: 60ch; font: var(--t-body); color: var(--text-primary); text-wrap: pretty; }
+.g-link-facts { font: var(--t-caption); color: var(--text-tertiary); }
+.g-link-toast { display: inline-flex; align-items: center; gap: 12px; padding: 8px 14px; border-radius: var(--radius-lg); background: var(--surface-3); box-shadow: var(--shadow-popover); font: var(--t-small); color: var(--text-primary); }
+.g-link-card { max-width: 240px; gap: 10px; font: var(--t-small); color: var(--text-primary); }

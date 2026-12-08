@@ -1,0 +1,68 @@
+.ch-reqs { display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; container-type: inline-size; }
+.ch-reqs > li + li { box-shadow: inset 0 1px 0 var(--line-hairline); }
+
+.ch-req { border-radius: var(--radius-md); }
+.ch-req > summary {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr) auto 14px;
+  align-items: center;
+  column-gap: 10px;
+  min-height: 44px;
+  padding: 8px 10px;
+  border-radius: var(--radius-md);
+  list-style: none;
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-standard);
+}
+.ch-req > summary::-webkit-details-marker { display: none; }
+.ch-req > summary:hover { background: var(--surface-hover); }
+.ch-req > summary:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 1px; }
+
+/* The verdict mark: a tinted disc with the result's own shape. */
+.ch-req-mark { position: relative; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--surface-hover); color: var(--text-tertiary); }
+.ch-req-mark > .ch-i { width: 12px; height: 12px; stroke-width: 2.25; }
+.ch-req[data-result="pass"] .ch-req-mark, .ch-req[data-result="model"] .ch-req-mark { background: var(--status-pass-bg); color: var(--status-pass-text); }
+.ch-req[data-result="fail"] .ch-req-mark { background: var(--status-fail-bg); color: var(--status-fail-text); }
+.ch-req[data-result="none"] .ch-req-mark { background: transparent; color: var(--status-muted); }
+/* Judged by the model: the pass tint inside a thin ring of the brand colours. */
+.ch-req[data-result="model"] .ch-req-mark { border: 1.5px solid transparent; background: linear-gradient(var(--status-pass-bg), var(--status-pass-bg)) padding-box, linear-gradient(var(--surface-1), var(--surface-1)) padding-box, conic-gradient(from 200deg, var(--brand-blue), var(--brand-violet), var(--brand-red), var(--brand-orange), var(--brand-blue)) border-box; }
+.ch-req[data-result="model"] .ch-req-mark > .ch-i { width: 11px; height: 11px; }
+.ch-req[data-result="none"] .ch-req-mark > .ch-i { width: 16px; height: 16px; stroke-width: var(--icon-stroke); }
+/* A verdict arriving: the mark springs in and one ring leaves it in the verdict's colour. */
+.ch-req-mark.is-blip { animation: ch-pop var(--dur-slow) var(--ease-pop) both; }
+.ch-req-mark.is-blip::after { content: ""; position: absolute; inset: -1.5px; border-radius: 50%; box-shadow: 0 0 0 1.5px currentColor; opacity: 0; animation: ch-blip calc(var(--dur-slow) * 2.5) var(--ease-exit) both; }
+/* The model at work: a comet of the brand colours chasing its tail. */
+.ch-req-spin { width: 14px; height: 14px; border-radius: 50%; background: conic-gradient(from 0deg, transparent 0 18%, var(--brand-blue) 40%, var(--brand-violet) 62%, var(--brand-red) 82%, var(--brand-orange)); -webkit-mask: radial-gradient(circle closest-side, transparent calc(64% - .5px), black 64%); mask: radial-gradient(circle closest-side, transparent calc(64% - .5px), black 64%); animation: ch-spin var(--dur-spin) linear infinite; }
+/* The model's verdict: one sparkle flares beside the mark. */
+.ch-req-twinkle { position: absolute; top: -5px; right: -6px; width: 9px; height: 9px; background: var(--brand-violet); clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%); opacity: 0; pointer-events: none; animation: ch-twinkle var(--dur-twinkle) var(--ease-standard) both; animation-delay: calc(var(--stagger) * 3); }
+.ch-req-twinkle + .ch-req-twinkle { top: auto; bottom: -3px; right: auto; left: -6px; width: 6px; height: 6px; background: var(--brand-blue); animation-delay: calc(var(--stagger) * 7); }
+
+.ch-req-text { min-width: 0; font: var(--t-small); color: var(--text-primary); text-wrap: pretty; }
+.ch-req-side { display: inline-flex; align-items: center; gap: 12px; justify-self: end; white-space: nowrap; }
+.ch-req-result { font: 500 12px/18px var(--font-sans); color: var(--text-secondary); }
+.ch-req[data-result="pass"] .ch-req-result, .ch-req[data-result="model"] .ch-req-result { color: var(--status-pass-text); }
+.ch-req[data-result="fail"] .ch-req-result { color: var(--status-fail-text); }
+.ch-req[data-result="none"] .ch-req-result { color: var(--text-tertiary); }
+.ch-req-swap { display: inline-block; }
+.ch-req[data-result="running"] .ch-req-result { color: transparent; background: linear-gradient(90deg, var(--text-tertiary) 0 38%, var(--text-primary) 50%, var(--text-tertiary) 62% 100%) 0 0 / 250% 100% no-repeat; -webkit-background-clip: text; background-clip: text; animation: ch-sheen var(--dur-sheen) linear infinite; }
+.ch-req-count { min-width: 4.5em; text-align: right; font: var(--t-caption); color: var(--text-tertiary); font-variant-numeric: tabular-nums; }
+.ch-req > summary:hover .ch-req-count { color: var(--text-secondary); }
+.ch-req-chev { width: 14px; height: 14px; color: var(--text-tertiary); transition: rotate var(--dur-base) var(--ease-standard); }
+.ch-req[open] .ch-req-chev { rotate: 90deg; }
+
+/* Evidence under the row, aligned with the requirement's words. */
+.ch-req::details-content { interpolate-size: allow-keywords; overflow: clip; contain: layout; transition: block-size var(--dur-slow) var(--ease-standard), content-visibility var(--dur-slow); transition-behavior: allow-discrete; }
+.ch-req:not([open])::details-content { block-size: 0; }
+.ch-req-body { display: flex; flex-direction: column; gap: 6px; padding: 2px 34px 12px 40px; }
+/* Opening a row: its evidence comes up one block after another. */
+.ch-req[open] .ch-req-body > * { animation: ch-rise var(--dur-slow) var(--ease-enter) both; animation-delay: calc(var(--stagger) * 2); }
+.ch-req[open] .ch-req-body > :nth-child(2) { animation-delay: calc(var(--stagger) * 4); }
+.ch-req[open] .ch-req-body > :nth-child(n+3) { animation-delay: calc(var(--stagger) * 6); }
+
+@container (width < 540px) {
+  .ch-req > summary { grid-template-columns: 20px minmax(0, 1fr) 14px; row-gap: 2px; }
+  .ch-req-side { grid-column: 2; grid-row: 2; justify-self: start; }
+  .ch-req-chev { grid-column: 3; grid-row: 1; }
+  .ch-req-count { min-width: 0; text-align: left; }
+  .ch-req-body { padding: 2px 10px 12px; }
+}

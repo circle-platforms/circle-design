@@ -1,0 +1,8 @@
+.g-cmdk-demo { align-items: center; gap: 12px; }
+.g-cmdk-open { min-width: 280px; justify-content: flex-start; }
+.g-cmdk-open > kbd { margin-left: auto; }
+.g-cmdk-static { margin: 0; width: min(540px, 100%); }
+.g-cmdk-q { flex: 1; font: 400 15px/22px var(--font-sans); color: var(--text-primary); }
+.g-cmdk-q::after { content: ""; display: inline-block; width: 1px; height: 18px; margin-left: 1px; vertical-align: -3px; background: var(--text-primary); }
+.g-cmdk-card { width: 260px; margin: 0; border-radius: var(--radius-lg); }
+.g-cmdk-card .g-cmdk-q { font-size: 13px; }

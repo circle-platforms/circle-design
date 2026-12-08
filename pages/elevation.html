@@ -1,0 +1,32 @@
+<p>三级底色区分导航、主区和详情：越往上越亮（深色）或越白（浅色）。阴影只给浮在页面上的东西：菜单、提示、消息用浮层阴影，对话框用更深的对话框阴影；页面里的面板和块都不加阴影。深色主题的浮层顶边多一道很淡的亮线。</p>
+<demo title="三栏与浮层" note="左浅右深；导航 surface-0 · 主区 surface-1 · 详情 surface-2 · 浮层 surface-3 · 输入框 surface-sunken" layout="fill" grid="none">
+  <div class="g-elev">
+    <div class="g-elev-app" data-theme="light">
+      <div class="g-elev-nav"><span class="g-elev-tag">surface-0</span><span class="g-elev-line"></span><span class="g-elev-line is-sel"></span><span class="g-elev-line"></span></div>
+      <div class="g-elev-main"><span class="g-elev-tag">surface-1</span><span class="g-elev-input"></span><span class="g-elev-line"></span><span class="g-elev-line"></span><span class="g-elev-line"></span></div>
+      <div class="g-elev-insp"><span class="g-elev-tag">surface-2</span><span class="g-elev-line"></span><span class="g-elev-line"></span></div>
+      <div class="g-elev-float"><span class="g-elev-tag">surface-3 · 浮层阴影</span><span class="g-elev-line"></span><span class="g-elev-line"></span></div>
+    </div>
+    <div class="g-elev-app" data-theme="dark">
+      <div class="g-elev-nav"><span class="g-elev-tag">surface-0</span><span class="g-elev-line"></span><span class="g-elev-line is-sel"></span><span class="g-elev-line"></span></div>
+      <div class="g-elev-main"><span class="g-elev-tag">surface-1</span><span class="g-elev-input"></span><span class="g-elev-line"></span><span class="g-elev-line"></span><span class="g-elev-line"></span></div>
+      <div class="g-elev-insp"><span class="g-elev-tag">surface-2</span><span class="g-elev-line"></span><span class="g-elev-line"></span></div>
+      <div class="g-elev-float"><span class="g-elev-tag">surface-3 · 浮层阴影</span><span class="g-elev-line"></span><span class="g-elev-line"></span></div>
+    </div>
+  </div>
+</demo>
+<demo title="阴影只给浮层" note="页面里的块靠底色和细线分层；浮层才有阴影" surface="1">
+  <div class="g-shadows">
+    <div class="g-shadow is-flat">页面里的块<br>surface-2 · 细线</div>
+    <div class="g-shadow is-pop">菜单、提示、消息<br>shadow-popover</div>
+    <div class="g-shadow is-dialog">对话框<br>shadow-dialog</div>
+  </div>
+</demo>
+<demo title="悬停、按下与选中" note="叠加一层透明灰；选中行用区域色淡底加细描边">
+  <div class="g-overlays">
+    <div><span>默认</span><span class="ch-time">—</span></div>
+    <div class="is-hover"><span>悬停</span><span class="ch-time">surface-hover</span></div>
+    <div class="is-pressed"><span>按下</span><span class="ch-time">surface-pressed</span></div>
+    <div class="is-sel"><span>选中</span><span class="ch-time">区域色 9% · 描边 28%</span></div>
+  </div>
+</demo>

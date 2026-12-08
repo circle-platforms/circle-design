@@ -1,0 +1,69 @@
+/* A radio row: the circle, then the words; the whole row is the label. */
+.ch-radio { --radio-on: var(--inverse-surface); --radio-dot: var(--text-inverse); display: inline-flex; align-items: flex-start; gap: 10px; min-width: 0; font: var(--t-small); color: var(--text-primary); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.ch-radio > input {
+  appearance: none;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin: 2px 0 0;
+  border-radius: 50%;
+  background: var(--surface-sunken);
+  box-shadow: inset 0 0 0 1.5px var(--line-control);
+  cursor: inherit;
+  transition: background-color var(--dur-fast) var(--ease-standard), box-shadow var(--dur-fast) var(--ease-standard), scale var(--dur-fast) var(--ease-standard);
+}
+.ch-radio > input::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--radio-dot); scale: 0; transition: scale var(--dur-base) var(--ease-pop); }
+.ch-radio:hover > input:not(:checked) { box-shadow: inset 0 0 0 1.5px var(--text-tertiary); }
+.ch-radio > input:active { scale: .92; }
+.ch-radio > input:checked { background: var(--radio-on); box-shadow: inset 0 0 0 1px var(--radio-on); }
+.ch-radio > input:checked::before { scale: 1; }
+.ch-radio > input:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.ch-radio-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; line-height: 20px; }
+.ch-radio-hint { font: var(--t-caption); color: var(--text-tertiary); }
+.ch-radio:hover .ch-radio-hint { color: var(--text-secondary); }
+.ch-radio:has(> input:disabled, > input[aria-disabled="true"]) { cursor: not-allowed; }
+.ch-radio:has(> input:disabled, > input[aria-disabled="true"]) > * { opacity: .45; }
+
+/* A group: legend above, rows below; side by side for short options. */
+.ch-radio-group { display: flex; flex-direction: column; gap: 12px; min-width: 0; margin: 0; padding: 0; border: 0; }
+.ch-radio-group > legend { padding: 0; margin-bottom: 12px; font: 500 13px/20px var(--font-sans); color: var(--text-secondary); }
+.ch-radio-group--row { flex-flow: row wrap; gap: 8px 24px; }
+.ch-radio-group--row > legend { width: 100%; margin-bottom: 4px; }
+
+/* Card radios: the consequence written on each card; the chosen card is outlined. */
+.ch-radio-cards { --radio-accent: var(--text-primary); position: relative; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
+.area-knowledge .ch-radio-cards, .area-workflow .ch-radio-cards, .area-task .ch-radio-cards, .ch-radio-cards:is(.area-knowledge, .area-workflow, .area-task) { --radio-accent: var(--area); }
+/* Once measured, one outline glides from the old choice to the new one instead of jumping. */
+.ch-radio-cards.is-ready::after { content: ""; position: absolute; z-index: 1; left: 0; top: 0; width: var(--rc-w, 0); height: var(--rc-h, 0); translate: var(--rc-x, 0) var(--rc-y, 0); border-radius: var(--radius-lg); box-shadow: inset 0 0 0 1.5px var(--radio-accent); pointer-events: none; transition: translate var(--dur-slow) var(--ease-glide), width var(--dur-slow) var(--ease-glide), height var(--dur-slow) var(--ease-glide); }
+.ch-radio-cards.is-ready.is-instant::after { transition: none; }
+.ch-radio-cards.is-ready > .ch-radio--card:has(> input:checked) { box-shadow: inset 0 0 0 1px var(--line-hairline); }
+.ch-radio--card {
+  --radio-accent: var(--text-primary);
+  position: relative;
+  display: flex;
+  gap: 12px;
+  padding: 14px 14px 14px 12px;
+  border-radius: var(--radius-lg);
+  background: var(--surface-1);
+  box-shadow: inset 0 0 0 1px var(--line-hairline);
+  transition: background-color var(--dur-slow) var(--ease-standard), box-shadow var(--dur-fast) var(--ease-standard);
+}
+.area-knowledge .ch-radio--card, .area-workflow .ch-radio--card, .area-task .ch-radio--card { --radio-accent: var(--area); }
+.ch-radio--card:hover { background: var(--surface-hover); box-shadow: inset 0 0 0 1px var(--line-control); }
+.ch-radio--card:has(> input:checked) { background: color-mix(in srgb, var(--radio-accent) 6%, var(--surface-1)); box-shadow: inset 0 0 0 1.5px var(--radio-accent); }
+.ch-radio--card:has(> input:focus-visible) { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.ch-radio--card > input:focus-visible { outline: none; }
+.ch-radio-icon { display: grid; place-items: center; flex: none; width: 32px; height: 32px; border-radius: var(--radius-md); background: var(--surface-sunken); color: var(--text-secondary); }
+.ch-radio-icon > .ch-i { width: 16px; height: 16px; }
+.ch-radio--card:has(> input:checked) .ch-radio-icon { color: var(--radio-accent); }
+.ch-radio--card .ch-radio-text { flex: 1; }
+.ch-radio--card .ch-radio-title { font: var(--t-body-strong); font-size: 13px; line-height: 20px; }
+.ch-radio--card > input { order: 3; margin-top: 2px; }
+
+@media (forced-colors: active) {
+  .ch-radio > input { border: 1px solid ButtonText; }
+  .ch-radio > input:checked { background: Highlight; }
+  .ch-radio--card:has(> input:checked) { outline: 2px solid Highlight; }
+}

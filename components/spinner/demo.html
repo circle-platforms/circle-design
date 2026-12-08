@@ -1,0 +1,33 @@
+<demo title="三档尺寸" note="一段亮弧在淡色圆圈上转，亮弧的尾巴渐渐淡出；12 用在小字里，16 用在正文和按钮里，24 用在整块区域中央">
+  <div class="g-grid">
+    <div class="g-ex"><span class="ch-spinner ch-spinner--sm" role="status"><span class="ch-visually-hidden">正在读取</span></span><span class="g-ex-label">12</span></div>
+    <div class="g-ex"><span class="ch-spinner" role="status"><span class="ch-visually-hidden">正在读取</span></span><span class="g-ex-label">16</span></div>
+    <div class="g-ex"><span class="ch-spinner ch-spinner--lg" role="status"><span class="ch-visually-hidden">正在读取</span></span><span class="g-ex-label">24</span></div>
+    <div class="g-ex"><span class="ch-spinner ch-spinner--accent" role="status"><span class="ch-visually-hidden">正在同步</span></span><span class="g-ex-label">进行中的颜色</span></div>
+  </div>
+</demo>
+
+<demo title="和文字一起" note="转圈旁边总有一句“正在××”；按钮里转圈时文字保留">
+  <div class="g-col g-spinner-col">
+    <span class="ch-spinner-line"><span class="ch-spinner" aria-hidden="true"></span>正在读取 12 个文件</span>
+    <span class="ch-spinner-line ch-spinner-line--sm"><span class="ch-spinner ch-spinner--sm" aria-hidden="true"></span>正在同步 · 3 / 40</span>
+    <div class="g-row"><button type="button" class="ch-btn ch-btn--primary" aria-busy="true">正在提交</button><button type="button" class="ch-btn ch-btn--secondary ch-btn--sm" aria-busy="true">正在导出</button></div>
+  </div>
+</demo>
+
+<demo title="区域中央" note="一块区域还没有内容、也不知道形状时；知道形状的用占位" layout="stack">
+  <div class="ch-spinner-block g-spinner-frame" role="status">
+    <span class="ch-spinner ch-spinner--lg" aria-hidden="true"></span>
+    <span>正在读取这次运行的记录</span>
+  </div>
+</demo>
+
+<demo title="品牌转圈" note="circle-hub 处理较长的事时，轨道上的四颗卫星绕行、拖着各自颜色的彗尾、轻轻呼吸；Circle 工作中色环转动，带一圈柔光">
+  <div class="g-grid g-spinner-brand">
+    <div class="g-ex"><span class="ch-spinner ch-spinner--orbit ch-spinner--lg" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="g-ex-label">circle-hub 正在判定 · 40</span></div>
+    <div class="g-ex"><span class="ch-spinner ch-spinner--orbit" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="g-ex-label">28</span></div>
+    <div class="g-ex"><span class="ch-spinner-line"><span class="ch-spinner ch-spinner--orbit ch-spinner--sm" aria-hidden="true"><i></i><i></i><i></i><i></i></span>正在同步到团队服务器</span><span class="g-ex-label">行内 · 16</span></div>
+    <div class="g-ex"><span class="ch-spinner ch-spinner--ring ch-spinner--lg" aria-hidden="true"></span><span class="g-ex-label">Circle 正在工作 · 40</span></div>
+    <div class="g-ex"><span class="ch-spinner-line"><span class="ch-spinner ch-spinner--ring ch-spinner--sm" aria-hidden="true"></span>Circle 正在思考</span><span class="g-ex-label">行内 · 16</span></div>
+  </div>
+</demo>

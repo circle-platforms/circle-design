@@ -1,0 +1,29 @@
+/* A surface the brand colours fold across. Content sits on top; the canvas fills the box behind it. */
+.ch-drape {
+  --drape-ground: var(--surface-1);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--drape-ground);
+  color: var(--text-primary);
+}
+.ch-drape--sunken { --drape-ground: var(--surface-0); }
+.ch-drape-canvas { position: absolute; inset: 0; z-index: -2; display: block; width: 100%; height: 100%; }
+.ch-drape-probe { display: none; }
+/* Readable content over the colour: a soft wash of the ground behind it. */
+.ch-drape-scrim { position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, color-mix(in srgb, var(--drape-ground) 10%, transparent) 0%, color-mix(in srgb, var(--drape-ground) 55%, transparent) 70%, color-mix(in srgb, var(--drape-ground) 82%, transparent) 100%); pointer-events: none; }
+/* Without WebGL: four soft fields of the same colours, drifting. */
+.ch-drape.is-fallback::before {
+  content: "";
+  position: absolute;
+  inset: -25%;
+  z-index: -2;
+  background:
+    radial-gradient(38% 46% at 22% 30%, color-mix(in srgb, var(--brand-blue) 70%, transparent), transparent 72%),
+    radial-gradient(36% 44% at 74% 26%, color-mix(in srgb, var(--brand-violet) 70%, transparent), transparent 72%),
+    radial-gradient(40% 48% at 62% 78%, color-mix(in srgb, var(--brand-red) 60%, transparent), transparent 72%),
+    radial-gradient(36% 44% at 24% 80%, color-mix(in srgb, var(--brand-orange) 60%, transparent), transparent 72%);
+  filter: blur(36px);
+  animation: ch-drape-drift var(--dur-drape) ease-in-out infinite alternate;
+}
+@keyframes ch-drape-drift { to { transform: rotate(14deg) scale(1.12); } }

@@ -1,0 +1,65 @@
+/* What happened, in order: a mark per step, one sentence, the time on the right, a line joining the steps. */
+.ch-timeline {
+  --tl-line: color-mix(in srgb, var(--text-tertiary) 38%, transparent);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+.ch-timeline-item {
+  --tl-dot: var(--text-tertiary);
+  position: relative;
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr) auto;
+  column-gap: 10px;
+  padding-bottom: 18px;
+}
+.ch-timeline-item:last-child { padding-bottom: 0; }
+.ch-timeline-item[data-tone="pass"] { --tl-dot: var(--status-pass); }
+.ch-timeline-item[data-tone="fail"] { --tl-dot: var(--status-fail); }
+.ch-timeline-item[data-tone="warn"] { --tl-dot: var(--status-warn); }
+.ch-timeline-item[data-tone="info"] { --tl-dot: var(--status-info); }
+
+/* The joining line runs from below this mark to just above the next one; into a step that has not happened it is dashed. */
+.ch-timeline-item::before { content: ""; position: absolute; left: 9.25px; top: 18px; bottom: -4px; width: 1.5px; border-radius: 1px; background: var(--tl-line); }
+.ch-timeline-item:last-child::before { content: none; }
+.ch-timeline-item:has(+ .ch-timeline-item[data-tone="todo"])::before, .ch-timeline-item[data-tone="todo"]::before { background: repeating-linear-gradient(to bottom, var(--tl-line) 0 3px, transparent 3px 7px); }
+
+.ch-timeline-mark { grid-column: 1; position: relative; display: grid; place-items: center; width: 20px; height: 20px; color: var(--tl-dot); }
+.ch-timeline-mark::after { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--tl-dot); transition: background-color var(--dur-base) var(--ease-standard); }
+.ch-timeline-item[data-tone="todo"] .ch-timeline-mark::after { background: transparent; box-shadow: inset 0 0 0 1.5px var(--status-muted); }
+/* The current step: a soft halo swells out of its dot and fades. A step whose result just arrived sends out one ring. */
+.ch-timeline-item[data-tone="info"] .ch-timeline-mark::before { content: ""; position: absolute; inset: 6px; border-radius: 50%; animation: ch-tl-halo var(--dur-pulse) var(--ease-enter) infinite; }
+@keyframes ch-tl-halo { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--status-info) 55%, transparent); } 75%, 100% { box-shadow: 0 0 0 7px color-mix(in srgb, var(--status-info) 0%, transparent); } }
+.ch-timeline-mark.is-blip::before { content: ""; position: absolute; inset: 6px; border-radius: 50%; background: var(--tl-dot); animation: ch-blip calc(var(--dur-slow) * 2.5) var(--ease-exit) both; }
+
+.ch-timeline-body { grid-column: 2; min-width: 0; }
+.ch-timeline-title { margin: 0; font: var(--t-small); color: var(--text-primary); text-wrap: pretty; }
+.ch-timeline-title b { font-weight: 500; }
+.ch-timeline-item[data-tone="todo"] .ch-timeline-title { color: var(--text-tertiary); }
+.ch-timeline-meta { margin: 2px 0 0; font: var(--t-caption); color: var(--text-tertiary); }
+.ch-timeline-detail { margin: 6px 0 0; padding: 8px 10px; border-radius: var(--radius-md); background: var(--surface-sunken); font: var(--t-caption); color: var(--text-secondary); text-wrap: pretty; }
+.ch-timeline-time { grid-column: 3; padding-left: 8px; font: var(--t-num-small); font-variant-numeric: tabular-nums; line-height: 20px; color: var(--text-tertiary); white-space: nowrap; }
+
+/* With icons: the kind of action in a small circle. */
+.ch-timeline--icons .ch-timeline-mark { border-radius: 50%; background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line-hairline); color: var(--tl-dot); }
+.ch-timeline--icons .ch-timeline-mark::after { content: none; }
+.ch-timeline--icons .ch-timeline-mark > .ch-i { width: 12px; height: 12px; }
+.ch-timeline--icons .ch-timeline-item:not([data-tone]) .ch-timeline-mark { color: var(--text-secondary); }
+.ch-timeline--icons .ch-timeline-item::before { top: 24px; bottom: 4px; }
+
+.ch-timeline--compact .ch-timeline-item { padding-bottom: 10px; }
+.ch-timeline--compact .ch-timeline-item:last-child { padding-bottom: 0; }
+
+/* Day groups. */
+.ch-timeline-day { margin: 18px 0 8px; font: var(--t-label); letter-spacing: var(--t-label-ls); color: var(--text-tertiary); }
+.ch-timeline-day:first-child { margin-top: 0; }
+
+/* First seen: the steps come up into focus one after another and each joining line draws down to the next. */
+.ch-timeline.is-pending > .ch-timeline-item { opacity: 0; }
+.ch-timeline.is-entering > .ch-timeline-item { animation: ch-rise var(--dur-slow) var(--ease-enter) both; animation-delay: calc(var(--i, 0) * var(--stagger) * 2); }
+.ch-timeline.is-entering > .ch-timeline-item::before { transform-origin: 50% 0; animation: ch-grow-y var(--dur-grow) var(--ease-enter) both; animation-delay: calc(var(--i, 0) * var(--stagger) * 2 + var(--dur-base)); }
+/* A step added later: it rises in and the line from the step before draws down to it. */
+.ch-timeline-item.is-linking::before { transform-origin: 50% 0; animation: ch-grow-y var(--dur-grow) var(--ease-enter) both; }
+

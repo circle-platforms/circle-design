@@ -1,0 +1,49 @@
+/* One session in the 会话 list: what was done (action + object), who and with which client, how many events
+   (and refusals), the result in words, and when. A session still going carries a live dot. */
+.ch-session-list { container-type: inline-size; display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; }
+.ch-session-list > li + li:not(.ch-session-head) { box-shadow: inset 0 1px 0 var(--line-hairline); }
+.ch-session-head { display: grid; grid-template-columns: minmax(0, 1fr) 128px 112px 132px; gap: 16px; padding: 0 12px 8px; font: var(--t-label); letter-spacing: var(--t-label-ls); color: var(--text-tertiary); }
+.ch-session-head > :last-child { text-align: right; }
+.ch-session {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 128px 112px 132px;
+  align-items: center;
+  gap: 4px 16px;
+  min-height: 60px;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  color: var(--text-primary);
+  text-decoration: none;
+  transition: background-color var(--dur-fast) var(--ease-standard), box-shadow var(--dur-fast) var(--ease-standard);
+}
+.ch-session:hover { background: var(--surface-hover); text-decoration: none; }
+.ch-session:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -2px; }
+.ch-session.is-selected, .ch-session[aria-current] { background: color-mix(in srgb, var(--area) 9%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--area) 28%, transparent); }
+.ch-session-main { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.ch-session-title { font: 500 14px/22px var(--font-sans); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ch-session.is-selected .ch-session-title, .ch-session[aria-current] .ch-session-title { font-weight: 600; }
+.ch-session-meta { display: flex; flex-wrap: wrap; gap: 0 10px; min-width: 0; font: var(--t-caption); color: var(--text-tertiary); }
+.ch-session-meta > span { white-space: nowrap; }
+.ch-session:hover .ch-session-meta { color: var(--text-secondary); }
+.ch-session-events { display: flex; flex-direction: column; font: var(--t-caption); color: var(--text-tertiary); white-space: nowrap; }
+.ch-session-events b { font: var(--t-num); font-variant-numeric: tabular-nums; color: var(--text-primary); margin-right: 4px; }
+.ch-session-events .is-bad { color: var(--status-fail-text); }
+.ch-session-time { display: flex; flex-direction: column; align-items: flex-end; text-align: right; }
+.ch-session-time time { font: var(--t-num-small); font-size: 12px; font-variant-numeric: tabular-nums; color: var(--text-secondary); white-space: nowrap; }
+.ch-session-time small { font: var(--t-caption); color: var(--text-tertiary); white-space: nowrap; }
+
+/* Narrow: the result sits by the title, the counts and time join the fact line. */
+@container (width < 640px) {
+  .ch-session { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "main result" "foot foot"; }
+  .ch-session-main { grid-area: main; }
+  .ch-session-result { grid-area: result; }
+  .ch-session-events { grid-area: foot; flex-direction: row; gap: 10px; }
+  .ch-session-time { display: none; }
+  .ch-session-head { display: none; }
+}
+
+/* First sight: rows rise in one after another. A session that has just arrived rises in and flashes once. */
+.ch-session-list.is-armed > li { animation: ch-rise var(--dur-slow) var(--ease-enter) both paused; animation-delay: calc(var(--i, 0) * var(--stagger)); }
+.ch-session-list.is-seen > li { animation-play-state: running; }
+.ch-session-list > li.is-new { animation: ch-rise var(--dur-slow) var(--ease-enter) both; }
+.ch-session-list > li.is-new > .ch-session { animation: ch-flash var(--dur-flash) var(--ease-standard); }

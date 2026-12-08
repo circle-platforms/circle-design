@@ -1,0 +1,37 @@
+/* An area with nothing in it yet: what will appear here, how to get the first one, one action. */
+.ch-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+  min-width: 0;
+  padding: var(--space-8) var(--space-6);
+}
+.ch-empty--center { align-items: center; text-align: center; padding: var(--space-10) var(--space-6); }
+.ch-empty--framed { border-radius: var(--radius-lg); box-shadow: inset 0 0 0 1px var(--line-hairline); }
+.ch-empty--compact { padding: var(--space-6) var(--space-4); gap: 6px; }
+
+/* In a panel: the drawing on the left, the words beside it; on a narrow panel the words drop below. */
+.ch-empty--row { flex-direction: row; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-5); padding: var(--space-5) var(--space-4); }
+.ch-empty--row > .ch-empty-art { margin: 0; }
+.ch-empty-body { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; flex: 1 1 220px; min-width: 0; text-align: start; }
+.ch-empty--center .ch-empty-body { align-items: center; text-align: center; }
+.ch-empty--row .ch-empty-actions { margin-top: var(--space-2); }
+
+.ch-empty-art { display: flex; margin-bottom: var(--space-3); }
+.ch-empty-title { margin: 0; font: var(--t-section-title); color: var(--text-primary); text-wrap: balance; }
+.ch-empty-text { margin: 0; max-width: 46ch; font: var(--t-small); color: var(--text-secondary); text-wrap: pretty; }
+.ch-empty-text b { font-weight: 500; color: var(--text-primary); }
+.ch-empty-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin-top: var(--space-3); }
+.ch-empty--center .ch-empty-actions { justify-content: center; }
+
+/* The words come up into focus one after another while the drawing is drawn. */
+.ch-empty .ch-empty-title, .ch-empty .ch-empty-text, .ch-empty .ch-empty-actions { animation: ch-rise var(--dur-slow) var(--ease-enter) both; }
+.ch-empty .ch-empty-title { animation-delay: calc(var(--stagger) * 3); }
+.ch-empty .ch-empty-text { animation-delay: calc(var(--stagger) * 4); }
+.ch-empty .ch-empty-actions { animation-delay: calc(var(--stagger) * 5); }
+
+/* A first-run page is the screen's hero: a larger drawing and title; composed with the glow floor (.ch-floor) it gets
+   a faint light in the brand colours rising under the main action. */
+.ch-empty--hero { padding-block: var(--space-10) calc(var(--space-10) + var(--space-8)); border-radius: var(--radius-lg); }
+.ch-empty--hero .ch-empty-title { font: var(--t-panel-title); }

@@ -1,0 +1,36 @@
+/* Who did what, in which client: one sentence per line, grouped by day, newest first. */
+.ch-feed { --feed-bg: var(--surface-1); --lead: 24px; display: flex; flex-direction: column; gap: 4px; font: var(--t-small); color: var(--text-secondary); }
+.ch-feed--on2 { --feed-bg: var(--surface-2); }
+.ch-feed-day { position: sticky; top: 0; z-index: 1; margin: 8px 0 2px; padding: 4px 0; background: var(--feed-bg); font: var(--t-label); letter-spacing: var(--t-label-ls); color: var(--text-tertiary); }
+.ch-feed-day:first-child { margin-top: 0; }
+.ch-feed-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+
+.ch-feed-item { --pad: 6px; position: relative; display: flex; align-items: flex-start; gap: 10px; padding: var(--pad) 8px; margin: 0 -8px; border-radius: var(--radius-md); }
+.ch-feed-lead { display: grid; place-items: center; flex: none; width: var(--lead); height: var(--lead); margin-top: -1px; }
+/* A hairline runs from one lead down to the next, stopping 3 px short of each. */
+.ch-feed-item:not(:last-child)::after { content: ""; position: absolute; left: calc(8px + var(--lead) / 2 - .5px); top: calc(var(--pad) - 1px + var(--lead) + 3px); bottom: calc(3px - var(--pad)); width: 1px; background: var(--line-hairline); }
+
+.ch-feed.is-pending .ch-feed-item { opacity: 0; }
+/* First time the feed is seen, its lines rise in one after another (up to ten). */
+.ch-feed.is-entering .ch-feed-item { animation: ch-rise var(--dur-slow) var(--ease-enter) both; animation-delay: calc(var(--i, 0) * var(--stagger)); }
+/* A line that just arrived rises into focus and flashes, whatever the first-view state. */
+.ch-feed .ch-feed-item.is-new { animation: ch-rise var(--dur-slow) var(--ease-enter) both, ch-flash var(--dur-flash) var(--ease-standard); }
+
+.ch-feed-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.ch-feed-text { margin: 0; line-height: 22px; text-wrap: pretty; }
+.ch-feed-text b { font-weight: 500; color: var(--text-primary); }
+.ch-feed-text a { color: var(--text-primary); text-decoration: underline; text-decoration-color: var(--line-control); text-underline-offset: 3px; }
+.ch-feed-text a:hover { color: var(--text-link); text-decoration-color: currentColor; }
+.ch-feed-result { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+.ch-feed-result--pass { color: var(--status-pass-text); }
+.ch-feed-result--fail { color: var(--status-fail-text); }
+.ch-feed-result--warn { color: var(--status-warn-text); }
+.ch-feed-detail { margin: 0; padding-left: 10px; box-shadow: inset 2px 0 0 var(--line-hairline); font: var(--t-caption); color: var(--text-tertiary); overflow-wrap: anywhere; }
+.ch-feed-time { flex: none; margin-top: 3px; font: var(--t-num-small); font-variant-numeric: tabular-nums; color: var(--text-tertiary); white-space: nowrap; }
+.ch-feed-more { align-self: flex-start; margin-top: 6px; }
+
+/* Compact, for the inspector. */
+.ch-feed--compact { --lead: 20px; font: var(--t-caption); }
+.ch-feed--compact .ch-feed-text { line-height: 20px; }
+.ch-feed--compact .ch-feed-item { --pad: 4px; gap: 8px; }
+.ch-feed--compact .ch-feed-time { margin-top: 2px; }

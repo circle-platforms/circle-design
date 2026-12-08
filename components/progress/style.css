@@ -1,0 +1,46 @@
+/* Progress of work in progress: the in-progress colour, a soft light passing over the filled part while it runs. */
+.ch-progress { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.ch-progress-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 12px; font: var(--t-small); color: var(--text-primary); }
+.ch-progress-label { display: inline-flex; align-items: center; gap: 6px; min-width: 0; }
+.ch-progress-label > .ch-i { width: 14px; height: 14px; }
+.ch-progress-pct { font: var(--t-num-small); font-size: 12px; font-variant-numeric: tabular-nums; color: var(--text-tertiary); white-space: nowrap; }
+.ch-progress-track { position: relative; height: 4px; border-radius: 2px; background: var(--chart-grid); overflow: hidden; }
+.ch-progress--lg .ch-progress-track { height: 6px; border-radius: 3px; }
+.ch-progress-fill { position: absolute; inset: 0 auto 0 0; width: var(--v, 0%); border-radius: inherit; background: var(--status-info); transition: width var(--dur-slow) var(--ease-standard), background-color var(--dur-base) var(--ease-standard); }
+.ch-progress[data-state="running"] .ch-progress-fill { background: linear-gradient(90deg, var(--status-info) 0 38%, color-mix(in srgb, var(--status-info) 55%, var(--text-primary)) 50%, var(--status-info) 62% 100%) 0 0 / 250% 100% no-repeat, var(--status-info); animation: ch-sheen var(--dur-sheen) linear infinite; }
+.ch-progress[data-state="done"] .ch-progress-fill { background: var(--status-pass); }
+.ch-progress[data-state="failed"] .ch-progress-fill { background: var(--status-fail); }
+.ch-progress[data-state="waiting"] .ch-progress-fill { background: var(--status-warn); }
+.ch-progress-note { font: var(--t-caption); color: var(--text-tertiary); }
+.ch-progress[data-state="failed"] .ch-progress-note { color: var(--status-fail-text); }
+.ch-progress[data-state="waiting"] .ch-progress-note { color: var(--status-warn-text); }
+.ch-progress[data-state="done"] .ch-progress-label > .ch-i { color: var(--status-pass); }
+.ch-progress[data-state="failed"] .ch-progress-label > .ch-i { color: var(--status-fail); }
+
+/* No known end: a short segment slides across. Under reduced motion it rests as a still segment. */
+.ch-progress-track.is-indeterminate .ch-progress-fill { width: 38%; animation: ch-indeterminate var(--dur-progress) var(--ease-standard) infinite; }
+
+/* Steps: one segment per step, 2 px apart, each with its own state; names underneath. */
+.ch-progress-steps { display: grid; grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); gap: 2px; }
+.ch-progress-step { display: flex; flex-direction: column; gap: 6px; min-width: 0; font: var(--t-caption); color: var(--text-tertiary); }
+.ch-progress-step::before { content: ""; height: 4px; border-radius: 1px; background: var(--chart-grid); }
+.ch-progress-step:first-child::before { border-radius: 2px 1px 1px 2px; }
+.ch-progress-step:last-child::before { border-radius: 1px 2px 2px 1px; }
+.ch-progress-step[data-state="done"]::before { background: var(--status-pass); }
+.ch-progress-step[data-state="running"]::before { background: linear-gradient(90deg, var(--status-info) 0 38%, color-mix(in srgb, var(--status-info) 55%, var(--text-primary)) 50%, var(--status-info) 62% 100%) 0 0 / 250% 100% no-repeat, var(--status-info); animation: ch-sheen var(--dur-sheen) linear infinite; }
+.ch-progress-step[data-state="running"] { color: var(--text-primary); font-weight: 500; }
+.ch-progress-step[data-state="failed"]::before { background: var(--status-fail); }
+.ch-progress-step[data-state="failed"] { color: var(--status-fail-text); }
+.ch-progress-step span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+@media (forced-colors: active) {
+  .ch-progress-track { border: 1px solid CanvasText; }
+  .ch-progress-fill, .ch-progress-step::before { background: CanvasText; }
+}
+
+/* First sight: the fill stretches to where the work stands; steps fill one after another. The running light keeps going. */
+.ch-progress.is-armed .ch-progress-track:not(.is-indeterminate) .ch-progress-fill { transform-origin: 0 50%; animation: ch-grow-x var(--dur-grow) var(--ease-enter) both paused; }
+.ch-progress.is-armed[data-state="running"] .ch-progress-track:not(.is-indeterminate) .ch-progress-fill { animation: ch-grow-x var(--dur-grow) var(--ease-enter) both paused, ch-sheen var(--dur-sheen) linear infinite paused; }
+.ch-progress.is-armed .ch-progress-step::before { transform-origin: 0 50%; animation: ch-grow-x var(--dur-grow) var(--ease-enter) both paused; animation-delay: calc(var(--i, 0) * var(--stagger) * 3); }
+.ch-progress.is-armed .ch-progress-step[data-state="running"]::before { animation: ch-grow-x var(--dur-grow) var(--ease-enter) both paused, ch-sheen var(--dur-sheen) linear infinite paused; animation-delay: calc(var(--i, 0) * var(--stagger) * 3), 0s; }
+.ch-progress.is-seen .ch-progress-fill, .ch-progress.is-seen .ch-progress-step::before { animation-play-state: running; }

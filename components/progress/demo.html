@@ -1,0 +1,57 @@
+<demo title="四种状态" note="正在进行 · 等待中 · 已完成 · 失败；颜色都配文字" layout="stack">
+  <div class="ch-progress" data-state="running">
+    <div class="ch-progress-head"><span class="ch-progress-label">正在读取原始用例 12 / 40</span><span class="ch-progress-pct">30%</span></div>
+    <div class="ch-progress-track" role="progressbar" aria-label="读取原始用例" aria-valuemin="0" aria-valuemax="40" aria-valuenow="12" aria-valuetext="已读取 12 个，共 40 个"><span class="ch-progress-fill" data-vars="--v:30%"></span></div>
+  </div>
+  <div class="ch-progress" data-state="waiting">
+    <div class="ch-progress-head"><span class="ch-progress-label">等待业务系统恢复中 · 已读取 26 / 40</span><span class="ch-progress-pct">65%</span></div>
+    <div class="ch-progress-track" role="progressbar" aria-label="读取原始用例" aria-valuemin="0" aria-valuemax="40" aria-valuenow="26" aria-valuetext="已读取 26 个，共 40 个，等待业务系统恢复中"><span class="ch-progress-fill" data-vars="--v:65%"></span></div>
+    <span class="ch-progress-note">缺陷系统暂时读不到，已等 1 分 12 秒，恢复后接着读</span>
+  </div>
+  <div class="ch-progress" data-state="done">
+    <div class="ch-progress-head"><span class="ch-progress-label">{{i circle-check 14}}已读取 40 个原始用例</span><span class="ch-progress-pct">用时 2 分 13 秒</span></div>
+    <div class="ch-progress-track" role="progressbar" aria-label="读取原始用例" aria-valuemin="0" aria-valuemax="40" aria-valuenow="40" aria-valuetext="已读取 40 个，共 40 个"><span class="ch-progress-fill" data-vars="--v:100%"></span></div>
+  </div>
+  <div class="ch-progress" data-state="failed">
+    <div class="ch-progress-head"><span class="ch-progress-label">{{i circle-x 14}}读取停在 31 / 40</span><span class="ch-progress-pct">78%</span></div>
+    <div class="ch-progress-track" role="progressbar" aria-label="读取原始用例" aria-valuemin="0" aria-valuemax="40" aria-valuenow="31" aria-valuetext="读取失败，已读取 31 个，共 40 个"><span class="ch-progress-fill" data-vars="--v:77.5%"></span></div>
+    <span class="ch-progress-note">读取业务系统失败：令牌已过期。在连接里更新令牌后，从第 32 个接着读。</span>
+  </div>
+</demo>
+
+<demo title="不知道总数" note="来回滑动的一段；写已经做了什么，不写百分比" layout="stack">
+  <div class="ch-progress" data-state="running">
+    <div class="ch-progress-head"><span class="ch-progress-label">正在整理产品手册 · 已读 3 章</span></div>
+    <div class="ch-progress-track is-indeterminate" role="progressbar" aria-label="整理产品手册" aria-valuetext="已读 3 章"><span class="ch-progress-fill"></span></div>
+  </div>
+</demo>
+
+<demo title="分步骤" note="每步一段，段之间 2 像素；当前步骤的段上有柔光" layout="stack">
+  <div class="ch-progress">
+    <div class="ch-progress-head"><span class="ch-progress-label">生成用例 · 第 3 步，共 4 步</span><span class="ch-progress-pct">已用 8 分</span></div>
+    <ol class="ch-progress-steps" aria-label="生成用例的步骤" data-vars="--n:4">
+      <li class="ch-progress-step" data-state="done"><span>读取需求</span></li>
+      <li class="ch-progress-step" data-state="done"><span>起草用例</span></li>
+      <li class="ch-progress-step" data-state="running" aria-current="step"><span>逐条检查</span></li>
+      <li class="ch-progress-step"><span>交付</span></li>
+    </ol>
+  </div>
+  <div class="ch-progress">
+    <div class="ch-progress-head"><span class="ch-progress-label">准备测试环境 · 停在第 2 步</span></div>
+    <ol class="ch-progress-steps" aria-label="准备测试环境的步骤" data-vars="--n:3">
+      <li class="ch-progress-step" data-state="done"><span>申请环境</span></li>
+      <li class="ch-progress-step" data-state="failed"><span>部署版本 · 失败</span></li>
+      <li class="ch-progress-step"><span>冒烟检查</span></li>
+    </ol>
+  </div>
+</demo>
+
+<demo title="真实的进度" note="点“开始读取”：宽度平滑变长，数字直接换上；读完变通过色" layout="stack" replay>
+  <div class="g-progress-live" data-g-progress-live>
+    <div class="ch-progress">
+      <div class="ch-progress-head"><span class="ch-progress-label" data-g-progress-label>还没开始 · 共 40 个原始用例</span><span class="ch-progress-pct" data-g-progress-pct>0%</span></div>
+      <div class="ch-progress-track" role="progressbar" aria-label="读取原始用例" aria-valuemin="0" aria-valuemax="40" aria-valuenow="0"><span class="ch-progress-fill" data-vars="--v:0%"></span></div>
+    </div>
+    <button type="button" class="ch-btn ch-btn--secondary ch-btn--sm" data-g-progress-start>开始读取</button>
+  </div>
+</demo>

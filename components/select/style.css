@@ -1,0 +1,74 @@
+/* Select: the native element. Where the browser lets us (appearance: base-select) the button and the
+   list take the Circle look and the list uses the menu's items; elsewhere it stays native with our frame. */
+.ch-select {
+  --select-chev: url("data:image/svg+xml,%3Csvg xmlns='http://www%2Ew3%2Eorg/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  --select-check: url("data:image/svg+xml,%3Csvg xmlns='http://www%2Ew3%2Eorg/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");
+  --select-chev-gray: url("data:image/svg+xml,%3Csvg xmlns='http://www%2Ew3%2Eorg/2000/svg' viewBox='0 0 24 24' fill='none' stroke='gray' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  min-width: 168px;
+  height: var(--control-height);
+  margin: 0;
+  padding: 0 32px 0 10px;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: var(--surface-sunken) var(--select-chev-gray) no-repeat right 10px center / 12px;
+  box-shadow: inset 0 0 0 1px var(--line-control);
+  color: var(--text-primary);
+  font: var(--t-small);
+  cursor: pointer;
+  appearance: none;
+  transition: box-shadow var(--dur-fast) var(--ease-standard);
+}
+.ch-select:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.ch-select[aria-invalid="true"] { box-shadow: inset 0 0 0 1px var(--status-fail); }
+.ch-select:disabled { opacity: .45; cursor: not-allowed; }
+.ch-select--sm { height: var(--control-height-sm); min-width: 132px; font-size: 12px; }
+.ch-select--block { width: 100%; }
+
+@supports (appearance: base-select) {
+  .ch-select, .ch-select::picker(select) { appearance: base-select; }
+  .ch-select { display: inline-flex; align-items: center; gap: 8px; padding: 0 8px 0 10px; background-image: none; }
+  .ch-select:not(:disabled):hover { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--line-control) 60%, var(--text-secondary)); }
+  .ch-select:open { box-shadow: inset 0 0 0 1px var(--focus-ring); }
+  .ch-select > button { display: contents; }
+  .ch-select selectedcontent { display: flex; align-items: center; gap: 8px; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .ch-select selectedcontent > .ch-i { color: var(--text-tertiary); }
+  .ch-select selectedcontent .ch-select-desc { display: none; }
+  .ch-select::picker-icon { content: ""; width: 12px; height: 12px; margin-left: auto; background: var(--text-tertiary); -webkit-mask: var(--select-chev) center / contain no-repeat; mask: var(--select-chev) center / contain no-repeat; transition: rotate var(--dur-base) var(--ease-standard); }
+  .ch-select:open::picker-icon { rotate: 180deg; }
+
+  /* The list: the floating surface and the menu's items. */
+  .ch-select::picker(select) {
+    min-width: anchor-size(width);
+    max-height: min(360px, calc(100dvh - 32px));
+    margin: 4px 0;
+    padding: 4px;
+    border: 0;
+    border-radius: var(--radius-lg);
+    background: var(--surface-3);
+    color: var(--text-primary);
+    box-shadow: var(--shadow-popover), inset 0 1px 0 var(--edge-light);
+    transform-origin: top center;
+    opacity: 0;
+    transform: scale(var(--pop-scale));
+    transition: opacity calc(var(--dur-base) * .67) var(--ease-exit), transform calc(var(--dur-base) * .67) var(--ease-exit), display calc(var(--dur-base) * .67), overlay calc(var(--dur-base) * .67);
+    transition-behavior: allow-discrete;
+  }
+  .ch-select:open::picker(select) {
+    opacity: 1;
+    transform: none;
+    transition: opacity var(--dur-base) var(--ease-enter), transform var(--dur-slow) var(--ease-pop), display var(--dur-slow), overlay var(--dur-slow);
+    transition-behavior: allow-discrete;
+  }
+  @starting-style { .ch-select:open::picker(select) { opacity: 0; transform: scale(var(--pop-scale)); } }
+
+  .ch-select option { display: flex; align-items: center; gap: 8px; min-height: 30px; padding: 5px 8px; border-radius: var(--radius-sm); font: var(--t-small); color: var(--text-primary); cursor: pointer; transition: background-color var(--dur-fast) var(--ease-standard); }
+  .ch-select option:hover, .ch-select option:focus-visible { background: var(--surface-pressed); outline: none; }
+  .ch-select option:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -2px; }
+  .ch-select option > .ch-i { color: var(--text-tertiary); }
+  .ch-select option::checkmark { content: ""; width: 14px; height: 14px; flex: none; background: currentColor; -webkit-mask: var(--select-check) center / contain no-repeat; mask: var(--select-check) center / contain no-repeat; }
+  .ch-select option:disabled { opacity: .45; cursor: not-allowed; background: transparent; }
+  .ch-select optgroup { display: flex; flex-direction: column; gap: 1px; font: inherit; }
+  .ch-select optgroup + optgroup { margin-top: 4px; padding-top: 4px; box-shadow: inset 0 1px 0 var(--line-hairline); }
+  .ch-select legend { padding: 6px 8px 4px; font: var(--t-label); letter-spacing: var(--t-label-ls); color: var(--text-tertiary); }
+  .ch-select-desc { margin-left: auto; padding-left: 16px; font: var(--t-caption); color: var(--text-tertiary); white-space: nowrap; }
+}

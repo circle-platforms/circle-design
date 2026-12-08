@@ -1,0 +1,47 @@
+<demo title="列表" note="会话列表第一次载入：头像、标题、事实行、时间的位置都和真实的行一致" layout="stack">
+  <div class="g-skel-frame" aria-busy="true">
+    <span class="ch-visually-hidden">正在读取会话</span>
+    <div class="ch-skel-list" aria-hidden="true">
+      <div class="ch-skel-row"><span class="ch-skel ch-skel--circle"></span><div class="ch-skel-stack"><span class="ch-skel ch-skel--title" data-vars="--w:58%"></span><span class="ch-skel ch-skel--sm" data-vars="--w:34%"></span></div><span class="ch-skel ch-skel--pill"></span><span class="ch-skel ch-skel--sm" data-vars="--w:40px"></span></div>
+      <div class="ch-skel-row"><span class="ch-skel ch-skel--circle"></span><div class="ch-skel-stack"><span class="ch-skel ch-skel--title" data-vars="--w:44%"></span><span class="ch-skel ch-skel--sm" data-vars="--w:28%"></span></div><span class="ch-skel ch-skel--pill"></span><span class="ch-skel ch-skel--sm" data-vars="--w:40px"></span></div>
+      <div class="ch-skel-row"><span class="ch-skel ch-skel--circle"></span><div class="ch-skel-stack"><span class="ch-skel ch-skel--title" data-vars="--w:66%"></span><span class="ch-skel ch-skel--sm" data-vars="--w:40%"></span></div><span class="ch-skel ch-skel--pill"></span><span class="ch-skel ch-skel--sm" data-vars="--w:40px"></span></div>
+      <div class="ch-skel-row"><span class="ch-skel ch-skel--circle"></span><div class="ch-skel-stack"><span class="ch-skel ch-skel--title" data-vars="--w:50%"></span><span class="ch-skel ch-skel--sm" data-vars="--w:30%"></span></div><span class="ch-skel ch-skel--pill"></span><span class="ch-skel ch-skel--sm" data-vars="--w:40px"></span></div>
+    </div>
+  </div>
+</demo>
+
+<demo title="表格" note="表头照常显示，只有单元格是占位；数字列的占位靠右" layout="stack">
+  <div class="g-skel-frame" aria-busy="true">
+    <span class="ch-visually-hidden">正在读取运行记录</span>
+    <table class="g-skel-table">
+      <thead><tr><th>会话</th><th>成员</th><th>客户端</th><th class="g-skel-num">事件</th><th>结果</th></tr></thead>
+      <tbody aria-hidden="true">
+        <tr><td><span class="ch-skel" data-vars="--w:82%"></span></td><td><span class="ch-skel" data-vars="--w:48px"></span></td><td><span class="ch-skel" data-vars="--w:88px"></span></td><td class="g-skel-num"><span class="ch-skel g-skel-end" data-vars="--w:24px"></span></td><td><span class="ch-skel ch-skel--pill"></span></td></tr>
+        <tr><td><span class="ch-skel" data-vars="--w:64%"></span></td><td><span class="ch-skel" data-vars="--w:40px"></span></td><td><span class="ch-skel" data-vars="--w:72px"></span></td><td class="g-skel-num"><span class="ch-skel g-skel-end" data-vars="--w:18px"></span></td><td><span class="ch-skel ch-skel--pill"></span></td></tr>
+        <tr><td><span class="ch-skel" data-vars="--w:74%"></span></td><td><span class="ch-skel" data-vars="--w:48px"></span></td><td><span class="ch-skel" data-vars="--w:96px"></span></td><td class="g-skel-num"><span class="ch-skel g-skel-end" data-vars="--w:24px"></span></td><td><span class="ch-skel ch-skel--pill"></span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</demo>
+
+<demo title="详情栏" note="标签照常显示，值是占位；来源块的位置先画一块浅底" surface="2" layout="center">
+  <div class="g-skel-inspector" aria-busy="true">
+    <span class="ch-visually-hidden">正在读取这次运行</span>
+    <span class="ch-skel ch-skel--title" data-vars="--w:72%" aria-hidden="true"></span>
+    <span class="ch-skel ch-skel--sm" data-vars="--w:46%" aria-hidden="true"></span>
+    <dl class="g-skel-kv">
+      <dt>成员</dt><dd><span class="ch-skel" data-vars="--w:56px" aria-hidden="true"></span></dd>
+      <dt>客户端</dt><dd><span class="ch-skel" data-vars="--w:112px" aria-hidden="true"></span></dd>
+      <dt>开始</dt><dd><span class="ch-skel" data-vars="--w:84px" aria-hidden="true"></span></dd>
+      <dt>结果</dt><dd><span class="ch-skel ch-skel--pill" aria-hidden="true"></span></dd>
+    </dl>
+    <span class="ch-skel ch-skel--block" data-vars="--h:72px" aria-hidden="true"></span>
+  </div>
+</demo>
+
+<demo title="首次载入与重新载入" note="首次载入先占位；重新载入保留原内容并变淡，变化的那一行高亮" layout="stack" replay>
+  <div class="g-skel-live" data-g-skel-live>
+    <div class="g-row"><button type="button" class="ch-btn ch-btn--secondary ch-btn--sm" data-g-skel-first>首次载入</button><button type="button" class="ch-btn ch-btn--secondary ch-btn--sm" data-g-skel-reload>{{i rotate-cw 14}}重新载入</button></div>
+    <div class="g-skel-frame ch-skel-fade" data-g-skel-target></div>
+  </div>
+</demo>

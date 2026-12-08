@@ -1,0 +1,25 @@
+<demo title="分档：界面字号" note="拖动或按 ← →：滑块吸附到四个档位，下方的示例文字立刻跟着变" layout="stack">
+  <div class="ch-slider" data-g-slider-font>
+    <div class="ch-slider-head"><label for="sl-1">界面字号</label><output class="ch-slider-out" for="sl-1" id="sl-1-out"></output></div>
+    <div class="ch-slider-track">
+      <input id="sl-1" type="range" min="0" max="3" step="1" value="1" data-labels="小|默认|大|更大" data-details="13 像素|14 像素|15 像素|17 像素" aria-describedby="sl-1-out">
+      <span class="ch-slider-bubble" aria-hidden="true"></span>
+    </div>
+    <ul class="ch-slider-steps" aria-hidden="true"><li>小</li><li>默认</li><li>大</li><li>更大</li></ul>
+  </div>
+  <div class="g-slider-sample" data-g-slider-sample>
+    <p class="g-slider-sample-title">登录接口在会话过期时返回 401</p>
+    <p class="g-slider-sample-body">客户端用刷新令牌换取新令牌后重试一次；刷新令牌也过期时，回到登录页。代码与终端各小一档。</p>
+  </div>
+</demo>
+
+<demo title="连续值：自动压缩上下文" note="松开后数值留在右上角的读数里" layout="stack">
+  <div class="ch-slider">
+    <div class="ch-slider-head"><label for="sl-2">上下文用到多少时自动压缩</label><output class="ch-slider-out" for="sl-2" id="sl-2-out"></output></div>
+    <div class="ch-slider-track">
+      <input id="sl-2" type="range" min="50" max="95" step="5" value="80" data-format="{v}%" aria-describedby="sl-2-out sl-2-hint">
+      <span class="ch-slider-bubble" aria-hidden="true"></span>
+    </div>
+    <p class="ch-slider-hint" id="sl-2-hint">达到这个比例时，较早的对话会被压缩成摘要；越高越晚压缩</p>
+  </div>
+</demo>

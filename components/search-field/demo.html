@@ -1,0 +1,48 @@
+<demo title="边输边筛" note="按 / 聚焦，输入“令牌”或“401”；停顿后再查，慢的时候才转圈；Esc 清空" layout="stack">
+  <div class="g-search-live" data-g-search-live>
+    <div class="ch-input ch-search" role="search" data-shortcut="/">
+      {{i search 14}}
+      <input type="search" placeholder="搜索知识" aria-label="搜索知识" autocomplete="off">
+      <span class="ch-search-spin" aria-hidden="true"></span>
+      <button type="button" class="ch-search-clear" aria-label="清除搜索">{{i x 14}}</button>
+      <kbd class="ch-kbd">/</kbd>
+    </div>
+    <p class="ch-search-result" hidden></p>
+    <ul class="g-search-list">
+      <li>接口规范 › 认证 › 刷新令牌</li>
+      <li>接口规范 › 认证 › 会话过期返回 401</li>
+      <li>错误码对照表.xlsx · 第 12–14 行</li>
+      <li>产品手册 › apv 10.5 › 负载均衡 › 健康检查</li>
+      <li>团队约定 › 原始用例的写法</li>
+      <li>接口规范 › 认证 › 令牌吊销</li>
+      <li>产品手册 › apv 10.5.1 › 证书管理</li>
+      <li>团队约定 › 测试环境的使用顺序</li>
+    </ul>
+  </div>
+</demo>
+
+<demo title="几种状态" note="空 · 有内容 · 搜索中 · 没有结果" layout="stack">
+  <div class="g-search-states">
+    <div class="g-col">
+      <div class="ch-input ch-search">{{i search 14}}<input type="search" placeholder="搜索会话" aria-label="搜索会话"><button type="button" class="ch-search-clear" aria-label="清除搜索">{{i x 14}}</button><kbd class="ch-kbd" data-mod>⌘K</kbd></div>
+      <span class="g-ex-label">空</span>
+    </div>
+    <div class="g-col">
+      <div class="ch-input ch-search">{{i search 14}}<input type="search" placeholder="搜索会话" aria-label="搜索会话" value="登录"><button type="button" class="ch-search-clear" aria-label="清除搜索">{{i x 14}}</button><kbd class="ch-kbd" data-mod>⌘K</kbd></div>
+      <p class="ch-search-result">找到 <b>6</b> 条</p>
+    </div>
+    <div class="g-col">
+      <div class="ch-input ch-search" aria-busy="true">{{i search 14}}<input type="search" placeholder="搜索会话" aria-label="搜索会话" value="会话过期"><span class="ch-search-spin" aria-hidden="true"></span><button type="button" class="ch-search-clear" aria-label="清除搜索">{{i x 14}}</button></div>
+      <span class="g-ex-label">搜索中</span>
+    </div>
+    <div class="g-col">
+      <div class="ch-input ch-search">{{i search 14}}<input type="search" placeholder="搜索会话" aria-label="搜索会话" value="证书吊销列表"><button type="button" class="ch-search-clear" aria-label="清除搜索">{{i x 14}}</button></div>
+      <p class="ch-search-result">没有找到“<mark>证书吊销列表</mark>”。换个说法，或在全部知识里找。</p>
+    </div>
+  </div>
+</demo>
+
+<demo title="在导航与工具栏里" note="导航里贴着导航底色；工具栏里用小号" surface="0">
+  <div class="ch-input ch-search ch-search--nav ch-input--sm g-search-nav">{{i search 14}}<input type="search" placeholder="搜索" aria-label="搜索"><kbd class="ch-kbd ch-kbd--sm" data-mod>⌘K</kbd></div>
+  <div class="ch-input ch-search ch-input--sm g-search-tool">{{i search 14}}<input type="search" placeholder="筛选这 120 次会话" aria-label="筛选会话"><button type="button" class="ch-search-clear" aria-label="清除搜索">{{i x 14}}</button></div>
+</demo>

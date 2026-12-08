@@ -1,0 +1,46 @@
+/* A tooltip is a small floating surface: one line of secondary text, at most 260 px wide. */
+.ch-tooltip, .ch-toggletip {
+  max-width: 260px;
+  padding: 5px 9px;
+  border-radius: var(--radius-md);
+  background: var(--surface-3);
+  color: var(--text-secondary);
+  box-shadow: var(--shadow-popover), inset 0 1px 0 var(--edge-light);
+  font: var(--t-caption);
+  text-wrap: pretty;
+}
+.ch-tooltip kbd, .ch-toggletip kbd { margin-left: 8px; font: var(--t-num-small); color: var(--text-tertiary); }
+.ch-tooltip strong { color: var(--text-primary); font-weight: 500; }
+
+/* Anchored above its trigger, flipping below when there is no room. */
+.ch-tooltip[popover], .ch-toggletip[popover] {
+  --origin: bottom center;
+  inset: auto;
+  margin: 6px 0;
+  position-area: block-start;
+  position-try-fallbacks: flip-block;
+  transform-origin: var(--origin);
+  opacity: 1;
+  transform: none;
+  transition: opacity calc(var(--dur-base) * .67) var(--ease-exit), transform calc(var(--dur-base) * .67) var(--ease-exit), display calc(var(--dur-base) * .67), overlay calc(var(--dur-base) * .67);
+  transition-behavior: allow-discrete;
+}
+.ch-tooltip--below[popover] { --origin: top center; position-area: block-end; }
+.ch-tooltip[popover]:not(:popover-open), .ch-toggletip[popover]:not(:popover-open) { opacity: 0; transform: scale(var(--pop-scale)); }
+.ch-tooltip[popover]:popover-open, .ch-toggletip[popover]:popover-open {
+  transition: opacity var(--dur-base) var(--ease-enter), transform var(--dur-base) var(--ease-pop), display var(--dur-base), overlay var(--dur-base);
+  transition-behavior: allow-discrete;
+}
+@starting-style { .ch-tooltip[popover]:popover-open, .ch-toggletip[popover]:popover-open { opacity: 0; transform: scale(var(--pop-scale)); } }
+/* Placed by script where anchor positioning is missing: the side decides the origin. */
+.ch-tooltip[data-side="bottom"] { --origin: top center; }
+
+/* A toggletip holds a short paragraph and stays until dismissed. */
+.ch-toggletip { max-width: 300px; padding: 10px 12px; color: var(--text-primary); font: var(--t-small); }
+
+/* Shown inline (no popover attribute) in previews and docs. */
+.ch-tooltip:not([popover]) { display: inline-block; }
+
+/* The "?" that opens a toggletip. */
+.ch-toggletip-btn { display: inline-grid; place-items: center; width: 18px; height: 18px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--text-tertiary); cursor: pointer; vertical-align: -3px; transition: color var(--dur-fast), background-color var(--dur-fast); }
+.ch-toggletip-btn:hover, .ch-toggletip-btn[aria-expanded="true"] { color: var(--text-primary); background: var(--surface-hover); }

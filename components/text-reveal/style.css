@@ -1,0 +1,5 @@
+/* Text that comes up into focus unit by unit: characters for Chinese, words for Latin. */
+.ch-reveal { --reveal-step: 22ms; }
+.ch-reveal-u { display: inline-block; white-space: pre; animation: ch-rise var(--dur-slow) var(--ease-enter) both; animation-delay: calc(var(--i, 0) * var(--reveal-step)); }
+.ch-reveal:not(.is-playing) .ch-reveal-u { animation: none; }
+.ch-reveal.is-waiting .ch-reveal-u { opacity: 0; }

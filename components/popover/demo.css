@@ -1,0 +1,6 @@
+.g-popover-demo { align-items: center; gap: 12px; }
+.g-popover-field { display: inline-flex; align-items: center; gap: 6px; font: var(--t-small); color: var(--text-secondary); }
+.g-popover-num { font: var(--t-num); color: var(--text-primary); }
+.g-popover-link { flex: 1; min-width: 0; }
+.g-popover-card { display: grid; justify-items: start; gap: 4px; }
+.g-popover-card-panel { width: 220px; }

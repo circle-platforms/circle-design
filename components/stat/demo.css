@@ -1,0 +1,5 @@
+.g-stat-areas { --g-min: 200px; }
+.g-stat-live { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+.g-stat-live > .ch-stats { width: 100%; }
+.g-stat-inspector { max-width: 332px; }
+.g-stat-card { width: 100%; }

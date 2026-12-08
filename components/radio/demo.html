@@ -1,0 +1,40 @@
+<demo title="带说明的单选" note="说明写选了以后会怎样；默认选影响最小的那项" layout="stack">
+  <fieldset class="ch-radio-group">
+    <legend>分享</legend>
+    <label class="ch-radio"><input type="radio" name="rd-share" checked><span class="ch-radio-text">仅自己可见<span class="ch-radio-hint">只在“我的”里出现，别人搜索不到</span></span></label>
+    <label class="ch-radio"><input type="radio" name="rd-share"><span class="ch-radio-text">指定成员<span class="ch-radio-hint">选中的成员在“全部”里看到，可以引用</span></span></label>
+    <label class="ch-radio"><input type="radio" name="rd-share"><span class="ch-radio-text">全员可见<span class="ch-radio-hint">公共空间里的每个人都能搜索和引用</span></span></label>
+  </fieldset>
+</demo>
+
+<demo title="卡片式" note="重要的二选一：每张卡写清后果，选中的卡片描边" layout="stack">
+  <fieldset class="ch-radio-group">
+    <legend>保存位置</legend>
+    <div class="ch-radio-cards">
+      <label class="ch-radio ch-radio--card"><input type="radio" name="rd-sync" checked><span class="ch-radio-icon">{{i cloud}}</span><span class="ch-radio-text"><span class="ch-radio-title">同步到服务器</span><span class="ch-radio-hint">在团队服务器上保存一份，换一台电脑也能接着用</span></span></label>
+      <label class="ch-radio ch-radio--card"><input type="radio" name="rd-sync"><span class="ch-radio-icon">{{i hard-drive}}</span><span class="ch-radio-text"><span class="ch-radio-title">仅保存在本机</span><span class="ch-radio-hint">只留在这台电脑上，不上传；换电脑后看不到</span></span></label>
+    </div>
+  </fieldset>
+</demo>
+
+<demo title="横排与不可用" note="选项很短时可以横排；不能选的项悬停说明原因" layout="stack">
+  <fieldset class="ch-radio-group ch-radio-group--row">
+    <legend>范围</legend>
+    <label class="ch-radio"><input type="radio" name="rd-scope" checked><span class="ch-radio-text">我的</span></label>
+    <label class="ch-radio" interestfor="rd-why"><input type="radio" name="rd-scope" disabled><span class="ch-radio-text">团队</span></label>
+    <label class="ch-radio"><input type="radio" name="rd-scope"><span class="ch-radio-text">与我共享</span></label>
+  </fieldset>
+  <div popover="hint" id="rd-why" class="ch-tooltip">还没有加入团队</div>
+</demo>
+
+<demo title="在工作流区域里" note="区域页面里的卡片式单选用区域色；这里是工作流（紫）" layout="stack">
+  <div class="area-workflow">
+    <fieldset class="ch-radio-group">
+      <legend>类型</legend>
+      <div class="ch-radio-cards">
+        <label class="ch-radio ch-radio--card"><input type="radio" name="rd-kind" checked><span class="ch-radio-icon">{{i workflow}}</span><span class="ch-radio-text"><span class="ch-radio-title">工作流</span><span class="ch-radio-hint">带验收标准，每次运行都逐条判定</span></span></label>
+        <label class="ch-radio ch-radio--card"><input type="radio" name="rd-kind"><span class="ch-radio-icon">{{i sparkles}}</span><span class="ch-radio-text"><span class="ch-radio-title">通用技能</span><span class="ch-radio-hint">给 Circle 读的做法说明，不判定结果</span></span></label>
+      </div>
+    </fieldset>
+  </div>
+</demo>

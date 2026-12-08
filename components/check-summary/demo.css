@@ -1,0 +1,6 @@
+.g-check-summary-rows { container-type: inline-size; display: flex; flex-direction: column; }
+.g-check-summary-row { display: grid; grid-template-columns: minmax(0, 1fr) 200px; align-items: center; gap: 16px; min-height: 52px; font: var(--t-small); color: var(--text-primary); }
+.g-check-summary-row + .g-check-summary-row { box-shadow: inset 0 1px 0 var(--line-hairline); }
+.g-check-summary-row > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.g-check-summary-card { width: 100%; max-width: 250px; }
+@container (width < 480px) { .g-check-summary-row { grid-template-columns: minmax(0, 1fr); gap: 6px; padding-block: 8px; } }

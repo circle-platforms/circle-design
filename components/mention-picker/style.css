@@ -1,0 +1,7 @@
+/* The mention list: a ch-menu at the caret. Paths in mono with the folder part dimmed. */
+.ch-mention { width: 360px; }
+.ch-mention[popover] { --origin: top left; margin: 0; }
+.ch-mention-path { font: 400 12px/18px var(--font-sans); color: var(--text-primary); }
+.ch-mention-dir { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; direction: rtl; text-align: left; font: var(--t-num-small); color: var(--text-tertiary); }
+/* The mention once it is in the text: shown as a chip in rich composers. */
+.ch-mention-chip { display: inline-flex; align-items: center; gap: 4px; padding: 0 6px; border-radius: var(--radius-xs); background: color-mix(in srgb, var(--area-knowledge) 14%, transparent); color: var(--text-primary); font: 400 12px/20px var(--font-sans); white-space: nowrap; }

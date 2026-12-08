@@ -1,0 +1,28 @@
+/* "This page updates itself": a dot, the words, the time of the last update, a pause. */
+.ch-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: var(--control-height-xs);
+  font: var(--t-caption);
+  color: var(--text-tertiary);
+  white-space: nowrap;
+}
+.ch-live-dot { position: relative; flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--status-info); transition: background-color var(--dur-base) var(--ease-standard), box-shadow var(--dur-base) var(--ease-standard); }
+/* Live: a soft halo swells out of the dot and fades, while the dot itself breathes. */
+.ch-live[data-state="live"] .ch-live-dot { animation: ch-live-breathe var(--dur-pulse) var(--ease-standard) infinite; }
+.ch-live[data-state="live"] .ch-live-dot::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: 0 0 0 0 color-mix(in srgb, var(--status-info) 55%, transparent); animation: ch-live-halo var(--dur-pulse) var(--ease-enter) infinite; }
+@keyframes ch-live-halo { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--status-info) 55%, transparent); } 75%, 100% { box-shadow: 0 0 0 7px color-mix(in srgb, var(--status-info) 0%, transparent); } }
+@keyframes ch-live-breathe { 0%, 100% { opacity: 1; } 50% { opacity: .62; } }
+.ch-live[data-state="paused"] .ch-live-dot { background: transparent; box-shadow: inset 0 0 0 1.5px var(--status-muted); }
+.ch-live[data-state="reconnecting"] .ch-live-dot { background: var(--status-warn); }
+.ch-live[data-state="offline"] .ch-live-dot { background: var(--status-fail); }
+.ch-live[data-state="reconnecting"] .ch-live-word { color: var(--status-warn-text); }
+.ch-live[data-state="offline"] .ch-live-word { color: var(--status-fail-text); }
+/* An update arrived: one ring leaves the dot. */
+.ch-live-dot.is-blip::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: inherit; animation: ch-blip calc(var(--dur-slow) * 2.5) var(--ease-exit) both; }
+.ch-live-text { display: inline-flex; align-items: baseline; gap: 4px; }
+.ch-live-word { color: var(--text-secondary); font-weight: 500; }
+.ch-live-time { font: var(--t-num-small); font-variant-numeric: tabular-nums; color: var(--text-tertiary); }
+.ch-live-btn { margin-left: -2px; }
+.ch-live-btn[hidden] { display: none; }

@@ -1,0 +1,37 @@
+/* Things for troubleshooting, folded away: ids, hashes, codes. Monospace, each line copyable. */
+.ch-tech { font: var(--t-caption); color: var(--text-tertiary); }
+.ch-tech > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 6px 2px 2px;
+  margin-left: -2px;
+  border-radius: var(--radius-sm);
+  list-style: none;
+  cursor: pointer;
+  user-select: none;
+  transition: color var(--dur-fast) var(--ease-standard), background-color var(--dur-fast) var(--ease-standard);
+}
+.ch-tech > summary::-webkit-details-marker { display: none; }
+.ch-tech > summary:hover { color: var(--text-primary); background: var(--surface-hover); }
+.ch-tech > summary:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 1px; }
+.ch-tech-chev { width: 12px; height: 12px; transition: rotate var(--dur-base) var(--ease-standard); }
+.ch-tech[open] > summary .ch-tech-chev { rotate: 90deg; }
+
+.ch-tech::details-content { interpolate-size: allow-keywords; overflow: clip; contain: layout; transition: block-size var(--dur-slow) var(--ease-standard), content-visibility var(--dur-slow); transition-behavior: allow-discrete; }
+.ch-tech:not([open])::details-content { block-size: 0; }
+
+.ch-tech-body { margin-top: 6px; padding: 8px 4px 8px 12px; border-radius: var(--radius-md); background: var(--surface-sunken); box-shadow: inset 0 0 0 1px var(--line-hairline); }
+.ch-tech-list { display: grid; grid-template-columns: max-content minmax(0, 1fr) auto; column-gap: 14px; margin: 0; }
+.ch-tech-list > div { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: start; padding: 3px 0; }
+.ch-tech-list dt { color: var(--text-tertiary); font: var(--t-caption); }
+.ch-tech-list dd { margin: 0; color: var(--text-secondary); font: var(--t-num-small); line-height: 18px; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; user-select: all; }
+.ch-tech-copy { display: inline-grid; place-items: center; width: 22px; height: 22px; margin: -2px 0; padding: 0; border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--text-tertiary); cursor: pointer; transition: color var(--dur-fast), background-color var(--dur-fast); }
+.ch-tech-copy:hover { color: var(--text-primary); background: var(--surface-hover); }
+.ch-tech-copy > .ch-i { width: 13px; height: 13px; }
+.ch-tech-copy.is-done { color: var(--status-pass); }
+.ch-tech-foot { display: flex; justify-content: flex-end; padding: 6px 4px 0 0; margin-top: 4px; box-shadow: inset 0 1px 0 var(--line-hairline); }
+.ch-tech-all { display: inline-flex; align-items: center; gap: 5px; height: 24px; padding: 0 8px; border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--text-secondary); font: var(--t-caption); cursor: pointer; transition: color var(--dur-fast), background-color var(--dur-fast); }
+.ch-tech-all:hover { color: var(--text-primary); background: var(--surface-hover); }
+.ch-tech-all > .ch-i { width: 13px; height: 13px; }
+.ch-tech-all.is-done { color: var(--status-pass-text); }

@@ -1,0 +1,10 @@
+.g-chart-parts-l0 { --step: var(--chart-grid); }
+.g-chart-parts-l1 { --step: color-mix(in oklab, var(--area-chart) 25%, var(--surface-1)); }
+.g-chart-parts-l2 { --step: color-mix(in oklab, var(--area-chart) 45%, var(--surface-1)); }
+.g-chart-parts-l3 { --step: color-mix(in oklab, var(--area-chart) 68%, var(--surface-1)); }
+.g-chart-parts-l4 { --step: var(--area-chart); }
+.g-chart-parts-tip { position: static; display: block; pointer-events: auto; }
+.g-chart-parts-axes { --g-min: 220px; }
+.g-chart-parts-reload { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+.g-chart-parts-reload > figure { width: 100%; }
+.g-chart-parts-card { width: 100%; }

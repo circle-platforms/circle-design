@@ -1,0 +1,7 @@
+/* The context card's meter: 44 × 8, filled to --v; amber from 80 %, red from 95 %. */
+.ch-ctx-pct { color: var(--text-tertiary); font: var(--t-small); }
+.ch-ctx-meter { position: relative; flex: none; display: inline-block; width: 44px; height: 8px; border-radius: 4px; background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line-hairline); overflow: hidden; }
+.ch-ctx-meter::after { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--v, 0%); border-radius: 4px; background: var(--status-info); transition: width var(--dur-slow) var(--ease-standard), background-color var(--dur-base); }
+.ch-ctx-meter.is-high::after { background: var(--status-warn); }
+.ch-ctx-meter.is-full::after { background: var(--status-fail); }
+.ch-ctx-meter--lg { width: 120px; height: 8px; }

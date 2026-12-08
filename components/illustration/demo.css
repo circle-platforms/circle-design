@@ -1,0 +1,3 @@
+.g-illo-grid { --g-min: 168px; row-gap: 32px; }
+.g-illo-sizes { --g-min: 180px; align-items: end; }
+.g-illo-card { display: flex; align-items: center; gap: 20px; }

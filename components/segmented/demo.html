@@ -1,0 +1,46 @@
+<demo title="切换视图" note="点击或用方向键切换，选中块滑到新位置">
+  <div class="ch-seg" role="radiogroup" aria-label="显示方式">
+    <button type="button" role="radio" aria-checked="true" data-value="list">列表</button>
+    <button type="button" role="radio" aria-checked="false" data-value="table">表格</button>
+    <button type="button" role="radio" aria-checked="false" data-value="timeline">时间线</button>
+  </div>
+  <div class="ch-seg" role="radiogroup" aria-label="时间范围">
+    <button type="button" role="radio" aria-checked="false" data-value="7">近 7 天</button>
+    <button type="button" role="radio" aria-checked="true" data-value="14">近 14 天</button>
+    <button type="button" role="radio" aria-checked="false" data-value="30">近 30 天</button>
+  </div>
+</demo>
+
+<demo title="图标" note="只有图标时每个选项都有名字和提示">
+  <div class="ch-seg" role="radiogroup" aria-label="主题">
+    <button type="button" role="radio" aria-checked="true" data-value="system" aria-label="跟随系统" interestfor="sg-1">{{i monitor 14}}</button>
+    <div popover="hint" id="sg-1" class="ch-tooltip">跟随系统</div>
+    <button type="button" role="radio" aria-checked="false" data-value="light" aria-label="浅色" interestfor="sg-2">{{i sun 14}}</button>
+    <div popover="hint" id="sg-2" class="ch-tooltip">浅色</div>
+    <button type="button" role="radio" aria-checked="false" data-value="dark" aria-label="深色" interestfor="sg-3">{{i moon 14}}</button>
+    <div popover="hint" id="sg-3" class="ch-tooltip">深色</div>
+  </div>
+  <div class="ch-seg" role="radiogroup" aria-label="布局">
+    <button type="button" role="radio" aria-checked="false" data-value="rows" aria-label="按行" interestfor="sg-4">{{i rows-3 14}}</button>
+    <div popover="hint" id="sg-4" class="ch-tooltip">按行</div>
+    <button type="button" role="radio" aria-checked="true" data-value="grid" aria-label="按格" interestfor="sg-5">{{i layout-grid 14}}</button>
+    <div popover="hint" id="sg-5" class="ch-tooltip">按格</div>
+  </div>
+</demo>
+
+<demo title="尺寸与撑满" note="小号用在工具栏；撑满用在窄面板和对话框里">
+  <div class="g-grid">
+    <div class="g-ex"><div class="ch-seg" role="radiogroup" aria-label="标准"><button type="button" role="radio" aria-checked="true">全部</button><button type="button" role="radio" aria-checked="false">我的</button><button type="button" role="radio" aria-checked="false">公共空间</button></div><span class="g-ex-label">标准 · 34</span></div>
+    <div class="g-ex"><div class="ch-seg ch-seg--sm" role="radiogroup" aria-label="小号"><button type="button" role="radio" aria-checked="true">全部</button><button type="button" role="radio" aria-checked="false">我的</button><button type="button" role="radio" aria-checked="false">公共空间</button></div><span class="g-ex-label">小 · 30</span></div>
+  </div>
+  <div class="g-seg-block"><div class="ch-seg ch-seg--block" role="radiogroup" aria-label="保存位置"><button type="button" role="radio" aria-checked="true">同步到服务器</button><button type="button" role="radio" aria-checked="false">仅保存在本机</button></div></div>
+</demo>
+
+<demo title="不可用的选项" note="悬停“公共空间”看原因">
+  <div class="ch-seg" role="radiogroup" aria-label="范围">
+    <button type="button" role="radio" aria-checked="true">全部</button>
+    <button type="button" role="radio" aria-checked="false">我的</button>
+    <button type="button" role="radio" aria-checked="false" aria-disabled="true" interestfor="sg-6">公共空间</button>
+    <div popover="hint" id="sg-6" class="ch-tooltip">管理员还没有开通公共空间</div>
+  </div>
+</demo>

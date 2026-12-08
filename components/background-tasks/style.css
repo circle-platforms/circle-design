@@ -1,0 +1,2 @@
+/* The last line a running command printed, under its row. */
+.ch-jobs-out { margin: -4px 0 4px 26px; overflow: hidden; color: var(--text-tertiary); font: var(--t-code-small); text-overflow: ellipsis; white-space: nowrap; }

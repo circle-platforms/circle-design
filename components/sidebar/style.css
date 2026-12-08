@@ -1,0 +1,96 @@
+/* The console's navigation, as the console draws it: brand, search, four named groups of places with line icons,
+   the spaces of the current place, and who is signed in. One block slides under the current place. */
+.ch-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: var(--nav-width);
+  min-width: 0;
+  height: 100%;
+  min-height: 0;
+  padding: 20px 12px 14px;
+  background: var(--surface-0);
+  color: var(--text-secondary);
+  font: var(--t-small);
+}
+.ch-nav-head { display: flex; align-items: center; gap: 8px; flex: none; min-width: 0; }
+.ch-nav-brand { display: flex; align-items: center; gap: 10px; height: 30px; padding: 0 8px; flex: none; color: var(--text-primary); text-decoration: none; }
+.ch-nav-brand:hover { text-decoration: none; }
+.ch-nav-word { display: flex; align-items: baseline; gap: 6px; font: 600 15px/1 var(--font-sans); letter-spacing: -.01em; }
+.ch-nav-word small { font: var(--t-caption); letter-spacing: 0; color: var(--text-tertiary); }
+.ch-nav-menu { display: none; margin-left: auto; }
+
+/* Search: a field under the brand; ⌘K puts the caret in it, Enter opens the search page. */
+.ch-nav-find { display: flex; flex-direction: column; flex: none; margin: 0; }
+
+.ch-nav-scroll { flex: 1; min-height: 0; margin: 0 -12px; padding: 0 12px 8px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; }
+.ch-nav-label { margin: 14px 0 4px; padding: 0 10px; font: var(--t-label); letter-spacing: var(--t-label-ls); color: var(--text-tertiary); }
+.ch-nav-list > .ch-nav-label:first-child, .ch-nav-glide + .ch-nav-label { margin-top: 0; }
+
+.ch-nav-list { position: relative; isolation: isolate; display: flex; flex-direction: column; gap: 1px; }
+.ch-nav-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 34px;
+  padding: 0 10px;
+  border-radius: var(--radius-md);
+  color: var(--text-secondary);
+  text-decoration: none;
+  transition: color var(--dur-fast) var(--ease-standard), background-color var(--dur-fast) var(--ease-standard);
+}
+.ch-nav-item:hover { background: var(--surface-hover); color: var(--text-primary); text-decoration: none; }
+.ch-nav-item[aria-current] { color: var(--text-primary); font-weight: 600; }
+.ch-nav-item:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -2px; }
+.ch-nav-item > .ch-i { color: var(--text-tertiary); transition: color var(--dur-base) var(--ease-standard); }
+.ch-nav-item[aria-current] > .ch-i { color: var(--text-primary); }
+.ch-nav-item[aria-current]:is(.area-knowledge, .area-workflow, .area-task) > .ch-i { color: var(--area); }
+.ch-nav-text { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ch-nav-count { margin-left: auto; padding-left: 8px; flex: none; font: var(--t-num-small); font-weight: 400; font-variant-numeric: tabular-nums; color: var(--text-tertiary); }
+.ch-nav-state { flex: none; display: inline-grid; place-items: center; width: 16px; }
+.ch-nav-item .ch-time { font-weight: 400; }
+
+/* The block under the current place. Without the script the current place carries it itself. */
+.ch-nav-glide { position: absolute; z-index: -1; top: 0; left: 0; right: 0; height: var(--glide-h, 34px); border-radius: var(--radius-md); background: var(--surface-hover); translate: 0 var(--glide-y, 0); transition: translate var(--dur-slow) var(--ease-glide), height var(--dur-slow) var(--ease-glide), opacity var(--dur-fast); pointer-events: none; }
+.ch-nav-glide.is-instant { transition: none; }
+.ch-nav-list:not(.is-ready) > .ch-nav-item[aria-current] { background: var(--surface-hover); }
+.ch-nav-list.is-ready > .ch-nav-item[aria-current]:hover { background: transparent; }
+
+/* The spaces of the current content place, each with its count; the chosen space lists its folders. */
+.ch-nav-sub { display: flex; flex-direction: column; gap: 1px; padding: 2px 0 6px 26px; font: var(--t-small); }
+.ch-nav-sub.is-entering { animation: ch-swap-in var(--dur-slow) var(--ease-enter) both; }
+.ch-nav-sub[hidden] { display: none; }
+.ch-nav-subitem { display: flex; align-items: center; gap: 8px; min-height: 30px; padding: 0 10px; border-radius: var(--radius-sm); color: var(--text-tertiary); text-decoration: none; transition: color var(--dur-fast) var(--ease-standard), background-color var(--dur-fast) var(--ease-standard); }
+.ch-nav-subitem:hover { background: var(--surface-hover); color: var(--text-primary); text-decoration: none; }
+.ch-nav-subitem:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -2px; }
+.ch-nav-subitem[aria-current] { color: var(--text-primary); font-weight: 600; }
+.ch-nav-subitem[aria-current] > .ch-nav-count { font-weight: 400; }
+.ch-nav-tree { display: flex; flex-direction: column; gap: 1px; margin: 2px 0 4px 10px; padding-left: 2px; box-shadow: inset 1px 0 0 var(--line-hairline); }
+.ch-nav-tree > .ch-nav-subitem { min-height: 28px; padding-left: 20px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ch-nav-tree > .ch-nav-subitem[data-depth="1"] { padding-left: 32px; }
+.ch-nav-tree > .ch-nav-subitem[data-depth="2"] { padding-left: 44px; }
+.ch-nav-tree > .ch-nav-subitem[aria-current] { padding-left: 10px; color: var(--area); font-weight: 500; }
+.ch-nav-tree > .ch-nav-subitem[data-depth="1"][aria-current] { padding-left: 22px; }
+.ch-nav-tree > .ch-nav-subitem[data-depth="2"][aria-current] { padding-left: 34px; }
+.ch-nav-tree > .ch-nav-subitem[aria-current]::before { content: ""; width: 5px; height: 5px; margin-right: -3px; flex: none; border-radius: 50%; background: var(--area); }
+
+/* Who is signed in, and the way out. */
+.ch-nav-foot { display: flex; align-items: center; gap: 10px; flex: none; margin: 0 -12px; padding: 12px 12px 0 20px; box-shadow: inset 0 1px 0 var(--line-hairline); }
+.ch-nav-me { display: flex; flex-direction: column; min-width: 0; flex: 1; font: 500 13px/18px var(--font-sans); color: var(--text-primary); }
+.ch-nav-me small { font: var(--t-caption); color: var(--text-tertiary); }
+
+/* The workbench's workspace switcher (its session list is the workbench shell's). */
+.ch-nav-workspace { display: flex; align-items: center; gap: 10px; width: 100%; flex: none; padding: 8px 10px; border: 0; border-radius: var(--radius-lg); background: transparent; box-shadow: inset 0 0 0 1px var(--line-control); color: var(--text-primary); text-align: left; cursor: pointer; transition: background-color var(--dur-fast) var(--ease-standard); }
+.ch-nav-workspace:hover { background: var(--surface-hover); }
+.ch-nav-workspace > .ch-i { color: var(--text-tertiary); }
+.ch-nav-ws { display: flex; flex-direction: column; min-width: 0; flex: 1; font: 500 13px/18px var(--font-sans); }
+.ch-nav-ws small { font: var(--t-num-small); color: var(--text-tertiary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* Inside a console shell narrower than 760 px the navigation is one row at the top: brand and the menu button. */
+@container ch-app (width < 760px) {
+  .ch-nav { flex-direction: row; align-items: center; width: 100%; height: 52px; padding: 0 12px; gap: 10px; box-shadow: inset 0 -1px 0 var(--line-hairline); }
+  .ch-nav-head { flex: 1; }
+  .ch-nav-find, .ch-nav-scroll, .ch-nav-foot { display: none; }
+  .ch-nav-menu { display: inline-grid; }
+}

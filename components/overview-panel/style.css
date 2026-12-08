@@ -1,0 +1,70 @@
+/* The overview column beside the conversation: a row of tab icons, then a column of cards. It shares the
+   conversation's ground and draws no rule between them. */
+.ch-overview { display: flex; flex-direction: column; min-width: 0; min-height: 0; height: 100%; background: var(--surface-1); color: var(--text-primary); font: var(--t-body); }
+.ch-overview-tabs { display: flex; align-items: center; gap: 2px; height: 48px; flex: none; padding: 0 12px; }
+.ch-overview-tab { display: inline-grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: var(--radius-md); background: transparent; color: var(--text-tertiary); cursor: pointer; transition: background-color var(--dur-fast), color var(--dur-fast); }
+.ch-overview-tab:hover { background: var(--surface-hover); color: var(--text-primary); }
+.ch-overview-tab[aria-selected="true"] { background: var(--surface-pressed); color: var(--text-primary); }
+.ch-overview-tab:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 1px; }
+.ch-overview-sep { width: 1px; height: 18px; margin: 0 6px; background: var(--line-hairline); }
+.ch-overview-list { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 10px; padding: 4px 12px 12px; overflow-y: auto; }
+
+/* A card: a hairline frame, 12 px corners; its title row opens and closes it. */
+.ch-overview-card { flex: none; padding: 10px 14px 12px; border-radius: 12px; background: var(--surface-1); box-shadow: inset 0 0 0 1px var(--line-hairline); }
+.ch-overview-head { display: flex; align-items: center; gap: 6px; min-height: 26px; list-style: none; cursor: pointer; user-select: none; font: var(--t-body-strong); }
+.ch-overview-head::-webkit-details-marker { display: none; }
+.ch-overview-head:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; border-radius: var(--radius-xs); }
+.ch-overview-chev { width: 14px; height: 14px; color: var(--text-tertiary); rotate: -90deg; transition: rotate var(--dur-base) var(--ease-standard); }
+.ch-overview-card[open] .ch-overview-chev { rotate: 0deg; }
+.ch-overview-card.is-link .ch-overview-chev { rotate: 0deg; }
+.ch-overview-summary { display: flex; align-items: center; gap: 8px; min-width: 0; margin-left: auto; overflow: hidden; color: var(--text-tertiary); font: var(--t-small); white-space: nowrap; text-overflow: ellipsis; }
+.ch-overview-card::details-content { interpolate-size: allow-keywords; overflow: clip; contain: layout; transition: block-size var(--dur-slow) var(--ease-standard), content-visibility var(--dur-slow); transition-behavior: allow-discrete; }
+.ch-overview-card:not([open])::details-content { block-size: 0; }
+.ch-overview-body { display: flex; flex-direction: column; margin-top: 2px; }
+
+/* A row keeps its name whole while it can; the grey detail gives way first, the end word stays whole. */
+.ch-overview-row { display: flex; align-items: center; gap: 10px; min-height: 30px; min-width: 0; color: var(--text-primary); }
+.ch-overview-row > .ch-i { width: 16px; height: 16px; color: var(--text-secondary); }
+button.ch-overview-row { width: 100%; padding: 0; border: 0; border-radius: var(--radius-sm); background: none; font: inherit; text-align: left; cursor: pointer; }
+button.ch-overview-row:hover .ch-overview-name { text-decoration: underline; text-decoration-color: var(--text-tertiary); text-underline-offset: 3px; }
+button.ch-overview-row:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.ch-overview-name { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ch-overview-detail, .ch-overview-path { flex: 1; min-width: 4em; overflow: hidden; color: var(--text-tertiary); font: var(--t-small); text-overflow: ellipsis; white-space: nowrap; }
+.ch-overview-path { direction: rtl; text-align: left; }
+/* A left-to-right mark first, so a path that starts with ~ or / keeps that character at its start. */
+.ch-overview-path::before { content: "\200E"; }
+.ch-overview-end { display: flex; flex: none; align-items: center; gap: 6px; max-width: 40%; margin-left: auto; overflow: hidden; color: var(--text-tertiary); font: var(--t-small); white-space: nowrap; }
+.ch-overview-end > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.ch-overview-row.is-done .ch-overview-name { color: var(--text-tertiary); }
+.ch-overview-row.is-new { animation: ch-rise var(--dur-slow) var(--ease-enter) both; }
+
+/* Two lines: a name and its sub-line (pull requests, sub-agents with their task). */
+.ch-overview-two { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+.ch-overview-two > .ch-overview-name { line-height: 20px; }
+.ch-overview-sub { overflow: hidden; color: var(--text-tertiary); font: var(--t-caption); text-overflow: ellipsis; white-space: nowrap; }
+.ch-overview-row:has(> .ch-overview-two) { min-height: 42px; }
+
+/* State dots for steps and agents: current, waiting, failed, done. */
+.ch-overview-dot { position: relative; flex: none; width: 6px; height: 6px; margin: 0 5px; border-radius: 50%; background: transparent; box-shadow: inset 0 0 0 1.25px var(--status-muted); transition: background-color var(--dur-base), box-shadow var(--dur-base); }
+.ch-overview-dot[data-state="run"] { background: var(--status-info); box-shadow: none; }
+.ch-overview-dot[data-state="run"]::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: inherit; animation: ch-pulse var(--dur-pulse) var(--ease-exit) infinite; }
+.ch-overview-dot[data-state="wait"] { background: var(--status-warn); box-shadow: none; }
+.ch-overview-dot[data-state="fail"] { background: var(--status-fail); box-shadow: none; }
+.ch-overview-dot[data-state="done"] { background: transparent; box-shadow: inset 0 0 0 1.25px var(--text-tertiary); }
+.ch-overview-dot.is-blip::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--status-info); animation: ch-blip calc(var(--dur-slow) * 2.5) var(--ease-exit) both; }
+.ch-overview-end.is-wait { color: var(--status-warn-text); }
+.ch-overview-end.is-fail { color: var(--status-fail-text); }
+.ch-overview-tag { color: var(--text-tertiary); font: var(--t-caption); }
+
+/* Change letters: added, modified, deleted. */
+.ch-overview-letter { flex: none; width: 12px; text-align: center; font: 600 12px/18px var(--font-sans); }
+.ch-overview-letter[data-letter="A"] { color: var(--status-pass-text); }
+.ch-overview-letter[data-letter="M"] { color: var(--status-warn-text); }
+.ch-overview-letter[data-letter="D"] { color: var(--status-fail-text); }
+
+/* Facts inside an opened card (the context card's usage). */
+.ch-overview-facts { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 14px; margin: 6px 0 2px; font: var(--t-small); }
+.ch-overview-facts dt { color: var(--text-tertiary); }
+.ch-overview-facts dd { margin: 0; min-width: 0; color: var(--text-primary); overflow-wrap: anywhere; }
+.ch-overview-more { align-self: flex-start; margin-top: 4px; padding: 2px 0; border: 0; background: none; color: var(--text-tertiary); font: var(--t-caption); cursor: pointer; }
+.ch-overview-more:hover { color: var(--text-primary); }

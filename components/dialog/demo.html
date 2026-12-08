@@ -1,0 +1,91 @@
+<demo title="填写" note="标题、正文、操作三段；主按钮在最右，按钮文字就是动作。Esc、取消或点外面关闭" height="180">
+  <div class="g-col g-dialog-demo">
+    <button type="button" class="ch-btn ch-btn--primary" command="show-modal" commandfor="dlg-new">{{i plus 14}}新建知识条目…</button>
+    <p class="g-note" data-g-dialog-out>还没有新建</p>
+  </div>
+  <dialog id="dlg-new" class="ch-dialog" aria-labelledby="dlg-new-title" closedby="any">
+    <form method="dialog">
+      <div class="ch-dialog-head">
+        <div class="ch-dialog-titles"><h1 class="ch-dialog-title" id="dlg-new-title">新建知识条目</h1><p class="ch-dialog-sub">保存到 接口规范 › 认证 · 仅自己可见</p></div>
+        <button type="button" class="ch-icon-btn" commandfor="dlg-new" command="close" aria-label="关闭">{{i x}}</button>
+      </div>
+      <div class="ch-dialog-body">
+        <div class="ch-field">
+          <label class="ch-field-label" for="dlg-new-name">标题</label>
+          <div class="ch-input"><input id="dlg-new-name" name="title" type="text" required autofocus placeholder="例如：登录接口在会话过期时返回 401"></div>
+        </div>
+        <div class="ch-field">
+          <label class="ch-field-label" for="dlg-new-body">内容</label>
+          <div class="ch-input g-dialog-area"><textarea id="dlg-new-body" name="body" rows="4" placeholder="写清楚结论，来源在下一步添加"></textarea></div>
+          <div class="ch-field-foot"><p class="ch-field-hint">先写结论；来源、引文在保存后添加</p></div>
+        </div>
+      </div>
+      <div class="ch-dialog-foot">
+        <button type="button" class="ch-btn ch-btn--ghost" commandfor="dlg-new" command="close">取消</button>
+        <button type="submit" class="ch-btn ch-btn--primary" value="create">新建</button>
+      </div>
+    </form>
+  </dialog>
+</demo>
+
+<demo title="长内容" note="正文在框内滚动，标题与操作始终可见；滚动不会带动后面的页面" height="160">
+  <button type="button" class="ch-btn ch-btn--secondary" command="show-modal" commandfor="dlg-long">{{i history 14}}版本记录…</button>
+  <dialog id="dlg-long" class="ch-dialog ch-dialog--long" aria-labelledby="dlg-long-title" closedby="any">
+    <div class="ch-dialog-head">
+      <div class="ch-dialog-titles"><h1 class="ch-dialog-title" id="dlg-long-title">版本记录</h1><p class="ch-dialog-sub">登录接口在会话过期时返回 401 · 12 个版本</p></div>
+      <button type="button" class="ch-icon-btn" commandfor="dlg-long" command="close" aria-label="关闭">{{i x}}</button>
+    </div>
+    <div class="ch-dialog-body">
+      <ol class="g-dialog-versions">
+        <li><b>张三</b> · Cursor · 今天 10:24<span>更新了来源：错误码对照表.xlsx · 第 12–14 行</span></li>
+        <li><b>李四</b> · Circle · 昨天 18:02<span>改写结论：刷新令牌过期后要求重新登录</span></li>
+        <li><b>张三</b> · Circle · 12-05<span>分享到公共空间</span></li>
+        <li><b>王五</b> · Claude Code · 12-04<span>补充：401 响应里带 error_code</span></li>
+        <li><b>张三</b> · Circle · 12-03<span>新建</span></li>
+        <li><b>赵六</b> · 客户端 · 12-02<span>验证通过</span></li>
+        <li><b>李四</b> · Circle · 12-01<span>更新了来源：接口规范 › 认证 · 第 3 节</span></li>
+        <li><b>王五</b> · Cursor · 11-30<span>改写标题</span></li>
+        <li><b>张三</b> · Circle · 11-28<span>补充示例请求</span></li>
+        <li><b>李四</b> · Circle · 11-27<span>移到 接口规范 › 认证</span></li>
+        <li><b>张三</b> · Circle · 11-26<span>改写结论</span></li>
+        <li><b>张三</b> · Circle · 11-25<span>新建草稿</span></li>
+      </ol>
+    </div>
+    <div class="ch-dialog-foot">
+      <span class="ch-dialog-note">显示 12 / 共 12</span>
+      <button type="button" class="ch-btn ch-btn--secondary" commandfor="dlg-long" command="close">关闭</button>
+    </div>
+  </dialog>
+</demo>
+
+<demo title="有没保存的修改" note="改一下内容再按 Esc 或“取消”：对话框不关，写明原因，焦点落在“放弃修改”上；位置提前留好，按钮不挪动" height="160">
+  <button type="button" class="ch-btn ch-btn--secondary" command="show-modal" commandfor="dlg-edit">{{i pencil 14}}编辑…</button>
+  <dialog id="dlg-edit" class="ch-dialog" aria-labelledby="dlg-edit-title" data-ch-dirty-guard>
+    <form method="dialog">
+      <div class="ch-dialog-head">
+        <div class="ch-dialog-titles"><h1 class="ch-dialog-title" id="dlg-edit-title">编辑结论</h1></div>
+        <button type="button" class="ch-icon-btn" commandfor="dlg-edit" command="request-close" aria-label="关闭">{{i x}}</button>
+      </div>
+      <div class="ch-dialog-body">
+        <div class="ch-field">
+          <label class="ch-field-label" for="dlg-edit-body">结论</label>
+          <div class="ch-input g-dialog-area"><textarea id="dlg-edit-body" rows="3" autofocus>会话过期时返回 401，客户端用刷新令牌换取新令牌。</textarea></div>
+        </div>
+      </div>
+      <div class="ch-dialog-foot">
+        <p class="ch-dialog-guard" id="dlg-edit-guard" role="status">{{i triangle-alert 14}}有没保存的修改</p>
+        <button type="button" class="ch-btn ch-btn--danger" data-ch-discard hidden aria-describedby="dlg-edit-guard">放弃修改</button>
+        <button type="button" class="ch-btn ch-btn--ghost" commandfor="dlg-edit" command="request-close">取消</button>
+        <button type="submit" class="ch-btn ch-btn--primary" value="save">保存</button>
+      </div>
+    </form>
+  </dialog>
+</demo>
+
+<demo title="三段的样子" note="标题 16 像素半粗，副标题写位置与可见范围；正文次要色；操作区一条细线分开" layout="center" height="360" surface="0">
+  <div class="ch-dialog ch-dialog--sm g-dialog-static" aria-hidden="true">
+    <div class="ch-dialog-head"><div class="ch-dialog-titles"><p class="ch-dialog-title">移到文件夹</p><p class="ch-dialog-sub">2 条知识</p></div><span class="ch-icon-btn">{{i x}}</span></div>
+    <div class="ch-dialog-body"><p>移到 接口规范 › 订单 后，分享设置改为“同文件夹设置”：订单文件夹已分享给李四、王五。</p></div>
+    <div class="ch-dialog-foot"><span class="ch-btn ch-btn--ghost">取消</span><span class="ch-btn ch-btn--primary">移到这里</span></div>
+  </div>
+</demo>

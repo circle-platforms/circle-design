@@ -1,0 +1,35 @@
+<demo title="一张图的部件" note="标题与说明 · 图例 · [图表 | 表格] 切换 · 绘图区（悬停或 Tab 后用 ← →）" layout="fill">
+  <figure class="ch-figure" data-chart='{"type":"stack","title":"每天的事件","note":"近 14 天 · 共 1,284 个","unit":"个","xLabel":"日期","x":["11-25","11-26","11-27","11-28","11-29","11-30","12-01","12-02","12-03","12-04","12-05","12-06","12-07","12-08"],"xFull":["11-25 周三","11-26 周四","11-27 周五","11-28 周六","11-29 周日","11-30 周一","12-01 周二","12-02 周三","12-03 周四","12-04 周五","12-05 周六","12-06 周日","12-07 周一","12-08 周二"],"series":[{"name":"查看资料","values":[38,42,31,12,8,44,51,47,39,62,58,21,49,55]},{"name":"测试环境","values":[12,9,14,3,1,16,18,13,11,22,19,6,15,17]},{"name":"生成用例","values":[21,25,19,6,4,24,29,27,22,34,31,11,26,30]}]}'></figure>
+</demo>
+
+<demo title="图例" note="柱和面积用小方块，线用短横；几种判定用实心、斜纹、空心区分，并且都写文字" layout="stack">
+  <ul class="ch-legend"><li class="ch-legend-item" data-s="1">查看资料</li><li class="ch-legend-item" data-s="2">测试环境</li><li class="ch-legend-item" data-s="3">生成用例</li><li class="ch-legend-item" data-s="4">其他</li></ul>
+  <ul class="ch-legend ch-legend--line"><li class="ch-legend-item" data-s="1">缺陷系统</li><li class="ch-legend-item" data-s="2">需求系统</li><li class="ch-legend-item" data-s="3">构建系统</li></ul>
+  <ul class="ch-legend"><li class="ch-legend-item" data-s="pass">通过 <b>102</b></li><li class="ch-legend-item is-hatched" data-s="pass">由模型判断通过 <b>17</b></li><li class="ch-legend-item" data-s="fail">未通过 <b>3</b></li><li class="ch-legend-item is-hollow" data-s="muted">无结论 <b>67</b></li></ul>
+  <ul class="ch-legend ch-legend--scale" aria-label="颜色越深，次数越多"><li class="ch-legend-item">少</li><li class="ch-legend-step g-chart-parts-l0"></li><li class="ch-legend-step g-chart-parts-l1"></li><li class="ch-legend-step g-chart-parts-l2"></li><li class="ch-legend-step g-chart-parts-l3"></li><li class="ch-legend-step g-chart-parts-l4"></li><li class="ch-legend-item">多</li></ul>
+</demo>
+
+<demo title="悬停提示" note="数值在前、名称在后；线的提示用短横，柱的提示用小方块；合计放在底部" layout="row">
+  <div class="ch-charttip g-chart-parts-tip"><div class="ch-charttip-when">12-05 周六</div><div class="ch-charttip-row" data-s="1"><b class="ch-charttip-val">58</b><span class="ch-charttip-name">查看资料</span></div><div class="ch-charttip-row" data-s="2"><b class="ch-charttip-val">19</b><span class="ch-charttip-name">测试环境</span></div><div class="ch-charttip-row" data-s="3"><b class="ch-charttip-val">31</b><span class="ch-charttip-name">生成用例</span></div><div class="ch-charttip-foot">合计 108 个</div></div>
+  <div class="ch-charttip ch-charttip--line g-chart-parts-tip"><div class="ch-charttip-when">12-07 周一</div><div class="ch-charttip-row" data-s="1"><b class="ch-charttip-val">1,284</b><span class="ch-charttip-name">缺陷系统</span></div><div class="ch-charttip-row" data-s="2"><b class="ch-charttip-val">642</b><span class="ch-charttip-name">需求系统</span></div></div>
+  <div class="ch-charttip g-chart-parts-tip"><div class="ch-charttip-head">登录接口在会话过期时返回 401</div><div class="ch-charttip-line">检查项 3 · 返回码符合接口规范</div><div class="ch-charttip-row" data-s="fail"><b class="ch-charttip-val">未通过</b><span class="ch-charttip-name">证据 2 条</span></div></div>
+</demo>
+
+<demo title="坐标轴与刻度" note="刻度取整：最大值 47 画到 50，最大值 1.7 画到 2；只画横向网格，零线同色" layout="fill">
+  <div class="g-grid g-chart-parts-axes">
+    <figure class="ch-figure" data-chart='{"type":"bar","title":"最大值 47","height":140,"table":false,"x":["一","二","三","四","五"],"series":[{"name":"次数","values":[12,47,30,22,38]}]}'></figure>
+    <figure class="ch-figure" data-chart='{"type":"bar","title":"最大值 1,860","height":140,"table":false,"x":["一","二","三","四","五"],"series":[{"name":"次数","values":[420,1860,1210,960,1530]}]}'></figure>
+    <figure class="ch-figure" data-chart='{"type":"line","title":"最大值 1.7 秒","height":140,"table":false,"unit":"秒","integer":false,"x":["一","二","三","四","五"],"series":[{"name":"用时","values":[0.6,1.1,1.7,0.9,1.2]}]}'></figure>
+  </div>
+</demo>
+
+<demo title="图表与表格" note="标题行最右侧切换：图和表在同一位置模糊交叉，盒子高度平滑过渡；表格是数据表格的样式，表头吸顶" layout="fill">
+  <figure class="ch-figure" data-g-open-table data-chart='{"type":"bar","title":"每天的会话","note":"近 7 天 · 共 61 个","unit":"个","x":["12-02","12-03","12-04","12-05","12-06","12-07","12-08"],"xFull":["12-02 周三","12-03 周四","12-04 周五","12-05 周六","12-06 周日","12-07 周一","12-08 周二"],"series":[{"name":"会话","values":[9,11,8,6,2,12,13]}]}'></figure>
+</demo>
+
+<demo title="重新加载" note="点“换成近 14 天”：原图留着并变淡，新图带一点模糊淡入，不闪白、不出骨架" layout="fill">
+  <div class="g-chart-parts-reload" data-g-reload>
+    <button type="button" class="ch-btn ch-btn--secondary ch-btn--sm" data-g-reload-btn>换成近 14 天</button>
+    <figure class="ch-figure" data-chart='{"type":"bar","title":"每天的会话","note":"近 7 天 · 共 61 个","unit":"个","table":false,"height":160,"x":["12-02","12-03","12-04","12-05","12-06","12-07","12-08"],"series":[{"name":"会话","values":[9,11,8,6,2,12,13]}]}'></figure>
+  </div>
+</demo>

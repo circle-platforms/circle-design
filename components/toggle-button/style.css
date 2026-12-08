@@ -1,0 +1,22 @@
+/* A toggle is a button (or icon button) with aria-pressed. Pressed: the pressed layer and a focus-colour line. */
+.ch-toggle[aria-pressed="true"] { background-color: var(--surface-pressed); color: var(--text-primary); box-shadow: inset 0 0 0 1px var(--focus-ring); }
+.ch-toggle[aria-pressed="true"]:hover { background-image: linear-gradient(var(--surface-hover), var(--surface-hover)); }
+
+/* Modes take their area colour; plan mode is violet wherever it appears. */
+.ch-toggle--plan { --area: var(--area-workflow); }
+.ch-toggle--accent[aria-pressed="true"], .ch-toggle--plan[aria-pressed="true"] { background-color: color-mix(in srgb, var(--area) 12%, transparent); color: var(--area); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--area) 55%, transparent); }
+
+/* Two icons, one per state: the one that arrives springs in, turning out of a blur. */
+.ch-toggle .ch-toggle-on { display: none; }
+.ch-toggle[aria-pressed="true"] .ch-toggle-on { display: inline-block; animation: ch-toggle-in var(--dur-slow) var(--ease-pop) both; }
+.ch-toggle[aria-pressed="true"] .ch-toggle-off { display: none; }
+.ch-toggle[aria-pressed="false"] .ch-toggle-off.is-swapped { animation: ch-toggle-in var(--dur-slow) var(--ease-pop) both; }
+@keyframes ch-toggle-in { from { opacity: 0; scale: .4; rotate: -30deg; filter: blur(var(--rise-blur)); } }
+
+/* One icon: it gives a small spring each time the state changes. */
+.ch-toggle.is-flipped > .ch-i:first-child { animation: ch-toggle-nudge var(--dur-slow) var(--ease-pop); }
+@keyframes ch-toggle-nudge { 40% { scale: 1.28; } }
+
+@media (forced-colors: active) {
+  .ch-toggle[aria-pressed="true"] { forced-color-adjust: none; background: Highlight; color: HighlightText; }
+}

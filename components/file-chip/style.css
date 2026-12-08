@@ -1,0 +1,46 @@
+/* A file: its kind, its name (the extension always shows), its size. */
+.ch-file {
+  --p: 0%;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+  height: 32px;
+  padding: 0 10px 0 8px;
+  border-radius: var(--radius-md);
+  background: var(--surface-hover);
+  box-shadow: inset 0 0 0 1px var(--line-hairline);
+  color: var(--text-primary);
+  font: var(--t-small);
+  vertical-align: middle;
+  overflow: hidden;
+  transition: background-color var(--dur-fast) var(--ease-standard), box-shadow var(--dur-fast) var(--ease-standard);
+}
+a.ch-file:hover { background: var(--surface-pressed); text-decoration: none; }
+a.ch-file:hover .ch-file-name { color: var(--text-link); }
+.ch-file > .ch-i { width: 16px; height: 16px; color: var(--text-tertiary); }
+.ch-file-name { display: flex; min-width: 0; white-space: nowrap; transition: color var(--dur-fast); }
+.ch-file-base { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.ch-file-ext { flex: none; }
+.ch-file-done { display: inline-flex; align-items: center; gap: 3px; color: var(--status-pass-text); font: 500 12px/18px var(--font-sans); }
+.ch-file-done > .ch-i { width: 13px; height: 13px; }
+.ch-file-meta { flex: none; font: var(--t-num-small); font-variant-numeric: tabular-nums; color: var(--text-tertiary); white-space: nowrap; }
+.ch-file:has(.ch-file-remove, .ch-file-retry) { padding-right: 4px; }
+.ch-file-remove, .ch-file-retry { display: inline-grid; place-items: center; flex: none; height: 22px; min-width: 22px; padding: 0 4px; border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--text-tertiary); font: var(--t-caption); cursor: pointer; transition: color var(--dur-fast), background-color var(--dur-fast); }
+.ch-file-remove:hover, .ch-file-retry:hover { background: var(--surface-pressed); color: var(--text-primary); }
+.ch-file-remove > .ch-i { width: 13px; height: 13px; }
+.ch-file-retry { color: var(--text-link); font-weight: 500; }
+
+/* Uploading: the size becomes a percentage, a thin line fills along the bottom edge. */
+.ch-file.is-uploading::after { content: ""; position: absolute; left: 0; bottom: 0; height: 2px; width: var(--p); background: var(--area-knowledge); transition: width var(--dur-base) var(--ease-standard); }
+.ch-file.is-uploading .ch-file-name { color: var(--text-secondary); }
+
+/* Failed: the words say so; the reason is in the tooltip. */
+.ch-file.is-failed { background: var(--status-fail-bg); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--status-fail) 35%, transparent); }
+.ch-file.is-failed .ch-file-meta { color: var(--status-fail-text); font: 500 12px/18px var(--font-sans); }
+
+/* A row of files. */
+.ch-files { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.ch-files > li { display: contents; }
+.ch-file--narrow { max-width: 220px; }

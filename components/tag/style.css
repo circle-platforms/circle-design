@@ -1,0 +1,46 @@
+/* What a thing is: a type, an area, a product, a keyword. */
+.ch-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  height: 22px;
+  padding: 0 9px;
+  border-radius: var(--radius-pill);
+  box-shadow: inset 0 0 0 1px var(--line-control);
+  color: var(--text-secondary);
+  font: 500 12px/1 var(--font-sans);
+  white-space: nowrap;
+  vertical-align: middle;
+}
+.ch-tag-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.ch-tag > .ch-i { width: 12px; height: 12px; color: var(--text-tertiary); }
+.ch-tag-dot { width: 6px; height: 6px; flex: none; border-radius: 50%; background: var(--area, var(--text-tertiary)); }
+.ch-tag--soft { box-shadow: none; background: var(--surface-pressed); }
+.ch-tag--mono { font: var(--t-num-small); font-variant-numeric: tabular-nums; }
+.ch-tag--sm { height: 20px; padding: 0 7px; font-size: 11px; gap: 5px; }
+.ch-tag:has(> .ch-tag-remove) { padding-right: 3px; }
+
+.ch-tag-remove {
+  display: inline-grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  flex: none;
+  margin-left: -1px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text-tertiary);
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-standard), color var(--dur-fast) var(--ease-standard);
+}
+.ch-tag-remove > .ch-i { width: 11px; height: 11px; stroke-width: 2.25; }
+.ch-tag-remove:hover { background: var(--surface-hover); color: var(--text-primary); }
+.ch-tag-remove:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 1px; }
+
+/* A row of tags that wraps; the last item may say how many more there are. */
+.ch-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.ch-tags-more { font: var(--t-caption); color: var(--text-tertiary); padding: 0 2px; border: 0; background: none; cursor: pointer; }
+.ch-tags-more:hover { color: var(--text-primary); }

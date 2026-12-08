@@ -1,0 +1,57 @@
+<demo title="整页" note="会话页还没有任何会话：写清楚会出现什么、怎样得到第一条；插图画出、文字浮现，主操作下方亮起一片很淡的品牌色光" layout="fill" pad="none" grid="none" replay>
+  <div class="ch-empty ch-empty--center ch-empty--hero ch-floor ch-floor--low">
+    <span class="ch-empty-art ch-illo-slot" data-illo="no-sessions" data-size="lg"></span>
+    <h3 class="ch-empty-title">还没有会话</h3>
+    <p class="ch-empty-text">成员在 Circle、Claude Code、Cursor 等客户端里连上 circle-hub 后，每次对话都会按时间出现在这里。</p>
+    <div class="ch-empty-actions">
+      <button type="button" class="ch-btn ch-btn--primary">连接客户端…</button>
+      <a class="ch-btn ch-btn--ghost" href="#">查看连接方法</a>
+    </div>
+  </div>
+</demo>
+
+<demo title="首次使用" note="知识库的第一条：主操作加一个次要入口，点缀和光都偏知识库的蓝色" layout="fill" pad="none" grid="none" replay>
+  <div class="ch-empty ch-empty--center ch-empty--hero ch-floor ch-floor--low ch-floor--knowledge area-knowledge">
+    <span class="ch-empty-art ch-illo-slot" data-illo="upload"></span>
+    <h3 class="ch-empty-title">这里会放团队的规范和经验</h3>
+    <p class="ch-empty-text">新建一条，或导入现有的文档；验证过来源之后，就可以分享到公共空间。</p>
+    <div class="ch-empty-actions">
+      <button type="button" class="ch-btn ch-btn--primary">{{i plus 14}}新建</button>
+      <button type="button" class="ch-btn ch-btn--secondary">导入文件…</button>
+    </div>
+  </div>
+</demo>
+
+<demo title="筛选与搜索为空" note="写出为什么是空的；筛选为空只给“清除筛选”，搜索为空给出换个说法的办法" layout="stack" replay>
+  <div class="g-empty-pair">
+    <div class="ch-empty ch-empty--center ch-empty--compact ch-empty--framed">
+      <h3 class="ch-empty-title">没有符合筛选的会话</h3>
+      <p class="ch-empty-text">当前筛选：<b>近 7 天</b> · <b>张三</b> · <b>未通过</b></p>
+      <div class="ch-empty-actions"><button type="button" class="ch-btn ch-btn--secondary ch-btn--sm">清除筛选</button></div>
+    </div>
+    <div class="ch-empty ch-empty--center ch-empty--compact ch-empty--framed">
+      <span class="ch-empty-art ch-illo-slot" data-illo="search-empty" data-size="sm"></span>
+      <h3 class="ch-empty-title">没有找到“刷新令牌过期”</h3>
+      <p class="ch-empty-text">试试更短的词，或者在全部知识里搜索。</p>
+      <div class="ch-empty-actions"><button type="button" class="ch-btn ch-btn--secondary ch-btn--sm">在全部知识里搜索</button></div>
+    </div>
+  </div>
+</demo>
+
+<demo title="面板里" note="工作台的抽屉、控制台的详情栏：小插图在左，文字在右，面板变窄时文字落到下面" surface="2" layout="stack" replay>
+  <div class="ch-empty ch-empty--row">
+    <span class="ch-empty-art ch-illo-slot" data-illo="no-results" data-size="sm"></span>
+    <div class="ch-empty-body">
+      <h3 class="ch-empty-title">没有打开的文件</h3>
+      <p class="ch-empty-text">在会话里点文件名，或者从左侧的文件树打开。</p>
+      <div class="ch-empty-actions"><button type="button" class="ch-btn ch-btn--secondary ch-btn--sm">打开文件…</button></div>
+    </div>
+  </div>
+  <div class="ch-empty ch-empty--row">
+    <span class="ch-empty-art ch-illo-slot" data-illo="all-passed" data-size="sm"></span>
+    <div class="ch-empty-body">
+      <h3 class="ch-empty-title">没有需要处理的检查项</h3>
+      <p class="ch-empty-text">这次运行的 17 条都有了结论；新的未通过项会出现在这里。</p>
+    </div>
+  </div>
+</demo>

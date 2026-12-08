@@ -1,0 +1,51 @@
+<demo title="四种状态" note="正在运行 · 已完成 · 失败 · 等待批准中" layout="stack">
+  <div class="ch-toolcalls">
+    <div class="ch-toolcall" data-state="running"><div class="ch-toolcall-row">{{i square-terminal 14 ch-toolcall-icon}}<span class="ch-toolcall-verb">正在运行</span><code class="ch-toolcall-obj">npm test -- auth</code><span class="ch-toolcall-end"><span class="ch-toolcall-spin" aria-hidden="true"></span></span></div></div>
+    <div class="ch-toolcall" data-state="done"><div class="ch-toolcall-row">{{i file-text 14 ch-toolcall-icon}}<span class="ch-toolcall-verb">读取</span><code class="ch-toolcall-obj">src/auth/login.ts</code><span class="ch-toolcall-meta">第 1–80 行</span><span class="ch-toolcall-end"><span class="ch-toolcall-time">0.4 秒</span></span></div></div>
+    <details class="ch-toolcall" data-state="failed"><summary>{{i circle-x 14 ch-toolcall-icon}}<span class="ch-toolcall-verb">读取</span><code class="ch-toolcall-obj">config/production.yaml</code><span class="ch-toolcall-end"><span class="ch-toolcall-state">失败</span>{{i chevron-right 14 ch-toolcall-chev}}</span></summary>
+      <div class="ch-toolcall-body"><p class="ch-toolcall-note">文件不存在：config/production.yaml。可以先列出 config 文件夹，确认实际的文件名。</p></div>
+    </details>
+    <div class="ch-toolcall" data-state="waiting"><div class="ch-toolcall-row">{{i square-terminal 14 ch-toolcall-icon}}<span class="ch-toolcall-verb">运行</span><code class="ch-toolcall-obj">git push origin feature/login</code><span class="ch-toolcall-end"><span class="ch-toolcall-state">等待批准中<a href="#">查看请求</a></span></span></div></div>
+  </div>
+</demo>
+
+<demo title="展开看输入和输出" note="点开命令看完整输出；输出超过 12 行在内部滚动" layout="stack">
+  <div class="ch-toolcalls">
+    <details class="ch-toolcall" data-state="done" open><summary>{{i square-terminal 14 ch-toolcall-icon}}<span class="ch-toolcall-verb">运行</span><code class="ch-toolcall-obj">npm test -- auth</code><span class="ch-toolcall-end"><span class="ch-toolcall-time">12.8 秒</span>{{i chevron-right 14 ch-toolcall-chev}}</span></summary>
+      <div class="ch-toolcall-body">
+        <span class="ch-toolcall-label">输出</span>
+<pre class="ch-toolcall-io"><span class="is-dim">&gt; circle-auth@2.4.0 test</span>
+<span class="is-dim">&gt; node --test tests/auth</span>
+
+<span class="is-ok">✔</span> 登录成功后返回令牌 (38 ms)
+<span class="is-ok">✔</span> 会话过期时返回 401 (12 ms)
+<span class="is-ok">✔</span> 刷新令牌换取新令牌 (21 ms)
+<span class="is-err">✖</span> 刷新令牌过期后要求重新登录 (9 ms)
+  预期 401，实际 500
+<span class="is-ok">✔</span> 退出登录后令牌失效 (15 ms)
+
+<span class="is-dim">共 5 项 · 通过 4 · 失败 1</span></pre>
+      </div>
+    </details>
+    <details class="ch-toolcall" data-state="done"><summary>{{i pencil 14 ch-toolcall-icon}}<span class="ch-toolcall-verb">编辑</span><code class="ch-toolcall-obj">src/auth/refresh.ts</code><span class="ch-toolcall-end"><span class="ch-toolcall-diff"><span class="is-add">+12</span> <span class="is-del">−3</span></span>{{i chevron-right 14 ch-toolcall-chev}}</span></summary>
+      <div class="ch-toolcall-body"><pre class="ch-toolcall-io"><span class="is-dim">@@ 41,6 @@</span>
+   if (isExpired(token)) {
+<span class="is-err">-    throw new Error('refresh failed')</span>
+<span class="is-ok">+    return unauthorized('刷新令牌已过期，请重新登录')</span>
+   }</pre></div>
+    </details>
+  </div>
+</demo>
+
+<demo title="常见动作" note="动作写成动词，对象用等宽字体；过长的对象从中间省略" layout="stack">
+  <div class="ch-toolcalls">
+    <div class="ch-toolcall" data-state="done"><div class="ch-toolcall-row">{{i search 14 ch-toolcall-icon}}<span class="ch-toolcall-verb">搜索</span><code class="ch-toolcall-obj">"refresh token"</code><span class="ch-toolcall-meta">找到 6 处</span><span class="ch-toolcall-end"><span class="ch-toolcall-time">0.2 秒</span></span></div></div>
+    <div class="ch-toolcall" data-state="done"><div class="ch-toolcall-row">{{i globe 14 ch-toolcall-icon}}<span class="ch-toolcall-verb">打开网页</span><code class="ch-toolcall-obj">developer.example.com/docs/oauth/refresh-token-rotation</code><span class="ch-toolcall-end"><span class="ch-toolcall-time">1.9 秒</span></span></div></div>
+    <div class="ch-toolcall" data-state="done"><div class="ch-toolcall-row">{{i book-open 14 ch-toolcall-icon}}<span class="ch-toolcall-verb">查阅知识</span><code class="ch-toolcall-obj">接口规范 › 认证</code><span class="ch-toolcall-meta">团队服务器</span><span class="ch-toolcall-end"><span class="ch-toolcall-time">0.6 秒</span></span></div></div>
+    <div class="ch-toolcall" data-state="done"><div class="ch-toolcall-row">{{i file-plus 14 ch-toolcall-icon}}<span class="ch-toolcall-verb">新建</span><code class="ch-toolcall-obj">tests/auth/refresh.test.ts</code><span class="ch-toolcall-end"><span class="ch-toolcall-diff"><span class="is-add">+48</span></span></span></div></div>
+  </div>
+</demo>
+
+<demo title="实时" note="一条做完换上用时，下一条浮现进来；点右上角重播" layout="stack" replay>
+  <div class="ch-toolcalls" data-g-toolcall-live></div>
+</demo>

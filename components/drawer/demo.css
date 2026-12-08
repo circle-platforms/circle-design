@@ -1,0 +1,26 @@
+.g-drawer-demo { align-items: center; }
+.g-drawer-text { margin: 0; color: var(--text-primary); font: var(--t-body); }
+.g-drawer-facts { display: grid; grid-template-columns: 56px 1fr; gap: 8px 12px; margin: 16px 0 0; font: var(--t-small); }
+.g-drawer-facts dt { color: var(--text-tertiary); }
+.g-drawer-facts dd { margin: 0; color: var(--text-primary); }
+.g-drawer-wb { display: flex; height: 340px; border-radius: 14px; overflow: hidden; background: var(--surface-1); }
+.g-drawer-convo { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.g-drawer-convo-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 12px 10px 18px; box-shadow: inset 0 -1px 0 var(--line-hairline); font: 500 13px/20px var(--font-sans); color: var(--text-primary); }
+.g-drawer-lines { display: flex; flex-direction: column; gap: 10px; padding: 20px 18px; }
+.g-drawer-lines > span { height: 10px; border-radius: var(--radius-pill); background: var(--surface-hover); }
+.g-drawer-lines > .g-drawer-short { width: 60%; }
+.g-drawer-files { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 1px; }
+.g-drawer-files li { display: flex; align-items: center; gap: 8px; min-height: 28px; padding: 0 8px; border-radius: var(--radius-sm); font: 400 12px/18px var(--font-sans); color: var(--text-secondary); }
+.g-drawer-files li > svg { color: var(--text-tertiary); flex: none; }
+.g-drawer-files li.g-drawer-in { padding-left: 24px; }
+.g-drawer-files li.g-drawer-on { background: var(--surface-pressed); color: var(--text-primary); }
+.g-drawer-diff { margin-left: auto; }
+.g-drawer-diff b { font-weight: 500; color: var(--status-pass-text); }
+.g-drawer-diff i { font-style: normal; color: var(--status-fail-text); }
+.g-drawer-card { position: relative; width: 250px; height: 128px; border-radius: var(--radius-lg); overflow: hidden; background: var(--surface-1); box-shadow: inset 0 0 0 1px var(--line-hairline); }
+.g-drawer-card-panel { position: absolute; inset: 0 0 0 auto; width: 150px; padding: 10px; display: flex; flex-direction: column; gap: 8px; background: var(--surface-2); box-shadow: -8px 0 24px color-mix(in srgb, var(--scrim) 50%, transparent), inset 1px 0 0 var(--line-hairline); animation: g-drawer-in var(--dur-slow) var(--ease-enter) both; }
+.g-drawer-card-panel > b { font: 600 12px/16px var(--font-sans); color: var(--text-primary); }
+.g-drawer-card-panel > span { height: 8px; border-radius: var(--radius-pill); background: var(--surface-hover); }
+.g-drawer-card-lines { display: flex; flex-direction: column; gap: 8px; padding: 14px 12px; width: 110px; }
+.g-drawer-card-lines > span { height: 8px; border-radius: var(--radius-pill); background: var(--surface-hover); }
+@keyframes g-drawer-in { from { transform: translateX(100%); } }

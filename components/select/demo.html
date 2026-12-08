@@ -1,0 +1,83 @@
+<demo title="基本" note="点开看列表：选中项带对勾，分组之间有细线；不能选的项变淡并写明原因" layout="stack" height="200">
+  <div class="g-select-pair">
+    <div class="ch-field">
+      <label class="ch-field-label" for="sl-range">时间范围</label>
+      <select id="sl-range" class="ch-select">
+        <button><selectedcontent></selectedcontent></button>
+        <optgroup label="快捷">
+          <legend>快捷</legend>
+          <option value="7">近 7 天</option>
+          <option value="14" selected>近 14 天</option>
+          <option value="30">近 30 天</option>
+          <option value="90" disabled>近 90 天<span class="ch-select-desc">只保留 60 天的记录</span></option>
+        </optgroup>
+        <optgroup label="按月">
+          <legend>按月</legend>
+          <option value="2026-11">2026 年 11 月</option>
+          <option value="2026-10">2026 年 10 月</option>
+        </optgroup>
+      </select>
+    </div>
+    <div class="ch-field">
+      <label class="ch-field-label" for="sl-product">产品手册</label>
+      <select id="sl-product" class="ch-select">
+        <option>apv 10.5.1</option>
+        <option selected>apv 10.5</option>
+        <option>apv 10.4.6</option>
+        <option>apv 10.4.5</option>
+        <option>apv 10.4.2</option>
+      </select>
+    </div>
+  </div>
+</demo>
+
+<demo title="带图标的选项" note="按钮里显示选中项的图标和文字；右侧的说明只在列表里出现" layout="stack" height="180">
+  <div class="g-select-pair">
+    <div class="ch-field">
+      <label class="ch-field-label" for="sl-scope">范围</label>
+      <select id="sl-scope" class="ch-select">
+        <button><selectedcontent></selectedcontent></button>
+        <option value="mine" selected>{{i user 14}}<span>我的</span><span class="ch-select-desc">只有自己能看到</span></option>
+        <option value="team">{{i users 14}}<span>团队</span><span class="ch-select-desc">全员可见</span></option>
+        <option value="shared">{{i share-2 14}}<span>与我共享</span><span class="ch-select-desc">别人分享给我的</span></option>
+      </select>
+    </div>
+    <div class="ch-field">
+      <label class="ch-field-label" for="sl-save">保存位置</label>
+      <select id="sl-save" class="ch-select">
+        <button><selectedcontent></selectedcontent></button>
+        <option value="server" selected>{{i globe 14}}<span>同步到服务器</span></option>
+        <option value="local">{{i monitor-smartphone 14}}<span>仅保存在本机</span></option>
+      </select>
+    </div>
+  </div>
+</demo>
+
+<demo title="不可用与出错" note="错误写在字段下方，说清楚怎么改" layout="stack">
+  <div class="g-select-pair">
+    <div class="ch-field">
+      <label class="ch-field-label" for="sl-role">角色</label>
+      <select id="sl-role" class="ch-select" disabled aria-describedby="sl-role-hint">
+        <option>成员</option>
+        <option selected>管理员</option>
+      </select>
+      <div class="ch-field-foot"><p class="ch-field-hint" id="sl-role-hint">只有管理员能修改角色</p></div>
+    </div>
+    <div class="ch-field">
+      <label class="ch-field-label" for="sl-env">测试环境</label>
+      <select id="sl-env" class="ch-select" aria-invalid="true" aria-describedby="sl-env-err">
+        <option value="" selected>选择一个环境</option>
+        <option>APV 测试床 A</option>
+        <option>APV 测试床 B</option>
+      </select>
+      <div class="ch-field-foot"><p class="ch-field-error" id="sl-env-err">{{i circle-alert 13}}这个工作流要在测试环境上运行，先选一个</p></div>
+    </div>
+  </div>
+</demo>
+
+<demo title="尺寸" note="标准 34 像素用在表单；小号 30 像素用在工具栏">
+  <div class="g-grid">
+    <div class="g-ex"><select class="ch-select" aria-label="排序"><option>最近更新</option><option>名称</option><option>类型</option></select><span class="g-ex-label">标准 · 34</span></div>
+    <div class="g-ex"><select class="ch-select ch-select--sm" aria-label="排序"><option>最近更新</option><option>名称</option><option>类型</option></select><span class="g-ex-label">小 · 30</span></div>
+  </div>
+</demo>

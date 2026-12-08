@@ -1,0 +1,4 @@
+.g-kv-panel { max-width: 340px !important; }
+.g-kv-on2 { --ground: var(--surface-2); }
+.g-kv-narrow { max-width: 280px !important; }
+.g-kv-card { width: 100%; max-width: 250px; }

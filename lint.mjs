@@ -1,0 +1,78 @@
+// Checks every component against the library's rules. node lint.mjs [id ...]
+import { catalog, builtIds, loadComponent, demos, scriptIcons, syntaxError } from './lib/render.mjs';
+import { hasIcon } from './lib/icons.mjs';
+
+const cat = catalog();
+const known = new Map(cat.items.map((i) => [i.id, i]));
+const only = process.argv.slice(2);
+const ids = only.length ? only : builtIds();
+const SHARED = new Set(['ch-gradtext', 'ch-m-rise', 'ch-m-pop', 'ch-m-swap', 'ch-m-emph', 'ch-m-grow-y', 'ch-m-grow-x', 'ch-m-drawline', 'ch-m-fade', 'ch-m-flash', 'ch-m-stagger', 'ch-m-sheen', 'ch-m-pulse', 'ch-m-blip', 'ch-m-draw', 'ch-i', 'ch-mono', 'ch-num', 'ch-time', 'ch-visually-hidden', 'ch-dot', 'ch-dot--pass', 'ch-dot--fail', 'ch-dot--warn', 'ch-dot--info', 'ch-dot--pending', 'ch-float', 'ch-logo', 'ch-hubmark', 'ch-spinning', 'ch-replaying', 'area-knowledge', 'area-workflow', 'area-task', 'area-alert']);
+const MOTION = new Set(['rise', 'pop', 'swap', 'fade', 'out', 'glide', 'slide', 'expand', 'reorder', 'page', 'press', 'count', 'grow', 'line', 'flash', 'blip', 'draw', 'twinkle', 'pulse', 'sheen', 'caret', 'progress', 'sweep', 'beam', 'ring', 'orbit', 'drape', 'floor']);
+const BANNED = [['共享给我的', '与我共享'], ['出处', '来源'], ['依据', '来源'], ['可见范围', '分享'], ['授权', '分享'], ['提交共享', '分享到团队'], ['添加条目', '新建'], ['已核验', '已验证'], ['未核验', '待验证'], ['修订引文', '更新了来源'], ['目录', '文件夹'], ['种类', '类型'], ['继承自上级', '同文件夹设置'], ['暂无数据', '说清楚这里会出现什么'], ['等待你', '等待处理'], ['你的', '我的 / 不写主语'], ['请稍候', '等待××中 / 正在××'], ['加载中...', '正在××']];
+
+const owner = new Map();
+const report = [];
+for (const id of builtIds()) for (const k of loadComponent(id).meta?.classes || []) {
+  if (owner.has(k) && owner.get(k) !== id) report.push([id, 'error', `类名 ${k} 已归 ${owner.get(k)}`]);
+  owner.set(k, id);
+}
+const ownerOf = (cls) => {
+  if (SHARED.has(cls)) return '*';
+  for (const [block, id] of owner) if (cls === block || cls.startsWith(block + '-') || cls.startsWith(block + '--')) return id;
+  return null;
+};
+
+for (const id of ids) {
+  const c = loadComponent(id);
+  const add = (level, msg) => report.push([id, level, msg]);
+  if (!c) { add('error', '没有 meta.json'); continue; }
+  for (const e of c.errors) add('error', e);
+  const m = c.meta;
+  if (!known.has(id)) add('error', '不在 catalog.json 里');
+  for (const f of ['name', 'en', 'group', 'products', 'summary', 'classes', 'rules']) if (!m[f] || (Array.isArray(m[f]) && !m[f].length)) add('error', `meta.${f} 缺失`);
+  if (known.has(id) && m.group !== known.get(id).group.id) add('error', `meta.group 应为 ${known.get(id).group.id}`);
+  for (const mo of m.motion || []) if (!MOTION.has(mo)) add('error', `未知动效 ${mo}`);
+  if (!demos(c.demo).length) add('error', 'demo.html 没有 <demo> 段');
+
+  // Every class a stylesheet defines belongs to this component or to the shared base.
+  const cssNoUrls = c.css.replace(/url\([^)]*\)/g, 'url()').replace(/\/\*[\s\S]*?\*\//g, '');
+  for (const cls of new Set([...cssNoUrls.matchAll(/\.(-?[a-z][a-z0-9_-]*)/g)].map((x) => x[1]))) {
+    if (/^(is|has)-/.test(cls)) continue;
+    const o = ownerOf(cls);
+    if (o === null) add('error', `style.css 定义了未登记的类 .${cls}（写进 meta.classes 或改名）`);
+    else if (o !== id && o !== '*') add('warn', `style.css 改了别的组件的类 .${cls}（${o}）`);
+  }
+  const demoSelectors = c.demoCss.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\{[^{}]*\}/g, ',').split(',').map((x) => x.trim()).filter((x) => x && !x.startsWith('@') && !/^(from|to|\d+%)$/.test(x));
+  for (const sel of new Set(demoSelectors)) if (/\.[a-z]/.test(sel) && !/\.g-/.test(sel)) add('error', `demo.css 的选择器要落在 g- 类上：${sel}`);
+
+  for (const [f, code] of [['script.js', c.js], ['demo.js', c.demoJs]]) { const e = code && syntaxError(code); if (e) add('error', `${f} 语法错误：${e}`); }
+  if (demos(c.demo).some((d) => d.html.includes('<demo')) || (c.demo.match(/<demo\b/g) || []).length !== (c.demo.match(/<\/demo>/g) || []).length) add('error', 'demo 段不能嵌套，开闭要成对');
+
+  // Tokens, not literals.
+  const css = c.css.replace(/\/\*[\s\S]*?\*\//g, '');
+  for (const lit of css.match(/#[0-9a-fA-F]{3,8}\b|\brgba?\([^)]*\)|\bhsla?\([^)]*\)/g) || []) add('warn', `写死的颜色 ${lit}（用设定名）`);
+  for (const d of css.match(/(?:transition|animation)[^;{}]*?\b(?!0m?s\b)\d+(?:\.\d+)?m?s\b/g) || []) add('warn', `写死的时长：${d.trim().slice(0, 80)}（用 --dur-*）`);
+  if (/font-weight:\s*(700|800|900|bold)|\b(700|800|900)\s+\d+px/.test(css)) add('error', '字重超过 600');
+  if (/@media\s*\(prefers-reduced-motion/.test(css)) add('warn', '组件里不必判断减少动效：时长变量会自动归零');
+
+  // Markup: no style attributes, icons exist, wording.
+  const html = c.demo + c.card;
+  if (/\sstyle="/.test(html)) add('error', 'HTML 里有 style 属性（控制台的内容安全策略会拒绝；用类或 data-vars）');
+  for (const [, name] of html.matchAll(/\{\{i ([a-z0-9-]+)/g)) if (!hasIcon(name)) add('error', `没有这个图标：${name}`);
+  for (const name of scriptIcons(c.js + c.demoJs)) if (!hasIcon(name)) add('error', `脚本声明的图标不存在：${name}`);
+  for (const name of new Set([...(c.js + c.demoJs).matchAll(/CH\.icon\('([a-z0-9-]+)'/g)].map((x) => x[1]))) if (!scriptIcons(c.js + c.demoJs).has(name)) add('error', `脚本用了 CH.icon('${name}') 但没在 /* icons: */ 里声明`);
+  const text = html.replace(/<[^>]+>/g, ' ') + JSON.stringify(m);
+  for (const [bad, good] of BANNED) if (text.includes(bad)) add('warn', `用词“${bad}”→“${good}”`);
+  if (/[一-鿿][A-Za-z0-9]|[A-Za-z0-9][一-鿿]/.test(html.replace(/<[^>]+>|\{\{[^}]+\}\}|&[a-z]+;/g, ' ').replace(/[A-Za-z0-9]+\.[A-Za-z]+/g, ''))) {
+    const sample = html.replace(/<[^>]+>|\{\{[^}]+\}\}/g, ' ').match(/.{0,6}(?:[一-鿿][A-Za-z0-9]|[A-Za-z0-9][一-鿿]).{0,6}/);
+    add('warn', `中文与英文或数字之间少空格：“${sample?.[0]?.trim()}”`);
+  }
+  if (!c.card) add('info', '没有 card.html，目录里用第一个示例');
+}
+
+const order = { error: 0, warn: 1, info: 2 };
+report.sort((a, b) => order[a[1]] - order[b[1]] || a[0].localeCompare(b[0]));
+for (const [id, level, msg] of report) console.log(`${level === 'error' ? '✖' : level === 'warn' ? '!' : '·'} ${id.padEnd(18)} ${msg}`);
+const errors = report.filter((r) => r[1] === 'error').length;
+console.log(`\n${ids.length} 个组件 · ${errors} 个错误 · ${report.filter((r) => r[1] === 'warn').length} 个提醒`);
+process.exit(errors ? 1 : 0);

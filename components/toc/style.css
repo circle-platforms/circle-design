@@ -1,0 +1,18 @@
+/* On this page: the sections of a long page, the one being read marked by a bar that glides. */
+.ch-toc { display: flex; flex-direction: column; gap: 10px; min-width: 0; font: var(--t-caption); }
+.ch-toc-title { margin: 0; font: var(--t-label); letter-spacing: var(--t-label-ls); color: var(--text-tertiary); }
+.ch-toc-list { position: relative; display: flex; flex-direction: column; gap: 1px; margin: 0; padding: 0 0 0 12px; list-style: none; box-shadow: inset 1px 0 0 var(--line-hairline); }
+.ch-toc-list .ch-toc-list { padding-left: 12px; box-shadow: none; }
+.ch-toc-link { display: block; padding: 4px 0; color: var(--text-tertiary); text-decoration: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; border-radius: var(--radius-xs); transition: color var(--dur-fast) var(--ease-standard); }
+.ch-toc-link:hover { color: var(--text-primary); text-decoration: none; }
+.ch-toc-link[aria-current] { color: var(--text-primary); font-weight: 500; }
+.ch-toc-link:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 1px; }
+.ch-toc-bar { position: absolute; left: 0; top: 0; width: 2px; height: var(--toc-h, 0); border-radius: 1px; background: var(--text-primary); translate: 0 var(--toc-y, 0); transition: translate var(--dur-slow) var(--ease-glide), height var(--dur-slow) var(--ease-glide), opacity var(--dur-fast); pointer-events: none; }
+.ch-toc-bar.is-instant { transition: none; }
+.ch-toc > .ch-toc-list:not(.is-ready) > li > .ch-toc-link[aria-current] { position: relative; }
+.ch-toc > .ch-toc-list:not(.is-ready) > li > .ch-toc-link[aria-current]::before { content: ""; position: absolute; left: -12px; top: 0; bottom: 0; width: 2px; border-radius: 1px; background: var(--text-primary); }
+
+/* Sticky beside the page body. */
+.ch-toc--sticky { position: sticky; top: var(--toc-top, 72px); align-self: flex-start; }
+
+@media (forced-colors: active) { .ch-toc-bar { background: Highlight; } }

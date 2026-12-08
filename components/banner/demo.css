@@ -1,0 +1,11 @@
+.g-banner-pane { display: flex; flex-direction: column; border-radius: 14px; overflow: hidden; background: var(--surface-1); }
+.g-banner-head { display: flex; align-items: baseline; gap: 12px; padding: 18px var(--pane-padding) 14px; }
+.g-banner-head strong { font: var(--t-section-title); }
+.g-banner-rows { display: flex; flex-direction: column; gap: 10px; padding: 18px var(--pane-padding) 24px; }
+.g-banner-rows span { height: 10px; border-radius: 5px; background: color-mix(in srgb, var(--text-tertiary) 14%, transparent); }
+.g-banner-rows span:nth-child(1) { width: 62%; }
+.g-banner-rows span:nth-child(2) { width: 48%; }
+.g-banner-rows span:nth-child(3) { width: 56%; }
+.g-banner-slot { min-height: 40px; }
+.g-banner-narrow { width: 100%; max-width: 332px; margin-inline: auto; }
+.g-banner-card { width: 100%; max-width: 280px; display: flex; flex-direction: column; gap: 8px; }

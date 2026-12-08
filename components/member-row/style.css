@@ -1,0 +1,48 @@
+/* The team page: one member per row, columns aligned across rows through subgrid. */
+.ch-member-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: auto minmax(160px, 1fr) auto minmax(0, max-content) auto auto;
+  container-type: inline-size;
+}
+.ch-member {
+  position: relative;
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  align-items: center;
+  column-gap: 16px;
+  min-height: 56px;
+  padding: 8px 12px;
+  border-radius: var(--radius-md);
+  transition: background-color var(--dur-fast) var(--ease-standard);
+}
+.ch-member + .ch-member::before { content: ""; position: absolute; top: 0; left: 12px; right: 12px; height: 1px; background: var(--line-hairline); }
+.ch-member:hover { background: var(--surface-hover); }
+.ch-member:hover::before, .ch-member:hover + .ch-member::before { opacity: 0; }
+
+.ch-member-main { display: flex; flex-direction: column; min-width: 0; }
+.ch-member-name { display: inline-flex; align-items: center; gap: 6px; min-width: 0; font: 500 14px/22px var(--font-sans); color: var(--text-primary); }
+a.ch-member-name:hover { color: var(--text-link); text-decoration: none; }
+.ch-member-me { font: var(--t-caption); color: var(--text-tertiary); font-weight: 400; }
+.ch-member-sub { font: var(--t-caption); color: var(--text-tertiary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ch-member-role { justify-self: start; }
+.ch-member-clients { display: inline-flex; align-items: center; gap: 4px 12px; flex-wrap: wrap; min-width: 0; font: var(--t-caption); color: var(--text-secondary); }
+.ch-member-stat { font: var(--t-num-small); font-variant-numeric: tabular-nums; color: var(--text-tertiary); white-space: nowrap; text-align: right; }
+.ch-member-actions { display: inline-flex; gap: 2px; justify-self: end; }
+.ch-member:hover .ch-member-sub { color: var(--text-secondary); }
+
+.ch-member.is-off > :not(.ch-member-actions) { opacity: .55; }
+.ch-member.is-off .ch-member-sub { color: var(--text-tertiary); }
+
+/* Narrow: each row leaves the shared columns and stacks the role under the name. */
+@container (width < 640px) {
+  .ch-member { grid-template-columns: auto minmax(0, 1fr) auto; }
+  .ch-member-clients, .ch-member-stat { display: none; }
+  .ch-member > :first-child { grid-column: 1; grid-row: 1 / span 2; }
+  .ch-member-main { grid-column: 2; grid-row: 1; }
+  .ch-member-role { grid-column: 2; grid-row: 2; margin-top: 4px; }
+  .ch-member-actions { grid-column: 3; grid-row: 1 / span 2; }
+}

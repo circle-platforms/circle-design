@@ -1,0 +1,54 @@
+/* Date range: presets beside a month; the range is a soft band with solid ends. */
+.ch-daterange { grid-template-columns: 128px auto; gap: 0; padding: 0; overflow: hidden; }
+.ch-daterange:not([popover]), .ch-daterange:popover-open { display: grid; }
+.ch-daterange[popover] { margin: 4px 0; position-area: block-end span-inline-end; position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline; }
+.ch-daterange-presets { display: flex; flex-direction: column; gap: 1px; padding: 8px 6px; box-shadow: inset -1px 0 0 var(--line-hairline); }
+.ch-daterange-presets > button { height: 30px; padding: 0 10px; border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--text-secondary); font: var(--t-small); text-align: start; cursor: pointer; transition: background-color var(--dur-fast) var(--ease-standard), color var(--dur-fast) var(--ease-standard); }
+.ch-daterange-presets > button:hover { background: var(--surface-hover); color: var(--text-primary); }
+.ch-daterange-presets > button[aria-pressed="true"] { background: var(--surface-pressed); color: var(--text-primary); font-weight: 500; }
+.ch-daterange-cal { display: flex; flex-direction: column; gap: 6px; padding: 10px 12px 0; }
+.ch-daterange-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.ch-daterange-title { font: 600 13px/20px var(--font-sans); color: var(--text-primary); font-variant-numeric: tabular-nums; }
+.ch-daterange-days { border-collapse: separate; border-spacing: 0 2px; }
+.ch-daterange-days th { width: 34px; height: 24px; padding: 0; font: var(--t-caption); color: var(--text-tertiary); text-align: center; }
+.ch-daterange-days td { padding: 0; }
+.ch-daterange-day {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--text-primary);
+  font: 400 12px/1 var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-standard), color var(--dur-fast) var(--ease-standard);
+}
+.ch-daterange-day:hover { background: var(--surface-hover); border-radius: var(--radius-sm); }
+.ch-daterange-day.is-out { color: var(--text-tertiary); }
+.ch-daterange-day[aria-disabled="true"] { color: var(--text-tertiary); opacity: .45; cursor: not-allowed; background: transparent; }
+.ch-daterange-day[aria-current="date"]::after { content: ""; position: absolute; bottom: 4px; left: 50%; width: 3px; height: 3px; margin-left: -1.5px; border-radius: 50%; background: var(--text-link); }
+.ch-daterange-day.is-in { background: color-mix(in srgb, var(--focus-ring) 14%, transparent); border-radius: 0; }
+.ch-daterange-day.is-draft { background: color-mix(in srgb, var(--focus-ring) 8%, transparent); }
+.ch-daterange-day.is-start { border-radius: var(--radius-sm) 0 0 var(--radius-sm); }
+.ch-daterange-day.is-end { border-radius: 0 var(--radius-sm) var(--radius-sm) 0; }
+.ch-daterange-day.is-start.is-end { border-radius: var(--radius-sm); }
+.ch-daterange-day.is-edge { background: var(--inverse-surface); color: var(--text-inverse); font-weight: 600; }
+.ch-daterange-day.is-edge[aria-current="date"]::after { background: var(--text-inverse); }
+.ch-daterange-day:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -2px; border-radius: var(--radius-sm); z-index: 1; }
+.ch-daterange-foot { grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; padding: 10px 12px; box-shadow: inset 0 1px 0 var(--line-hairline); }
+.ch-daterange-summary { margin-right: auto; font: var(--t-num-small); font-variant-numeric: tabular-nums; color: var(--text-secondary); }
+.ch-daterange-span { font: var(--t-num-small); color: var(--text-tertiary); }
+
+/* Narrow screens: presets become a row of chips above the month. */
+@media (max-width: 480px) {
+  .ch-daterange { grid-template-columns: minmax(0, 1fr); max-width: calc(100vw - 16px); }
+  .ch-daterange-presets { flex-direction: row; flex-wrap: wrap; gap: 4px; box-shadow: inset 0 -1px 0 var(--line-hairline); }
+  .ch-daterange-presets > button { height: 28px; padding: 0 10px; border-radius: var(--radius-pill); box-shadow: inset 0 0 0 1px var(--line-hairline); }
+  .ch-daterange-cal { align-items: center; }
+  .ch-daterange-days th, .ch-daterange-day { width: 38px; }
+}

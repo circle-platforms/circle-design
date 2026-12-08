@@ -1,0 +1,32 @@
+<demo title="文件" note="类型图形、名字、大小；能打开的是链接">
+  <ul class="ch-files" aria-label="来源文件">
+    <li><a class="ch-file" href="#">{{i file-spreadsheet 16}}<span class="ch-file-name" data-name="错误码对照表.xlsx">错误码对照表.xlsx</span><span class="ch-file-meta">48 KB</span></a></li>
+    <li><a class="ch-file" href="#">{{i file-text 16}}<span class="ch-file-name" data-name="接口规范 v3.pdf">接口规范 v3.pdf</span><span class="ch-file-meta">1.2 MB</span></a></li>
+    <li><a class="ch-file" href="#">{{i file-text 16}}<span class="ch-file-name" data-name="登录接口.md">登录接口.md</span><span class="ch-file-meta">6.4 KB</span></a></li>
+    <li><a class="ch-file" href="#">{{i file-braces 16}}<span class="ch-file-name" data-name="开始运行的参数.json">开始运行的参数.json</span><span class="ch-file-meta">2.1 KB</span></a></li>
+  </ul>
+</demo>
+
+<demo title="上传中与失败" note="上传中显示百分比和底边进度线；失败不自动消失，悬停“重试”看原因" layout="stack" replay>
+  <ul class="ch-files" aria-label="正在上传" data-g-file-upload>
+    <li><span class="ch-file is-uploading" data-size="1.2 MB" data-g-file-progress>{{i file-text 16}}<span class="ch-file-name" data-name="接口规范 v3.pdf">接口规范 v3.pdf</span><span class="ch-file-meta">0%</span></span></li>
+    <li><span class="ch-file" data-g-file-fail>{{i file-archive 16}}<span class="ch-file-name" data-name="测试环境日志.zip">测试环境日志.zip</span><span class="ch-file-meta">86 MB</span><button type="button" class="ch-file-retry" aria-label="重试上传 测试环境日志.zip">重试</button></span></li>
+  </ul>
+</demo>
+
+<demo title="附件（可移除）" note="点 × 移除：卡片收起淡出，焦点移到下一个" layout="stack" replay>
+  <div class="g-file-composer" data-g-file-attach>
+    <ul class="ch-files" aria-label="附件" data-g-file-list>
+      <li><span class="ch-file">{{i file-spreadsheet 16}}<span class="ch-file-name" data-name="错误码对照表.xlsx">错误码对照表.xlsx</span><span class="ch-file-meta">48 KB</span><button type="button" class="ch-file-remove" aria-label="移除 错误码对照表.xlsx">{{i x 13}}</button></span></li>
+      <li><span class="ch-file">{{i file-image 16}}<span class="ch-file-name" data-name="登录失败截图.png">登录失败截图.png</span><span class="ch-file-meta">320 KB</span><button type="button" class="ch-file-remove" aria-label="移除 登录失败截图.png">{{i x 13}}</button></span></li>
+      <li><span class="ch-file">{{i file-code 16}}<span class="ch-file-name" data-name="refresh.test.ts">refresh.test.ts</span><span class="ch-file-meta">3 KB</span><button type="button" class="ch-file-remove" aria-label="移除 refresh.test.ts">{{i x 13}}</button></span></li>
+    </ul>
+    <p class="g-file-placeholder">描述要做的事…</p>
+  </div>
+</demo>
+
+<demo title="长名字留住扩展名" note="省略的是名字中间，扩展名始终可见" layout="stack">
+  <ul class="ch-files" aria-label="长文件名">
+    <li><a class="ch-file ch-file--narrow" href="#">{{i file-spreadsheet 16}}<span class="ch-file-name" data-name="2026 年第四季度回归测试范围与负责人对照表（定稿）.xlsx">2026 年第四季度回归测试范围与负责人对照表（定稿）.xlsx</span><span class="ch-file-meta">112 KB</span></a></li>
+  </ul>
+</demo>

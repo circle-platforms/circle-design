@@ -1,0 +1,6 @@
+.g-ft-grid { --g-min: 90px; }
+.g-ft-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; max-width: 360px !important; }
+.g-ft-list > li { display: flex; align-items: center; gap: 10px; min-height: 34px; padding: 0 10px; border-radius: var(--radius-sm); font: var(--t-small); color: var(--text-primary); }
+.g-ft-list > li:hover { background: var(--surface-hover); }
+.g-ft-list > li > .g-note { margin-left: auto; }
+.g-ft-card { display: flex; gap: 14px; align-items: flex-end; }

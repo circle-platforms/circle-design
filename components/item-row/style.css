@@ -1,0 +1,59 @@
+.ch-items { --item-cols: 28px minmax(0, 1fr) 76px 40px 92px 58px; display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; container-type: inline-size; }
+.ch-items > li + li { box-shadow: inset 0 1px 0 var(--line-hairline); }
+
+.ch-item {
+  --flash: color-mix(in srgb, var(--area-task) 12%, transparent);
+  display: grid;
+  grid-template-columns: var(--item-cols);
+  align-items: center;
+  column-gap: 12px;
+  min-height: 52px;
+  padding: 8px 10px;
+  border-radius: var(--radius-md);
+  transition: background-color var(--dur-fast) var(--ease-standard);
+}
+.ch-item:hover { background: var(--surface-hover); }
+
+.ch-item-no { font: var(--t-num-small); font-variant-numeric: tabular-nums; color: var(--text-tertiary); }
+.ch-item-main { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.ch-item-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 500 13px/20px var(--font-sans); color: var(--text-primary); }
+.ch-item-kind { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: var(--t-caption); color: var(--text-tertiary); }
+.ch-item:hover .ch-item-kind { color: var(--text-secondary); }
+.ch-item-why { font: var(--t-caption); color: var(--status-fail-text); text-wrap: pretty; }
+.ch-item[data-state="skipped"] .ch-item-why { color: var(--text-secondary); }
+
+/* The item's own checks, split by result; model-judged passes carry a diagonal hatch. */
+.ch-item-checks { display: flex; gap: 2px; height: 6px; min-width: 0; }
+.ch-item-checks > span { flex: var(--n, 1) 1 0; min-width: 3px; border-radius: var(--radius-pill); background: var(--chart-grid); transform-origin: 0 50%; transition: flex-grow var(--dur-slow) var(--ease-standard); }
+.ch-item-checks.is-armed:not(.is-seen) > span { transform: scaleX(0); }
+.ch-item-checks.is-seen > span { animation: ch-grow-x var(--dur-grow) var(--ease-enter) both; }
+.ch-item-checks.is-seen > span + span { animation-delay: calc(var(--stagger) * 2); }
+.ch-item-checks.is-seen > span + span + span { animation-delay: calc(var(--stagger) * 4); }
+.ch-item-checks > .is-pass { background: var(--status-pass); }
+.ch-item-checks > .is-model { background: repeating-linear-gradient(135deg, var(--status-pass) 0 2px, color-mix(in srgb, var(--status-pass) 45%, transparent) 2px 4px); }
+.ch-item-checks > .is-fail { background: var(--status-fail); }
+.ch-item-checks > .is-none { background: transparent; box-shadow: inset 0 0 0 1px var(--line-control); }
+.ch-item-score { font: var(--t-num-small); font-variant-numeric: tabular-nums; color: var(--text-secondary); white-space: nowrap; }
+.ch-item-swap { display: inline-block; }
+
+.ch-item-state { display: inline-flex; align-items: center; gap: 6px; font: var(--t-caption); color: var(--text-secondary); white-space: nowrap; }
+.ch-item-state > .ch-dot { flex: none; }
+.ch-item[data-state="delivered"] .ch-item-state > .ch-dot { background: var(--status-pass); }
+.ch-item[data-state="failed"] .ch-item-state { color: var(--status-fail-text); }
+.ch-item[data-state="failed"] .ch-item-state > .ch-dot { background: var(--status-fail); }
+.ch-item[data-state="running"] .ch-item-state { color: var(--text-primary); }
+.ch-item[data-state="running"] .ch-item-state > .ch-dot { background: var(--status-info); }
+.ch-item[data-state="queued"] .ch-item-state > .ch-dot, .ch-item[data-state="skipped"] .ch-item-state > .ch-dot { background: transparent; box-shadow: inset 0 0 0 1.5px var(--status-muted); }
+.ch-item-time { text-align: right; font: var(--t-num-small); font-variant-numeric: tabular-nums; color: var(--text-tertiary); white-space: nowrap; }
+
+/* Running: the name carries the sheen. Queued: the whole row steps back. */
+.ch-item[data-state="running"] .ch-item-name { color: transparent; background: linear-gradient(90deg, var(--text-secondary) 0 38%, var(--text-primary) 50%, var(--text-secondary) 62% 100%) 0 0 / 250% 100% no-repeat; -webkit-background-clip: text; background-clip: text; animation: ch-sheen var(--dur-sheen) linear infinite; }
+.ch-item[data-state="queued"] .ch-item-name { color: var(--text-tertiary); font-weight: 400; }
+
+@container (width < 600px) {
+  .ch-items > li { --item-cols: 24px minmax(0, 1fr) auto; }
+  .ch-item { row-gap: 6px; }
+  .ch-item-checks { grid-column: 2; grid-row: 2; }
+  .ch-item-score, .ch-item-time { display: none; }
+  .ch-item-state { grid-column: 3; grid-row: 1; }
+}

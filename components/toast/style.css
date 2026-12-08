@@ -1,0 +1,100 @@
+/* The notification area: bottom right, in the top layer, a named region that holds the toasts. */
+.ch-toasts[popover] {
+  position: fixed;
+  inset: auto var(--space-4) var(--space-4) auto;
+  width: min(380px, calc(100vw - 2 * var(--space-4)));
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  overflow: visible;
+}
+.ch-toasts[popover]:popover-open { display: block; }
+/* Shown in place, for documentation and previews. */
+.ch-toasts--inline { display: flex; flex-direction: column; gap: var(--space-2); width: min(380px, 100%); margin: 0; padding: 0; list-style: none; }
+
+/* A stack: the newest toast in front, older ones shrinking and sinking behind it, showing a sliver each.
+   Pointer or keyboard focus on the stack fans it out into a list; the script measures and places each toast. */
+.ch-toasts.is-stacked { display: block; position: relative; height: var(--stack-closed, 0px); transition: height var(--dur-slow) var(--ease-enter); }
+.ch-toasts[popover].is-stacked { position: fixed; }
+.ch-toasts.is-stacked:is(:hover, :focus-within) { height: var(--stack-open, 0px); }
+.ch-toasts.is-stacked > .ch-toast {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: var(--h-closed, auto);
+  transform-origin: 50% 0;
+  transform: translateY(var(--y-closed, 0px)) scale(var(--s-closed, 1));
+  opacity: var(--o-closed, 1);
+  transition:
+    transform var(--dur-slow) var(--ease-enter),
+    height var(--dur-slow) var(--ease-enter),
+    opacity var(--dur-base) var(--ease-standard),
+    translate calc(var(--dur-base) * .67) var(--ease-exit),
+    scale calc(var(--dur-base) * .67) var(--ease-exit),
+    box-shadow var(--dur-slow) var(--ease-standard);
+}
+.ch-toasts.is-stacked:is(:hover, :focus-within) > .ch-toast { height: var(--h-open, auto); transform: translateY(var(--y-open, 0px)) scale(1); opacity: 1; }
+/* Behind the front toast only the card shows; its words wait until the stack fans out. */
+.ch-toasts.is-stacked:not(:hover, :focus-within) > .ch-toast:not(.is-front) > * { opacity: 0; }
+.ch-toasts.is-stacked > .ch-toast > * { transition: opacity var(--dur-base) var(--ease-standard); }
+.ch-toast.is-measuring { height: auto !important; transition: none !important; }
+
+/* One toast: a floating surface, an icon in its tone, the words, one action, a close. */
+.ch-toast {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 9px 8px 9px 12px;
+  border-radius: var(--radius-lg);
+  background: var(--surface-3);
+  color: var(--text-primary);
+  box-shadow: var(--shadow-popover), inset 0 1px 0 var(--edge-light);
+  font: var(--t-small);
+  overflow: clip;
+  animation: ch-toast-in var(--dur-slow) var(--ease-pop) backwards;
+}
+/* Springing in: up from below, out of a slight blur, overshooting a little. */
+@keyframes ch-toast-in { from { opacity: 0; translate: 0 calc(var(--rise) * 2); scale: var(--pop-scale); filter: blur(var(--rise-blur)); } }
+/* Leaving: down and away, quicker than it came. */
+.ch-toast.is-leaving { opacity: 0; translate: 0 calc(var(--rise) * 1.25); scale: var(--pop-scale); pointer-events: none; transition: opacity calc(var(--dur-base) * .67) var(--ease-exit), translate calc(var(--dur-base) * .67) var(--ease-exit), scale calc(var(--dur-base) * .67) var(--ease-exit); }
+
+.ch-toast-icon { flex: none; width: 16px; height: 16px; margin-top: 3px; color: var(--text-tertiary); }
+.ch-toast[data-tone="pass"] .ch-toast-icon { color: var(--status-pass); }
+.ch-toast[data-tone="fail"] .ch-toast-icon { color: var(--status-fail); }
+.ch-toast[data-tone="warn"] .ch-toast-icon { color: var(--status-warn); }
+.ch-toast[data-tone="info"] .ch-toast-icon { color: var(--status-info); }
+.ch-toast-body { flex: 1; min-width: 0; padding-block: 1px; }
+.ch-toast-text { margin: 0; text-wrap: pretty; overflow-wrap: anywhere; }
+.ch-toast-hint { margin: 2px 0 0; font: var(--t-caption); color: var(--text-secondary); text-wrap: pretty; overflow-wrap: anywhere; }
+.ch-toast-action { flex: none; color: var(--text-primary); font-weight: 600; }
+.ch-toast-close { flex: none; margin-left: -4px; }
+
+/* Work in progress: a light travels round the frame until the result arrives. */
+.ch-toast[data-tone="info"]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: conic-gradient(from var(--beam-angle), transparent 0 62%, color-mix(in srgb, var(--brand-blue) 80%, transparent) 78%, var(--brand-violet) 86%, transparent 94%);
+  -webkit-mask: linear-gradient(black 0 0) content-box, linear-gradient(black 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(black 0 0) content-box, linear-gradient(black 0 0);
+  mask-composite: exclude;
+  animation: ch-beam var(--dur-beam) linear infinite;
+  pointer-events: none;
+}
+
+/* Time left: a hairline that shrinks to nothing, paused while the pointer or focus is on the toasts. */
+.ch-toast-timer { position: absolute; left: 12px; right: 12px; bottom: 0; height: 2px; border-radius: 1px; background: color-mix(in srgb, var(--text-tertiary) 45%, transparent); transform-origin: left center; animation: ch-toast-timer var(--toast-timeout) linear both; }
+.ch-toast:is(:hover, :focus-within) .ch-toast-timer, .ch-toasts.is-stacked:is(:hover, :focus-within) .ch-toast-timer { animation-play-state: paused; }
+.ch-toast-timer.is-still { opacity: 0; }
+.ch-toast-timer.is-frozen { animation-play-state: paused; animation-delay: calc(var(--toast-timeout) * -.4); }
+@keyframes ch-toast-timer { to { transform: scaleX(0); } }
+
+@media (forced-colors: active) {
+  .ch-toast { border: 1px solid CanvasText; }
+  .ch-toast[data-tone="info"]::before { content: none; }
+}

@@ -1,0 +1,14 @@
+/* A trend the size of a word: no axes, no labels; the words around it say what it is. */
+.ch-spark { --spark-ground: var(--ground, var(--surface-1)); display: block; width: 100%; max-width: 160px; height: 28px; overflow: visible; }
+.ch-spark--sm { height: 18px; max-width: 96px; }
+.ch-spark--raised { --spark-ground: var(--surface-2); }
+.ch-spark-base { fill: var(--chart-grid); }
+.ch-spark-now { fill: var(--s, var(--area-chart)); }
+.ch-spark-line { fill: none; stroke: var(--s, var(--area-chart)); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.ch-spark-area { fill: var(--s, var(--area-chart)); fill-opacity: .1; }
+.ch-spark-dot { fill: var(--s, var(--area-chart)); stroke: var(--spark-ground); stroke-width: 1.5; }
+
+@media (forced-colors: active) {
+  .ch-spark-now, .ch-spark-dot { fill: CanvasText; }
+  .ch-spark-line { stroke: CanvasText; }
+}

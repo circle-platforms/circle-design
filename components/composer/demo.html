@@ -1,0 +1,87 @@
+<demo title="四种状态" note="切换上面的状态看外框变化；回车发送，Shift + 回车换行，工作中按 Esc 或点停止" layout="stack" height="300">
+  <div class="g-composer-demo" data-g-composer-demo>
+    <div class="ch-seg ch-seg--sm" role="radiogroup" aria-label="输入区状态" data-g-composer-switch>
+      <button type="button" role="radio" aria-checked="true" data-value="idle">默认</button>
+      <button type="button" role="radio" aria-checked="false" data-value="plan">计划模式</button>
+      <button type="button" role="radio" aria-checked="false" data-value="working">工作中</button>
+      <button type="button" role="radio" aria-checked="false" data-value="attention">等待回应</button>
+    </div>
+    <div class="g-composer-unit">
+      <div class="ch-composer" data-state="idle">
+        <textarea class="ch-composer-input" rows="1" aria-label="给 Circle 发消息" placeholder="问任何问题，或描述一个改动…"></textarea>
+        <button type="button" class="ch-composer-send" aria-label="发送" aria-disabled="true">{{i arrow-up 16 ch-composer-go}}{{i square 12 ch-composer-stop}}</button>
+      </div>
+      <div class="ch-composer-bar">
+        <button type="button" class="ch-icon-btn ch-icon-btn--sm" aria-label="添加附件" interestfor="cp-t1">{{i plus 16}}</button>
+        <div popover="hint" id="cp-t1" class="ch-tooltip">添加文件或图片</div>
+        <button type="button" class="ch-composer-chip ch-composer-mode" aria-label="权限模式：手动" data-g-composer-mode>{{i hand}}手动{{i chevron-down 12}}</button>
+        <span class="ch-composer-hint" data-g-composer-hint></span>
+        <button type="button" class="ch-composer-chip" aria-label="模型：gpt-6.1-terra"><span class="ch-composer-dot"></span>gpt-6.1-terra{{i chevron-down 12}}</button>
+        <button type="button" class="ch-composer-chip" aria-label="推理强度：高">高{{i chevron-down 12}}</button>
+      </div>
+    </div>
+    <p class="g-note" data-g-composer-log aria-live="polite"></p>
+  </div>
+</demo>
+
+<demo title="四态对照" note="同一个输入区在四种状态下的外框；工作中的色环 3.6 秒转一圈，发送键换成柔和的停止" layout="fill">
+  <div class="g-grid g-composer-grid">
+    <div class="g-ex is-start"><div class="g-composer-unit"><div class="ch-composer" data-state="idle"><textarea class="ch-composer-input" rows="1" aria-label="给 Circle 发消息" placeholder="问任何问题，或描述一个改动…"></textarea><button type="button" class="ch-composer-send" aria-label="发送" aria-disabled="true">{{i arrow-up 16 ch-composer-go}}{{i square 12 ch-composer-stop}}</button></div>
+      <div class="ch-composer-bar">
+        <button type="button" class="ch-icon-btn ch-icon-btn--sm" aria-label="添加附件">{{i plus 16}}</button>
+        <button type="button" class="ch-composer-chip ch-composer-mode" aria-label="权限模式：手动">{{i hand}}手动{{i chevron-down 12}}</button>
+        <span class="ch-composer-hint"></span>
+        <button type="button" class="ch-composer-chip" aria-label="模型：gpt-6.1-terra"><span class="ch-composer-dot"></span>gpt-6.1-terra{{i chevron-down 12}}</button>
+        <button type="button" class="ch-composer-chip" aria-label="推理强度：高">高{{i chevron-down 12}}</button>
+      </div></div><span class="g-ex-label">默认</span></div>
+    <div class="g-ex is-start"><div class="g-composer-unit"><div class="ch-composer" data-state="plan"><textarea class="ch-composer-input" rows="1" aria-label="给 Circle 发消息" placeholder="问任何问题，或描述一个改动…">先列出要改的地方，不要动手</textarea><button type="button" class="ch-composer-send" aria-label="发送">{{i arrow-up 16 ch-composer-go}}{{i square 12 ch-composer-stop}}</button></div>
+      <div class="ch-composer-bar">
+        <button type="button" class="ch-icon-btn ch-icon-btn--sm" aria-label="添加附件">{{i plus 16}}</button>
+        <button type="button" class="ch-composer-chip ch-composer-mode" aria-label="权限模式：计划">{{i list-checks}}计划{{i chevron-down 12}}</button>
+        <span class="ch-composer-hint"></span>
+        <button type="button" class="ch-composer-chip" aria-label="模型：gpt-6.1-terra"><span class="ch-composer-dot"></span>gpt-6.1-terra{{i chevron-down 12}}</button>
+        <button type="button" class="ch-composer-chip" aria-label="推理强度：高">高{{i chevron-down 12}}</button>
+      </div></div><span class="g-ex-label">计划模式</span></div>
+    <div class="g-ex is-start"><div class="g-composer-unit"><div class="ch-composer" data-state="working"><textarea class="ch-composer-input" rows="1" aria-label="给 Circle 发消息" placeholder="补充说明，这一步做完后发送"></textarea><button type="button" class="ch-composer-send" aria-label="停止">{{i arrow-up 16 ch-composer-go}}{{i square 12 ch-composer-stop}}</button></div>
+      <div class="ch-composer-bar">
+        <button type="button" class="ch-icon-btn ch-icon-btn--sm" aria-label="添加附件">{{i plus 16}}</button>
+        <button type="button" class="ch-composer-chip ch-composer-mode" aria-label="权限模式：手动">{{i hand}}手动{{i chevron-down 12}}</button>
+        <span class="ch-composer-hint">Esc 停止</span>
+        <button type="button" class="ch-composer-chip" aria-label="模型：gpt-6.1-terra"><span class="ch-composer-dot"></span>gpt-6.1-terra{{i chevron-down 12}}</button>
+        <button type="button" class="ch-composer-chip" aria-label="推理强度：高">高{{i chevron-down 12}}</button>
+      </div></div><span class="g-ex-label">工作中</span></div>
+    <div class="g-ex is-start"><div class="g-composer-unit"><div class="ch-composer" data-state="attention"><textarea class="ch-composer-input" rows="1" aria-label="给 Circle 发消息" placeholder="回答上面的问题，或直接说明"></textarea><button type="button" class="ch-composer-send" aria-label="发送" aria-disabled="true">{{i arrow-up 16 ch-composer-go}}{{i square 12 ch-composer-stop}}</button></div>
+      <div class="ch-composer-bar">
+        <button type="button" class="ch-icon-btn ch-icon-btn--sm" aria-label="添加附件">{{i plus 16}}</button>
+        <button type="button" class="ch-composer-chip ch-composer-mode" aria-label="权限模式：手动">{{i hand}}手动{{i chevron-down 12}}</button>
+        <span class="ch-composer-hint">1 个请求等待处理</span>
+        <button type="button" class="ch-composer-chip" aria-label="模型：gpt-6.1-terra"><span class="ch-composer-dot"></span>gpt-6.1-terra{{i chevron-down 12}}</button>
+        <button type="button" class="ch-composer-chip" aria-label="推理强度：高">高{{i chevron-down 12}}</button>
+      </div></div><span class="g-ex-label">等待回应</span></div>
+  </div>
+</demo>
+
+<demo title="附件与长文本" note="附件排在文字上方，可以移除；上传中的附件底部有一条细进度，失败的标红；文字超过 10 行在框里滚动，发送键跟着最后一行" layout="stack">
+  <div class="g-composer-unit">
+    <div class="ch-composer" data-state="idle">
+      <div class="ch-composer-atts">
+        <span class="ch-composer-att">{{i file-spreadsheet 14}}<span class="ch-composer-att-name">错误码对照表.xlsx</span><span class="ch-composer-att-size">48 KB</span><button type="button" class="ch-composer-att-x" aria-label="移除 错误码对照表.xlsx">{{i x 12}}</button></span>
+        <span class="ch-composer-att is-uploading" data-vars="--v:64%">{{i file-text 14}}<span class="ch-composer-att-name">接口规范-认证.md</span><span class="ch-composer-att-size">64%</span><button type="button" class="ch-composer-att-x" aria-label="移除 接口规范-认证.md">{{i x 12}}</button></span>
+        <span class="ch-composer-att is-failed" tabindex="0" interestfor="cp-t2">{{i triangle-alert 14}}<span class="ch-composer-att-name">抓包记录.pcap</span><span class="ch-composer-att-size">212 MB</span><button type="button" class="ch-composer-att-x" aria-label="移除 抓包记录.pcap">{{i x 12}}</button></span>
+        <div popover="hint" id="cp-t2" class="ch-tooltip">超过 50 MB，没有上传。可以先压缩，或只截取出错前后的部分。</div>
+      </div>
+      <textarea class="ch-composer-input" rows="1" aria-label="给 Circle 发消息">对照这两份文件，找出登录接口在会话过期时应该返回的错误码。
+1. 先读错误码对照表里“认证”一页的第 12–14 行；
+2. 再看接口规范 › 认证里关于刷新令牌的描述；
+3. 两边说法不一致的地方列出来，不要直接改代码。</textarea>
+      <button type="button" class="ch-composer-send" aria-label="发送">{{i arrow-up 16 ch-composer-go}}{{i square 12 ch-composer-stop}}</button>
+    </div>
+    <div class="ch-composer-bar">
+        <button type="button" class="ch-icon-btn ch-icon-btn--sm" aria-label="添加附件">{{i plus 16}}</button>
+        <button type="button" class="ch-composer-chip ch-composer-mode" aria-label="权限模式：手动">{{i hand}}手动{{i chevron-down 12}}</button>
+        <span class="ch-composer-hint"></span>
+        <button type="button" class="ch-composer-chip" aria-label="模型：gpt-6.1-terra"><span class="ch-composer-dot"></span>gpt-6.1-terra{{i chevron-down 12}}</button>
+        <button type="button" class="ch-composer-chip" aria-label="推理强度：高">高{{i chevron-down 12}}</button>
+      </div>
+  </div>
+</demo>

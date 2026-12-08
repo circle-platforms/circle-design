@@ -1,0 +1,32 @@
+<demo title="收起" note="连续的调用合成一行，按动作写数量和总用时；有失败时末尾写明" layout="stack">
+  <div class="g-col g-tool-group-col">
+    <details class="ch-toolgroup" data-state="done"><summary>{{i layers 14 ch-toolgroup-icon}}<span class="ch-toolgroup-sum">读取了 <b>12</b> 个文件<span class="ch-toolgroup-sep">·</span>运行了 <b>2</b> 条命令</span><span class="ch-toolgroup-end"><span class="ch-toolgroup-time">8.2 秒</span>{{i chevron-right 14 ch-toolgroup-chev}}</span></summary>
+      <div class="ch-toolgroup-list"><div class="ch-toolgroup-item"><div class="ch-toolcall" data-state="done"><div class="ch-toolcall-row">{{i file-text 14 ch-toolcall-icon}}<span class="ch-toolcall-verb">读取</span><code class="ch-toolcall-obj">src/auth/refresh.ts</code><span class="ch-toolcall-end"><span class="ch-toolcall-time">0.4 秒</span></span></div></div></div></div>
+    </details>
+    <details class="ch-toolgroup" data-state="done"><summary>{{i layers 14 ch-toolgroup-icon}}<span class="ch-toolgroup-sum">搜索了 <b>3</b> 次<span class="ch-toolgroup-sep">·</span>打开了 <b>2</b> 个网页</span><span class="ch-toolgroup-end"><span class="ch-toolgroup-time">4.6 秒</span>{{i chevron-right 14 ch-toolgroup-chev}}</span></summary>
+      <div class="ch-toolgroup-list"><div class="ch-toolgroup-item"><div class="ch-toolcall" data-state="done"><div class="ch-toolcall-row">{{i search 14 ch-toolcall-icon}}<span class="ch-toolcall-verb">搜索</span><code class="ch-toolcall-obj">"refresh token"</code><span class="ch-toolcall-meta">找到 6 处</span><span class="ch-toolcall-end"><span class="ch-toolcall-time">0.2 秒</span></span></div></div></div></div>
+    </details>
+    <details class="ch-toolgroup" data-state="done"><summary>{{i layers 14 ch-toolgroup-icon}}<span class="ch-toolgroup-sum">编辑了 <b>4</b> 个文件<span class="ch-toolgroup-sep">·</span>运行了 <b>1</b> 条命令</span><span class="ch-toolgroup-end"><span class="ch-toolgroup-fail">1 项失败</span><span class="ch-toolgroup-time">21 秒</span>{{i chevron-right 14 ch-toolgroup-chev}}</span></summary>
+      <div class="ch-toolgroup-list"><div class="ch-toolgroup-item"><div class="ch-toolcall" data-state="failed"><div class="ch-toolcall-row">{{i circle-x 14 ch-toolcall-icon}}<span class="ch-toolcall-verb">运行</span><code class="ch-toolcall-obj">npm test -- auth</code><span class="ch-toolcall-end"><span class="ch-toolcall-state">失败</span></span></div></div></div></div>
+    </details>
+  </div>
+</demo>
+
+<demo title="展开明细" note="明细往里缩一级，竖线把每一项连到这一组" layout="stack">
+  <details class="ch-toolgroup" data-state="done" open><summary>{{i layers 14 ch-toolgroup-icon}}<span class="ch-toolgroup-sum">读取了 <b>3</b> 个文件<span class="ch-toolgroup-sep">·</span>搜索了 <b>1</b> 次<span class="ch-toolgroup-sep">·</span>运行了 <b>1</b> 条命令</span><span class="ch-toolgroup-end"><span class="ch-toolgroup-fail">1 项失败</span><span class="ch-toolgroup-time">14.1 秒</span>{{i chevron-right 14 ch-toolgroup-chev}}</span></summary>
+    <div class="ch-toolgroup-list">
+      <div class="ch-toolgroup-item"><div class="ch-toolcall" data-state="done"><div class="ch-toolcall-row">{{i file-text 14 ch-toolcall-icon}}<span class="ch-toolcall-verb">读取</span><code class="ch-toolcall-obj">src/auth/refresh.ts</code><span class="ch-toolcall-meta">第 1–120 行</span><span class="ch-toolcall-end"><span class="ch-toolcall-time">0.4 秒</span></span></div></div></div>
+      <div class="ch-toolgroup-item"><div class="ch-toolcall" data-state="done"><div class="ch-toolcall-row">{{i file-text 14 ch-toolcall-icon}}<span class="ch-toolcall-verb">读取</span><code class="ch-toolcall-obj">src/auth/errors.ts</code><span class="ch-toolcall-end"><span class="ch-toolcall-time">0.2 秒</span></span></div></div></div>
+      <div class="ch-toolgroup-item"><div class="ch-toolcall" data-state="done"><div class="ch-toolcall-row">{{i search 14 ch-toolcall-icon}}<span class="ch-toolcall-verb">搜索</span><code class="ch-toolcall-obj">"AUTH_REFRESH_EXPIRED"</code><span class="ch-toolcall-meta">没有找到</span><span class="ch-toolcall-end"><span class="ch-toolcall-time">0.3 秒</span></span></div></div></div>
+      <div class="ch-toolgroup-item"><div class="ch-toolcall" data-state="done"><div class="ch-toolcall-row">{{i file-text 14 ch-toolcall-icon}}<span class="ch-toolcall-verb">读取</span><code class="ch-toolcall-obj">tests/auth/login.test.ts</code><span class="ch-toolcall-end"><span class="ch-toolcall-time">0.3 秒</span></span></div></div></div>
+      <div class="ch-toolgroup-item"><details class="ch-toolcall" data-state="failed"><summary>{{i circle-x 14 ch-toolcall-icon}}<span class="ch-toolcall-verb">运行</span><code class="ch-toolcall-obj">npm test -- auth</code><span class="ch-toolcall-end"><span class="ch-toolcall-state">失败</span>{{i chevron-right 14 ch-toolcall-chev}}</span></summary><div class="ch-toolcall-body"><p class="ch-toolcall-note">5 项里 1 项未通过：刷新令牌过期后要求重新登录，预期 401，实际 500。</p></div></details></div>
+    </div>
+  </details>
+</demo>
+
+<demo title="实时" note="正在读取时计数淡入替换，新的一项浮现进来，做完自动收起；点右上角重播" layout="stack" height="200" replay>
+  <details class="ch-toolgroup" data-state="running" data-g-tool-group-live>
+    <summary>{{i layers 14 ch-toolgroup-icon}}<span class="ch-toolgroup-sum" data-g-tool-group-sum><span class="ch-toolgroup-doing">正在读取</span> <span class="ch-toolgroup-count">0</span> / 6 个文件</span><span class="ch-toolgroup-end" data-g-tool-group-end><span class="ch-toolgroup-spin" aria-hidden="true"></span>{{i chevron-right 14 ch-toolgroup-chev}}</span></summary>
+    <div class="ch-toolgroup-list" data-g-tool-group-list></div>
+  </details>
+</demo>

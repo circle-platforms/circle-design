@@ -1,0 +1,2 @@
+.g-hc-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; font: var(--t-small); color: var(--text-secondary); }
+.g-hc-card { zoom: .82; }

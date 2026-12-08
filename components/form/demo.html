@@ -1,0 +1,89 @@
+<demo title="新建工作流" note="直接点“创建工作流”看出错的样子：字段下方各自标出，顶部汇总可以点过去；填好后再提交" layout="fill">
+  <div class="g-form-wrap">
+    <form class="ch-form" data-ch-form data-g-form>
+      <header class="ch-form-head">
+        <h2 class="ch-form-title">新建工作流</h2>
+        <p class="ch-form-desc">工作流带验收标准：每次运行，Hub 都会对照它逐条判定结果。</p>
+      </header>
+      <div class="ch-form-summary" role="alert" tabindex="-1" hidden></div>
+
+      <section class="ch-form-section" aria-labelledby="fm-s1">
+        <div class="ch-form-section-head"><h3 id="fm-s1">基本信息</h3><p>名称和说明显示在工作流列表里，团队成员搜索时也用它们</p></div>
+        <div class="ch-form-fields">
+          <div class="ch-field">
+            <label class="ch-field-label" for="fm-name">名称<span class="ch-field-req" aria-hidden="true">*</span></label>
+            <div class="ch-input"><input id="fm-name" name="name" type="text" required placeholder="例如：登录接口回归" aria-describedby="fm-name-hint"></div>
+            <div class="ch-field-foot"><p class="ch-field-hint" id="fm-name-hint">动作 + 对象，一眼看出它做什么</p><span class="ch-field-count" data-max="30"></span></div>
+          </div>
+          <fieldset class="ch-radio-group area-workflow">
+            <legend>类型</legend>
+            <div class="ch-radio-cards">
+              <label class="ch-radio ch-radio--card"><input type="radio" name="kind" value="workflow" checked><span class="ch-radio-icon">{{i workflow}}</span><span class="ch-radio-text"><span class="ch-radio-title">工作流</span><span class="ch-radio-hint">带验收标准，每次运行都逐条判定</span></span></label>
+              <label class="ch-radio ch-radio--card"><input type="radio" name="kind" value="skill"><span class="ch-radio-icon">{{i sparkles}}</span><span class="ch-radio-text"><span class="ch-radio-title">通用技能</span><span class="ch-radio-hint">给 Circle 读的做法说明，不判定结果</span></span></label>
+            </div>
+          </fieldset>
+          <div class="ch-field">
+            <label class="ch-field-label" for="fm-desc">说明<span class="ch-field-opt">可选</span></label>
+            <div class="ch-input ch-textarea ch-textarea--short"><textarea id="fm-desc" name="desc" placeholder="例如：每晚回归登录、刷新令牌与退出的接口行为"></textarea></div>
+            <div class="ch-field-foot"><span class="ch-field-count" data-max="120"></span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="ch-form-section" aria-labelledby="fm-s2">
+        <div class="ch-form-section-head"><h3 id="fm-s2">验收</h3><p>判定时逐条对照；写不清楚的标准会被判为无结论</p></div>
+        <div class="ch-form-fields">
+          <div class="ch-field">
+            <label class="ch-field-label" for="fm-accept">验收标准<span class="ch-field-req" aria-hidden="true">*</span></label>
+            <div class="ch-input ch-textarea"><textarea id="fm-accept" name="accept" required data-msg-required="至少写一条验收标准" placeholder="一行一条，例如：会话过期后调用登录接口返回 401" aria-describedby="fm-accept-hint"></textarea></div>
+            <div class="ch-field-foot"><p class="ch-field-hint" id="fm-accept-hint">一行一条，写前置条件、操作和预期结果</p></div>
+          </div>
+          <div class="ch-field">
+            <label class="ch-field-label" for="fm-product">适用产品</label>
+            <div class="ch-input ch-input--select"><select id="fm-product" name="product"><option>apv 10.5</option><option>apv 10.5.1</option><option>apv 10.4.6</option><option>不限产品</option></select>{{i chevron-down 14}}</div>
+          </div>
+          <div class="ch-form-row">
+            <div class="ch-field">
+              <label class="ch-field-label" for="fm-timeout">判定超时</label>
+              <div class="ch-input ch-number">
+                <button type="button" class="ch-number-step" data-step="-1" aria-label="减少 30 秒">{{i minus 14}}</button>
+                <input id="fm-timeout" name="timeout" type="text" inputmode="numeric" value="900" data-min="30" data-max="600" data-step="30" data-unit="秒" aria-describedby="fm-timeout-hint">
+                <span class="ch-input-affix">秒</span>
+                <button type="button" class="ch-number-step" data-step="1" aria-label="增加 30 秒">{{i plus 14}}</button>
+              </div>
+              <div class="ch-field-foot"><p class="ch-field-hint" id="fm-timeout-hint">30–600 秒</p></div>
+            </div>
+            <div class="ch-field">
+              <label class="ch-field-label" for="fm-conc">同时运行</label>
+              <div class="ch-input ch-number">
+                <button type="button" class="ch-number-step" data-step="-1" aria-label="减少 1 个">{{i minus 14}}</button>
+                <input id="fm-conc" name="concurrency" type="text" inputmode="numeric" value="4" data-min="1" data-max="8" data-unit="个">
+                <span class="ch-input-affix">个</span>
+                <button type="button" class="ch-number-step" data-step="1" aria-label="增加 1 个">{{i plus 14}}</button>
+              </div>
+              <div class="ch-field-foot"><p class="ch-field-hint">最多 8 个</p></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="ch-form-section" aria-labelledby="fm-s3">
+        <div class="ch-form-section-head"><h3 id="fm-s3">分享</h3><p>之后可以随时在工作流的“分享”里修改</p></div>
+        <div class="ch-form-fields">
+          <fieldset class="ch-radio-group">
+            <legend class="ch-visually-hidden">谁能用</legend>
+            <label class="ch-radio"><input type="radio" name="share" value="me" checked><span class="ch-radio-text">仅自己可见<span class="ch-radio-hint">只在“我的”里出现</span></span></label>
+            <label class="ch-radio"><input type="radio" name="share" value="all"><span class="ch-radio-text">全员可见<span class="ch-radio-hint">公共空间里的每个人都能运行和引用</span></span></label>
+          </fieldset>
+          <label class="ch-switch"><span class="ch-switch-text"><span class="ch-switch-label">分享后通知成员</span><span class="ch-switch-hint">选“全员可见”时，团队成员会收到一条消息</span></span><input type="checkbox" switch role="switch" class="ch-switch-ctl" name="notify" checked></label>
+        </div>
+      </section>
+
+      <footer class="ch-form-actions">
+        <span class="ch-form-note">创建后可以在工作流里继续修改</span>
+        <button type="button" class="ch-btn ch-btn--ghost">取消</button>
+        <button type="submit" class="ch-btn ch-btn--primary">创建工作流</button>
+      </footer>
+    </form>
+  </div>
+</demo>

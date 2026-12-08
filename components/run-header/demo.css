@@ -1,0 +1,3 @@
+.g-run-pair { gap: 28px; }
+.g-run-card { width: 100%; max-width: 260px; }
+.g-run-card .g-run-card-title { font: 600 14px/20px var(--font-sans); color: var(--text-primary); }

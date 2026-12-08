@@ -1,0 +1,12 @@
+.g-chip-live { display: flex; flex-direction: column; gap: 12px; }
+.g-chip-result { margin: 0; font: var(--t-caption); color: var(--text-tertiary); font-variant-numeric: tabular-nums; }
+.g-chip-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; min-height: 200px; }
+.g-chip-list li { display: grid; grid-template-columns: 96px 1fr auto; align-items: center; gap: 12px; padding: 7px 4px; font: var(--t-small); }
+.g-chip-list li + li { box-shadow: inset 0 1px 0 var(--line-hairline); }
+.g-chip-title { color: var(--text-primary); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.g-chip-who { font: var(--t-caption); color: var(--text-tertiary); }
+.g-chip-card { justify-content: center; max-width: 250px; }
+.g-chip-result b { font: 500 12px/18px var(--font-sans); font-variant-numeric: tabular-nums; color: var(--text-secondary); }
+::view-transition-group(*.g-chip-row) { animation-duration: var(--dur-slow); animation-timing-function: var(--ease-glide); }
+::view-transition-old(*.g-chip-row):only-child { animation: ch-swap-out calc(var(--dur-slow) * .7) var(--ease-exit) both; }
+::view-transition-new(*.g-chip-row):only-child { animation: ch-swap-in var(--dur-slow) var(--ease-enter) both; }

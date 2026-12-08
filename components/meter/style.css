@@ -1,0 +1,31 @@
+/* Used out of a limit. The fill wears the area colour until it nears the limit (notice) or passes it (failure);
+   the words say which, not only the colour. */
+.ch-meter { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.ch-meter-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 12px; font: var(--t-small); }
+.ch-meter-label { color: var(--text-primary); }
+.ch-meter-value { font: var(--t-num-small); font-size: 12px; font-variant-numeric: tabular-nums; color: var(--text-tertiary); white-space: nowrap; }
+.ch-meter-value b { font-weight: 500; color: var(--text-primary); }
+.ch-meter-track { position: relative; display: flex; gap: 2px; height: 8px; border-radius: 4px; background: var(--chart-grid); overflow: hidden; }
+.ch-meter-fill { flex: none; width: min(100%, var(--v, 0%)); min-width: 2px; border-radius: 4px; background: var(--s, var(--area-chart)); transition: width var(--dur-slow) var(--ease-standard), background-color var(--dur-base) var(--ease-standard); }
+.ch-meter-fill + .ch-meter-fill { border-radius: 1px; }
+.ch-meter-limit { position: absolute; top: -2px; bottom: -2px; left: var(--x, 80%); width: 2px; background: var(--chart-ground, var(--surface-1)); }
+.ch-meter-note { font: var(--t-caption); color: var(--text-tertiary); }
+.ch-meter[data-state="near"] .ch-meter-fill { --s: var(--status-warn); }
+.ch-meter[data-state="near"] .ch-meter-note { color: var(--status-warn-text); }
+.ch-meter[data-state="over"] .ch-meter-fill { --s: var(--status-fail); }
+.ch-meter[data-state="over"] .ch-meter-note { color: var(--status-fail-text); }
+.ch-meter[data-state="over"] .ch-meter-value b { color: var(--status-fail-text); }
+.ch-meter--thin .ch-meter-track { height: 4px; border-radius: 2px; }
+.ch-meter--thin .ch-meter-fill { border-radius: 2px; }
+/* Parts of the used amount: categorical segments in fixed order, the rest of the track stays grey. */
+.ch-meter-track.has-parts .ch-meter-fill { border-radius: 1px; }
+.ch-meter-track.has-parts .ch-meter-fill:first-child { border-radius: 4px 1px 1px 4px; }
+
+@media (forced-colors: active) {
+  .ch-meter-track { border: 1px solid CanvasText; }
+  .ch-meter-fill { background: CanvasText; }
+}
+
+/* First sight: the fill stretches from the start of the track. */
+.ch-meter.is-armed .ch-meter-fill { transform-origin: 0 50%; animation: ch-grow-x var(--dur-grow) var(--ease-enter) both paused; animation-delay: calc(var(--i, 0) * var(--stagger)); }
+.ch-meter.is-seen .ch-meter-fill { animation-play-state: running; }

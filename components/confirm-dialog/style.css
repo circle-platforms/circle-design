@@ -1,0 +1,34 @@
+/* Confirmation: a small ch-dialog that states the consequences before an action that affects others
+   or cannot be undone. The confirm button names the action itself. */
+.ch-confirm-main { display: flex; gap: 14px; padding: 22px 22px 18px; }
+.ch-confirm-icon { display: grid; place-items: center; flex: none; width: 36px; height: 36px; border-radius: 50%; background: var(--status-warn-bg); color: var(--status-warn); }
+.ch-confirm--danger .ch-confirm-icon { background: var(--status-fail-bg); color: var(--status-fail); }
+.ch-confirm--share .ch-confirm-icon { background: color-mix(in srgb, var(--area-knowledge) 14%, transparent); color: var(--area-knowledge); }
+dialog[open] .ch-confirm-icon { animation: ch-pop var(--dur-slow) var(--ease-pop) both; animation-delay: calc(var(--dur-base) * .5); }
+.ch-confirm-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px; font: var(--t-small); color: var(--text-secondary); text-wrap: pretty; }
+.ch-confirm-text > p { margin: 0; }
+.ch-confirm-text strong { color: var(--text-primary); font-weight: 500; }
+.ch-confirm-list { margin: 0; padding-left: 1.1em; display: flex; flex-direction: column; gap: 4px; }
+.ch-confirm-list li::marker { color: var(--text-tertiary); }
+
+/* Preflight: each check runs, then settles to passed or failed with a reason and a way to fix it. */
+.ch-confirm-checks { list-style: none; margin: 2px 0 0; padding: 0; border-radius: var(--radius-lg); box-shadow: inset 0 0 0 1px var(--line-hairline); }
+.ch-confirm-check { display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 8px 12px; font: var(--t-small); color: var(--text-primary); }
+.ch-confirm-check + .ch-confirm-check { box-shadow: inset 0 1px 0 var(--line-hairline); }
+.ch-confirm-check > .ch-confirm-mark { display: grid; place-items: center; width: 18px; height: 18px; flex: none; border-radius: 50%; color: var(--text-tertiary); }
+.ch-confirm-check[data-state="pass"] > .ch-confirm-mark { background: var(--status-pass-bg); color: var(--status-pass); }
+.ch-confirm-check[data-state="fail"] > .ch-confirm-mark { background: var(--status-fail-bg); color: var(--status-fail); }
+.ch-confirm-check[data-state="running"] > .ch-confirm-mark::before { content: ""; width: 12px; height: 12px; border-radius: 50%; border: 1.5px solid currentColor; border-right-color: transparent; animation: ch-spin var(--dur-spin) linear infinite; }
+.ch-confirm-check[data-state="pending"] > .ch-confirm-mark::before { content: ""; width: 10px; height: 10px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--status-muted); }
+.ch-confirm-check-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.ch-confirm-check-text small { font: var(--t-caption); color: var(--text-tertiary); }
+.ch-confirm-check[data-state="fail"] .ch-confirm-check-text small { color: var(--status-fail-text); }
+.ch-confirm-check[data-state="running"] .ch-confirm-check-text > span { color: transparent; background: linear-gradient(90deg, var(--text-tertiary) 0 38%, var(--text-primary) 50%, var(--text-tertiary) 62% 100%) 0 0 / 250% 100% no-repeat; -webkit-background-clip: text; background-clip: text; animation: ch-sheen var(--dur-sheen) linear infinite; }
+.ch-confirm-check[data-state="pending"] .ch-confirm-check-text > span { color: var(--text-tertiary); }
+.ch-confirm-fix { flex: none; }
+.ch-confirm-check:not([data-state="fail"]) .ch-confirm-fix { display: none; }
+
+/* Typing the name to confirm a deletion. */
+.ch-confirm-type { display: flex; flex-direction: column; gap: 6px; margin-top: 4px; }
+.ch-confirm-type label { font: var(--t-caption); color: var(--text-secondary); }
+.ch-confirm-type code { font: var(--t-num-small); color: var(--text-primary); padding: 1px 5px; border-radius: var(--radius-xs); background: var(--surface-sunken); }

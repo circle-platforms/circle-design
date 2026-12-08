@@ -1,0 +1,41 @@
+/* Full badge: icon, words, a soft tint. */
+.ch-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 22px;
+  padding: 0 9px 0 7px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-hover);
+  color: var(--text-secondary);
+  font: 500 12px/1 var(--font-sans);
+  white-space: nowrap;
+  vertical-align: middle;
+  transition: background-color var(--dur-base) var(--ease-standard), color var(--dur-base) var(--ease-standard), box-shadow var(--dur-base) var(--ease-standard);
+}
+.ch-badge > .ch-i { width: 12px; height: 12px; stroke-width: 2.25; }
+.ch-badge > .ch-dot { margin: 0 1px; }
+.ch-badge b { font: 600 11px/1 var(--font-sans); font-variant-numeric: tabular-nums; margin-left: 1px; }
+.ch-badge:not(:has(> .ch-i, > .ch-dot)) { padding-left: 9px; }
+.ch-badge--pass { background: var(--status-pass-bg); color: var(--status-pass-text); }
+.ch-badge--fail { background: var(--status-fail-bg); color: var(--status-fail-text); }
+.ch-badge--warn { background: var(--status-warn-bg); color: var(--status-warn-text); }
+.ch-badge--info { background: var(--status-info-bg); color: var(--status-info-text); }
+.ch-badge--pending { background: transparent; box-shadow: inset 0 0 0 1px var(--line-control); color: var(--text-secondary); }
+.ch-badge--pending > .ch-i { color: var(--status-muted); }
+.ch-badge--sm { height: 20px; padding: 0 7px 0 6px; font-size: 11px; gap: 4px; }
+.ch-badge--sm > .ch-i { width: 11px; height: 11px; }
+
+/* Compact status: a dot and the words, for rows and table cells. */
+.ch-status { display: inline-flex; align-items: center; gap: 6px; font: var(--t-small); color: var(--text-secondary); white-space: nowrap; }
+.ch-status > .ch-dot { transition: background-color var(--dur-base) var(--ease-standard), box-shadow var(--dur-base) var(--ease-standard); }
+.ch-status--pass > .ch-dot { background: var(--status-pass); }
+.ch-status--fail > .ch-dot { background: var(--status-fail); }
+.ch-status--warn > .ch-dot { background: var(--status-warn); }
+.ch-status--info > .ch-dot { background: var(--status-info); }
+.ch-status--pending > .ch-dot { background: transparent; box-shadow: inset 0 0 0 1.5px var(--status-muted); }
+.ch-status--fail { color: var(--status-fail-text); }
+
+@media (forced-colors: active) {
+  .ch-badge { border: 1px solid CanvasText; }
+}

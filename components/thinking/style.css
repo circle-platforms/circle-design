@@ -1,0 +1,37 @@
+/* Thinking: secondary text, labelled, folded away once done. */
+.ch-think { display: block; min-width: 0; color: var(--text-tertiary); font: var(--t-small); }
+.ch-think > summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 28px;
+  width: fit-content;
+  max-width: 100%;
+  padding: 0 6px;
+  margin-left: -6px;
+  border-radius: var(--radius-sm);
+  list-style: none;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color var(--dur-fast) var(--ease-standard), color var(--dur-fast) var(--ease-standard);
+}
+.ch-think > summary::-webkit-details-marker { display: none; }
+.ch-think > summary:hover { background: var(--surface-hover); color: var(--text-secondary); }
+.ch-think > summary:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 1px; }
+.ch-think-label { flex: none; font-weight: 500; color: var(--text-secondary); white-space: nowrap; }
+.ch-think-line { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ch-think-chev { flex: none; width: 14px; height: 14px; color: var(--text-tertiary); transition: rotate var(--dur-base) var(--ease-standard); }
+.ch-think[open] .ch-think-chev { rotate: 90deg; }
+
+/* The model at work: the label carries the brand colours (the area colours, dark enough to read in the light theme)
+   as a band of light that keeps passing over it. */
+.ch-think[data-state="active"] .ch-think-label { color: transparent; background: linear-gradient(90deg, var(--text-secondary) 0 26%, var(--area-knowledge) 36%, var(--area-workflow) 44%, var(--area-alert) 52%, var(--area-task) 60%, var(--text-secondary) 70% 100%) 0 0 / 320% 100% no-repeat; -webkit-background-clip: text; background-clip: text; animation: ch-sheen calc(var(--dur-sheen) * 1.2) linear infinite; }
+.ch-think:not([data-state="active"]) .ch-think-line { display: none; }
+.ch-think-line.is-new { animation: ch-swap-in var(--dur-slow) var(--ease-enter) both; }
+
+/* The full text, behind a thin rule. */
+.ch-think::details-content { interpolate-size: allow-keywords; overflow: clip; contain: layout; transition: block-size var(--dur-slow) var(--ease-standard), content-visibility var(--dur-slow); transition-behavior: allow-discrete; }
+.ch-think:not([open])::details-content { block-size: 0; }
+.ch-think-body { display: flex; flex-direction: column; gap: 8px; margin: 4px 0 6px 1px; padding: 2px 0 2px 13px; box-shadow: inset 1px 0 0 var(--line-control); color: var(--text-tertiary); font: var(--t-small); }
+.ch-think-body p { margin: 0; text-wrap: pretty; }
+.ch-think-body code { font: 400 12px/1 var(--font-sans); color: var(--text-secondary); }

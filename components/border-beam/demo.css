@@ -1,0 +1,10 @@
+.g-beam-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; width: 100%; max-width: 720px; }
+.g-beam-card { display: flex; flex-direction: column; gap: 10px; padding: 16px; border-radius: var(--radius-lg); background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line-hairline); }
+.g-beam-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.g-beam-name { display: inline-flex; align-items: center; gap: 6px; font: var(--t-body-strong); }
+.g-beam-name .ch-i { color: var(--text-tertiary); }
+.g-beam-text { font: var(--t-small); color: var(--text-secondary); }
+.g-beam-bar { height: 4px; border-radius: 2px; background: var(--surface-sunken); overflow: hidden; }
+.g-beam-bar > span { display: block; width: 40%; height: 100%; border-radius: 2px; background: var(--status-info); animation: ch-indeterminate var(--dur-progress) var(--ease-standard) infinite; }
+.g-beam-card .ch-btn { align-self: flex-start; }
+.g-beam-pill { display: inline-flex; align-items: center; gap: 14px; padding: 8px 16px; border-radius: var(--radius-pill); background: var(--surface-2); font: 500 13px/20px var(--font-sans); }

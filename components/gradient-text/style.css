@@ -1,0 +1,17 @@
+/* Text in the brand colours. Light theme uses the area colours, which are dark enough to read as text. */
+.ch-gtext {
+  --gtext: repeating-linear-gradient(90deg, var(--area-knowledge) 0%, var(--area-workflow) 8.33%, var(--area-alert) 16.67%, var(--area-task) 25%, var(--area-knowledge) 33.33%);
+  color: transparent;
+  background: var(--gtext) 0 0 / 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+/* Flowing: the colours travel through the letters, one lap in about eleven seconds. */
+.ch-gtext--flow { animation: ch-gtext-flow calc(var(--dur-drape) * .5) linear infinite; }
+@keyframes ch-gtext-flow { to { background-position: 100% 0; } }
+/* A small "made by the model" label: a sparkle and the words in the gradient. */
+.ch-gtext-label { display: inline-flex; align-items: center; gap: 4px; font: 500 12px/18px var(--font-sans); }
+.ch-gtext-label > .ch-i { width: 13px; height: 13px; color: var(--area-workflow); }
+@media (forced-colors: active) { .ch-gtext { color: CanvasText; background: none; } }

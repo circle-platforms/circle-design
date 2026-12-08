@@ -1,0 +1,10 @@
+/* Stacked parts: fixed series order from the baseline up; the ground shows through 2 px between parts. */
+.ch-stack-seg { fill: var(--s, var(--area-chart)); transition: opacity var(--dur-fast) var(--ease-standard); }
+.ch-stack-seg.is-hollow { fill: none; stroke: var(--s); stroke-width: 1.5; }
+.ch-stack-hatch { fill: color-mix(in srgb, var(--s) 28%, var(--chart-ground)); }
+.ch-stack-stripe { fill: var(--s); }
+.ch-stack.is-dim .ch-stack-col:not(.is-hot) { opacity: .45; }
+
+@media (forced-colors: active) {
+  .ch-stack-seg { fill: CanvasText; }
+}

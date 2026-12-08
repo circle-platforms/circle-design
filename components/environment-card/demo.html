@@ -1,0 +1,31 @@
+<demo replay title="三种状态" note="24 小格从左到右逐个长出（最右是现在），能用的比例滚到实际值；点“检查连接”看检查过程，结果模糊交叉切换" layout="fill">
+  <ul class="ch-envs" aria-label="测试环境">
+    <li><article class="ch-env" data-state="idle" aria-labelledby="g-env-a">
+      <header class="ch-env-head"><span class="ch-env-icon">{{i server 16}}</span><div class="ch-env-names"><h3 class="ch-env-name" id="g-env-a">测试环境 A</h3><span class="ch-env-product">apv 10.5 · 2 台设备</span></div><span class="ch-env-state"><span class="ch-dot"></span>空闲</span></header>
+      <dl class="ch-env-facts"><div><dt>上次使用</dt><dd>王五 · 今天 09:10</dd></div><div><dt>最近检查</dt><dd data-g-env-check>今天 10:24 · 正常</dd></div></dl>
+      <div class="ch-env-day">
+        <div class="ch-env-hours" role="img" aria-label="最近 24 小时：空闲 19 小时，使用中 5 小时" data-ch-env-hours="iiiiiibbiiiiibbbiiiiiiii"></div>
+        <div class="ch-env-day-foot"><span class="ch-env-legend"><span><i class="ch-env-key" data-h="idle"></i>空闲</span><span><i class="ch-env-key" data-h="busy"></i>使用中</span><span><i class="ch-env-key" data-h="down"></i>离线</span></span><span class="ch-env-ratio">能用 <span data-count-to="100" data-count-format="pct">100%</span></span></div>
+      </div>
+      <footer class="ch-env-foot"><button type="button" class="ch-btn ch-btn--ghost ch-btn--xs" data-g-env-checker>{{i refresh-cw 13}}检查连接</button><a href="#">使用记录</a></footer>
+    </article></li>
+    <li><article class="ch-env" data-state="busy" aria-labelledby="g-env-b">
+      <header class="ch-env-head"><span class="ch-env-icon">{{i server 16}}</span><div class="ch-env-names"><h3 class="ch-env-name" id="g-env-b">测试环境 B</h3><span class="ch-env-product">apv 10.5.1 · 2 台设备</span></div><span class="ch-env-state"><span class="ch-dot ch-m-pulse"></span>使用中</span></header>
+      <dl class="ch-env-facts"><div><dt>正在使用</dt><dd>李四 · 已用 42 分钟</dd></div><div><dt>最近检查</dt><dd>今天 10:20 · 正常</dd></div></dl>
+      <div class="ch-env-day">
+        <div class="ch-env-hours" role="img" aria-label="最近 24 小时：空闲 16 小时，使用中 7 小时，离线 1 小时" data-ch-env-hours="iiiidiiiibbbbiiiiiiibbbb"></div>
+        <div class="ch-env-day-foot"><span class="ch-env-legend"><span><i class="ch-env-key" data-h="idle"></i>空闲</span><span><i class="ch-env-key" data-h="busy"></i>使用中</span><span><i class="ch-env-key" data-h="down"></i>离线</span></span><span class="ch-env-ratio">能用 <span data-count-to="96" data-count-format="pct">96%</span></span></div>
+      </div>
+      <footer class="ch-env-foot"><button type="button" class="ch-btn ch-btn--ghost ch-btn--xs" data-g-env-checker>{{i refresh-cw 13}}检查连接</button><a href="#">使用记录</a></footer>
+    </article></li>
+    <li><article class="ch-env" data-state="offline" aria-labelledby="g-env-c">
+      <header class="ch-env-head"><span class="ch-env-icon">{{i server-off 16}}</span><div class="ch-env-names"><h3 class="ch-env-name" id="g-env-c">测试环境 C</h3><span class="ch-env-product">apv 10.4.6 · 1 台设备</span></div><span class="ch-env-state"><span class="ch-dot"></span>离线</span></header>
+      <dl class="ch-env-facts"><div><dt>上次使用</dt><dd>赵六 · 昨天 17:40</dd></div><div><dt>最近检查</dt><dd class="is-fail" data-g-env-check>今天 08:31 · 未响应</dd></div></dl>
+      <div class="ch-env-day">
+        <div class="ch-env-hours" role="img" aria-label="最近 24 小时：空闲 14 小时，使用中 3 小时，离线 7 小时" data-ch-env-hours="iiiiiiibbbiiiiiiiddddddd"></div>
+        <div class="ch-env-day-foot"><span class="ch-env-legend"><span><i class="ch-env-key" data-h="idle"></i>空闲</span><span><i class="ch-env-key" data-h="busy"></i>使用中</span><span><i class="ch-env-key" data-h="down"></i>离线</span></span><span class="ch-env-ratio">能用 <span data-count-to="71" data-count-format="pct">71%</span></span></div>
+      </div>
+      <footer class="ch-env-foot"><button type="button" class="ch-btn ch-btn--secondary ch-btn--xs" data-g-env-checker data-g-env-fail>{{i refresh-cw 13}}检查连接</button><a href="#">使用记录</a></footer>
+    </article></li>
+  </ul>
+</demo>

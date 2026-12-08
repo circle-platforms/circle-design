@@ -1,0 +1,30 @@
+/* A number that follows a name. Plain by default; a pill when it needs to stand apart. */
+.ch-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  font: var(--t-num-small);
+  font-variant-numeric: tabular-nums;
+  color: var(--text-tertiary);
+  white-space: nowrap;
+  vertical-align: middle;
+  transition: background-color var(--dur-base) var(--ease-standard), color var(--dur-base) var(--ease-standard);
+}
+.ch-count--pill, .ch-count--new, .ch-count--alert {
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-pressed);
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+.ch-count--new { background: var(--status-info-bg); color: var(--status-info-text); }
+.ch-count--alert { background: var(--status-fail-bg); color: var(--status-fail-text); }
+.ch-count[hidden] { display: none; }
+.ch-count.is-popping { animation: ch-pop var(--dur-slow) var(--ease-pop) both; }
+
+@media (forced-colors: active) {
+  .ch-count--pill, .ch-count--new, .ch-count--alert { border: 1px solid CanvasText; }
+}

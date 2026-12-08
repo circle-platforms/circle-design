@@ -1,0 +1,7 @@
+.g-model-bar { display: flex; align-items: center; gap: 6px; padding: 8px 8px 8px 10px; border-radius: var(--radius-lg); background: var(--surface-sunken); box-shadow: inset 0 0 0 1px var(--line-control); }
+.g-model-mode { display: inline-flex; align-items: center; gap: 5px; font: var(--t-caption); color: var(--text-tertiary); }
+.g-model-spacer { flex: 1; }
+.g-model-send { background: var(--inverse-surface); color: var(--text-inverse); }
+.g-model-send:hover { background: var(--inverse-surface); color: var(--text-inverse); }
+.g-model-card { display: grid; justify-items: end; gap: 6px; width: 236px; }
+.g-model-card-menu { width: 100%; min-width: 0; }

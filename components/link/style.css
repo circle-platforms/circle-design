@@ -1,0 +1,40 @@
+/* Links in running text keep a faint underline, so they never rely on colour alone. */
+.ch-link {
+  display: inline;
+  padding: 0;
+  border: 0;
+  border-radius: 2px;
+  background: none;
+  color: var(--text-link);
+  font: inherit;
+  text-align: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(in srgb, currentColor 38%, transparent);
+  text-underline-offset: 3px;
+  cursor: pointer;
+  transition: text-decoration-color var(--dur-fast) var(--ease-standard), color var(--dur-fast) var(--ease-standard);
+}
+.ch-link[hidden] { display: none; }
+.ch-link:hover { text-decoration: underline; text-decoration-color: currentColor; text-underline-offset: 3px; }
+.ch-link > .ch-i { display: inline-block; width: 12px; height: 12px; margin-left: 2px; vertical-align: -1px; }
+.ch-link > .ch-i:first-child { margin: 0 4px 0 0; }
+
+/* Quiet: secondary text until hovered, for names and clients in a fact line. */
+.ch-link--quiet { color: inherit; text-decoration-color: transparent; }
+.ch-link--quiet:hover { color: var(--text-primary); text-decoration-color: currentColor; }
+
+/* Standalone: a link on its own line (查看全部, 打开原文). On hover its underline is drawn from left to right. */
+.ch-link--standalone { display: inline-flex; align-items: center; gap: 4px; font-weight: 500; text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; padding-bottom: 1px; transition: background-size var(--dur-slow) var(--ease-glide), color var(--dur-fast) var(--ease-standard); }
+.ch-link--standalone:hover { text-decoration: none; background-size: 100% 1px; }
+.ch-link--standalone > .ch-i { margin: 0; width: 14px; height: 14px; }
+
+/* Onward: the arrow glides forward. Outward (↗): it leaves diagonally and comes back from the corner. */
+.ch-link--more > .ch-i:last-child { transition: translate var(--dur-slow) var(--ease-pop); }
+.ch-link--more:hover > .ch-i:last-child { translate: 3px 0; }
+.ch-link--out > .ch-i:last-of-type { overflow: visible; }
+.ch-link--out:hover > .ch-i:last-of-type { animation: ch-link-out var(--dur-slow) var(--ease-enter); }
+@keyframes ch-link-out { 45% { translate: 6px -6px; opacity: 0; } 46% { translate: -6px 6px; opacity: 0; } }
+
+/* Small print beside facts: caption size, secondary. */
+.ch-link--sm { font: var(--t-caption); }

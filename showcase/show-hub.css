@@ -1,0 +1,8 @@
+/* ── Hub 实时总览 ── */
+/* The console fills the window: the navigation and the main area take its height, the page runs past the bottom. */
+.g-hub-app { --app-h: 100%; }
+/* One row the height of the window: a tall page or a long detail column scrolls inside, it never stretches the frame. */
+.g-hub-app .ch-app-layout { grid-template-rows: minmax(0, 1fr); }
+.g-hub-app .ch-app-pane > * { flex: none; }
+/* A row or a note leaving. */
+.g-hub-out { animation: ch-out var(--dur-base) var(--ease-exit) forwards; }

@@ -1,0 +1,54 @@
+<demo title="执行中" note="做完的是通过色圆点，当前一步是紫色圆点在呼吸，未开始的是空心圆点；点右上角重播推进" layout="stack" replay>
+  <section class="ch-plan is-running" aria-label="计划" data-g-plan-live>
+    <header class="ch-plan-head">
+      <span class="ch-plan-title">计划</span><span class="ch-plan-now">补上刷新令牌过期的测试</span>
+      <span class="ch-plan-count">1 / 5</span>
+      <button type="button" class="ch-icon-btn ch-icon-btn--sm ch-plan-toggle" aria-expanded="true" aria-label="收起计划">{{i chevron-down 14}}</button>
+    </header>
+    <div class="ch-plan-fold"><div>
+      <ol class="ch-plan-steps">
+        <li class="ch-plan-step is-done"><span class="ch-plan-mark"></span><span class="ch-plan-text">读出登录接口现有的错误码</span></li>
+        <li class="ch-plan-step is-current" aria-current="step"><span class="ch-plan-mark"></span><span class="ch-plan-text">补上刷新令牌过期的测试</span></li>
+        <li class="ch-plan-step"><span class="ch-plan-mark"></span><span class="ch-plan-text">把过期与吊销分开判断，都返回 401</span></li>
+        <li class="ch-plan-step"><span class="ch-plan-mark"></span><span class="ch-plan-text">响应体带上“请重新登录”的说明</span></li>
+        <li class="ch-plan-step"><span class="ch-plan-mark"></span><span class="ch-plan-text">跑一遍 npm test -- auth</span></li>
+      </ol>
+    </div></div>
+  </section>
+</demo>
+
+<demo title="等待确认" note="计划模式下先列出计划，人确认后才动手" layout="stack">
+  <section class="ch-plan" aria-label="计划">
+    <header class="ch-plan-head"><span class="ch-plan-title">计划</span><span class="ch-plan-state">等待确认中</span><span class="ch-plan-count">0 / 4</span></header>
+    <ol class="ch-plan-steps">
+      <li class="ch-plan-step"><span class="ch-plan-mark"></span><span class="ch-plan-text">读出错误码对照表“认证”一页的第 12–14 行</span></li>
+      <li class="ch-plan-step"><span class="ch-plan-mark"></span><span class="ch-plan-text">对照接口规范 › 认证，列出不一致的地方<span class="ch-plan-note">只列出，不改代码</span></span></li>
+      <li class="ch-plan-step"><span class="ch-plan-mark"></span><span class="ch-plan-text">给每一处写出建议的改法</span></li>
+      <li class="ch-plan-step"><span class="ch-plan-mark"></span><span class="ch-plan-text">汇总成一张表</span></li>
+    </ol>
+    <footer class="ch-plan-actions"><span class="ch-plan-actions-note">确认后 Circle 才开始动手</span><button type="button" class="ch-btn ch-btn--secondary ch-btn--sm">继续修改</button><button type="button" class="ch-btn ch-btn--primary ch-btn--sm">按计划执行</button></footer>
+  </section>
+</demo>
+
+<demo title="收起与完成" note="收起后一行写进度和当前步骤；全部完成时进度写满" layout="stack">
+  <section class="ch-plan is-running is-collapsed" aria-label="计划">
+    <header class="ch-plan-head"><span class="ch-plan-title">计划</span><span class="ch-plan-now">把过期与吊销分开判断，都返回 401</span><span class="ch-plan-count">2 / 5</span><button type="button" class="ch-icon-btn ch-icon-btn--sm ch-plan-toggle" aria-expanded="false" aria-label="展开计划">{{i chevron-down 14}}</button></header>
+    <div class="ch-plan-fold"><div>
+      <ol class="ch-plan-steps">
+        <li class="ch-plan-step is-done"><span class="ch-plan-mark"></span><span class="ch-plan-text">读出登录接口现有的错误码</span></li>
+        <li class="ch-plan-step is-done"><span class="ch-plan-mark"></span><span class="ch-plan-text">补上刷新令牌过期的测试</span></li>
+        <li class="ch-plan-step is-current" aria-current="step"><span class="ch-plan-mark"></span><span class="ch-plan-text">把过期与吊销分开判断，都返回 401</span></li>
+        <li class="ch-plan-step"><span class="ch-plan-mark"></span><span class="ch-plan-text">响应体带上“请重新登录”的说明</span></li>
+        <li class="ch-plan-step"><span class="ch-plan-mark"></span><span class="ch-plan-text">跑一遍 npm test -- auth</span></li>
+      </ol>
+    </div></div>
+  </section>
+  <section class="ch-plan" aria-label="计划">
+    <header class="ch-plan-head"><span class="ch-plan-title">计划</span><span class="ch-plan-count">3 / 3</span></header>
+    <ol class="ch-plan-steps">
+      <li class="ch-plan-step is-done"><span class="ch-plan-mark"></span><span class="ch-plan-text">补上三条测试</span></li>
+      <li class="ch-plan-step is-done"><span class="ch-plan-mark"></span><span class="ch-plan-text">改 refreshSession()</span></li>
+      <li class="ch-plan-step is-done"><span class="ch-plan-mark"></span><span class="ch-plan-text">跑一遍 npm test -- auth，5 项全部通过</span></li>
+    </ol>
+  </section>
+</demo>

@@ -1,0 +1,27 @@
+<p>界面上所有文字都用同一种无衬线字体：macOS 上是苹方与 SF Pro，Windows 上是微软雅黑与 Segoe UI；中文由 Circle CJK 绘制。数字一律用等宽数字（tabular），计数、时间、表格的列上下对齐，不再为数字换成等宽字体。等宽字体只用于代码：代码块、终端输出和差异。不加载网络字体，从不合成粗体；字重只用 400、500、600。</p>
+<demo title="字号阶梯" layout="fill" grid="none">{{gen typeScale}}</demo>
+<demo title="中文与英文一样大" note="Circle CJK 只画中文字，取系统自带的中文字体缩到 92%，让中文与英文、数字在同一字号下看起来一样大" layout="fill">
+  <div class="g-cjk">
+    <span class="g-note">缩放后</span><span>近 30 天被引用 1,284 次 · Circle 1.22.0</span>
+    <span class="g-note">原始中文字体</span><span class="g-cjk-raw">近 30 天被引用 1,284 次 · Circle 1.22.0</span>
+  </div>
+</demo>
+<demo title="数字对齐" note="同一种字体，数字用等宽数字：同一列上下对齐、右对齐">
+  <div class="g-nums">
+    <b>比例数字</b><b>等宽数字</b>
+    <span>1,284</span><span class="tab">1,284</span>
+    <span>311</span><span class="tab">311</span>
+    <span>48,000</span><span class="tab">48,000</span>
+    <span>1.2 GB</span><span class="tab">1.2 GB</span>
+  </div>
+</demo>
+<demo title="写法" note="中文与英文、数字之间留一个空格；数字与单位之间留一个空格；路径用 › 连接；时间逐级简化" layout="fill">
+  <div class="g-writing">
+    <div><span>近 30 天</span><s>近30天</s></div>
+    <div><span>1.2 GB · 3 次</span><s>1.2GB · 3次</s></div>
+    <div><span>接口规范 › 认证</span><s>接口规范/认证</s></div>
+    <div><span>今天 10:24 · 昨天 · 10-30</span><s>2026-12-08 10:24:37</s></div>
+    <div><span>等待判定中 · 正在读取 1 个文件</span><s>请稍候…</s></div>
+    <div><span>显示 100 / 共 342</span><s>只显示前 100 条</s></div>
+  </div>
+</demo>

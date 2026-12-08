@@ -1,0 +1,85 @@
+<demo title="一次运行的经过" note="圆点颜色是每一步的结果；当前步骤带脉冲，还没发生的用空心点和虚线" layout="stack">
+  <ol class="ch-timeline">
+    <li class="ch-timeline-item">
+      <span class="ch-timeline-mark" aria-hidden="true"></span>
+      <div class="ch-timeline-body"><p class="ch-timeline-title"><b>张三</b> · Cursor 开始生成用例</p><p class="ch-timeline-meta">原始用例 17 条 · apv 10.5</p></div>
+      <time class="ch-timeline-time">10:02</time>
+    </li>
+    <li class="ch-timeline-item">
+      <span class="ch-timeline-mark" aria-hidden="true"></span>
+      <div class="ch-timeline-body"><p class="ch-timeline-title">读取了 12 份来源</p><p class="ch-timeline-meta">接口规范 › 认证、错误码对照表.xlsx 等</p></div>
+      <time class="ch-timeline-time">10:03</time>
+    </li>
+    <li class="ch-timeline-item" data-tone="fail">
+      <span class="ch-timeline-mark" aria-hidden="true"></span>
+      <div class="ch-timeline-body"><p class="ch-timeline-title">提交结果 · 被拒绝</p><p class="ch-timeline-detail">服务器拒绝了：引用的原文找不到。重新选择引用的段落后再提交。</p></div>
+      <time class="ch-timeline-time">10:21</time>
+    </li>
+    <li class="ch-timeline-item" data-tone="pass">
+      <span class="ch-timeline-mark" aria-hidden="true"></span>
+      <div class="ch-timeline-body"><p class="ch-timeline-title">再次提交 · 已接收</p><p class="ch-timeline-meta">17 条 · 通过 16 · 未通过 1</p></div>
+      <time class="ch-timeline-time">10:24</time>
+    </li>
+    <li class="ch-timeline-item" data-tone="info">
+      <span class="ch-timeline-mark" aria-hidden="true"></span>
+      <div class="ch-timeline-body"><p class="ch-timeline-title">等待判定中</p><p class="ch-timeline-meta">已等 42 秒</p></div>
+      <time class="ch-timeline-time">10:24</time>
+    </li>
+    <li class="ch-timeline-item" data-tone="todo">
+      <span class="ch-timeline-mark" aria-hidden="true"></span>
+      <div class="ch-timeline-body"><p class="ch-timeline-title">交付</p><p class="ch-timeline-meta">判定完成后自动交付</p></div>
+    </li>
+  </ol>
+</demo>
+
+<demo title="带图标" note="知识条目的版本经过：图标说明动作类型，颜色仍只表示结果" layout="stack">
+  <ol class="ch-timeline ch-timeline--icons">
+    <li class="ch-timeline-item">
+      <span class="ch-timeline-mark" aria-hidden="true">{{i plus 12}}</span>
+      <div class="ch-timeline-body"><p class="ch-timeline-title"><b>张三</b> · Claude Code 新建了 接口规范 › 认证</p></div>
+      <time class="ch-timeline-time">11-30</time>
+    </li>
+    <li class="ch-timeline-item">
+      <span class="ch-timeline-mark" aria-hidden="true">{{i file-pen-line 12}}</span>
+      <div class="ch-timeline-body"><p class="ch-timeline-title"><b>张三</b> · Circle 更新了来源</p><p class="ch-timeline-meta">错误码对照表.xlsx · 第 12–14 行</p></div>
+      <time class="ch-timeline-time">12-02</time>
+    </li>
+    <li class="ch-timeline-item" data-tone="pass">
+      <span class="ch-timeline-mark" aria-hidden="true">{{i check 12}}</span>
+      <div class="ch-timeline-body"><p class="ch-timeline-title"><b>李四</b> 验证了来源 · 已验证</p></div>
+      <time class="ch-timeline-time">12-03</time>
+    </li>
+    <li class="ch-timeline-item">
+      <span class="ch-timeline-mark" aria-hidden="true">{{i share-2 12}}</span>
+      <div class="ch-timeline-body"><p class="ch-timeline-title"><b>李四</b> 分享到公共空间</p><p class="ch-timeline-meta">全员可见</p></div>
+      <time class="ch-timeline-time">12-04</time>
+    </li>
+    <li class="ch-timeline-item" data-tone="warn">
+      <span class="ch-timeline-mark" aria-hidden="true">{{i triangle-alert 12}}</span>
+      <div class="ch-timeline-body"><p class="ch-timeline-title">被 接口规范 › 认证（2026 版）取代</p></div>
+      <time class="ch-timeline-time">12-07</time>
+    </li>
+  </ol>
+</demo>
+
+<demo title="实时追加" note="点“下一步”：当前一步出结果时圆点跳变，新的一步浮现进入" layout="stack" replay>
+  <div class="g-tl-live" data-g-tl-live>
+    <ol class="ch-timeline g-tl-list" data-g-tl-list></ol>
+    <div class="g-row"><button type="button" class="ch-btn ch-btn--secondary ch-btn--sm" data-g-tl-next>下一步</button></div>
+  </div>
+</demo>
+
+<demo title="按天分组" note="紧凑版用在详情栏里；跨天时按天分组" surface="2" layout="center">
+  <div class="g-tl-narrow">
+    <h4 class="ch-timeline-day">今天</h4>
+    <ol class="ch-timeline ch-timeline--compact">
+      <li class="ch-timeline-item" data-tone="pass"><span class="ch-timeline-mark" aria-hidden="true"></span><div class="ch-timeline-body"><p class="ch-timeline-title"><b>王五</b> 交付了 17 条用例</p></div><time class="ch-timeline-time">10:31</time></li>
+      <li class="ch-timeline-item"><span class="ch-timeline-mark" aria-hidden="true"></span><div class="ch-timeline-body"><p class="ch-timeline-title"><b>王五</b> · Circle 开始生成用例</p></div><time class="ch-timeline-time">09:12</time></li>
+    </ol>
+    <h4 class="ch-timeline-day">昨天</h4>
+    <ol class="ch-timeline ch-timeline--compact">
+      <li class="ch-timeline-item" data-tone="fail"><span class="ch-timeline-mark" aria-hidden="true"></span><div class="ch-timeline-body"><p class="ch-timeline-title">测试环境 2 准备失败</p><p class="ch-timeline-meta">设备没有回应，已换到测试环境 3</p></div><time class="ch-timeline-time">17:48</time></li>
+      <li class="ch-timeline-item"><span class="ch-timeline-mark" aria-hidden="true"></span><div class="ch-timeline-body"><p class="ch-timeline-title"><b>赵六</b> 查看资料 apv 10.5 · 命令手册</p></div><time class="ch-timeline-time">15:06</time></li>
+    </ol>
+  </div>
+</demo>

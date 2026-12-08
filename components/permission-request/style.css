@@ -1,0 +1,63 @@
+/* A request waiting for a person: a thin frame in the attention colour, the exact thing to approve, three choices.
+   It arrives with a spring — up from below, out of a blur, a little past full size and back. */
+@keyframes ch-request-in { from { opacity: 0; transform: translateY(calc(var(--rise) * 1.5)) scale(var(--pop-scale)); filter: blur(var(--rise-blur)); } }
+.ch-request {
+  position: relative;
+  transform-origin: 50% 100%;
+  animation: ch-request-in var(--dur-emph) var(--ease-pop) both;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  padding: 12px 14px;
+  border-radius: var(--radius-lg);
+  background: color-mix(in srgb, var(--status-warn-bg) 55%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--status-warn) 50%, transparent);
+  font: var(--t-small);
+  color: var(--text-secondary);
+}
+.ch-request-head { display: flex; align-items: center; gap: 8px; color: var(--text-primary); font-weight: 500; }
+.ch-request-head > .ch-i { width: 16px; height: 16px; color: var(--status-warn); }
+.ch-request-what { margin: 0; padding: 8px 10px; border-radius: var(--radius-sm); background: var(--surface-sunken); color: var(--text-primary); font: 400 12px/18px var(--font-sans); white-space: pre-wrap; overflow-wrap: anywhere; }
+.ch-request-what .ch-request-pr { color: var(--text-tertiary); user-select: none; }
+.ch-request-diff { font: var(--t-num-small); }
+.ch-request-diff .is-add { color: var(--status-pass-text); }
+.ch-request-diff .is-del { color: var(--status-fail-text); }
+.ch-request-impact { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 0; font: var(--t-caption); color: var(--text-tertiary); }
+.ch-request-impact span { display: inline-flex; align-items: center; gap: 5px; }
+.ch-request-impact .ch-i { width: 12px; height: 12px; }
+.ch-request-acts { display: flex; flex-wrap: wrap; gap: 8px; }
+.ch-request-key { display: inline-grid; place-items: center; min-width: 16px; height: 16px; margin-left: 2px; padding: 0 4px; border-radius: var(--radius-xs); box-shadow: inset 0 0 0 1px currentColor; font: var(--t-num-small); opacity: .55; }
+
+/* While it waits, a warm light travels round its frame. */
+.ch-request:not([data-state])::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: conic-gradient(from var(--beam-angle), transparent 0 60%, color-mix(in srgb, var(--status-warn) 40%, transparent) 74%, var(--status-warn) 88%, transparent 97%);
+  -webkit-mask: linear-gradient(black, black) content-box, linear-gradient(black, black);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(black, black) content-box exclude, linear-gradient(black, black);
+  animation: ch-beam var(--dur-beam) linear infinite;
+  pointer-events: none;
+}
+
+/* Answered: folds into one line. */
+.ch-request-done { display: none; align-items: center; gap: 8px; min-height: 22px; font: var(--t-small); color: var(--text-tertiary); }
+.ch-request-done > .ch-i { width: 14px; height: 14px; }
+.ch-request-done code { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 400 12px/18px var(--font-sans); color: var(--text-secondary); }
+.ch-request[data-state] { padding-block: 8px; background: transparent; box-shadow: inset 0 0 0 1px var(--line-hairline); animation: none; }
+.ch-request[data-state] > :not(.ch-request-done) { display: none; }
+.ch-request[data-state] > .ch-request-done { display: flex; animation: ch-swap-in var(--dur-slow) var(--ease-enter) both; }
+.ch-request-yes { color: var(--status-pass); }
+.ch-request-no { display: none; color: var(--text-tertiary); }
+.ch-request[data-state="denied"] .ch-request-yes { display: none; }
+.ch-request[data-state="denied"] .ch-request-no { display: inline-block; }
+.ch-request-done b { font-weight: 500; color: var(--text-primary); }
+
+/* The one-line prompt above the composer when a request is out of view. */
+.ch-request-bar { animation: ch-request-in var(--dur-slow) var(--ease-pop) both; display: flex; align-items: center; gap: 8px; min-height: 34px; padding: 0 6px 0 12px; border-radius: var(--radius-md); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--status-warn) 50%, transparent); background: color-mix(in srgb, var(--status-warn-bg) 55%, transparent); font: var(--t-small); color: var(--text-primary); }
+.ch-request-bar > .ch-dot { background: var(--status-warn); }
+.ch-request-bar > button { margin-left: auto; }

@@ -1,0 +1,43 @@
+/* Circle's own checklist: a progress head and a list of boxes that tick themselves. */
+.ch-todo { display: flex; flex-direction: column; gap: 8px; min-width: 0; padding: 10px 12px 12px; border-radius: var(--radius-lg); background: var(--surface-2); font: var(--t-small); color: var(--text-secondary); }
+.ch-todo-head { display: flex; align-items: center; gap: 10px; min-height: 22px; }
+.ch-todo-title { font: 500 12px/18px var(--font-sans); color: var(--text-tertiary); white-space: nowrap; }
+.ch-todo-count { font: var(--t-num-small); font-variant-numeric: tabular-nums; color: var(--text-secondary); white-space: nowrap; }
+.ch-todo-count.is-new { animation: ch-swap-in var(--dur-slow) var(--ease-enter) both; }
+.ch-todo-done { font: var(--t-caption); color: var(--status-pass-text); white-space: nowrap; }
+
+/* Segmented progress: one segment per item, 2 px apart. */
+.ch-todo-bar { display: flex; gap: 2px; flex: 1; min-width: 60px; max-width: 160px; margin-left: auto; }
+.ch-todo-bar > i { flex: 1; height: 4px; border-radius: 1px; background: var(--chart-grid); transition: background-color var(--dur-slow) var(--ease-standard); }
+.ch-todo-bar > i:first-child { border-radius: var(--radius-pill) 1px 1px var(--radius-pill); }
+.ch-todo-bar > i:last-child { border-radius: 1px var(--radius-pill) var(--radius-pill) 1px; }
+.ch-todo-bar > i.is-done { background: var(--status-pass); }
+.ch-todo-bar > i.is-doing { background: color-mix(in srgb, var(--status-info) 55%, var(--chart-grid)); }
+
+.ch-todo-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+.ch-todo-item { display: flex; align-items: flex-start; gap: 10px; padding: 2px 0; line-height: 20px; }
+.ch-todo-text { min-width: 0; text-wrap: pretty; }
+/* The box: an outline square; done draws a check inside it once. */
+.ch-todo-box { position: relative; flex: none; display: grid; place-items: center; width: 14px; height: 14px; margin-top: 3px; border-radius: 4px; box-shadow: inset 0 0 0 1.5px var(--line-control); color: var(--status-pass); transition: box-shadow var(--dur-base) var(--ease-standard), background-color var(--dur-base) var(--ease-standard); }
+.ch-todo-box > .ch-i { width: 12px; height: 12px; stroke-width: 2.5; opacity: 0; }
+.ch-todo-item { transition: color var(--dur-slow) var(--ease-standard); }
+.ch-todo-item.is-done { color: var(--text-tertiary); }
+/* The strike is drawn across the words, line by line, after the check. */
+.ch-todo-run { background: linear-gradient(currentColor, currentColor) 0 calc(50% + 1px) / 0 1px no-repeat; -webkit-box-decoration-break: clone; box-decoration-break: clone; transition: background-size var(--dur-emph) var(--ease-glide) var(--dur-base); }
+.ch-todo-item.is-done .ch-todo-run { background-size: 100% 1px; }
+.ch-todo-item.is-done .ch-todo-box { box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--status-pass) 70%, transparent); background: var(--status-pass-bg); }
+.ch-todo-item.is-done .ch-todo-box > .ch-i { opacity: 1; }
+/* Finishing an item: the box pops, the check is drawn, then the strike runs through the words. */
+.ch-todo-item.is-done.is-new .ch-todo-box { animation: ch-pop var(--dur-slow) var(--ease-pop) both; }
+.ch-todo-item.is-done.is-new .ch-todo-box > .ch-i :is(path, polyline) { stroke-dasharray: 24; animation: ch-draw var(--dur-slow) var(--ease-enter) both; animation-delay: var(--dur-fast); }
+.ch-todo-item.is-doing { color: var(--text-primary); font-weight: 500; }
+.ch-todo-item.is-doing .ch-todo-box { box-shadow: none; border-radius: 50%; border: 1.5px solid var(--status-info); border-right-color: transparent; animation: ch-spin var(--dur-spin) linear infinite; }
+
+/* All done: folded into one line that can open again. */
+.ch-todo-fold { display: grid; grid-template-rows: 1fr; transition: grid-template-rows var(--dur-slow) var(--ease-standard); }
+.ch-todo-fold > * { min-height: 0; overflow: hidden; }
+.ch-todo.is-collapsed { gap: 0; }
+.ch-todo.is-collapsed .ch-todo-fold { grid-template-rows: 0fr; }
+.ch-todo-toggle { margin: -4px -6px -4px 0; }
+.ch-todo-toggle .ch-i { transition: rotate var(--dur-base) var(--ease-standard); }
+.ch-todo-toggle[aria-expanded="false"] .ch-i { rotate: -90deg; }

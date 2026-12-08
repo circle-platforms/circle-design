@@ -1,0 +1,60 @@
+<demo title="连接的客户端" note="正在连接带脉冲；断开的写最近连接；收回的整行变淡" layout="fill">
+  <ul class="ch-clientrow-list" aria-label="连接的客户端">
+    <li class="ch-clientrow">
+      <span class="ch-client-mark ch-client-mark--32" data-client-mark="Circle"></span>
+      <div class="ch-clientrow-main"><a class="ch-clientrow-name" href="#">Circle<span class="ch-clientrow-ver">1.22.0</span></a><span class="ch-clientrow-sub">张三 · OAuth 登录</span></div>
+      <span class="ch-clientrow-state ch-status ch-status--info"><span class="ch-dot ch-m-pulse"></span>正在连接</span>
+      <span class="ch-clientrow-time">今天 10:24</span>
+      <span class="ch-clientrow-actions"><button type="button" class="ch-btn ch-btn--ghost ch-btn--xs" aria-label="收回 Circle 的连接…">收回…</button></span>
+    </li>
+    <li class="ch-clientrow">
+      <span class="ch-client-mark ch-client-mark--32" data-client-mark="Claude Code"></span>
+      <div class="ch-clientrow-main"><a class="ch-clientrow-name" href="#">Claude Code<span class="ch-clientrow-ver">2.1</span></a><span class="ch-clientrow-sub">李四 · OAuth 登录</span></div>
+      <span class="ch-clientrow-state ch-status ch-status--info"><span class="ch-dot ch-m-pulse"></span>正在连接</span>
+      <span class="ch-clientrow-time">今天 09:12</span>
+      <span class="ch-clientrow-actions"><button type="button" class="ch-btn ch-btn--ghost ch-btn--xs" aria-label="收回 Claude Code 的连接…">收回…</button></span>
+    </li>
+    <li class="ch-clientrow">
+      <span class="ch-client-mark ch-client-mark--32" data-client-mark="Cursor"></span>
+      <div class="ch-clientrow-main"><a class="ch-clientrow-name" href="#">Cursor<span class="ch-clientrow-ver">2.3</span></a><span class="ch-clientrow-sub">王五 · 令牌“测试机”</span></div>
+      <span class="ch-clientrow-state ch-status ch-status--pending"><span class="ch-dot"></span>已断开</span>
+      <span class="ch-clientrow-time">昨天 16:20</span>
+      <span class="ch-clientrow-actions"><button type="button" class="ch-btn ch-btn--ghost ch-btn--xs" aria-label="收回 Cursor 的连接…">收回…</button></span>
+    </li>
+    <li class="ch-clientrow">
+      <span class="ch-client-mark ch-client-mark--32" data-client-mark=""></span>
+      <div class="ch-clientrow-main"><a class="ch-clientrow-name" href="#">客户端</a><span class="ch-clientrow-sub">管理员签发的令牌“夜间巡检脚本”</span></div>
+      <span class="ch-clientrow-state ch-status ch-status--pending"><span class="ch-dot"></span>已断开</span>
+      <span class="ch-clientrow-time">11-30</span>
+      <span class="ch-clientrow-actions"><button type="button" class="ch-btn ch-btn--ghost ch-btn--xs" aria-label="收回 客户端 的连接…">收回…</button></span>
+    </li>
+    <li class="ch-clientrow is-off">
+      <span class="ch-client-mark ch-client-mark--32" data-client-mark="Zed"></span>
+      <div class="ch-clientrow-main"><a class="ch-clientrow-name" href="#">Zed<span class="ch-clientrow-ver">0.180</span></a><span class="ch-clientrow-sub">吴九 · 11-02 由 张三 收回</span></div>
+      <span class="ch-clientrow-state ch-status ch-status--fail"><span class="ch-dot"></span>已收回</span>
+      <span class="ch-clientrow-time">10-28</span>
+      <span class="ch-clientrow-actions"></span>
+    </li>
+  </ul>
+</demo>
+
+<demo title="窄宽度" note="窄于 600 像素时状态移到名字下方，时间收起" layout="stack">
+  <div class="g-clientrow-narrow">
+    <ul class="ch-clientrow-list" aria-label="连接的客户端">
+      <li class="ch-clientrow">
+        <span class="ch-client-mark ch-client-mark--32" data-client-mark="Circle"></span>
+        <div class="ch-clientrow-main"><a class="ch-clientrow-name" href="#">Circle<span class="ch-clientrow-ver">1.22.0</span></a><span class="ch-clientrow-sub">张三 · OAuth 登录</span></div>
+        <span class="ch-clientrow-state ch-status ch-status--info"><span class="ch-dot ch-m-pulse"></span>正在连接</span>
+        <span class="ch-clientrow-time">今天 10:24</span>
+        <span class="ch-clientrow-actions"><button type="button" class="ch-icon-btn ch-icon-btn--sm" aria-label="Circle 的更多操作">{{i ellipsis 14}}</button></span>
+      </li>
+      <li class="ch-clientrow">
+        <span class="ch-client-mark ch-client-mark--32" data-client-mark="Cursor"></span>
+        <div class="ch-clientrow-main"><a class="ch-clientrow-name" href="#">Cursor<span class="ch-clientrow-ver">2.3</span></a><span class="ch-clientrow-sub">王五 · 令牌“测试机”</span></div>
+        <span class="ch-clientrow-state ch-status ch-status--pending"><span class="ch-dot"></span>已断开 · 昨天 16:20</span>
+        <span class="ch-clientrow-time">昨天 16:20</span>
+        <span class="ch-clientrow-actions"><button type="button" class="ch-icon-btn ch-icon-btn--sm" aria-label="Cursor 的更多操作">{{i ellipsis 14}}</button></span>
+      </li>
+    </ul>
+  </div>
+</demo>

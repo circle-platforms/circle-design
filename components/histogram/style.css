@@ -1,0 +1,11 @@
+/* Bins in the page's area colour; the median line in secondary text, the nine-in-ten line dashed. */
+.ch-histo-bin { fill: var(--s, var(--area-chart)); transition: opacity var(--dur-fast) var(--ease-standard); }
+.ch-histo.is-dim .ch-histo-col:not(.is-hot) { opacity: .45; }
+.ch-histo-mark { stroke: var(--text-secondary); stroke-width: 1; shape-rendering: crispEdges; }
+.ch-histo-mark.is-dashed { stroke: var(--text-tertiary); stroke-dasharray: 3 3; }
+.ch-histo-note { fill: var(--text-secondary); font: 500 11px var(--font-sans); }
+
+@media (forced-colors: active) {
+  .ch-histo-bin { fill: CanvasText; }
+  .ch-histo-mark { stroke: CanvasText; }
+}

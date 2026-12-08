@@ -1,0 +1,7 @@
+.g-nav-frame { display: flex; width: var(--nav-width); height: 720px; border-radius: 12px; overflow: hidden; box-shadow: inset 0 0 0 1px var(--line-hairline); }
+.g-nav-frame > .ch-nav { flex: 1; }
+.g-nav-short { display: flex; flex-direction: column; gap: 10px; width: var(--nav-width); padding: 16px 12px; border-radius: 12px; background: var(--surface-0); box-shadow: inset 0 0 0 1px var(--line-hairline); }
+.g-nav-short:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.g-nav-say { margin: 0; padding: 0 2px; font: var(--t-caption); color: var(--text-tertiary); }
+.g-nav-bar { --app-h: 52px; width: 100%; max-width: 560px; margin: 0 auto; border-radius: 12px; overflow: hidden; box-shadow: inset 0 0 0 1px var(--line-hairline); }
+.g-nav-card { width: 232px; height: auto; overflow: hidden; border-radius: 10px; box-shadow: inset 0 0 0 1px var(--line-hairline); padding-bottom: 12px; }

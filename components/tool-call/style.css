@@ -1,0 +1,64 @@
+/* One action Circle took. The row is a summary; details hold the input and output. */
+.ch-toolcall {
+  display: block;
+  border-radius: var(--radius-md);
+  background: var(--surface-2);
+  color: var(--text-secondary);
+  font: var(--t-small);
+  transition: background-color var(--dur-fast) var(--ease-standard), box-shadow var(--dur-fast) var(--ease-standard);
+}
+.ch-toolcall-row, .ch-toolcall > summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 34px;
+  padding: 0 10px 0 11px;
+  border-radius: inherit;
+  list-style: none;
+  min-width: 0;
+}
+.ch-toolcall > summary { cursor: pointer; user-select: none; }
+.ch-toolcall > summary::-webkit-details-marker { display: none; }
+.ch-toolcall > summary:hover { background: var(--surface-hover); }
+.ch-toolcall > summary:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.ch-toolcall-icon { flex: none; width: 14px; height: 14px; color: var(--text-tertiary); }
+.ch-toolcall-verb { flex: none; color: var(--text-secondary); font-weight: 500; white-space: nowrap; }
+.ch-toolcall-obj { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 400 12px/18px var(--font-sans); color: var(--text-primary); }
+.ch-toolcall-meta { flex: none; color: var(--text-tertiary); font: var(--t-caption); white-space: nowrap; }
+.ch-toolcall-end { margin-left: auto; display: inline-flex; align-items: center; gap: 8px; flex: none; padding-left: 8px; }
+.ch-toolcall-time { font: var(--t-num-small); font-variant-numeric: tabular-nums; color: var(--text-tertiary); white-space: nowrap; }
+.ch-toolcall-chev { width: 14px; height: 14px; color: var(--text-tertiary); transition: rotate var(--dur-base) var(--ease-standard); }
+.ch-toolcall[open] .ch-toolcall-chev { rotate: 90deg; }
+.ch-toolcall-diff { font: var(--t-num-small); white-space: nowrap; }
+.ch-toolcall-diff .is-add { color: var(--status-pass-text); }
+.ch-toolcall-diff .is-del { color: var(--status-fail-text); }
+
+/* Running: the verb carries the sheen, a turning ring stands where the time will be. */
+.ch-toolcall[data-state="running"] .ch-toolcall-verb { color: transparent; background: linear-gradient(90deg, var(--text-tertiary) 0 38%, var(--text-primary) 50%, var(--text-tertiary) 62% 100%) 0 0 / 250% 100% no-repeat; -webkit-background-clip: text; background-clip: text; animation: ch-sheen var(--dur-sheen) linear infinite; }
+.ch-toolcall-spin { width: 12px; height: 12px; border-radius: 50%; border: 1.5px solid var(--text-tertiary); border-right-color: transparent; animation: ch-spin var(--dur-spin) linear infinite; }
+
+/* Done: the check is drawn once when the call finishes. */
+.ch-toolcall-done { width: 13px; height: 13px; color: var(--status-pass); }
+
+/* Failed and waiting carry their state in words, in the status colours. */
+.ch-toolcall-state { font: 500 12px/18px var(--font-sans); white-space: nowrap; }
+.ch-toolcall[data-state="failed"] .ch-toolcall-icon { color: var(--status-fail); }
+.ch-toolcall[data-state="failed"] .ch-toolcall-state { color: var(--status-fail-text); }
+.ch-toolcall[data-state="waiting"] { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--status-warn) 45%, transparent); }
+.ch-toolcall[data-state="waiting"] .ch-toolcall-icon { color: var(--status-warn); }
+.ch-toolcall[data-state="waiting"] .ch-toolcall-state { color: var(--status-warn-text); }
+.ch-toolcall-state a { margin-left: 8px; font-weight: 500; }
+
+/* Details: input and output, monospace, at most twelve lines before scrolling. */
+.ch-toolcall::details-content { interpolate-size: allow-keywords; overflow: clip; contain: layout; transition: block-size var(--dur-slow) var(--ease-standard), content-visibility var(--dur-slow); transition-behavior: allow-discrete; }
+.ch-toolcall:not([open])::details-content { block-size: 0; }
+.ch-toolcall-body { display: flex; flex-direction: column; gap: 8px; margin: 0 10px 10px; padding-top: 10px; box-shadow: inset 0 1px 0 var(--line-hairline); }
+.ch-toolcall-label { font: var(--t-label); letter-spacing: var(--t-label-ls); color: var(--text-tertiary); }
+.ch-toolcall-io { margin: 0; max-height: calc(12 * 18px + 20px); overflow: auto; padding: 10px 12px; border-radius: var(--radius-sm); background: var(--surface-sunken); color: var(--text-secondary); font: 400 12px/18px var(--font-sans); white-space: pre-wrap; overflow-wrap: anywhere; }
+.ch-toolcall-io .is-err { color: var(--status-fail-text); }
+.ch-toolcall-io .is-ok { color: var(--status-pass-text); }
+.ch-toolcall-io .is-dim { color: var(--text-tertiary); }
+.ch-toolcall-note { margin: 0; color: var(--text-primary); font: var(--t-small); }
+
+/* A list of calls in a conversation. */
+.ch-toolcalls { display: flex; flex-direction: column; gap: 4px; }

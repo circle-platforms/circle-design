@@ -1,0 +1,55 @@
+/* Copy: an icon (and optionally a word) that turns into a drawn check for a moment. */
+.ch-copy {
+  --copy-h: 26px;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: var(--copy-h);
+  min-width: var(--copy-h);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-tertiary);
+  font: 500 12px/1 var(--font-sans);
+  white-space: nowrap;
+  cursor: pointer;
+  vertical-align: middle;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color var(--dur-fast) var(--ease-standard), color var(--dur-fast) var(--ease-standard), scale var(--dur-fast) var(--ease-standard);
+}
+.ch-copy:hover { background: var(--surface-hover); color: var(--text-primary); }
+.ch-copy:active { scale: .94; }
+.ch-copy--md { --copy-h: 30px; border-radius: var(--radius-md); }
+.ch-copy--label { padding: 0 8px 0 7px; }
+
+/* The two marks share one square. Copying: the copy mark blurs away, the check springs in and is drawn. */
+.ch-copy-marks { position: relative; display: inline-grid; flex: none; width: 14px; height: 14px; }
+.ch-copy-marks > .ch-i { grid-area: 1 / 1; width: 14px; height: 14px; transition: opacity var(--dur-base) var(--ease-standard), scale var(--dur-slow) var(--ease-pop), rotate var(--dur-slow) var(--ease-pop), filter var(--dur-base) var(--ease-standard); }
+.ch-copy-done { opacity: 0; scale: .4; rotate: -25deg; filter: blur(var(--rise-blur)); color: var(--status-pass); }
+.ch-copy-done :is(path, polyline) { stroke-dasharray: 24; stroke-dashoffset: 24; transition: stroke-dashoffset var(--dur-fast) var(--ease-exit); }
+.ch-copy[data-state="copied"] { color: var(--status-pass-text); }
+.ch-copy[data-state="copied"] .ch-copy-idle { opacity: 0; scale: .4; rotate: 25deg; filter: blur(var(--rise-blur)); }
+.ch-copy[data-state="copied"] .ch-copy-done { opacity: 1; scale: 1; rotate: 0deg; filter: none; }
+.ch-copy[data-state="copied"] .ch-copy-done :is(path, polyline) { stroke-dashoffset: 0; transition: stroke-dashoffset var(--dur-slow) var(--ease-enter) calc(var(--dur-fast) * .5); }
+.ch-copy[data-state="selected"] { color: var(--status-info-text); }
+
+/* The word swaps through a blur: the old one rises away, the new one comes up into focus. Width never jumps. */
+.ch-copy-label { display: inline-grid; overflow: hidden; }
+.ch-copy-label > span { grid-area: 1 / 1; transition: opacity var(--dur-base) var(--ease-standard), translate var(--dur-slow) var(--ease-enter), filter var(--dur-base) var(--ease-standard); }
+.ch-copy-label > span:not(:first-child) { opacity: 0; translate: 0 60%; filter: blur(var(--swap-blur)); }
+.ch-copy[data-state="copied"] .ch-copy-label > span:first-child,
+.ch-copy[data-state="selected"] .ch-copy-label:has(> .is-selected) > span:first-child { opacity: 0; translate: 0 -60%; filter: blur(var(--swap-blur)); }
+.ch-copy[data-state="copied"] .ch-copy-label > .is-copied,
+.ch-copy[data-state="selected"] .ch-copy-label > .is-selected { opacity: 1; translate: 0 0; filter: none; }
+
+/* A value with its copy button, as in technical details and tokens. */
+.ch-copy-value { display: inline-flex; align-items: center; gap: 4px; max-width: 100%; min-width: 0; }
+.ch-copy-value > code, .ch-copy-value > span:first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 400 12px/18px var(--font-sans); color: var(--text-primary); }
+
+/* In the corner of a code block: shown when the block is hovered or focused; always on touch screens. */
+.ch-copy--corner { position: absolute; top: 6px; right: 6px; z-index: 1; background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line-hairline); opacity: 0; transition: opacity var(--dur-fast) var(--ease-standard), background-color var(--dur-fast) var(--ease-standard), color var(--dur-fast) var(--ease-standard); }
+:hover > .ch-copy--corner, :focus-within > .ch-copy--corner, .ch-copy--corner:focus-visible, .ch-copy--corner[data-state] { opacity: 1; }
+@media (hover: none) { .ch-copy--corner { opacity: 1; } }

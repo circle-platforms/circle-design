@@ -1,0 +1,37 @@
+/* Ranked bars: name, a bar from the left baseline rounded at its end, the value in mono on the right. */
+.ch-barlist { container-type: inline-size; display: flex; flex-direction: column; gap: 2px; margin: 0; padding: 0; list-style: none; font: var(--t-small); }
+.ch-barlist-row { position: relative; display: grid; grid-template-columns: minmax(72px, var(--barlist-name, 140px)) minmax(0, 1fr) minmax(4ch, auto); align-items: center; gap: 12px; min-height: 30px; padding: 0 8px; border-radius: var(--radius-sm); transition: background-color var(--dur-fast) var(--ease-standard); }
+.ch-barlist-row:hover { background: var(--surface-hover); }
+.ch-barlist-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-primary); }
+.ch-barlist-name a { color: inherit; }
+.ch-barlist-name a::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.ch-barlist-name a:focus-visible { outline: none; }
+.ch-barlist-row:has(a:focus-visible) { outline: 2px solid var(--focus-ring); outline-offset: 1px; }
+.ch-barlist-track { position: relative; display: block; height: 8px; }
+.ch-barlist-bar { display: block; width: max(2px, var(--v, 0%)); height: 100%; border-radius: 0 4px 4px 0; background: var(--s, var(--area-chart)); }
+.ch-barlist-bar.is-zero { width: 1px; background: var(--chart-grid); }
+.ch-barlist-val { text-align: right; font: var(--t-num); font-variant-numeric: tabular-nums; color: var(--text-primary); white-space: nowrap; }
+.ch-barlist-val small { margin-left: 6px; font: var(--t-num-small); color: var(--text-tertiary); }
+.ch-barlist-row.is-other .ch-barlist-name, .ch-barlist-row.is-other .ch-barlist-val { color: var(--text-tertiary); }
+.ch-barlist-row.is-other .ch-barlist-bar { background: var(--chart-grid); }
+.ch-barlist-head { display: grid; grid-template-columns: minmax(72px, var(--barlist-name, 140px)) minmax(0, 1fr) minmax(4ch, auto); gap: 12px; padding: 0 8px 4px; font: var(--t-label); letter-spacing: var(--t-label-ls); color: var(--text-tertiary); }
+.ch-barlist-head > :last-child { text-align: right; }
+
+/* Narrow: the name and value share a line, the bar runs underneath. */
+@container (width < 360px) {
+  .ch-barlist-row { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "name val" "bar bar"; row-gap: 4px; padding-block: 6px; }
+  .ch-barlist-name { grid-area: name; }
+  .ch-barlist-val { grid-area: val; }
+  .ch-barlist-track { grid-area: bar; height: 6px; }
+  .ch-barlist-head { display: none; }
+}
+
+@media (forced-colors: active) {
+  .ch-barlist-bar { background: CanvasText; }
+}
+
+/* First sight: each bar stretches from the baseline in turn. Later changes slide to the new length. */
+.ch-barlist-bar { transition: width var(--dur-slow) var(--ease-standard); }
+.ch-barlist.is-armed .ch-barlist-bar { transform-origin: 0 50%; animation: ch-grow-x var(--dur-grow) var(--ease-enter) both paused; animation-delay: calc(var(--i, 0) * var(--stagger)); }
+.ch-barlist.is-armed .ch-barlist-val { animation: ch-fade var(--dur-base) var(--ease-standard) both paused; animation-delay: calc(var(--dur-grow) * .5); }
+.ch-barlist.is-seen :is(.ch-barlist-bar, .ch-barlist-val) { animation-play-state: running; }

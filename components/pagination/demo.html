@@ -1,0 +1,53 @@
+<demo title="翻页" note="点页码或左右按钮：事实行淡入替换" layout="stack">
+  <nav class="ch-pager" aria-label="分页" data-g-pager data-total="342" data-size="100">
+    <span class="ch-pager-info" aria-live="off">显示 <b>101–200</b> / 共 <b>342</b></span>
+    <div class="ch-pager-pages"></div>
+  </nav>
+</demo>
+
+<demo title="页数很多时" note="保留首页、末页与当前页左右各一页" layout="stack">
+  <nav class="ch-pager" aria-label="分页">
+    <span class="ch-pager-info">显示 <b>1–50</b> / 共 <b>896</b></span>
+    <div class="ch-pager-pages">
+      <a class="ch-pager-step" href="#" aria-label="上一页" aria-disabled="true">{{i chevron-left 16}}</a>
+      <a class="ch-pager-page" href="#" aria-current="page" aria-label="第 1 页">1</a>
+      <a class="ch-pager-page" href="#" aria-label="第 2 页">2</a>
+      <a class="ch-pager-page" href="#" aria-label="第 3 页">3</a>
+      <span class="ch-pager-gap" aria-hidden="true">…</span>
+      <a class="ch-pager-page" href="#" aria-label="第 18 页">18</a>
+      <a class="ch-pager-step" href="#" aria-label="下一页">{{i chevron-right 16}}</a>
+    </div>
+  </nav>
+  <nav class="ch-pager" aria-label="分页">
+    <span class="ch-pager-info">显示 <b>401–450</b> / 共 <b>896</b></span>
+    <div class="ch-pager-pages">
+      <a class="ch-pager-step" href="#" aria-label="上一页">{{i chevron-left 16}}</a>
+      <a class="ch-pager-page" href="#" aria-label="第 1 页">1</a>
+      <span class="ch-pager-gap" aria-hidden="true">…</span>
+      <a class="ch-pager-page" href="#" aria-label="第 8 页">8</a>
+      <a class="ch-pager-page" href="#" aria-current="page" aria-label="第 9 页">9</a>
+      <a class="ch-pager-page" href="#" aria-label="第 10 页">10</a>
+      <span class="ch-pager-gap" aria-hidden="true">…</span>
+      <a class="ch-pager-page" href="#" aria-label="第 18 页">18</a>
+      <a class="ch-pager-step" href="#" aria-label="下一页">{{i chevron-right 16}}</a>
+    </div>
+  </nav>
+  <nav class="ch-pager ch-pager--compact" aria-label="分页">
+    <span class="ch-pager-info">共 <b>342</b> 条</span>
+    <div class="ch-pager-pages">
+      <a class="ch-pager-step" href="#" aria-label="上一页">{{i chevron-left 16}}</a>
+      <span class="ch-pager-where">第 <b>2</b> / 4 页</span>
+      <a class="ch-pager-step" href="#" aria-label="下一页">{{i chevron-right 16}}</a>
+    </div>
+  </nav>
+</demo>
+
+<demo title="加载更多" note="按时间往下翻的列表：新加的行依次浮现，加载完写明已显示全部" layout="stack" replay>
+  <div class="g-pager-list" data-g-pager-more data-total="9" data-size="3">
+    <ol class="g-pager-rows"></ol>
+    <div class="ch-pager ch-pager--more">
+      <span class="ch-pager-info"></span>
+      <button type="button" class="ch-btn ch-btn--secondary ch-btn--sm" data-g-pager-load>加载更多</button>
+    </div>
+  </div>
+</demo>

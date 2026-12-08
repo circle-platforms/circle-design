@@ -1,0 +1,19 @@
+.g-skel-frame { border-radius: var(--radius-lg); background: var(--surface-1); box-shadow: inset 0 0 0 1px var(--line-hairline); overflow-x: auto; }
+.g-skel-table { width: 100%; min-width: 420px; border-collapse: collapse; font: var(--t-small); }
+.g-skel-table th { padding: 10px 14px; text-align: start; font: var(--t-label); letter-spacing: var(--t-label-ls); color: var(--text-tertiary); white-space: nowrap; }
+.g-skel-table td { height: 44px; padding: 0 14px; box-shadow: inset 0 1px 0 var(--line-hairline); }
+.g-skel-num { text-align: end; }
+.g-skel-end { margin-left: auto; }
+.g-skel-inspector { display: flex; flex-direction: column; gap: 10px; width: 100%; max-width: 332px; margin-inline: auto; }
+.g-skel-kv { display: grid; grid-template-columns: 72px minmax(0, 1fr); align-items: center; gap: 12px 8px; margin: 10px 0; font: var(--t-small); }
+.g-skel-kv dt { color: var(--text-tertiary); }
+.g-skel-kv dd { margin: 0; }
+.g-skel-live { display: flex; flex-direction: column; gap: 12px; }
+.g-skel-row { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 0 12px; }
+.g-skel-row + .g-skel-row { box-shadow: inset 0 1px 0 var(--line-hairline); }
+.g-skel-face { display: grid; place-items: center; flex: none; width: 28px; height: 28px; border-radius: 50%; background: color-mix(in srgb, var(--text-tertiary) 18%, transparent); font: 600 12px/1 var(--font-sans); color: var(--text-secondary); }
+.g-skel-main { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; }
+.g-skel-title { font: 500 14px/20px var(--font-sans); color: var(--text-primary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.g-skel-meta { font: var(--t-caption); color: var(--text-tertiary); }
+.g-skel-card { width: 100%; max-width: 250px; }
+.g-skel-card-row { min-height: 40px; padding: 0 4px; }

@@ -1,0 +1,8 @@
+/* ── 多个智能体一起干活 ── */
+.g-sagent-app { --wb-h: 100%; height: 100%; }
+.g-sagent-app .ch-wb-convo, .g-sagent-app .ch-overview-list { scrollbar-width: none; }
+.g-sagent-app .ch-wb-convo::-webkit-scrollbar, .g-sagent-app .ch-overview-list::-webkit-scrollbar { display: none; }
+.g-sagent-app .ch-wb-thread { padding-bottom: 8px; }
+.g-sagent-empty { margin: 2px 0 4px; color: var(--text-tertiary); font: var(--t-small); }
+/* The summary, the scene's hero: a little more air above it. */
+.g-sagent-sum { margin-top: 4px; }

@@ -1,0 +1,38 @@
+<demo title="过了 10 秒" note="前 10 秒只转圈、写“正在提交”；过了 10 秒文字模糊切换成“等待判定中”，已等时间出现并逐位滚动。示例从第 7 秒开始" layout="stack" replay>
+  <div class="g-wait-run" data-g-wait-run>
+    <div class="g-wait-line">
+      <span class="g-note">17 条结果</span>
+      <span class="ch-wait" data-since="manual" data-doing="正在提交" data-waiting="等待判定中" data-cancelled="已取消判定">
+        <span class="ch-wait-mark"><span class="ch-spinner ch-spinner--sm" aria-hidden="true"></span></span>
+        <span class="ch-wait-text">正在提交</span>
+        <span class="ch-wait-elapsed" hidden>已等 0 秒</span>
+        <button type="button" class="ch-btn ch-btn--ghost ch-btn--xs ch-wait-cancel" aria-label="取消判定" hidden>取消</button>
+      </span>
+    </div>
+  </div>
+</demo>
+
+<demo title="正在×× 与 等待××中" note="产品自己在做的写“正在××”；等别人或外部条件的写“等待××中”，等成员回应用注意色" layout="stack">
+  <dl class="g-wait-compare">
+    <dt><span class="ch-wait" data-since="-3" data-after="Infinity"><span class="ch-wait-mark"><span class="ch-spinner ch-spinner--sm" aria-hidden="true"></span></span><span class="ch-wait-text">正在读取 12 个文件</span><span class="ch-wait-elapsed" hidden></span></span></dt>
+    <dd>Circle 自己在做</dd>
+    <dt><span class="ch-wait" data-since="-5" data-after="Infinity"><span class="ch-wait-mark"><span class="ch-spinner ch-spinner--sm" aria-hidden="true"></span></span><span class="ch-wait-text">正在运行 2 条命令</span><span class="ch-wait-elapsed" hidden></span></span></dt>
+    <dd>Circle 自己在做</dd>
+    <dt><span class="ch-wait" data-since="-42" data-doing="正在判定" data-waiting="等待判定中"><span class="ch-wait-mark">{{i clock 14}}</span><span class="ch-wait-text">等待判定中</span><span class="ch-wait-elapsed">已等 42 秒</span><button type="button" class="ch-btn ch-btn--ghost ch-btn--xs ch-wait-cancel" aria-label="取消判定">取消</button></span></dt>
+    <dd>等 circle-hub</dd>
+    <dt><span class="ch-wait" data-since="-190" data-who="user" data-doing="正在请求批准" data-waiting="等待回应中"><span class="ch-wait-mark">{{i clock 14}}</span><span class="ch-wait-text">等待回应中</span><span class="ch-wait-elapsed">已等 3 分 10 秒</span></span></dt>
+    <dd>等成员批准</dd>
+    <dt><span class="ch-wait" data-since="-18" data-doing="正在重启运行时" data-waiting="等待运行时重启中"><span class="ch-wait-mark">{{i clock 14}}</span><span class="ch-wait-text">等待运行时重启中</span><span class="ch-wait-elapsed">已等 18 秒</span></span></dt>
+    <dd>等外部条件</dd>
+  </dl>
+</demo>
+
+<demo title="整块等待" note="一块区域都在等：轨道转圈、在等什么、一般要多久、逐位滚动的已等时间、取消" layout="stack">
+  <div class="ch-wait ch-wait--block g-wait-frame" data-mark="keep" data-since="-74" data-doing="正在准备测试环境" data-waiting="等待测试环境就绪中" data-cancelled="已取消准备">
+    <span class="ch-wait-mark"><span class="ch-spinner ch-spinner--orbit ch-spinner--lg" aria-hidden="true"><i></i><i></i><i></i><i></i></span></span>
+    <span class="ch-wait-text">等待测试环境就绪中</span>
+    <p class="ch-wait-note">apv 10.5 · 测试环境 2 正在重启，一般需要 1–3 分钟；好了之后会自动继续。</p>
+    <span class="ch-wait-elapsed">已等 1 分 14 秒</span>
+    <button type="button" class="ch-btn ch-btn--secondary ch-btn--sm ch-wait-cancel" aria-label="取消准备测试环境">取消</button>
+  </div>
+</demo>

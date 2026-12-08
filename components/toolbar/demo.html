@@ -1,0 +1,56 @@
+<demo title="一行放下" note="时间范围 → 筛选 → 搜索 → 显示方式 → 主操作；改任何一项，下面的结果数滚到新值" layout="fill">
+  <div class="ch-toolbar" role="toolbar" aria-label="筛选知识条目" data-g-toolbar>
+    <div class="ch-toolbar-row">
+      <div class="ch-seg ch-seg--sm" role="radiogroup" aria-label="时间范围">
+        <button type="button" role="radio" aria-checked="true" data-value="7">近 7 天</button>
+        <button type="button" role="radio" aria-checked="false" data-value="14">近 14 天</button>
+        <button type="button" role="radio" aria-checked="false" data-value="30">近 30 天</button>
+      </div>
+      <span class="ch-toolbar-sep" aria-hidden="true"></span>
+      <div class="ch-toolbar-group" role="group" aria-label="状态">
+        <button type="button" class="ch-chip" aria-pressed="false" data-g-n="1102">已验证<span class="ch-chip-count">1,102</span></button>
+        <button type="button" class="ch-chip" aria-pressed="true" data-g-n="182">待验证<span class="ch-chip-count">182</span></button>
+        <button type="button" class="ch-chip" aria-pressed="false" data-g-n="12">有冲突<span class="ch-chip-count">12</span></button>
+      </div>
+      <div class="ch-toolbar-grow">
+        <div class="ch-input ch-input--sm ch-search">{{i search 14}}<input type="search" placeholder="在知识库里搜索" aria-label="在知识库里搜索"></div>
+      </div>
+      <div class="ch-toolbar-end">
+        <div class="ch-seg ch-seg--sm" role="radiogroup" aria-label="显示方式">
+          <button type="button" role="radio" aria-checked="true" data-value="rows" aria-label="列表" interestfor="tl-t1">{{i rows-3 14}}</button>
+          <div popover="hint" id="tl-t1" class="ch-tooltip">列表</div>
+          <button type="button" role="radio" aria-checked="false" data-value="table" aria-label="表格" interestfor="tl-t2">{{i layout-grid 14}}</button>
+          <div popover="hint" id="tl-t2" class="ch-tooltip">表格</div>
+        </div>
+        <button type="button" class="ch-btn ch-btn--primary ch-btn--sm">{{i plus 14}}新建</button>
+      </div>
+    </div>
+    <div class="ch-chip-row" role="group" aria-label="生效的筛选" data-g-toolbar-applied>
+      <span class="ch-chip-label">筛选：</span>
+      <span class="ch-chip ch-chip--removable is-active"><span class="ch-chip-text">成员：<span class="ch-chip-value">张三</span></span><button type="button" class="ch-chip-remove" aria-label="移除筛选 成员：张三">{{i x 12}}</button></span>
+      <span class="ch-chip ch-chip--removable is-active"><span class="ch-chip-text">客户端：<span class="ch-chip-value">Cursor</span></span><button type="button" class="ch-chip-remove" aria-label="移除筛选 客户端：Cursor">{{i x 12}}</button></span>
+      <button type="button" class="ch-link ch-link--sm" data-chip-clear>清除筛选</button>
+    </div>
+    <p class="ch-toolbar-result" aria-live="polite" data-g-toolbar-result>找到 <b>24</b> 条</p>
+  </div>
+</demo>
+
+<demo title="窄时换行" note="按“窄屏”看：搜索单独占一行放在最上，其余换行，没有横向滚动" layout="fill">
+  <div class="ch-toolbar" role="toolbar" aria-label="筛选会话">
+    <div class="ch-toolbar-row">
+      <div class="ch-seg ch-seg--sm" role="radiogroup" aria-label="时间范围">
+        <button type="button" role="radio" aria-checked="false">近 7 天</button>
+        <button type="button" role="radio" aria-checked="true">近 14 天</button>
+        <button type="button" role="radio" aria-checked="false">近 30 天</button>
+      </div>
+      <span class="ch-toolbar-sep" aria-hidden="true"></span>
+      <div class="ch-toolbar-group" role="group" aria-label="结果">
+        <button type="button" class="ch-chip" aria-pressed="false">正在运行<span class="ch-chip-count">2</span></button>
+        <button type="button" class="ch-chip" aria-pressed="false">有被拒绝的调用<span class="ch-chip-count">6</span></button>
+      </div>
+      <div class="ch-toolbar-grow">
+        <div class="ch-input ch-input--sm ch-search">{{i search 14}}<input type="search" placeholder="按成员或客户端搜索" aria-label="按成员或客户端搜索"></div>
+      </div>
+    </div>
+  </div>
+</demo>

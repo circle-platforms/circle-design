@@ -1,0 +1,39 @@
+/* Circle's reply: no frame, typography only. */
+.ch-reply { display: flex; flex-direction: column; gap: 6px; min-width: 0; color: var(--text-primary); }
+.ch-reply-head { display: flex; align-items: center; gap: 8px; font: var(--t-caption); color: var(--text-tertiary); }
+.ch-reply-name { font-weight: 500; color: var(--text-secondary); }
+
+.ch-reply-body { min-width: 0; font: var(--t-body); overflow-wrap: break-word; }
+.ch-reply-body > * + * { margin-top: 12px; }
+.ch-reply-body h2 { margin-top: 20px; font: var(--t-section-title); }
+.ch-reply-body h3 { margin-top: 16px; font: var(--t-body-strong); }
+.ch-reply-body h2 + *, .ch-reply-body h3 + * { margin-top: 6px; }
+.ch-reply-body p { margin: 0; text-wrap: pretty; }
+.ch-reply-body > p + p { margin-top: 12px; }
+.ch-reply-body strong { font-weight: 600; }
+.ch-reply-body a { color: var(--text-link); }
+.ch-reply-body ul, .ch-reply-body ol { margin: 0; padding-left: 1.35em; display: flex; flex-direction: column; gap: 4px; }
+.ch-reply-body li { padding-left: 2px; }
+.ch-reply-body li::marker { color: var(--text-tertiary); font-variant-numeric: tabular-nums; }
+.ch-reply-body li > ul, .ch-reply-body li > ol { margin-top: 4px; }
+.ch-reply-body :not(pre) > code { padding: 1px 5px; border-radius: var(--radius-xs); background: var(--surface-2); color: var(--text-primary); font: 400 12.5px/1 var(--font-sans); white-space: nowrap; }
+.ch-reply-body blockquote { margin: 0; padding: 2px 0 2px 12px; box-shadow: inset 2px 0 0 var(--line-control); color: var(--text-secondary); }
+.ch-reply-body hr { height: 1px; margin: 20px 0; border: 0; background: var(--line-hairline); }
+
+/* Tables inside a reply: thin rules, label-style heads, numbers aligned. */
+.ch-reply-table { max-width: 100%; overflow-x: auto; border-radius: var(--radius-lg); box-shadow: inset 0 0 0 1px var(--line-hairline); }
+.ch-reply-table table { width: 100%; border-collapse: collapse; font: var(--t-small); }
+.ch-reply-table th { padding: 8px 12px; text-align: left; font: var(--t-label); letter-spacing: var(--t-label-ls); color: var(--text-tertiary); white-space: nowrap; }
+.ch-reply-table td { padding: 8px 12px; box-shadow: inset 0 1px 0 var(--line-hairline); vertical-align: top; }
+.ch-reply-table .is-num { text-align: right; font-family: var(--font-sans); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* Where the answer came from, written as a path. */
+.ch-reply-source { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font: var(--t-caption); color: var(--text-tertiary); }
+.ch-reply-source a { color: var(--text-secondary); }
+.ch-reply-source > .ch-i { width: 12px; height: 12px; }
+
+/* Actions under the reply, visible on hover and focus. */
+.ch-reply-foot { display: flex; align-items: center; gap: 2px; min-height: 26px; margin-left: -6px; opacity: 0; transition: opacity var(--dur-fast) var(--ease-standard); }
+.ch-reply:hover .ch-reply-foot, .ch-reply:focus-within .ch-reply-foot, .ch-reply.is-stopped .ch-reply-foot { opacity: 1; }
+.ch-reply-stopped { display: inline-flex; align-items: center; gap: 6px; margin: 0 8px 0 6px; font: var(--t-caption); color: var(--text-tertiary); }
+.ch-reply-stopped > .ch-i { width: 12px; height: 12px; }

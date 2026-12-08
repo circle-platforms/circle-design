@@ -1,0 +1,34 @@
+<demo title="三种判定" note="支持 · 不符 · 不足以判断；左侧色条和图标都跟着判定走" layout="stack">
+  <figure class="ch-evidence" data-verdict="support">
+    <figcaption class="ch-evidence-head"><span class="ch-evidence-verdict">{{i check 13}}支持这一项</span><span class="ch-evidence-judge">规则判定 · 值一致</span></figcaption>
+    <blockquote class="ch-evidence-quote">步骤 4：等待 31 分钟后再次请求订单列表。预期结果：接口<mark>返回 401</mark>，响应体含错误码 E1042。</blockquote>
+    <div class="ch-evidence-foot">{{i file-spreadsheet 13}}<span class="ch-evidence-loc">登录-会话过期.xlsx · 第 8 行</span><a class="ch-evidence-open" href="#">打开原文{{i arrow-up-right 12}}</a></div>
+  </figure>
+  <figure class="ch-evidence" data-verdict="against">
+    <figcaption class="ch-evidence-head"><span class="ch-evidence-verdict">{{i x 13}}与这一项不符</span><span class="ch-evidence-judge">规则判定 · 值不一致</span></figcaption>
+    <blockquote class="ch-evidence-quote">步骤 6：刷新令牌过期后再次刷新。预期结果：接口<mark>返回 500</mark>，页面提示“服务异常”。</blockquote>
+    <div class="ch-evidence-foot">{{i file-spreadsheet 13}}<span class="ch-evidence-loc">登录-会话过期.xlsx · 第 11 行</span><a class="ch-evidence-open" href="#">打开原文{{i arrow-up-right 12}}</a></div>
+  </figure>
+  <figure class="ch-evidence" data-verdict="unclear">
+    <figcaption class="ch-evidence-head"><span class="ch-evidence-verdict">{{i circle-dashed 13}}不足以判断</span><span class="ch-evidence-judge">规则判定 · 没有找到</span></figcaption>
+    <blockquote class="ch-evidence-quote">用例里没有写退出登录后旧令牌是否失效。</blockquote>
+    <div class="ch-evidence-foot">{{i file-spreadsheet 13}}<span class="ch-evidence-loc">登录-会话过期.xlsx · 全部 14 行</span></div>
+  </figure>
+</demo>
+
+<demo title="模型判断" note="说法不同、意思一致时由模型判断；必须写出理由" layout="stack">
+  <figure class="ch-evidence" data-verdict="support">
+    <figcaption class="ch-evidence-head"><span class="ch-evidence-verdict">{{i check 13}}支持这一项</span><span class="ch-evidence-judge is-model">{{i sparkles 12}}模型判断</span></figcaption>
+    <blockquote class="ch-evidence-quote">步骤 9：令牌失效后，页面<mark>跳回登录页</mark>，保留已填写的订单备注。</blockquote>
+    <p class="ch-evidence-why"><b>理由</b>检查项要求“过期后要求重新登录”；用例写的是跳回登录页，意思一致，只是说法不同。</p>
+    <div class="ch-evidence-foot">{{i file-spreadsheet 13}}<span class="ch-evidence-loc">登录-会话过期.xlsx · 第 12 行</span><a class="ch-evidence-open" href="#">打开原文{{i arrow-up-right 12}}</a></div>
+  </figure>
+</demo>
+
+<demo title="按判定分组" note="同一项检查的多条证据：先支持，再不符，最后不足以判断" layout="stack">
+  <div class="ch-evidence-group">
+    <span class="ch-evidence-group-label">支持 · 2</span>
+    <figure class="ch-evidence" data-verdict="support"><figcaption class="ch-evidence-head"><span class="ch-evidence-verdict">{{i check 13}}支持这一项</span><span class="ch-evidence-judge">规则判定 · 值一致</span></figcaption><blockquote class="ch-evidence-quote">预期结果：接口<mark>返回 401</mark>。</blockquote><div class="ch-evidence-foot">{{i file-spreadsheet 13}}<span class="ch-evidence-loc">登录-会话过期.xlsx · 第 8 行</span></div></figure>
+    <figure class="ch-evidence" data-verdict="support"><figcaption class="ch-evidence-head"><span class="ch-evidence-verdict">{{i check 13}}支持这一项</span><span class="ch-evidence-judge is-model">{{i sparkles 12}}模型判断</span></figcaption><blockquote class="ch-evidence-quote">令牌失效后<mark>跳回登录页</mark>。</blockquote><div class="ch-evidence-foot">{{i file-spreadsheet 13}}<span class="ch-evidence-loc">登录-会话过期.xlsx · 第 12 行</span></div></figure>
+  </div>
+</demo>

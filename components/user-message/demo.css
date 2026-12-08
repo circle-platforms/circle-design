@@ -1,0 +1,4 @@
+.g-user-message-card { width: 100%; max-width: 250px; gap: 8px; }
+.g-user-message-thread { display: flex; flex-direction: column; gap: 14px; }
+.g-user-message-list { display: flex; flex-direction: column; gap: 12px; min-height: 140px; justify-content: flex-end; }
+.g-user-message-send { justify-content: flex-end; }

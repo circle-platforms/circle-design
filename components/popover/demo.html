@@ -1,0 +1,52 @@
+<demo title="筛选面板" note="面板里放几个控件，改完点“应用”；点面板外面或按 Esc 关闭，按钮上的数字是已生效的筛选数" height="200">
+  <div class="g-col g-popover-demo">
+    <button type="button" class="ch-btn ch-btn--secondary ch-btn--sm ch-menu-trigger" commandfor="po-filter" command="toggle-popover">{{i list-filter 14}}筛选<span class="ch-popover-count" data-g-po-count>2</span></button>
+    <dialog id="po-filter" popover="auto" class="ch-float ch-popover" aria-labelledby="po-filter-title">
+      <div class="ch-popover-head"><h2 class="ch-popover-title" id="po-filter-title">筛选会话</h2><button type="button" class="ch-icon-btn ch-icon-btn--sm" commandfor="po-filter" command="hide-popover" aria-label="关闭">{{i x 14}}</button></div>
+      <div class="ch-popover-body">
+        <fieldset class="ch-popover-section">
+          <legend>结果</legend>
+          <label class="ch-check"><span class="ch-check-box"><input type="checkbox" checked autofocus data-g-po-opt><svg viewBox="0 0 16 16" aria-hidden="true"><path class="ch-check-tick" d="M4 8.5 7 11.5 12 5"/><path class="ch-check-dash" d="M4.5 8h7"/></svg></span><span class="ch-check-text">已交付</span></label>
+          <label class="ch-check"><span class="ch-check-box"><input type="checkbox" checked data-g-po-opt><svg viewBox="0 0 16 16" aria-hidden="true"><path class="ch-check-tick" d="M4 8.5 7 11.5 12 5"/><path class="ch-check-dash" d="M4.5 8h7"/></svg></span><span class="ch-check-text">有被拒绝的调用</span></label>
+          <label class="ch-check"><span class="ch-check-box"><input type="checkbox" data-g-po-opt><svg viewBox="0 0 16 16" aria-hidden="true"><path class="ch-check-tick" d="M4 8.5 7 11.5 12 5"/><path class="ch-check-dash" d="M4.5 8h7"/></svg></span><span class="ch-check-text">进行中</span></label>
+        </fieldset>
+        <fieldset class="ch-popover-section">
+          <legend>客户端</legend>
+          <label class="ch-check"><span class="ch-check-box"><input type="checkbox" data-g-po-opt><svg viewBox="0 0 16 16" aria-hidden="true"><path class="ch-check-tick" d="M4 8.5 7 11.5 12 5"/><path class="ch-check-dash" d="M4.5 8h7"/></svg></span><span class="ch-check-text">Circle</span></label>
+          <label class="ch-check"><span class="ch-check-box"><input type="checkbox" data-g-po-opt><svg viewBox="0 0 16 16" aria-hidden="true"><path class="ch-check-tick" d="M4 8.5 7 11.5 12 5"/><path class="ch-check-dash" d="M4.5 8h7"/></svg></span><span class="ch-check-text">Claude Code</span></label>
+          <label class="ch-check"><span class="ch-check-box"><input type="checkbox" data-g-po-opt><svg viewBox="0 0 16 16" aria-hidden="true"><path class="ch-check-tick" d="M4 8.5 7 11.5 12 5"/><path class="ch-check-dash" d="M4.5 8h7"/></svg></span><span class="ch-check-text">Google Antigravity</span></label>
+        </fieldset>
+      </div>
+      <div class="ch-popover-foot"><button type="button" class="ch-btn ch-btn--ghost ch-btn--sm" data-g-po-clear>清除</button><button type="button" class="ch-btn ch-btn--primary ch-btn--sm" data-g-po-apply>应用</button></div>
+    </dialog>
+    <p class="g-note" data-g-po-out>结果：已交付、有被拒绝的调用</p>
+  </div>
+</demo>
+
+<demo title="说明" note="比悬停提示长、或者带链接的说明，放进点开的弹出层" height="200">
+  <p class="g-popover-field">用时中位数 <span class="g-popover-num">1.8 秒</span>
+    <button type="button" class="ch-icon-btn ch-icon-btn--sm" commandfor="po-info" command="toggle-popover" aria-label="用时中位数怎么算">{{i info 14}}</button>
+  </p>
+  <dialog id="po-info" popover="auto" class="ch-float ch-popover" aria-labelledby="po-info-title">
+    <div class="ch-popover-head"><h2 class="ch-popover-title" id="po-info-title">用时中位数</h2><button type="button" class="ch-icon-btn ch-icon-btn--sm" commandfor="po-info" command="hide-popover" aria-label="关闭">{{i x 14}}</button></div>
+    <div class="ch-popover-body">
+      <p>把近 14 天每次读取业务系统的用时从短到长排好，取正中间那次。偶尔几次很慢的读取不会把它拉高。</p>
+      <p>这 14 天一共读取 1,284 次，最慢的一次 12.4 秒。</p>
+      <a href="#">查看每次读取的用时{{i arrow-right 13}}</a>
+    </div>
+  </dialog>
+</demo>
+
+<demo title="分享链接" note="一个只读字段加复制按钮；写明谁能打开" height="200">
+  <button type="button" class="ch-btn ch-btn--secondary ch-btn--sm ch-menu-trigger" commandfor="po-link" command="toggle-popover">{{i link 14}}复制链接…</button>
+  <dialog id="po-link" popover="auto" class="ch-float ch-popover ch-popover--wide" aria-labelledby="po-link-title">
+    <div class="ch-popover-head"><h2 class="ch-popover-title" id="po-link-title">链接</h2><button type="button" class="ch-icon-btn ch-icon-btn--sm" commandfor="po-link" command="hide-popover" aria-label="关闭">{{i x 14}}</button></div>
+    <div class="ch-popover-body">
+      <div class="ch-popover-copy">
+        <div class="ch-input ch-input--sm g-popover-link"><input type="text" readonly value="https://hub.example.com/k/接口规范/认证/登录过期" aria-label="链接" autofocus></div>
+        <button type="button" class="ch-btn ch-btn--secondary ch-btn--sm" data-g-po-copy>{{i copy 14}}复制</button>
+      </div>
+      <p>只有已分享的 3 位成员能打开；其他人会看到“没有权限”。</p>
+    </div>
+  </dialog>
+</demo>

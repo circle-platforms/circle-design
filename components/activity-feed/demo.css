@@ -1,0 +1,4 @@
+.g-feed-live { display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
+.g-feed-live > section { width: 100%; }
+.g-feed-panel { max-width: 340px !important; }
+.g-feed-card { width: 100%; max-width: 260px; }
