@@ -1,8 +1,9 @@
 // Serves the built site/ folder as plain files, to check the static build before publishing.
+import { fileURLToPath } from 'node:url';
 import { createServer } from 'node:http';
 import { readFileSync, existsSync, statSync } from 'node:fs';
 import { join, extname } from 'node:path';
-const root = join(new URL('.', import.meta.url).pathname, 'site');
+const root = join(fileURLToPath(new URL('.', import.meta.url)), 'site');
 const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json', '.svg': 'image/svg+xml' };
 createServer((req, res) => {
   let p = decodeURIComponent(new URL(req.url, 'http://x').pathname);
