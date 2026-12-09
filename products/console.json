@@ -3,6 +3,7 @@
   "components": [
     "badge",
     "button",
-    "icon-button"
+    "icon-button",
+    "empty-state"
   ]
 }

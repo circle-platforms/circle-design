@@ -6,7 +6,7 @@ import { button, linkButton, btnClass } from '../components/button/markup.ts';
 import { iconBtnClass } from '../components/icon-button/markup.ts';
 import { switchClass, switchCtlClass } from '../components/switch/markup.ts';
 import { segClass } from '../components/segmented/markup.ts';
-import { emptyClass } from '../components/empty-state/markup.ts';
+import { emptyClass, emptyState } from '../components/empty-state/markup.ts';
 import { fragmentDialog, dialogLink } from '../components/dialog/markup.ts';
 import { table, nameTables } from '../components/data-table/markup.ts';
 
@@ -58,6 +58,11 @@ test('buttons and link buttons', () => {
     '<button type="submit" class="ch-btn ch-btn--danger" name="op" value="" formnovalidate disabled>删除</button>');
   assert.equal(toHtml(linkButton({ href: '/x', variant: 'primary', title: '', download: true, children: '导出' })), '<a class="ch-btn ch-btn--primary" href="/x" title="" download>导出</a>');
   assert.equal(toHtml(dialogLink({ target: 'cmd-1', className: 'ch-link', children: '查看命令…' })), '<a class="ch-link" href="#cmd-1">查看命令…</a>');
+});
+
+test('empty state: title always, text and action only when given', () => {
+  assert.equal(toHtml(emptyState({ framed: true, title: 'T' })), '<div class="ch-empty ch-empty--framed"><p class="ch-empty-title">T</p></div>');
+  assert.equal(toHtml(emptyState({ title: 'T', text: 'x', action: raw('<a href="/n">N</a>') })), '<div class="ch-empty"><p class="ch-empty-title">T</p><p class="ch-empty-text">x</p><div class="ch-empty-actions"><a href="/n">N</a></div></div>');
 });
 
 test('fragment dialog, with and without a form', () => {

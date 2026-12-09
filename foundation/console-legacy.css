@@ -413,15 +413,12 @@ a:hover { text-decoration: underline; }
 .ch-checklist li { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-3); padding: 10px 12px; font-size: 13px; line-height: 20px; }
 .ch-checklist li + li { box-shadow: inset 0 1px 0 var(--line-hairline); }
 
-/* Tooltip, toast, empty state */
+/* Tooltip, toast */
 .ch-tip { position: relative; display: inline-flex; }
 .ch-tip-bubble { position: absolute; bottom: calc(100% + 8px); left: 50%; z-index: 40; transform: translateX(-50%); width: max-content; max-width: 260px; padding: 8px 10px; border-radius: var(--radius-md); background: var(--surface-3); box-shadow: var(--shadow-popover); color: var(--text-secondary); font-size: 12px; line-height: 18px; font-weight: 400; opacity: 0; pointer-events: none; transition: opacity var(--dur-fast) var(--ease-standard); }
 .ch-tip:hover .ch-tip-bubble, .ch-tip:focus-within .ch-tip-bubble, .ch-tip.is-open .ch-tip-bubble { opacity: 1; }
 .ch-tip--start .ch-tip-bubble { left: 0; transform: none; }
 .ch-toast { display: flex; align-items: center; gap: 10px; width: fit-content; max-width: 420px; padding: 10px 14px; border-radius: var(--radius-lg); background: var(--surface-3); box-shadow: var(--shadow-popover); font-size: 13px; line-height: 20px; color: var(--text-primary); animation: ch-rise var(--dur-base) var(--ease-enter); }
-.ch-empty { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-2); padding: var(--space-8) var(--space-6); border-radius: var(--radius-lg); box-shadow: inset 0 0 0 1px var(--line-hairline); }
-.ch-empty-title { margin: 0; font: 600 15px/22px var(--font-sans); color: var(--text-primary); }
-.ch-empty-text { margin: 0; font-size: 13px; line-height: 20px; color: var(--text-tertiary); max-width: 48ch; }
 
 /* Figures: stat tiles and the thin parts bar */
 .ch-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--space-4) var(--space-6); }
