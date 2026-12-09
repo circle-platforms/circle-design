@@ -1,13 +1,13 @@
-<demo title="成功与失败" note="退出码写在右上；输出里只保留成功、失败、警告三种颜色和灰色" layout="stack">
+<demo title="成功与失败" note="右上写状态；输出里只保留成功、失败、警告三种颜色和灰色" layout="stack">
   <figure class="ch-term" data-state="done">
-    <figcaption class="ch-term-head"><span class="ch-term-prompt">$</span><code class="ch-term-cmd">npm run build</code><span class="ch-term-cwd">~/work/circle-auth</span><span class="ch-term-end"><span class="ch-term-state">退出码 0</span><span class="ch-time">8.4 秒</span><button type="button" class="ch-icon-btn ch-icon-btn--sm" aria-label="复制输出" data-ch-term-copy>{{i copy 14}}</button></span></figcaption>
+    <figcaption class="ch-term-head"><span class="ch-term-prompt">$</span><code class="ch-term-cmd" title="~/work/circle-auth">npm run build</code><span class="ch-term-end"><span class="ch-term-state">已退出（代码 0）</span><button type="button" class="ch-icon-btn ch-icon-btn--sm" aria-label="复制完整输出" data-ch-term-copy>{{i copy 14}}</button></span></figcaption>
 <pre class="ch-term-out" tabindex="0"><span class="ch-term-dim">&gt; circle-auth@2.4.0 build</span>
 <span class="ch-term-dim">&gt; tsc -p tsconfig.build.json</span>
 
 <span class="ch-term-ok">✔</span> 编译完成：48 个文件，用时 8.1 秒</pre>
   </figure>
   <figure class="ch-term" data-state="failed">
-    <figcaption class="ch-term-head"><span class="ch-term-prompt">$</span><code class="ch-term-cmd">npm test -- auth</code><span class="ch-term-cwd">~/work/circle-auth</span><span class="ch-term-end"><span class="ch-term-state">退出码 1</span><span class="ch-time">12.8 秒</span><button type="button" class="ch-icon-btn ch-icon-btn--sm" aria-label="复制输出" data-ch-term-copy>{{i copy 14}}</button></span></figcaption>
+    <figcaption class="ch-term-head"><span class="ch-term-prompt">$</span><code class="ch-term-cmd" title="~/work/circle-auth">npm test -- auth</code><span class="ch-term-end"><span class="ch-term-state">已退出（代码 1）</span><button type="button" class="ch-icon-btn ch-icon-btn--sm" aria-label="复制完整输出" data-ch-term-copy>{{i copy 14}}</button></span></figcaption>
 <pre class="ch-term-out" tabindex="0"><span class="ch-term-ok">✔</span> 登录成功后返回令牌 <span class="ch-term-dim">(38 ms)</span>
 <span class="ch-term-ok">✔</span> 会话过期时返回 401 <span class="ch-term-dim">(12 ms)</span>
 <span class="ch-term-err">✖</span> 刷新令牌过期后要求重新登录 <span class="ch-term-dim">(9 ms)</span>
@@ -19,32 +19,36 @@
   </figure>
 </demo>
 
-<demo title="长输出" note="只露最后 12 行，上方写前面收起了多少行；展开后在框内滚动" layout="stack">
-  <figure class="ch-term" data-state="done">
-    <figcaption class="ch-term-head"><span class="ch-term-prompt">$</span><code class="ch-term-cmd">npm install</code><span class="ch-term-end"><span class="ch-term-state">退出码 0</span><span class="ch-time">1 分 4 秒</span></span></figcaption>
-    <button type="button" class="ch-term-more" aria-expanded="false">{{i chevrons-up-down 12}}前面 236 行已收起 · 展开</button>
-<pre class="ch-term-out" tabindex="0"><span class="ch-term-earlier"><span class="ch-term-dim">npm http fetch GET 200 https://registry.example.com/typescript 412ms</span>
+<demo title="被中断与长输出" note="中断写“因信号 SIGINT 结束”；输出不收起，在框内滚动" layout="stack">
+  <figure class="ch-term ch-term--tall" data-state="stopped">
+    <figcaption class="ch-term-head"><span class="ch-term-prompt">$</span><code class="ch-term-cmd" title="~/work/circle-auth">npm install</code><span class="ch-term-end"><span class="ch-term-state">因信号 SIGINT 结束</span><button type="button" class="ch-icon-btn ch-icon-btn--sm" aria-label="复制完整输出" data-ch-term-copy>{{i copy 14}}</button></span></figcaption>
+<pre class="ch-term-out" tabindex="0"><span class="ch-term-dim">npm http fetch GET 200 https://registry.example.com/typescript 412ms</span>
 <span class="ch-term-dim">npm http fetch GET 200 https://registry.example.com/zod 96ms</span>
 <span class="ch-term-dim">npm http fetch GET 200 https://registry.example.com/undici 188ms</span>
 <span class="ch-term-dim">npm http fetch GET 200 https://registry.example.com/jose 74ms</span>
-<span class="ch-term-dim">……（共 236 行）</span>
-</span><span class="ch-term-dim">npm http fetch GET 200 https://registry.example.com/pino 102ms</span>
+<span class="ch-term-dim">npm http fetch GET 200 https://registry.example.com/pino 102ms</span>
 <span class="ch-term-dim">npm http fetch GET 200 https://registry.example.com/fastify 133ms</span>
 <span class="ch-term-warn">npm warn deprecated</span> inflight@1.0.6: 不再维护
 <span class="ch-term-warn">npm warn deprecated</span> glob@7.2.3: 请升级到 9 以上
-
-added 412 packages, and audited 413 packages in 1m
-
-68 packages are looking for funding
-  run `npm fund` for details
-
-<span class="ch-term-ok">found 0 vulnerabilities</span></pre>
+<span class="ch-term-dim">npm http fetch GET 200 https://registry.example.com/vitest 221ms</span>
+<span class="ch-term-dim">npm http fetch GET 200 https://registry.example.com/esbuild 310ms</span>
+<span class="ch-term-dim">npm http fetch GET 200 https://registry.example.com/rollup 187ms</span>
+<span class="ch-term-dim">npm http fetch GET 200 https://registry.example.com/postcss 92ms</span>
+<span class="ch-term-dim">npm http fetch GET 200 https://registry.example.com/picocolors 41ms</span>
+^C</pre>
   </figure>
 </demo>
 
-<demo title="运行中" note="新行淡入，末尾光标闪；点右上角重播" layout="stack" replay>
+<demo title="运行中" note="新行淡入，末尾光标闪；结束时状态淡入替换；点右上角重播" layout="stack" replay>
   <figure class="ch-term" data-state="running" data-g-terminal-live>
-    <figcaption class="ch-term-head"><span class="ch-term-prompt">$</span><code class="ch-term-cmd">npm test -- auth</code><span class="ch-term-end"><span class="ch-term-state" data-g-terminal-state><span class="ch-term-spin" aria-hidden="true"></span>运行中</span><span class="ch-time" data-g-terminal-time></span></span></figcaption>
+    <figcaption class="ch-term-head"><span class="ch-term-prompt">$</span><code class="ch-term-cmd" title="~/work/circle-auth">npm test -- auth</code><span class="ch-term-end"><span class="ch-term-state" data-g-terminal-state><span class="ch-term-spin" aria-hidden="true"></span>运行中</span><button type="button" class="ch-icon-btn ch-icon-btn--sm" aria-label="复制完整输出" data-ch-term-copy>{{i copy 14}}</button></span></figcaption>
     <pre class="ch-term-out" tabindex="0" data-g-terminal-out></pre>
+  </figure>
+</demo>
+
+<demo title="终端已退出" note="自己开的终端退出后，提示按 Enter 重新启动" layout="stack">
+  <figure class="ch-term" data-state="exited">
+    <figcaption class="ch-term-head"><span class="ch-term-prompt">$</span><code class="ch-term-cmd" title="~/work/circle-auth">终端 1</code><span class="ch-term-end"><span class="ch-term-state">已退出（代码 0）</span></span></figcaption>
+    <div class="ch-term-dead" tabindex="0"><p>这个终端已退出</p><p>按 Enter 重新启动</p><button type="button" class="ch-btn ch-btn--secondary ch-btn--sm">重启</button></div>
   </figure>
 </demo>

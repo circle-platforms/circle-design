@@ -2,6 +2,18 @@
   <section class="ch-tiles" aria-label="概况" data-g-card-tiles><div class="ch-card ch-tile"><span class="ch-tile-label"><span class="ch-dot ch-dot--info"></span>任务</span><span class="ch-tile-value"><span class="ch-tile-num" data-roll="12" data-g-n="tasks">12</span><span class="ch-tile-unit">个</span></span><span class="ch-tile-note" data-g-note>最近 7 天共运行 86 次 · 等待提交中 2</span><a class="ch-tile-link" href="#" aria-label="查看任务列表"></a></div><div class="ch-card ch-tile"><span class="ch-tile-label"><span class="ch-dot ch-dot--info"></span>已交付条目</span><span class="ch-tile-value"><span class="ch-tile-num" data-roll="86">86</span><span class="ch-tile-unit">/ 92</span></span></div><div class="ch-card ch-tile"><span class="ch-tile-label"><span class="ch-dot ch-dot--pending"></span>未决项</span><span class="ch-tile-value"><span class="ch-tile-num" data-roll="3">3</span><span class="ch-tile-unit">项</span></span></div><div class="ch-card ch-tile"><span class="ch-tile-label"><span class="ch-dot ch-dot--warn"></span>等待回应中的请求</span><span class="ch-tile-value"><span class="ch-tile-num" data-roll="2" data-g-n="asked">2</span><span class="ch-tile-unit">项</span></span><span class="ch-tile-note">共 5 条，内容相同的合并计</span></div></section>
 </demo>
 
+<demo title="筛选块（提议）" note="会话总览的提议：会话、进行中、已完成、错误四块，只写名称和数字；三个状态的数加起来等于会话数。每块是一个链接，地址带上状态筛选；点一块，选中框移过去，下面的列表和标题跟着换" layout="stack" replay>
+  <div class="g-card-filter" data-g-card-filter>
+    <nav class="ch-tiles ch-tiles--filter" aria-label="按状态看会话">
+      <a class="ch-card ch-tile" href="#" aria-current="true" data-g-card-state="all"><span class="ch-tile-label">会话</span><span class="ch-tile-value"><span class="ch-tile-num" data-roll="24">24</span></span></a>
+      <a class="ch-card ch-tile" href="#" data-g-card-state="running"><span class="ch-tile-label"><span class="ch-dot ch-dot--info"></span>进行中</span><span class="ch-tile-value"><span class="ch-tile-num" data-roll="3">3</span></span></a>
+      <a class="ch-card ch-tile" href="#" data-g-card-state="done"><span class="ch-tile-label"><span class="ch-dot ch-dot--pass"></span>已完成</span><span class="ch-tile-value"><span class="ch-tile-num" data-roll="19">19</span></span></a>
+      <a class="ch-card ch-tile" href="#" data-g-card-state="error"><span class="ch-tile-label"><span class="ch-dot ch-dot--fail"></span>错误</span><span class="ch-tile-value"><span class="ch-tile-num" data-roll="2">2</span></span></a>
+    </nav>
+    <p class="g-card-filter-caption"><span data-g-card-caption>近 7 天 · 24 个会话</span> <span class="g-card-filter-url" data-g-card-url>/console/sessions</span></p>
+  </div>
+</demo>
+
 <demo title="列表卡与侧栏" note="总览的排布：左边主列宽一倍，右边一摞卡片。列表卡正文贴边，一行一个链接，右侧写状态和还欠什么；点“来一个任务”看新行浮进来" layout="fill" surface="1">
   <div class="g-card-live" data-g-card-live>
     <div class="ch-board">

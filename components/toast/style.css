@@ -1,7 +1,8 @@
-/* The notification area: bottom right, in the top layer, a named region that holds the toasts. */
+/* The notification area: top centre, just under the window's top bar, in the top layer; a named region that holds the toasts. */
 .ch-toasts[popover] {
   position: fixed;
-  inset: auto var(--space-4) var(--space-4) auto;
+  inset: 60px auto auto 50%;
+  translate: -50% 0;
   width: min(380px, calc(100vw - 2 * var(--space-4)));
   margin: 0;
   padding: 0;
@@ -14,16 +15,16 @@
 /* Shown in place, for documentation and previews. */
 .ch-toasts--inline { display: flex; flex-direction: column; gap: var(--space-2); width: min(380px, 100%); margin: 0; padding: 0; list-style: none; }
 
-/* A stack: the newest toast in front, older ones shrinking and sinking behind it, showing a sliver each.
+/* A stack: the newest toast in front, older ones shrinking behind it and showing a sliver each below it.
    Pointer or keyboard focus on the stack fans it out into a list; the script measures and places each toast. */
 .ch-toasts.is-stacked { display: block; position: relative; height: var(--stack-closed, 0px); transition: height var(--dur-slow) var(--ease-enter); }
 .ch-toasts[popover].is-stacked { position: fixed; }
 .ch-toasts.is-stacked:is(:hover, :focus-within) { height: var(--stack-open, 0px); }
 .ch-toasts.is-stacked > .ch-toast {
   position: absolute;
-  inset: auto 0 0 0;
+  inset: 0 0 auto 0;
   height: var(--h-closed, auto);
-  transform-origin: 50% 0;
+  transform-origin: 50% 100%;
   transform: translateY(var(--y-closed, 0px)) scale(var(--s-closed, 1));
   opacity: var(--o-closed, 1);
   transition:
@@ -55,10 +56,10 @@
   overflow: clip;
   animation: ch-toast-in var(--dur-slow) var(--ease-pop) backwards;
 }
-/* Springing in: up from below, out of a slight blur, overshooting a little. */
-@keyframes ch-toast-in { from { opacity: 0; translate: 0 calc(var(--rise) * 2); scale: var(--pop-scale); filter: blur(var(--rise-blur)); } }
-/* Leaving: down and away, quicker than it came. */
-.ch-toast.is-leaving { opacity: 0; translate: 0 calc(var(--rise) * 1.25); scale: var(--pop-scale); pointer-events: none; transition: opacity calc(var(--dur-base) * .67) var(--ease-exit), translate calc(var(--dur-base) * .67) var(--ease-exit), scale calc(var(--dur-base) * .67) var(--ease-exit); }
+/* Springing in: down from above, out of a slight blur, overshooting a little. */
+@keyframes ch-toast-in { from { opacity: 0; translate: 0 calc(var(--rise) * -2); scale: var(--pop-scale); filter: blur(var(--rise-blur)); } }
+/* Leaving: up and away, quicker than it came. */
+.ch-toast.is-leaving { opacity: 0; translate: 0 calc(var(--rise) * -1.25); scale: var(--pop-scale); pointer-events: none; transition: opacity calc(var(--dur-base) * .67) var(--ease-exit), translate calc(var(--dur-base) * .67) var(--ease-exit), scale calc(var(--dur-base) * .67) var(--ease-exit); }
 
 .ch-toast-icon { flex: none; width: 16px; height: 16px; margin-top: 3px; color: var(--text-tertiary); }
 .ch-toast[data-tone="pass"] .ch-toast-icon { color: var(--status-pass); }

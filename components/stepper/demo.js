@@ -5,8 +5,8 @@ CH.init('[data-g-steps-live]', (box) => {
   const say = box.querySelector('[data-g-steps-say]');
   const items = [...list.querySelectorAll('.ch-steps-item')];
   const metas = items.map((it) => it.querySelector('.ch-steps-meta')?.textContent || '');
-  const doing = ['正在读取 2 / 3', '正在生成 12 / 17', '正在检查 4 / 7', '正在写入用例库'];
-  const done = ['3 份 · 12 秒', '17 条 · 2 小时 21 分', '7 项 · 全部通过', '已交付 17 条'];
+  const doing = ['正在上传', '正在校验', '等待发布中 · 暂存 30 分钟内有效', ''];
+  const done = ['已上传 · 今天 14:02', '发布校验正确', '已发布 1.3.0', ''];
   const words = ['已完成', '进行中', '未开始'];
   let at = 1;
   const render = (animate) => {

@@ -1,73 +1,104 @@
-<demo title="六种状态" note="点一行选中；悬停或 Tab 聚焦看右侧操作；↑ ↓ 在行间移动" layout="stack">
-  <ul class="ch-entries area-knowledge" data-ch-entries aria-label="接口规范 › 认证">
+<demo title="控制台：知识的四种状态" note="知识库里的条目：状态、类型、分享范围、更新时间。点一行选中，↑ ↓ 在行间移动；悬停“已验证”看它说明什么" layout="stack">
+  <ul class="ch-entries area-knowledge" data-ch-entries aria-label="最近变化">
     <li class="ch-entry is-selected" data-state="verified">
       <div class="ch-entry-main">
         <a class="ch-entry-title" href="#" aria-current="true">登录接口在会话过期时返回 401</a>
-        <span class="ch-entry-path">接口规范 › 认证</span>
-        <div class="ch-entry-meta"><span class="ch-entry-state ch-entry-state--pass"><span class="ch-dot"></span>已验证</span><span>来源 2</span><span>团队</span><span>张三 · Cursor · 11-03 14:20 更新</span></div>
+        <span class="ch-entry-path">我的 › 接口规范 › 认证</span>
+        <div class="ch-entry-meta"><span class="ch-entry-state ch-entry-state--pass" tabindex="0" interestfor="g-entry-vs"><span class="ch-dot"></span>已验证</span><span>行为</span><span>仅自己可见</span><span>今天 10:24</span></div>
+        <div popover="hint" id="g-entry-vs" class="ch-tooltip">已逐字核对来源引文与路径，不代表陈述已获事实确认。</div>
       </div>
-      <div class="ch-entry-actions"><button type="button" class="ch-icon-btn ch-icon-btn--sm" aria-label="复制链接">{{i link 14}}</button><button type="button" class="ch-icon-btn ch-icon-btn--sm" aria-label="更多操作">{{i ellipsis 14}}</button></div>
     </li>
     <li class="ch-entry" data-state="pending">
       <div class="ch-entry-main">
         <a class="ch-entry-title" href="#">刷新令牌只能使用一次，重复使用会收回该用户的全部令牌</a>
-        <span class="ch-entry-path">接口规范 › 认证 › 刷新令牌</span>
-        <div class="ch-entry-meta"><span class="ch-entry-state ch-entry-state--pending"><span class="ch-dot"></span>待验证</span><span>来源 1</span><span>我的</span><span>李四 · Claude Code · 今天 09:12 新建</span></div>
+        <span class="ch-entry-path">我的 › 接口规范 › 认证 › 刷新令牌</span>
+        <div class="ch-entry-meta"><span class="ch-entry-state ch-entry-state--pending"><span class="ch-dot"></span>待验证</span><span>观察</span><span>已分享给 2 名成员</span><span>今天 09:12</span></div>
       </div>
-      <div class="ch-entry-actions"><button type="button" class="ch-icon-btn ch-icon-btn--sm" aria-label="复制链接">{{i link 14}}</button><button type="button" class="ch-icon-btn ch-icon-btn--sm" aria-label="更多操作">{{i ellipsis 14}}</button></div>
     </li>
-    <li class="ch-entry" data-state="conflict">
+    <li class="ch-entry" data-state="verified">
       <div class="ch-entry-main">
-        <a class="ch-entry-title" href="#">访问令牌有效期 30 分钟</a>
-        <span class="ch-entry-path">接口规范 › 认证</span>
-        <div class="ch-entry-meta"><span class="ch-entry-state ch-entry-state--warn"><span class="ch-dot"></span>有冲突</span><a href="#">解决冲突</a><span>本机与团队服务器都改过</span><span>今天 10:31</span></div>
+        <a class="ch-entry-title" href="#">测试环境 B 的网关每天 02:00 重启</a>
+        <span class="ch-entry-path">与我共享 › 李四 › 测试环境</span>
+        <div class="ch-entry-meta"><span class="ch-entry-state ch-entry-state--pass"><span class="ch-dot"></span>已验证</span><span>观察</span><span>来自 李四</span><span>昨天</span></div>
       </div>
-      <div class="ch-entry-actions"><button type="button" class="ch-icon-btn ch-icon-btn--sm" aria-label="更多操作">{{i ellipsis 14}}</button></div>
     </li>
     <li class="ch-entry" data-state="superseded">
       <div class="ch-entry-main">
         <a class="ch-entry-title" href="#">会话过期时接口返回 403</a>
-        <span class="ch-entry-path">接口规范 › 认证</span>
-        <div class="ch-entry-meta"><span class="ch-entry-state ch-entry-state--warn"><span class="ch-dot"></span>被取代</span><span>由 <a href="#">登录接口在会话过期时返回 401</a> 取代</span><span>11-03</span></div>
-      </div>
-    </li>
-    <li class="ch-entry" data-state="disabled">
-      <div class="ch-entry-main">
-        <a class="ch-entry-title" href="#">测试环境默认使用 B 机</a>
-        <span class="ch-entry-path">测试环境 › 约定</span>
-        <div class="ch-entry-meta"><span class="ch-entry-state"><span class="ch-dot ch-dot--pending"></span>已停用</span><span>王五 · 10-30 停用</span></div>
+        <span class="ch-entry-path">公共空间 › 接口规范 › 认证</span>
+        <div class="ch-entry-meta"><span class="ch-entry-state ch-entry-state--warn"><span class="ch-dot"></span>被取代</span><a href="#">查看取代它的条目</a><span>全员可见</span><span>11-03</span></div>
       </div>
     </li>
     <li class="ch-entry" data-state="withdrawn">
       <div class="ch-entry-main">
         <a class="ch-entry-title" href="#">订单接口支持批量取消</a>
-        <span class="ch-entry-path">接口规范 › 订单</span>
-        <div class="ch-entry-meta"><span class="ch-entry-state ch-entry-state--fail"><span class="ch-dot"></span>已撤回</span><span>赵六 · 10-28 撤回：需求已取消</span></div>
+        <span class="ch-entry-path">公共空间 › 接口规范 › 订单</span>
+        <div class="ch-entry-meta"><span class="ch-entry-state ch-entry-state--fail"><span class="ch-dot"></span>已撤回</span><span>行为</span><span>全员可见</span><span>10-28</span></div>
       </div>
     </li>
   </ul>
 </demo>
 
-<demo title="实时更新" note="点按钮模拟别人刚验证了这一条：整行高亮一次，圆点跳变，文字模糊交叉切换" layout="stack" replay>
+<demo title="Circle 工作台：知识库的列表" note="类型、状态、来源数和位置写在一行；文件夹和来源只写类型和位置，用图标区分" layout="stack">
+  <ul class="ch-entries area-knowledge" data-ch-entries aria-label="知识">
+    <li class="ch-entry" data-state="folder">
+      <span class="ch-entry-mark" aria-hidden="true">{{i folder 15}}</span>
+      <div class="ch-entry-main">
+        <a class="ch-entry-title" href="#">刷新令牌</a>
+        <div class="ch-entry-meta"><span>文件夹</span><span>我的 › 接口规范 › 认证</span></div>
+      </div>
+    </li>
+    <li class="ch-entry is-selected" data-state="verified">
+      <span class="ch-entry-mark" aria-hidden="true"><span class="ch-dot ch-dot--pass"></span></span>
+      <div class="ch-entry-main">
+        <a class="ch-entry-title" href="#" aria-current="true">登录接口在会话过期时返回 401</a>
+        <div class="ch-entry-meta"><span>知识</span><span class="ch-entry-state ch-entry-state--pass"><span class="ch-dot"></span>已验证</span><span>来源 2</span><span>我的 › 接口规范 › 认证</span></div>
+      </div>
+    </li>
+    <li class="ch-entry" data-state="conflict">
+      <span class="ch-entry-mark" aria-hidden="true"><span class="ch-dot ch-dot--warn"></span></span>
+      <div class="ch-entry-main">
+        <a class="ch-entry-title" href="#">访问令牌有效期 30 分钟</a>
+        <div class="ch-entry-meta"><span>知识</span><span class="ch-entry-state ch-entry-state--warn"><span class="ch-dot"></span>有冲突</span><span>来源 1</span><span>我的 › 接口规范 › 认证</span></div>
+      </div>
+    </li>
+    <li class="ch-entry" data-state="pending">
+      <span class="ch-entry-mark" aria-hidden="true"><span class="ch-dot ch-dot--pending"></span></span>
+      <div class="ch-entry-main">
+        <a class="ch-entry-title" href="#">上传文件的大小上限是 20 MB</a>
+        <div class="ch-entry-meta"><span>知识</span><span class="ch-entry-state ch-entry-state--pending"><span class="ch-dot"></span>待验证</span><span>我的 › 接口规范 › 上传</span></div>
+      </div>
+    </li>
+    <li class="ch-entry" data-state="source">
+      <span class="ch-entry-mark" aria-hidden="true">{{i file-text 15}}</span>
+      <div class="ch-entry-main">
+        <a class="ch-entry-title" href="#">错误码对照表.xlsx</a>
+        <div class="ch-entry-meta"><span>来源</span><span>我的 › 接口规范</span></div>
+      </div>
+    </li>
+  </ul>
+</demo>
+
+<demo title="状态变化" note="点按钮模拟在工作台处理完冲突：整行高亮一次，圆点跳变，状态文字模糊交叉切换" layout="stack" replay>
   <div class="g-entry-live" data-g-entry-live>
-    <ul class="ch-entries area-knowledge" aria-label="最近更新">
+    <ul class="ch-entries area-knowledge" aria-label="知识">
       <li class="ch-entry" data-g-entry-target>
+        <span class="ch-entry-mark" aria-hidden="true" data-g-entry-mark><span class="ch-dot ch-dot--warn"></span></span>
         <div class="ch-entry-main">
-          <a class="ch-entry-title" href="#">刷新令牌只能使用一次，重复使用会收回该用户的全部令牌</a>
-          <span class="ch-entry-path">接口规范 › 认证 › 刷新令牌</span>
-          <div class="ch-entry-meta"><span class="ch-entry-state ch-entry-state--pending" data-g-entry-state><span class="ch-dot"></span>待验证</span><span>来源 1</span><span data-g-entry-who>李四 · Claude Code · 今天 09:12 新建</span></div>
+          <a class="ch-entry-title" href="#">访问令牌有效期 30 分钟</a>
+          <div class="ch-entry-meta"><span>知识</span><span class="ch-entry-state ch-entry-state--warn" data-g-entry-state><span class="ch-dot"></span>有冲突</span><span>来源 1</span><span>我的 › 接口规范 › 认证</span></div>
         </div>
-        <span class="ch-entry-time">09:12</span>
       </li>
     </ul>
-    <div class="g-row"><button type="button" class="ch-btn ch-btn--secondary ch-btn--sm" data-g-entry-go>模拟：张三验证了这一条</button></div>
+    <div class="g-row"><button type="button" class="ch-btn ch-btn--secondary ch-btn--sm" data-g-entry-go>模拟：确认处理冲突</button></div>
   </div>
 </demo>
 
-<demo title="工作台抽屉里" note="紧凑版：一行标题与位置，右侧是本会话的加载状态" layout="stack" surface="2">
-  <ul class="ch-entries area-knowledge" data-ch-entries aria-label="本会话用到的知识">
-    <li class="ch-entry ch-entry--compact"><div class="ch-entry-main"><a class="ch-entry-title" href="#">登录接口在会话过期时返回 401</a><span class="ch-entry-path">接口规范 › 认证</span></div><span class="ch-entry-load" data-load="full"><span class="ch-dot"></span>已加载</span></li>
-    <li class="ch-entry ch-entry--compact"><div class="ch-entry-main"><a class="ch-entry-title" href="#">错误码 E1042 的处理办法</a><span class="ch-entry-path">错误码</span></div><span class="ch-entry-load" data-load="part"><span class="ch-dot"></span>部分加载</span></li>
-    <li class="ch-entry ch-entry--compact"><div class="ch-entry-main"><a class="ch-entry-title" href="#">健康检查连续失败 3 次后摘除服务器</a><span class="ch-entry-path">apv 10.5 › 负载均衡</span></div><span class="ch-entry-load" data-load="none"><span class="ch-dot"></span>未加载</span></li>
+<demo title="工作台：本会话的记忆" note="紧凑版：一行标题和范围，右侧是这条记忆在本会话里的加载情况" layout="stack" surface="2">
+  <ul class="ch-entries area-knowledge" data-ch-entries aria-label="本会话的记忆">
+    <li class="ch-entry ch-entry--compact"><div class="ch-entry-main"><a class="ch-entry-title" href="#">回复用中文，代码注释用英文</a><span class="ch-entry-path">团队</span></div><span class="ch-entry-load" data-load="full"><span class="ch-dot"></span>本会话已加载</span></li>
+    <li class="ch-entry ch-entry--compact"><div class="ch-entry-main"><a class="ch-entry-title" href="#">提交前先运行单元测试</a><span class="ch-entry-path">我的</span></div><span class="ch-entry-load" data-load="part"><span class="ch-dot"></span>本会话已部分加载</span></li>
+    <li class="ch-entry ch-entry--compact"><div class="ch-entry-main"><a class="ch-entry-title" href="#">测试环境 B 只在工作日开放</a><span class="ch-entry-path">我的</span></div><span class="ch-entry-load" data-load="earlier"><span class="ch-dot"></span>本会话已加载先前内容</span></li>
+    <li class="ch-entry ch-entry--compact"><div class="ch-entry-main"><a class="ch-entry-title" href="#">接口文档以 v2 为准</a><span class="ch-entry-path">我的</span></div><span class="ch-entry-load" data-load="none"><span class="ch-dot"></span>本会话未加载</span></li>
   </ul>
 </demo>

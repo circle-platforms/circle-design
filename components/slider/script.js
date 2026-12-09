@@ -1,5 +1,5 @@
 /* Sliders: paint the filled part of the track, write the readout and aria-valuetext, show the bubble while adjusting.
-   data-labels="小|默认|大|更大" names the steps; data-format="{v}%" or "{v} 像素" formats plain values. */
+   data-labels="小|默认|大|特大" names the steps; data-format="{v}%" or "{v} 像素" formats plain values. */
 CH.init('.ch-slider', (box) => {
   const input = box.querySelector('input[type="range"]');
   if (!input) return;

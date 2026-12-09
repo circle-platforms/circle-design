@@ -28,7 +28,7 @@
 
 /* A group: legend above, rows below; side by side for short options. */
 .ch-radio-group { display: flex; flex-direction: column; gap: 12px; min-width: 0; margin: 0; padding: 0; border: 0; }
-.ch-radio-group > legend { padding: 0; margin-bottom: 12px; font: 500 13px/20px var(--font-sans); color: var(--text-secondary); }
+.ch-radio-group > legend { padding: 0; margin-bottom: 12px; font: 500 calc(13px + var(--type-shift))/calc(20px + var(--type-shift)) var(--font-sans); color: var(--text-secondary); }
 .ch-radio-group--row { flex-flow: row wrap; gap: 8px 24px; }
 .ch-radio-group--row > legend { width: 100%; margin-bottom: 4px; }
 
@@ -59,7 +59,7 @@
 .ch-radio-icon > .ch-i { width: 16px; height: 16px; }
 .ch-radio--card:has(> input:checked) .ch-radio-icon { color: var(--radio-accent); }
 .ch-radio--card .ch-radio-text { flex: 1; }
-.ch-radio--card .ch-radio-title { font: var(--t-body-strong); font-size: 13px; line-height: 20px; }
+.ch-radio--card .ch-radio-title { font: var(--t-body-strong); font-size: calc(13px + var(--type-shift)); line-height: 20px; }
 .ch-radio--card > input { order: 3; margin-top: 2px; }
 
 @media (forced-colors: active) {

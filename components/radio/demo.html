@@ -7,12 +7,12 @@
   </fieldset>
 </demo>
 
-<demo title="卡片式" note="重要的二选一：每张卡写清后果，选中的卡片描边" layout="stack">
+<demo title="卡片式" note="重要的二选一：每张卡写清后果，选中的卡片描边。这里是工作台连接 GitHub 时的登录方式" layout="stack">
   <fieldset class="ch-radio-group">
-    <legend>保存位置</legend>
+    <legend>登录方式</legend>
     <div class="ch-radio-cards">
-      <label class="ch-radio ch-radio--card"><input type="radio" name="rd-sync" checked><span class="ch-radio-icon">{{i cloud}}</span><span class="ch-radio-text"><span class="ch-radio-title">同步到服务器</span><span class="ch-radio-hint">在团队服务器上保存一份，换一台电脑也能接着用</span></span></label>
-      <label class="ch-radio ch-radio--card"><input type="radio" name="rd-sync"><span class="ch-radio-icon">{{i hard-drive}}</span><span class="ch-radio-text"><span class="ch-radio-title">仅保存在本机</span><span class="ch-radio-hint">只留在这台电脑上，不上传；换电脑后看不到</span></span></label>
+      <label class="ch-radio ch-radio--card"><input type="radio" name="rd-sync" checked><span class="ch-radio-icon">{{i lock}}</span><span class="ch-radio-text"><span class="ch-radio-title">在这台电脑上保持登录</span><span class="ch-radio-hint">登录信息保存在只有本账户能读取的文件中。</span></span></label>
+      <label class="ch-radio ch-radio--card"><input type="radio" name="rd-sync"><span class="ch-radio-icon">{{i log-out}}</span><span class="ch-radio-text"><span class="ch-radio-title">Circle 关闭时退出登录</span><span class="ch-radio-hint">下次使用时需要重新登录。</span></span></label>
     </div>
   </fieldset>
 </demo>

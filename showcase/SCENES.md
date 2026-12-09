@@ -15,10 +15,10 @@
   run: (c) => { … }, settle: (c) => { … } }
 ```
 
-- `label` 会显示在右边的步骤表里；`motion` 用动效编号（rise pop swap fade out glide slide expand reorder press count grow line flash blip draw twinkle pulse sheen caret progress sweep beam ring orbit drape floor），会显示成中文小标签。
+- `label` 会显示在右边的步骤表里；`motion` 用动效编号（rise pop swap fade out glide slide expand reorder press count grow line flash blip draw pulse sheen caret progress sweep beam ring orbit drape floor），会显示成中文小标签。
 - `hold` 是这一步之后停多久再走下一步（毫秒）。整段控制在 20–30 秒，最后自动从头再来。
 - `run(c)`：`c.$` / `c.$$` 在画面里找元素；`c.point(选择器或元素)` 让演示指针走过去；`c.press()` 按下；`c.hideCursor()`；`c.later(毫秒, fn)` 延时（跳步时会被取消）。
-- 跳到某一步时，前面的步骤会在“减少动效”下瞬间重放，所以 `run` 里只用组件自己的接口（`CH.swap`、`CH.roll`、`CH.setStatus`、`CH.preflight`、`CH.twinkle`、`CH.reveal` 等）或改类名、属性，结果都能瞬间到位。用了 `c.later` 的步骤要写 `settle(c)`，把延时里要做的事直接做完。
+- 跳到某一步时，前面的步骤会在“减少动效”下瞬间重放，所以 `run` 里只用组件自己的接口（`CH.swap`、`CH.roll`、`CH.setStatus`、`CH.preflight`、`CH.reveal` 等）或改类名、属性，结果都能瞬间到位。用了 `c.later` 的步骤要写 `settle(c)`，把延时里要做的事直接做完。
 - 对话框、消息提示画在窗口里：`<div class="g-scene-scrim">` + `<div class="g-scene-modal">`（里面放 `.ch-dialog`，非 dialog 元素即可静态显示），消息放进 `<div class="g-scene-toasts">`。
 
 ## 质量

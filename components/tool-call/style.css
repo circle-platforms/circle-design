@@ -1,4 +1,5 @@
-/* One action Circle took. The row is a summary; details hold the input and output. */
+/* One tool call. The row is a summary: icon, the tool's name, what it acted on, the result; details hold the
+   command, the output and the arguments. */
 .ch-toolcall {
   display: block;
   border-radius: var(--radius-md);
@@ -23,7 +24,7 @@
 .ch-toolcall > summary:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 .ch-toolcall-icon { flex: none; width: 14px; height: 14px; color: var(--text-tertiary); }
 .ch-toolcall-verb { flex: none; color: var(--text-secondary); font-weight: 500; white-space: nowrap; }
-.ch-toolcall-obj { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 400 12px/18px var(--font-sans); color: var(--text-primary); }
+.ch-toolcall-obj { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 400 calc(12px + var(--type-shift))/calc(18px + var(--type-shift)) var(--font-sans); color: var(--text-primary); }
 .ch-toolcall-meta { flex: none; color: var(--text-tertiary); font: var(--t-caption); white-space: nowrap; }
 .ch-toolcall-end { margin-left: auto; display: inline-flex; align-items: center; gap: 8px; flex: none; padding-left: 8px; }
 .ch-toolcall-time { font: var(--t-num-small); font-variant-numeric: tabular-nums; color: var(--text-tertiary); white-space: nowrap; }
@@ -37,28 +38,59 @@
 .ch-toolcall[data-state="running"] .ch-toolcall-verb { color: transparent; background: linear-gradient(90deg, var(--text-tertiary) 0 38%, var(--text-primary) 50%, var(--text-tertiary) 62% 100%) 0 0 / 250% 100% no-repeat; -webkit-background-clip: text; background-clip: text; animation: ch-sheen var(--dur-sheen) linear infinite; }
 .ch-toolcall-spin { width: 12px; height: 12px; border-radius: 50%; border: 1.5px solid var(--text-tertiary); border-right-color: transparent; animation: ch-spin var(--dur-spin) linear infinite; }
 
-/* Done: the check is drawn once when the call finishes. */
-.ch-toolcall-done { width: 13px; height: 13px; color: var(--status-pass); }
+/* Done: the time and a check. */
+.ch-toolcall-done { flex: none; width: 13px; height: 13px; color: var(--status-pass); }
+.ch-toolcall[data-state="running"] .ch-toolcall-state { color: var(--text-tertiary); font-weight: 400; }
 
 /* Failed and waiting carry their state in words, in the status colours. */
-.ch-toolcall-state { font: 500 12px/18px var(--font-sans); white-space: nowrap; }
+.ch-toolcall-state { font: 500 calc(12px + var(--type-shift))/calc(18px + var(--type-shift)) var(--font-sans); white-space: nowrap; }
 .ch-toolcall[data-state="failed"] .ch-toolcall-icon { color: var(--status-fail); }
 .ch-toolcall[data-state="failed"] .ch-toolcall-state { color: var(--status-fail-text); }
 .ch-toolcall[data-state="waiting"] { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--status-warn) 45%, transparent); }
 .ch-toolcall[data-state="waiting"] .ch-toolcall-icon { color: var(--status-warn); }
 .ch-toolcall[data-state="waiting"] .ch-toolcall-state { color: var(--status-warn-text); }
 .ch-toolcall-state a { margin-left: 8px; font-weight: 500; }
+.ch-toolcall:is([data-state="rejected"], [data-state="cancelled"], [data-state="unknown"]) .ch-toolcall-state { color: var(--text-tertiary); }
+/* A command's row, opened, ends with "open in terminal". */
+.ch-toolcall-act { flex: none; margin: 0 -4px 0 -2px; }
 
 /* Details: input and output, monospace, at most twelve lines before scrolling. */
 .ch-toolcall::details-content { interpolate-size: allow-keywords; overflow: clip; contain: layout; transition: block-size var(--dur-slow) var(--ease-standard), content-visibility var(--dur-slow); transition-behavior: allow-discrete; }
 .ch-toolcall:not([open])::details-content { block-size: 0; }
 .ch-toolcall-body { display: flex; flex-direction: column; gap: 8px; margin: 0 10px 10px; padding-top: 10px; box-shadow: inset 0 1px 0 var(--line-hairline); }
 .ch-toolcall-label { font: var(--t-label); letter-spacing: var(--t-label-ls); color: var(--text-tertiary); }
-.ch-toolcall-io { margin: 0; max-height: calc(12 * 18px + 20px); overflow: auto; padding: 10px 12px; border-radius: var(--radius-sm); background: var(--surface-sunken); color: var(--text-secondary); font: 400 12px/18px var(--font-sans); white-space: pre-wrap; overflow-wrap: anywhere; }
+.ch-toolcall-io { margin: 0; max-height: calc(12 * 18px + 20px); overflow: auto; padding: 10px 12px; border-radius: var(--radius-sm); background: var(--surface-sunken); color: var(--text-secondary); font: 400 calc(12px + var(--type-shift))/calc(18px + var(--type-shift)) var(--font-sans); white-space: pre-wrap; overflow-wrap: anywhere; }
 .ch-toolcall-io .is-err { color: var(--status-fail-text); }
 .ch-toolcall-io .is-ok { color: var(--status-pass-text); }
 .ch-toolcall-io .is-dim { color: var(--text-tertiary); }
 .ch-toolcall-note { margin: 0; color: var(--text-primary); font: var(--t-small); }
+/* A titled block (command, output, arguments) with its copy button in the top right corner. */
+.ch-toolcall-block { position: relative; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.ch-toolcall-block[hidden] { display: none; }
+.ch-toolcall-block > .ch-toolcall-io { padding-right: 40px; }
+.ch-toolcall-copy { position: absolute; top: 24px; right: 6px; }
+/* "Arguments", "full response": a folded block behind a designed row, its arrow turning as it opens. */
+.ch-toolcall-more { display: inline-flex; align-items: center; gap: 4px; align-self: flex-start; height: var(--control-height-xs); padding: 0 8px 0 4px; border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--text-tertiary); font: var(--t-small); cursor: pointer; transition: background-color var(--dur-fast) var(--ease-standard), color var(--dur-fast) var(--ease-standard); }
+.ch-toolcall-more:hover { background: var(--surface-hover); color: var(--text-secondary); }
+.ch-toolcall-more:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 1px; }
+.ch-toolcall-more > .ch-i { width: 12px; height: 12px; transition: rotate var(--dur-base) var(--ease-standard); }
+.ch-toolcall-more[aria-expanded="true"] > .ch-i { rotate: 90deg; }
+/* A file change that happened shows a short difference under its folded row. */
+.ch-toolcall-peek { padding: 0 8px 8px; }
+/* The subagents a call started: links under its row, each with its state. */
+.ch-toolcall-agents { display: flex; flex-wrap: wrap; gap: 2px 6px; padding: 0 8px 6px 30px; }
+.ch-toolcall-agent { display: inline-flex; align-items: center; gap: 6px; min-height: var(--control-height-xs); max-width: 100%; padding: 0 8px; border-radius: var(--radius-sm); color: var(--text-secondary); font: var(--t-small); text-decoration: none; transition: background-color var(--dur-fast) var(--ease-standard), color var(--dur-fast) var(--ease-standard); }
+.ch-toolcall-agent > span:first-of-type { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ch-toolcall-agent > .ch-i { flex: none; width: 12px; height: 12px; color: var(--text-tertiary); }
+.ch-toolcall-agent:hover { background: var(--surface-hover); color: var(--text-primary); }
+.ch-toolcall-agent:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 1px; }
 
 /* A list of calls in a conversation. */
 .ch-toolcalls { display: flex; flex-direction: column; gap: 4px; }
+/* One step's calls, as an opened tool group shows them: stacked in one block, a hairline between them. */
+.ch-toolcalls--stack { gap: 0; border-radius: var(--radius-md); background: var(--surface-2); }
+.ch-toolcalls--stack > .ch-toolcall { border-radius: 0; background: transparent; }
+.ch-toolcalls--stack > .ch-toolcall:first-child { border-top-left-radius: var(--radius-md); border-top-right-radius: var(--radius-md); }
+.ch-toolcalls--stack > .ch-toolcall:last-child { border-bottom-left-radius: var(--radius-md); border-bottom-right-radius: var(--radius-md); }
+.ch-toolcalls--stack > .ch-toolcall + .ch-toolcall { box-shadow: inset 0 1px 0 var(--line-hairline); }
+.ch-toolcalls--stack > .ch-toolcall[data-state="waiting"] { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--status-warn) 45%, transparent); }

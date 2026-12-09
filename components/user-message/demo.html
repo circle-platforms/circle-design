@@ -1,56 +1,47 @@
-<demo title="一条消息" note="悬停或用 Tab 聚焦到消息里，下方出现时间、复制和编辑" layout="stack" height="200">
+<demo title="一条消息" note="块下一行是时间和“复制消息”，一直显示" layout="stack" height="160">
   <article class="ch-msg" aria-label="我的消息 · 10:24">
     <div class="ch-msg-bubble"><p class="ch-msg-text">登录接口在会话过期时返回 500，应该是 401。帮我找出原因，先别改代码。</p></div>
-    <div class="ch-msg-edit"><textarea aria-label="编辑消息"></textarea><div class="ch-msg-edit-acts"><span class="ch-msg-edit-note">从这条消息重新开始</span><button type="button" class="ch-btn ch-btn--ghost ch-btn--sm" data-ch-msg="cancel">取消</button><button type="button" class="ch-btn ch-btn--primary ch-btn--sm" data-ch-msg="resend">保存并重新发送</button></div></div>
     <div class="ch-msg-foot">
       <span class="ch-time">10:24</span>
-      <button type="button" class="ch-icon-btn ch-icon-btn--sm" aria-label="复制" data-ch-msg="copy" interestfor="um-t1">{{i copy 14}}</button>
-      <div popover="hint" id="um-t1" class="ch-tooltip">复制</div>
-      <button type="button" class="ch-icon-btn ch-icon-btn--sm" aria-label="编辑" data-ch-msg="edit" interestfor="um-t2">{{i pencil 14}}</button>
-      <div popover="hint" id="um-t2" class="ch-tooltip">编辑并重新发送</div>
+      <button type="button" class="ch-copy" aria-label="复制消息" data-ch-msg="copy" interestfor="um-t1"><span class="ch-copy-marks">{{i copy 14 ch-copy-idle}}{{i check 14 ch-copy-done}}</span></button>
+      <div popover="hint" id="um-t1" class="ch-tooltip">复制消息</div>
     </div>
   </article>
 </demo>
 
-<demo title="带附件" note="附件在文字上方，写文件名与大小" layout="stack" height="200">
+<demo title="带文件" note="文件排在文字下面，图标加文件名，点开预览" layout="stack" height="200">
   <article class="ch-msg" aria-label="我的消息 · 10:31">
     <div class="ch-msg-bubble">
-      <div class="ch-msg-atts">
-        <span class="ch-msg-att">{{i file-spreadsheet 16}}<span class="ch-msg-att-text"><span class="ch-msg-att-name">错误码对照表.xlsx</span><span class="ch-msg-att-size">48 KB</span></span></span>
-        <span class="ch-msg-att">{{i file-text 16}}<span class="ch-msg-att-text"><span class="ch-msg-att-name">接口规范-认证.md</span><span class="ch-msg-att-size">12 KB</span></span></span>
-      </div>
       <p class="ch-msg-text">对照这两份文件，列出 <code>refreshSession()</code> 和规范不一致的地方。</p>
+      <div class="ch-msg-atts">
+        <button type="button" class="ch-msg-att">{{i file-text 12}}<span class="ch-msg-att-name">错误码对照表.xlsx</span></button>
+        <button type="button" class="ch-msg-att">{{i file-text 12}}<span class="ch-msg-att-name">接口规范-认证.md</span></button>
+      </div>
     </div>
-    <div class="ch-msg-foot"><span class="ch-time">10:31</span><button type="button" class="ch-icon-btn ch-icon-btn--sm" aria-label="复制" data-ch-msg="copy">{{i copy 14}}</button></div>
+    <div class="ch-msg-foot"><span class="ch-time">10:31</span><button type="button" class="ch-copy" aria-label="复制消息" data-ch-msg="copy"><span class="ch-copy-marks">{{i copy 14 ch-copy-idle}}{{i check 14 ch-copy-done}}</span></button></div>
   </article>
 </demo>
 
-<demo title="长消息与排队" note="超过 8 行先收起；Circle 工作时发出的消息排队，这一步做完后发送" layout="stack">
-  <article class="ch-msg is-long" aria-label="我的消息 · 10:40">
+<demo title="终端命令" note="以 ! 开头的消息在终端里运行：块里是这条命令和输出，下面写退出码" layout="stack" height="240">
+  <article class="ch-msg ch-msg--shell" aria-label="我的消息 · 10:40">
     <div class="ch-msg-bubble">
-      <p class="ch-msg-text">把刷新令牌过期的处理补上，要求如下：
-1. 刷新令牌过期时返回 401，错误码用 AUTH_REFRESH_EXPIRED；
-2. 响应体里带上“请重新登录”的说明，和登录接口一致；
-3. 旧的 refresh failed 异常不要再抛出；
-4. 补三条测试：过期、被吊销、格式错误；
-5. 改完跑一遍 npm test -- auth；
-6. 不要动 session 表的结构；
-7. 日志里不要打印令牌原文；
-8. 改动控制在 auth 文件夹以内。</p>
-      <button type="button" class="ch-msg-more" aria-expanded="false">展开全文</button>
+      <details class="ch-toolcall" data-state="done" open><summary>{{i terminal 14 ch-toolcall-icon}}<span class="ch-toolcall-verb">!</span><span class="ch-toolcall-obj">git status --short</span><span class="ch-toolcall-end"><span class="ch-toolcall-time">0.1 秒</span>{{i check 13 ch-toolcall-done}}<span class="ch-visually-hidden">完成</span>{{i chevron-right 14 ch-toolcall-chev}}</span></summary>
+        <div class="ch-toolcall-body">
+          <div class="ch-toolcall-block"><span class="ch-toolcall-label">命令</span><pre class="ch-toolcall-io">$ git status --short</pre></div>
+          <div class="ch-toolcall-block"><span class="ch-toolcall-label">输出</span><pre class="ch-toolcall-io"> M src/auth/refresh.ts
+?? tests/auth/refresh.test.ts</pre></div>
+        </div>
+      </details>
+      <span class="ch-msg-exit">退出码 0</span>
     </div>
-    <div class="ch-msg-foot"><span class="ch-time">10:40</span><span class="ch-msg-edited">已编辑</span><button type="button" class="ch-icon-btn ch-icon-btn--sm" aria-label="复制" data-ch-msg="copy">{{i copy 14}}</button></div>
-  </article>
-  <article class="ch-msg ch-msg--queued" aria-label="我的消息 · 排队中">
-    <div class="ch-msg-bubble"><p class="ch-msg-text">顺便把错误信息也翻成中文。</p></div>
-    <div class="ch-msg-foot"><span class="ch-msg-queue">{{i clock 12}}排队中 · 这一步做完后发送 · <button type="button">撤回</button></span></div>
+    <div class="ch-msg-foot"><span class="ch-time">10:40</span><button type="button" class="ch-copy" aria-label="复制消息" data-ch-msg="copy"><span class="ch-copy-marks">{{i copy 14 ch-copy-idle}}{{i check 14 ch-copy-done}}</span></button></div>
   </article>
 </demo>
 
 <demo title="发出一条" note="点“发送”，新消息从输入区的方向由虚到实地弹上来" layout="stack" height="260">
   <div class="g-user-message-thread" data-g-user-message-thread>
     <div class="g-user-message-list" data-g-user-message-list>
-      <article class="ch-msg" aria-label="我的消息 · 10:24"><div class="ch-msg-bubble"><p class="ch-msg-text">登录接口在会话过期时返回 500，应该是 401。</p></div></article>
+      <article class="ch-msg" aria-label="我的消息 · 10:24"><div class="ch-msg-bubble"><p class="ch-msg-text">登录接口在会话过期时返回 500，应该是 401。</p></div><div class="ch-msg-foot"><span class="ch-time">10:24</span></div></article>
     </div>
     <div class="g-row g-user-message-send"><button type="button" class="ch-btn ch-btn--primary ch-btn--sm" data-g-user-message-send>{{i arrow-up 14}}发送</button></div>
   </div>

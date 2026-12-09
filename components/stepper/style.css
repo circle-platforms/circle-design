@@ -29,7 +29,7 @@
   border-radius: 50%;
   box-shadow: inset 0 0 0 1.5px var(--line-control);
   color: var(--text-tertiary);
-  font: 600 11px/1 var(--font-sans);
+  font: 600 calc(11px + var(--type-shift))/1 var(--font-sans);
   font-variant-numeric: tabular-nums;
   transition: background-color var(--dur-base) var(--ease-standard), box-shadow var(--dur-base) var(--ease-standard), color var(--dur-base) var(--ease-standard);
 }
@@ -42,7 +42,7 @@
 .ch-steps-item[data-state="failed"] .ch-steps-mark { background: var(--status-fail-bg); box-shadow: none; color: var(--status-fail-text); }
 
 .ch-steps-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-.ch-steps-title { font: 500 13px/20px var(--font-sans); color: var(--text-secondary); }
+.ch-steps-title { font: 500 calc(13px + var(--type-shift))/calc(20px + var(--type-shift)) var(--font-sans); color: var(--text-secondary); }
 .ch-steps-item:is([data-state="current"], [data-state="done"], [data-state="failed"]) .ch-steps-title { color: var(--text-primary); }
 .ch-steps-meta { font: var(--t-caption); color: var(--text-tertiary); text-wrap: pretty; }
 .ch-steps-item[data-state="failed"] .ch-steps-meta { color: var(--status-fail-text); }

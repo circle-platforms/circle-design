@@ -9,7 +9,7 @@
   border-radius: var(--radius-pill);
   box-shadow: inset 0 0 0 1px var(--line-control);
   color: var(--text-secondary);
-  font: 500 12px/1 var(--font-sans);
+  font: 500 calc(12px + var(--type-shift))/1 var(--font-sans);
   white-space: nowrap;
   vertical-align: middle;
 }
@@ -18,7 +18,7 @@
 .ch-tag-dot { width: 6px; height: 6px; flex: none; border-radius: 50%; background: var(--area, var(--text-tertiary)); }
 .ch-tag--soft { box-shadow: none; background: var(--surface-pressed); }
 .ch-tag--mono { font: var(--t-num-small); font-variant-numeric: tabular-nums; }
-.ch-tag--sm { height: 20px; padding: 0 7px; font-size: 11px; gap: 5px; }
+.ch-tag--sm { height: 20px; padding: 0 7px; font-size: calc(11px + var(--type-shift)); gap: 5px; }
 .ch-tag:has(> .ch-tag-remove) { padding-right: 3px; }
 
 .ch-tag-remove {

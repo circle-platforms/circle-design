@@ -1,54 +1,78 @@
-<demo title="项目文件与改动" note="工作台抽屉：点文件夹展开收起；用 Tab 进入后用方向键走一遍" layout="stack" surface="2">
-  <div class="ch-tree" role="tree" aria-label="项目文件">
-    <div class="ch-tree-item" role="treeitem" aria-level="1" aria-expanded="true">
-      <div class="ch-tree-row">{{i chevron-right 14 ch-tree-chev}}{{i folder 14 ch-tree-icon is-closed}}{{i folder-open 14 ch-tree-icon is-open}}<span class="ch-tree-name">src</span><span class="ch-tree-dirty" aria-hidden="true"></span></div>
-      <div class="ch-tree-group" role="group"><div class="ch-tree-clip">
-        <div class="ch-tree-item" role="treeitem" aria-level="2" aria-expanded="true">
-          <div class="ch-tree-row">{{i chevron-right 14 ch-tree-chev}}{{i folder 14 ch-tree-icon is-closed}}{{i folder-open 14 ch-tree-icon is-open}}<span class="ch-tree-name">auth</span><span class="ch-tree-dirty" aria-hidden="true"></span></div>
-          <div class="ch-tree-group" role="group"><div class="ch-tree-clip">
-            <div class="ch-tree-item" role="treeitem" aria-level="3" aria-selected="true"><div class="ch-tree-row"><span class="ch-tree-spacer"></span>{{i file-code 14 ch-tree-icon}}<span class="ch-tree-name">login.ts</span><span class="ch-tree-change ch-tree-change--m" title="已修改">M<span class="ch-visually-hidden">已修改</span></span></div></div>
-            <div class="ch-tree-item" role="treeitem" aria-level="3" aria-selected="false"><div class="ch-tree-row"><span class="ch-tree-spacer"></span>{{i file-code 14 ch-tree-icon}}<span class="ch-tree-name">refresh.ts</span><span class="ch-tree-change ch-tree-change--m" title="已修改">M<span class="ch-visually-hidden">已修改</span></span></div></div>
-            <div class="ch-tree-item is-deleted" role="treeitem" aria-level="3" aria-selected="false"><div class="ch-tree-row"><span class="ch-tree-spacer"></span>{{i file-code 14 ch-tree-icon}}<span class="ch-tree-name">session-legacy.ts</span><span class="ch-tree-change ch-tree-change--d" title="已删除">D<span class="ch-visually-hidden">已删除</span></span></div></div>
-          </div></div>
-        </div>
-        <div class="ch-tree-item" role="treeitem" aria-level="2" aria-expanded="false">
-          <div class="ch-tree-row">{{i chevron-right 14 ch-tree-chev}}{{i folder 14 ch-tree-icon is-closed}}{{i folder-open 14 ch-tree-icon is-open}}<span class="ch-tree-name">components</span></div>
-          <div class="ch-tree-group" role="group"><div class="ch-tree-clip">
-            <div class="ch-tree-item" role="treeitem" aria-level="3" aria-selected="false"><div class="ch-tree-row"><span class="ch-tree-spacer"></span>{{i file-code 14 ch-tree-icon}}<span class="ch-tree-name">LoginForm.tsx</span></div></div>
-            <div class="ch-tree-item" role="treeitem" aria-level="3" aria-selected="false"><div class="ch-tree-row"><span class="ch-tree-spacer"></span>{{i file-code 14 ch-tree-icon}}<span class="ch-tree-name">SessionBanner.tsx</span></div></div>
-          </div></div>
-        </div>
-        <div class="ch-tree-item" role="treeitem" aria-level="2" aria-selected="false"><div class="ch-tree-row"><span class="ch-tree-spacer"></span>{{i file-code 14 ch-tree-icon}}<span class="ch-tree-name">index.ts</span></div></div>
-      </div></div>
+<demo title="文件面板" note="工作台：点文件夹展开收起，点文件打开；Tab 进入后用方向键、PageUp / PageDown 或直接按首字母走一遍；在搜索框里输入“test”或“auth”看查找" layout="stack" surface="2">
+  <div class="g-tree-panel" data-g-tree-filter>
+    <div class="ch-input ch-search" role="search">{{i search 14}}<input type="search" placeholder="查找文件…" aria-label="查找文件" autocomplete="off"><span class="ch-search-spin" aria-hidden="true"></span><button type="button" class="ch-search-clear" aria-label="清除查找">{{i x 14}}</button></div>
+    <div class="ch-tree" role="tree" aria-label="文件">
+      <div class="ch-tree-item" role="treeitem" aria-level="1" aria-expanded="true">
+        <div class="ch-tree-row">{{i chevron-right 13 ch-tree-chev}}<span class="ch-tree-name">src</span><span class="ch-tree-dirty" title="有改动"><span class="ch-visually-hidden">，有改动</span></span></div>
+        <div class="ch-tree-group" role="group"><div class="ch-tree-clip">
+          <div class="ch-tree-item" role="treeitem" aria-level="2" aria-expanded="true">
+            <div class="ch-tree-row">{{i chevron-right 13 ch-tree-chev}}<span class="ch-tree-name">auth</span><span class="ch-tree-dirty" title="有改动"><span class="ch-visually-hidden">，有改动</span></span></div>
+            <div class="ch-tree-group" role="group"><div class="ch-tree-clip">
+              <div class="ch-tree-item" role="treeitem" aria-level="3" aria-selected="true" data-change="M"><div class="ch-tree-row">{{i file-code 14 ch-tree-icon}}<span class="ch-tree-name">login.ts</span><span class="ch-tree-change" title="已修改"><span aria-hidden="true">M</span><span class="ch-visually-hidden">，已修改</span></span></div></div>
+              <div class="ch-tree-item" role="treeitem" aria-level="3" aria-selected="false" data-change="M"><div class="ch-tree-row">{{i file-code 14 ch-tree-icon}}<span class="ch-tree-name">refresh.ts</span><span class="ch-tree-change" title="已修改"><span aria-hidden="true">M</span><span class="ch-visually-hidden">，已修改</span></span></div></div>
+              <div class="ch-tree-item" role="treeitem" aria-level="3" aria-selected="false"><div class="ch-tree-row">{{i file-code 14 ch-tree-icon}}<span class="ch-tree-name">session.ts</span></div></div>
+            </div></div>
+          </div>
+          <div class="ch-tree-item" role="treeitem" aria-level="2" aria-expanded="false">
+            <div class="ch-tree-row">{{i chevron-right 13 ch-tree-chev}}<span class="ch-tree-name">components</span></div>
+            <div class="ch-tree-group" role="group"><div class="ch-tree-clip">
+              <div class="ch-tree-item" role="treeitem" aria-level="3" aria-selected="false"><div class="ch-tree-row">{{i file-code 14 ch-tree-icon}}<span class="ch-tree-name">LoginForm.tsx</span></div></div>
+              <div class="ch-tree-item" role="treeitem" aria-level="3" aria-selected="false"><div class="ch-tree-row">{{i file-code 14 ch-tree-icon}}<span class="ch-tree-name">SessionBanner.tsx</span></div></div>
+              <div class="ch-tree-item" role="treeitem" aria-level="3" aria-selected="false"><div class="ch-tree-row">{{i file-image 14 ch-tree-icon}}<span class="ch-tree-name">logo.svg</span></div></div>
+            </div></div>
+          </div>
+          <div class="ch-tree-item" role="treeitem" aria-level="2" aria-selected="false"><div class="ch-tree-row">{{i file-code 14 ch-tree-icon}}<span class="ch-tree-name">index.ts</span></div></div>
+        </div></div>
+      </div>
+      <div class="ch-tree-item" role="treeitem" aria-level="1" aria-expanded="true">
+        <div class="ch-tree-row">{{i chevron-right 13 ch-tree-chev}}<span class="ch-tree-name">tests</span><span class="ch-tree-dirty" title="有改动"><span class="ch-visually-hidden">，有改动</span></span></div>
+        <div class="ch-tree-group" role="group"><div class="ch-tree-clip">
+          <div class="ch-tree-item" role="treeitem" aria-level="2" aria-selected="false"><div class="ch-tree-row">{{i file-code 14 ch-tree-icon}}<span class="ch-tree-name">login.test.ts</span></div></div>
+          <div class="ch-tree-item" role="treeitem" aria-level="2" aria-selected="false" data-change="A"><div class="ch-tree-row">{{i file-code 14 ch-tree-icon}}<span class="ch-tree-name">refresh.test.ts</span><span class="ch-tree-change" title="新增"><span aria-hidden="true">A</span><span class="ch-visually-hidden">，新增</span></span></div></div>
+        </div></div>
+      </div>
+      <div class="ch-tree-item" role="treeitem" aria-level="1" aria-selected="false"><div class="ch-tree-row">{{i file-json 14 ch-tree-icon}}<span class="ch-tree-name">package.json</span></div></div>
+      <div class="ch-tree-item" role="treeitem" aria-level="1" aria-selected="false"><div class="ch-tree-row">{{i file-text 14 ch-tree-icon}}<span class="ch-tree-name">README.md</span></div></div>
     </div>
-    <div class="ch-tree-item" role="treeitem" aria-level="1" aria-expanded="true">
-      <div class="ch-tree-row">{{i chevron-right 14 ch-tree-chev}}{{i folder 14 ch-tree-icon is-closed}}{{i folder-open 14 ch-tree-icon is-open}}<span class="ch-tree-name">tests</span><span class="ch-tree-dirty" aria-hidden="true"></span></div>
-      <div class="ch-tree-group" role="group"><div class="ch-tree-clip">
-        <div class="ch-tree-item" role="treeitem" aria-level="2" aria-selected="false"><div class="ch-tree-row"><span class="ch-tree-spacer"></span>{{i file-code 14 ch-tree-icon}}<span class="ch-tree-name">refresh.test.ts</span><span class="ch-tree-change ch-tree-change--a" title="新增">A<span class="ch-visually-hidden">新增</span></span></div></div>
-      </div></div>
-    </div>
-    <div class="ch-tree-item" role="treeitem" aria-level="1" aria-selected="false"><div class="ch-tree-row"><span class="ch-tree-spacer"></span>{{i file-json 14 ch-tree-icon}}<span class="ch-tree-name">package.json</span></div></div>
-    <div class="ch-tree-item" role="treeitem" aria-level="1" aria-selected="false"><div class="ch-tree-row"><span class="ch-tree-spacer"></span>{{i file-text 14 ch-tree-icon}}<span class="ch-tree-name">README.md</span></div></div>
+    <p class="ch-tree-status" hidden data-g-tree-none>没有匹配的文件</p>
   </div>
 </demo>
 
-<demo title="知识文件夹" note="控制台：区域色是知识库的蓝；行尾是条目数" layout="stack">
-  <div class="ch-tree area-knowledge" role="tree" aria-label="公共空间">
-    <div class="ch-tree-item" role="treeitem" aria-level="1" aria-expanded="true">
-      <div class="ch-tree-row">{{i chevron-right 14 ch-tree-chev}}{{i folder 14 ch-tree-icon is-closed}}{{i folder-open 14 ch-tree-icon is-open}}<span class="ch-tree-name">接口规范</span><span class="ch-tree-count">24</span></div>
-      <div class="ch-tree-group" role="group"><div class="ch-tree-clip">
-        <div class="ch-tree-item" role="treeitem" aria-level="2" aria-selected="true"><div class="ch-tree-row"><span class="ch-tree-spacer"></span>{{i folder 14 ch-tree-icon}}<span class="ch-tree-name">认证</span><span class="ch-tree-count">9</span></div></div>
-        <div class="ch-tree-item" role="treeitem" aria-level="2" aria-selected="false"><div class="ch-tree-row"><span class="ch-tree-spacer"></span>{{i folder 14 ch-tree-icon}}<span class="ch-tree-name">错误码</span><span class="ch-tree-count">11</span></div></div>
-        <div class="ch-tree-item" role="treeitem" aria-level="2" aria-selected="false"><div class="ch-tree-row"><span class="ch-tree-spacer"></span>{{i folder 14 ch-tree-icon}}<span class="ch-tree-name">分页与限流</span><span class="ch-tree-count">4</span></div></div>
-      </div></div>
-    </div>
-    <div class="ch-tree-item" role="treeitem" aria-level="1" aria-expanded="false">
-      <div class="ch-tree-row">{{i chevron-right 14 ch-tree-chev}}{{i folder 14 ch-tree-icon is-closed}}{{i folder-open 14 ch-tree-icon is-open}}<span class="ch-tree-name">产品手册</span><span class="ch-tree-count">1,036</span></div>
-      <div class="ch-tree-group" role="group"><div class="ch-tree-clip">
-        <div class="ch-tree-item" role="treeitem" aria-level="2" aria-selected="false"><div class="ch-tree-row"><span class="ch-tree-spacer"></span>{{i folder 14 ch-tree-icon}}<span class="ch-tree-name">apv 10.5</span><span class="ch-tree-count">512</span></div></div>
-        <div class="ch-tree-item" role="treeitem" aria-level="2" aria-selected="false"><div class="ch-tree-row"><span class="ch-tree-spacer"></span>{{i folder 14 ch-tree-icon}}<span class="ch-tree-name">apv 10.5.1</span><span class="ch-tree-count">524</span></div></div>
-      </div></div>
-    </div>
-    <div class="ch-tree-item" role="treeitem" aria-level="1" aria-selected="false"><div class="ch-tree-row"><span class="ch-tree-spacer"></span>{{i folder 14 ch-tree-icon}}<span class="ch-tree-name">测试环境</span><span class="ch-tree-count">138</span></div></div>
+<demo title="列表状态" note="文件列表还在读、被截断或读不出来时，树下方写一行；读不出来时悬停看原因" layout="stack" surface="2">
+  <div class="g-grid g-tree-states">
+    <div class="g-ex"><p class="ch-tree-status" role="status">正在加载文件列表…</p><span class="g-ex-label">加载中</span></div>
+    <div class="g-ex"><p class="ch-tree-status" role="status">文件列表不完整</p><span class="g-ex-label">被截断</span></div>
+    <div class="g-ex"><p class="ch-tree-status" role="alert" title="没有读取这个文件夹的权限">无法加载文件列表</p><span class="g-ex-label">出错</span></div>
   </div>
+</demo>
+
+<demo title="知识库左栏" note="控制台：范围各带数量；选中的范围下面是文件夹链接，最多 3 层、全部展开，没有收起；点一个文件夹看当前标记" layout="stack" surface="0">
+  <nav class="ch-tree ch-tree--links area-knowledge g-tree-links" aria-label="空间" data-g-tree-links>
+    <section><a href="#">全部 <span class="ch-count">1,284</span></a></section>
+    <section><a href="#">我的 <span class="ch-count">36</span></a></section>
+    <section><a href="#" aria-current="page">公共空间 <span class="ch-count">1,248</span></a>
+      <div class="ch-tree-nest">
+        <ul>
+          <li><a href="#" title="接口规范">接口规范</a>
+            <ul>
+              <li><a href="#" title="认证" aria-current="page">认证</a></li>
+              <li><a href="#" title="错误码">错误码</a></li>
+              <li><a href="#" title="分页与限流">分页与限流</a></li>
+            </ul>
+          </li>
+          <li><a href="#" title="产品">产品</a>
+            <ul>
+              <li><a href="#" title="apv">apv</a>
+                <ul>
+                  <li><a href="#" title="10.5">10.5</a></li>
+                  <li><a href="#" title="10.5.1">10.5.1</a></li>
+                </ul>
+              </li>
+            </ul>
+          </li>
+          <li><a href="#" title="团队约定">团队约定</a></li>
+        </ul>
+      </div>
+    </section>
+  </nav>
 </demo>

@@ -1,38 +1,28 @@
-/* icons: triangle-alert circle-check */
-/* Demo: resolving — the badge turns, the foot gives way to what was kept. */
+/* Demo: the page's side of resolving — the check takes a moment, then the preview; confirming says it is resolved. */
 CH.init('[data-g-conflict]', (box) => {
-  const state = box.querySelector('[data-g-conflict-state]');
-  const done = box.querySelector('[data-g-conflict-done]');
-  const doneText = box.querySelector('[data-g-conflict-done-text]');
-  const foot = box.querySelector('[data-g-conflict-foot]');
-  const sides = box.querySelector('.ch-conflict-sides');
-  const before = state.innerHTML;
-  const OTHER = { local: '团队服务器的版本已存进版本记录', server: '本机的版本已存进版本记录', merge: '两边原来的版本都已存进版本记录' };
-  box.addEventListener('ch-conflict-resolve', (e) => {
-    const { side, action } = e.detail;
-    const apply = box.querySelector('[data-ch-conflict-apply]');
-    apply.setAttribute('aria-busy', 'true');
-    setTimeout(() => {
-      apply.removeAttribute('aria-busy');
-      state.innerHTML = `<span class="ch-badge ch-badge--pass ch-m-swap">${CH.icon('circle-check', 12, 'ch-m-pop')}已解决</span>`;
-      doneText.textContent = `${side === 'merge' ? '已保存合并结果' : action.replace('保留', '已保留').replace('使用', '已使用')} · ${OTHER[side]}`;
-      done.hidden = false;
-      foot.hidden = true;
-      box.querySelector('.ch-conflict-merge').hidden = true;
-      sides.hidden = side === 'merge';
-      box.classList.remove('ch-m-flash');
-      void box.offsetWidth;
-      box.classList.add('ch-m-flash');
-      CH.announce(doneText.textContent);
-    }, 700);
+  const title = () => box.querySelector('.ch-conflict-edit select').selectedOptions[0].textContent.split(' · ').slice(1).join(' · ');
+  let timer;
+  box.addEventListener('ch-conflict-check', (e) => {
+    clearTimeout(timer);
+    timer = setTimeout(() => CH.conflictPreview(box, { title: title(), text: e.detail.text.trim() }), 700);
   });
-  document.addEventListener('ch:replay', (e) => {
-    if (!e.target.contains(box)) return;
-    state.innerHTML = before;
-    done.hidden = true;
-    foot.hidden = false;
-    sides.hidden = false;
-    for (const i of box.querySelectorAll('.ch-conflict-sides input')) i.checked = false;
-    box.querySelector('.ch-conflict-sides input').dispatchEvent(new Event('change', { bubbles: true }));
+  box.addEventListener('ch-conflict-confirm', () => {
+    CH.announce('已处理冲突');
+    if (box.matches('dialog')) {
+      box.close();
+      const out = document.querySelector('[data-g-conflict-out]');
+      if (out) { out.hidden = false; out.classList.remove('ch-m-swap'); void out.offsetWidth; out.classList.add('ch-m-swap'); }
+      return;
+    }
+    const done = box.querySelector('.ch-conflict-done');
+    box.querySelector('.ch-conflict-preview').hidden = true;
+    box.querySelector('[data-ch-conflict-go]').hidden = true;
+    done.hidden = false;
+    box.classList.remove('ch-m-flash');
+    void box.offsetWidth;
+    box.classList.add('ch-m-flash');
   });
+  // The inline copy has no dialog to close: 取消 and × go back to the start.
+  for (const b of box.querySelectorAll('[data-g-conflict-reset]')) b.addEventListener('click', () => { clearTimeout(timer); CH.conflictEdit(box, { restart: true }); });
+  box.addEventListener('ch:replay', () => { clearTimeout(timer); CH.conflictEdit(box, { restart: true }); });
 });

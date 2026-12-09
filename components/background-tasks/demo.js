@@ -7,10 +7,11 @@ CH.init('[data-g-jobs]', (box) => {
   box.querySelector('[data-g-jobs-end]').addEventListener('click', () => {
     if (bDone) return;
     bDone = true;
-    CH.overview.state(b, 'done', '已完成');
-    CH.overview.swapText(sum, '1 个运行中');
+    CH.overview.state(b, 'done', '完成');
+    b.querySelector('[data-ov-word]').title = CH.jobFmt(tb);
+    CH.overview.swapText(sum, '1');
     CH.announce('npm test -- --watch 已完成');
   });
-  box.addEventListener('ch:replay', () => { b.innerHTML = bStart; b.classList.remove('is-done'); bDone = false; tb = 48; sum.textContent = '2 个运行中'; });
+  box.addEventListener('ch:replay', () => { b.innerHTML = bStart; b.classList.remove('is-done'); bDone = false; tb = 48; sum.textContent = '2'; });
   CH.inView(box, run);
 });

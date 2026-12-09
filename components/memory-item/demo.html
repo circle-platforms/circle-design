@@ -1,45 +1,122 @@
-<demo title="偏好列表" note="悬停或聚焦一行看操作；点“编辑”原位修改（Esc 取消、⌘Enter 保存），点“停用”切换" layout="stack" surface="2">
-  <ul class="ch-memories" aria-label="偏好">
-    <li class="ch-memory" data-state="on">
-      <div class="ch-memory-main">
-        <p class="ch-memory-text">回复用中文；代码、命令和报错原文保持英文。</p>
-        <div class="ch-memory-meta"><span class="ch-memory-scope">我的</span><span>张三 · Circle · 11-02 设定</span><span class="ch-memory-load" data-ch-memory-state><span class="ch-dot"></span>本会话已加载</span></div>
+<demo title="记忆列表" note="工作台记忆页：点一行打开，Tab 进入列表后用 ↑ ↓ 选中；点筛选看只剩某种状态的记忆" layout="stack" surface="1">
+  <div class="g-memory-page" data-g-memory-list>
+    <div class="g-memory-bar">
+      <div class="ch-seg ch-seg--sm" role="radiogroup" aria-label="范围">
+        <button type="button" role="radio" aria-checked="true">我的记忆</button>
+        <button type="button" role="radio" aria-checked="false">团队记忆</button>
+        <button type="button" role="radio" aria-checked="false">与我共享</button>
       </div>
-      <div class="ch-memory-actions"><button type="button" class="ch-btn ch-btn--ghost ch-btn--xs" data-ch-memory-edit>编辑</button><button type="button" class="ch-btn ch-btn--ghost ch-btn--xs" aria-pressed="false" aria-label="停用这条偏好" data-ch-memory-toggle>停用</button></div>
-      <form class="ch-memory-edit" hidden><textarea aria-label="编辑偏好"></textarea><div class="ch-memory-edit-foot"><span class="ch-memory-hint">⌘Enter 保存 · Esc 取消</span><button type="button" class="ch-btn ch-btn--ghost ch-btn--sm" data-ch-memory-cancel>取消</button><button type="submit" class="ch-btn ch-btn--primary ch-btn--sm">保存</button></div></form>
-    </li>
-    <li class="ch-memory" data-state="on">
-      <div class="ch-memory-main">
-        <p class="ch-memory-text">写测试用例时，每一步都写清预期结果，不写“检查是否正常”。</p>
-        <div class="ch-memory-meta"><span class="ch-memory-scope">{{i users 11}}团队</span><span>王五 维护 · 10-28</span><span class="ch-memory-load"><span class="ch-dot"></span>本会话已加载</span></div>
+      <button type="button" class="ch-btn ch-btn--secondary ch-btn--sm">刷新会话记忆</button>
+    </div>
+    <div class="g-memory-bar">
+      <div class="ch-input ch-input--sm ch-search g-memory-search" role="search">{{i search 14}}<input type="search" placeholder="搜索记忆…" aria-label="搜索记忆"><button type="button" class="ch-search-clear" aria-label="清除搜索">{{i x 14}}</button></div>
+      <div class="ch-chip-row" role="group" aria-label="筛选">
+        <button type="button" class="ch-chip" aria-pressed="true" data-toggle="manual" data-g-memory-filter="all">全部</button>
+        <button type="button" class="ch-chip" aria-pressed="false" data-toggle="manual" data-g-memory-filter="enabled">已启用</button>
+        <button type="button" class="ch-chip" aria-pressed="false" data-toggle="manual" data-g-memory-filter="disabled">已停用</button>
+        <button type="button" class="ch-chip" aria-pressed="false" data-toggle="manual" data-g-memory-filter="conflicted">有冲突</button>
       </div>
-    </li>
-    <li class="ch-memory" data-state="on">
-      <div class="ch-memory-main">
-        <p class="ch-memory-text">测试环境优先用 apv 10.5.1 的那一套；那一套离线时再用 10.5。</p>
-        <div class="ch-memory-meta"><span class="ch-memory-scope">我的</span><span class="ch-memory-by">{{logo circle 16}}Circle 在会话中记下 · 11-05</span><span class="ch-memory-load" data-load="none" data-ch-memory-state><span class="ch-dot"></span>未加载</span></div>
-      </div>
-      <div class="ch-memory-actions"><button type="button" class="ch-btn ch-btn--ghost ch-btn--xs" data-ch-memory-edit>编辑</button><button type="button" class="ch-btn ch-btn--ghost ch-btn--xs" aria-pressed="false" aria-label="停用这条偏好" data-ch-memory-toggle>停用</button></div>
-      <form class="ch-memory-edit" hidden><textarea aria-label="编辑偏好"></textarea><div class="ch-memory-edit-foot"><span class="ch-memory-hint">⌘Enter 保存 · Esc 取消</span><button type="button" class="ch-btn ch-btn--ghost ch-btn--sm" data-ch-memory-cancel>取消</button><button type="submit" class="ch-btn ch-btn--primary ch-btn--sm">保存</button></div></form>
-    </li>
-    <li class="ch-memory" data-state="off">
-      <div class="ch-memory-main">
-        <p class="ch-memory-text">提交信息用英文。</p>
-        <div class="ch-memory-meta"><span class="ch-memory-scope">我的</span><span>张三 · Cursor · 09-14 设定</span><span data-ch-memory-state>已停用</span></div>
-      </div>
-      <div class="ch-memory-actions"><button type="button" class="ch-btn ch-btn--ghost ch-btn--xs" aria-pressed="true" aria-label="启用这条偏好" data-ch-memory-toggle>启用</button></div>
-    </li>
-  </ul>
+    </div>
+    <div class="ch-memories area-knowledge" role="listbox" aria-label="记忆">
+      <button type="button" role="option" class="ch-memory" aria-selected="true" data-id="m1" data-state="enabled">
+        <span class="ch-memory-mark" aria-hidden="true"></span>
+        <span class="ch-memory-main"><span class="ch-memory-title">测试环境使用顺序</span><span class="ch-memory-meta"><span>记忆</span><span class="ch-memory-state" data-state="enabled"><span class="ch-dot"></span>已启用</span><span>本会话已加载</span><span class="ch-memory-path">我的 › 测试约定</span></span></span>
+      </button>
+      <button type="button" role="option" class="ch-memory" aria-selected="false" data-id="m2" data-state="enabled">
+        <span class="ch-memory-mark" aria-hidden="true"></span>
+        <span class="ch-memory-main"><span class="ch-memory-title">用例的写法：每一步写清操作和预期结果</span><span class="ch-memory-meta"><span>记忆</span><span class="ch-memory-state" data-state="enabled"><span class="ch-dot"></span>已启用</span><span>本会话已部分加载</span><span class="ch-memory-path">我的 › 测试约定</span></span></span>
+      </button>
+      <button type="button" role="option" class="ch-memory" aria-selected="false" data-id="m3" data-state="enabled">
+        <span class="ch-memory-mark" aria-hidden="true"></span>
+        <span class="ch-memory-main"><span class="ch-memory-title">回复与代码的语言</span><span class="ch-memory-meta"><span>记忆</span><span class="ch-memory-state" data-state="enabled"><span class="ch-dot"></span>已启用</span><span>本会话已加载</span></span></span>
+      </button>
+      <button type="button" role="option" class="ch-memory" aria-selected="false" data-id="m4" data-state="conflicted">
+        <span class="ch-memory-mark" aria-hidden="true"></span>
+        <span class="ch-memory-main"><span class="ch-memory-title">接口错误码写进预期结果</span><span class="ch-memory-meta"><span>记忆</span><span class="ch-memory-state" data-state="conflicted"><span class="ch-dot"></span>有冲突</span><span>本会话已加载先前内容</span><span class="ch-memory-path">我的 › 测试约定</span></span></span>
+      </button>
+      <button type="button" role="option" class="ch-memory" aria-selected="false" data-id="m5" data-state="disabled">
+        <span class="ch-memory-mark" aria-hidden="true"></span>
+        <span class="ch-memory-main"><span class="ch-memory-title">提交信息的格式</span><span class="ch-memory-meta"><span>记忆</span><span class="ch-memory-state" data-state="disabled"><span class="ch-dot"></span>已停用</span><span>本会话未加载</span><span class="ch-memory-path">我的 › 代码</span></span></span>
+      </button>
+    </div>
+    <p class="g-note" data-g-memory-out>已打开：测试环境使用顺序</p>
+  </div>
 </demo>
 
-<demo title="别人先改过" note="保存时发现李四刚更新过这条：写明谁、什么时候，给出对比" layout="stack" surface="2">
-  <ul class="ch-memories" aria-label="偏好">
-    <li class="ch-memory" data-state="on">
-      <div class="ch-memory-main">
-        <p class="ch-memory-text">接口返回的错误码写进用例的预期结果里。</p>
-        <div class="ch-memory-meta"><span class="ch-memory-scope">{{i users 11}}团队</span><span>王五 维护 · 11-01</span></div>
+<demo title="详情与修改" note="工作台：点“编辑…”或“更多 › 停用…”——先“检查更改”，看过预览再确认；点右上角重播" layout="stack" surface="1" replay>
+  <section class="ch-memory-detail area-knowledge g-memory-detail" aria-labelledby="mem-d-title" data-g-memory>
+    <div class="ch-memory-tags"><span>记忆</span><span class="ch-memory-state" data-state="enabled" data-g-memory-state><span class="ch-dot"></span>已启用</span><span>本会话已加载</span></div>
+    <h3 class="ch-memory-heading" id="mem-d-title" data-g-memory-title>测试环境使用顺序</h3>
+    <p class="ch-memory-where">我的 › 测试约定 · 今天 10:24 更新</p>
+    <div class="ch-memory-body" data-g-memory-body><ul><li>优先使用 apv 10.5.1 的测试环境；离线时改用 apv 10.5。</li><li>用完后释放环境，并在用例里写明用了哪一套。</li></ul></div>
+    <section class="ch-memory-history" aria-labelledby="mem-d-history"><h4 class="ch-memory-label" id="mem-d-history">版本记录</h4><p>最新内容 · 第 1 次更改</p><p>先前内容 · 第 2 次更改</p></section>
+    <footer class="ch-memory-foot">
+      <button type="button" class="ch-btn ch-btn--secondary ch-btn--sm">版本记录</button>
+      <button type="button" class="ch-btn ch-btn--secondary ch-btn--sm">分享到团队…</button>
+      <button type="button" id="mem-more-t" class="ch-btn ch-btn--secondary ch-btn--sm ch-menu-trigger" commandfor="mem-more" command="toggle-popover">更多{{i chevron-down 14 ch-menu-chev}}</button>
+      <div id="mem-more" popover="auto" class="ch-float ch-menu" data-ch-menu>
+        <div class="ch-menu-list" focusgroup="menu nomemory">
+          <button type="button" class="ch-menu-item" data-g-memory-act="toggle"><span class="ch-menu-label" data-g-memory-toggle-label>停用…</span></button>
+          <button type="button" class="ch-menu-item ch-menu-item--danger" data-g-memory-act="delete"><span class="ch-menu-label">删除…</span></button>
+        </div>
       </div>
-      <p class="ch-memory-note">{{i triangle-alert 13}}<span>李四 · Cursor · 今天 10:31 已更新；这里的修改还没保存</span><a href="#">对比两个版本</a></p>
-    </li>
-  </ul>
+      <button type="button" class="ch-btn ch-btn--primary ch-btn--sm" data-g-memory-act="edit">编辑…</button>
+    </footer>
+    <p class="ch-memory-none" hidden data-g-memory-none>选择内容以查看来源和操作</p>
+    <dialog id="mem-dlg" class="ch-dialog" aria-labelledby="mem-dlg-title" closedby="closerequest" data-g-memory-dialog>
+      <div class="ch-dialog-head">
+        <div class="ch-dialog-titles"><h1 class="ch-dialog-title" id="mem-dlg-title">修改本机内容</h1></div>
+        <button type="button" class="ch-icon-btn" commandfor="mem-dlg" command="close" aria-label="关闭对话框">{{i x}}</button>
+      </div>
+      <div class="ch-dialog-body">
+        <div class="ch-memory-fields" data-g-memory-fields>
+          <div class="ch-field"><label class="ch-field-label" for="mem-dlg-name">标题</label><div class="ch-input"><input id="mem-dlg-name" type="text"></div></div>
+          <div class="ch-field"><label class="ch-field-label" for="mem-dlg-text">内容</label><div class="ch-input ch-textarea"><textarea id="mem-dlg-text" rows="8"></textarea></div></div>
+        </div>
+        <p hidden data-g-memory-warn>将移除此内容，先前内容保留在版本记录中</p>
+        <div class="ch-memory-preview" hidden data-g-memory-preview>
+          <p class="ch-memory-preview-title" data-g-memory-preview-title></p>
+          <pre class="ch-memory-preview-text" data-g-memory-preview-text></pre>
+          <p data-g-memory-preview-note>确认后将保存已检查的本机内容</p>
+        </div>
+      </div>
+      <div class="ch-dialog-foot">
+        <button type="button" class="ch-btn ch-btn--ghost" commandfor="mem-dlg" command="close">取消</button>
+        <button type="button" class="ch-btn ch-btn--primary" data-g-memory-go>检查更改</button>
+      </div>
+    </dialog>
+  </section>
+</demo>
+
+<demo title="控制台详情" note="知识库 › 记忆：正文按原文显示，不渲染 Markdown；悬停或用 Tab 聚焦标题看说明" layout="stack" surface="1">
+  <article class="ch-memory-detail g-memory-detail" aria-labelledby="mem-c-title">
+    <div class="ch-memory-tags"><span class="ch-tag">记忆</span><span class="ch-badge ch-badge--pass">{{i check 12}}已启用</span></div>
+    <h3 class="ch-memory-heading" id="mem-c-title" tabindex="0" interestfor="mem-c-tip">测试环境使用顺序</h3>
+    <div popover="hint" id="mem-c-tip" class="ch-tooltip">客户端会话偏好，不经事实验证，不作为任务的输入或来源</div>
+    <p class="ch-memory-where">分享范围：仅自己可见</p>
+    <p class="ch-memory-where">164 字节 · 今天 10:24 · 测试约定</p>
+    <pre class="ch-memory-raw">- 优先使用 apv 10.5.1 的测试环境；离线时改用 apv 10.5。
+- 用完后释放环境，并在用例里写明用了哪一套。</pre>
+    <footer class="ch-memory-foot">
+      <a class="ch-btn ch-btn--ghost ch-btn--sm" href="#">版本记录</a>
+      <a class="ch-btn ch-btn--danger ch-btn--sm" href="#">停用…</a>
+      <a class="ch-btn ch-btn--secondary ch-btn--sm" href="#">分享到公共空间…</a>
+      <a class="ch-btn ch-btn--primary ch-btn--sm" href="#">编辑</a>
+    </footer>
+  </article>
+</demo>
+
+<demo title="空状态" note="工作台：范围里还没有记忆，或者搜索没有结果；都给“清除筛选”" layout="stack">
+  <div class="g-grid g-memory-empty">
+    <div class="ch-empty ch-empty--center ch-empty--compact ch-empty--framed">
+      <h3 class="ch-empty-title">此范围内还没有记忆</h3>
+      <p class="ch-empty-text">新建内容，或调整筛选条件</p>
+      <div class="ch-empty-actions"><button type="button" class="ch-btn ch-btn--secondary ch-btn--sm">清除筛选</button></div>
+    </div>
+    <div class="ch-empty ch-empty--center ch-empty--compact ch-empty--framed">
+      <h3 class="ch-empty-title">没有符合条件的记忆</h3>
+      <p class="ch-empty-text">调整筛选条件，或选择其他范围</p>
+      <div class="ch-empty-actions"><button type="button" class="ch-btn ch-btn--secondary ch-btn--sm">清除筛选</button></div>
+    </div>
+  </div>
 </demo>

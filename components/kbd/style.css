@@ -17,14 +17,14 @@ kbd.ch-kbd:not(:has(> kbd)), .ch-kbd > kbd {
 /* Held down on the real keyboard: the cap sinks a pixel and loses its bottom edge. */
 kbd.ch-kbd.is-down, .ch-kbd > kbd.is-down { translate: 0 1px; background: var(--surface-pressed); box-shadow: inset 0 0 0 1px var(--line-control); color: var(--text-primary); }
 .ch-kbd--plain > kbd.is-down, kbd.ch-kbd--plain.is-down { background: none; box-shadow: none; }
-.ch-kbd--sm > kbd, kbd.ch-kbd--sm:not(:has(> kbd)) { min-width: 16px; height: 16px; padding: 0 3px; font-size: 10px; }
+.ch-kbd--sm > kbd, kbd.ch-kbd--sm:not(:has(> kbd)) { min-width: 16px; height: 16px; padding: 0 3px; font-size: calc(10px + var(--type-shift)); }
 
 /* Without caps: the quiet form for menus and buttons. */
 .ch-kbd--plain, .ch-kbd--plain > kbd { min-width: 0; height: auto; padding: 0; background: none; box-shadow: none; color: var(--text-tertiary); }
 .ch-kbd--plain { gap: 1px; }
 
-/* A list of shortcuts: what it does on the left, the keys on the right. */
-.ch-kbd-list { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 0 24px; margin: 0; font: var(--t-small); }
-.ch-kbd-list > dt { padding: 8px 0; color: var(--text-primary); }
-.ch-kbd-list > dd { margin: 0; padding: 8px 0; justify-self: end; }
+/* A list of shortcuts, as the workbench's shortcuts dialog writes it: the keys on the left, what they do on the right. */
+.ch-kbd-list { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 0 24px; margin: 0; font: var(--t-small); }
+.ch-kbd-list > dt { padding: 8px 0; }
+.ch-kbd-list > dd { margin: 0; padding: 8px 0; color: var(--text-primary); }
 .ch-kbd-list > dt:not(:first-of-type), .ch-kbd-list > dt:not(:first-of-type) + dd { box-shadow: inset 0 1px 0 var(--line-hairline); }

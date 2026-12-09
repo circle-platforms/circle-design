@@ -4,7 +4,7 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 12px;
   min-width: 0;
   padding: 14px 14px 12px;
   border-radius: var(--radius-lg);
@@ -19,32 +19,28 @@
 .ch-flow-icon { flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: var(--radius-md); background: color-mix(in srgb, var(--area-workflow) 14%, transparent); color: var(--area-workflow); }
 .ch-flow--skill .ch-flow-icon { background: var(--surface-hover); color: var(--text-secondary); }
 .ch-flow-names { display: flex; flex-direction: column; flex: 1; min-width: 0; }
-.ch-flow-name { margin: 0; font: 600 14px/22px var(--font-sans); color: var(--text-primary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ch-flow-name { margin: 0; font: 600 calc(14px + var(--type-shift))/calc(22px + var(--type-shift)) var(--font-sans); color: var(--text-primary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ch-flow[data-state="retired"] .ch-flow-name { color: var(--text-tertiary); }
 /* The whole card answers to the name's link. */
 .ch-flow-link { color: inherit; outline: none; }
 .ch-flow-link::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
 .ch-flow:hover .ch-flow-link { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: color-mix(in srgb, currentColor 40%, transparent); }
 .ch-flow-kind { font: var(--t-caption); color: var(--text-tertiary); }
-.ch-flow-more { position: relative; z-index: 1; margin: -2px -4px 0 0; }
+.ch-flow-state { flex: none; padding-top: 2px; }
 
-.ch-flow-desc { margin: 0; font: var(--t-small); color: var(--text-secondary); text-wrap: pretty; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
-
+/* The facts its page counts: requirements, checks, the version shown. */
 .ch-flow-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0; }
 .ch-flow-facts > div { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
 .ch-flow-facts dt { font: var(--t-caption); color: var(--text-tertiary); }
-.ch-flow-facts dd { margin: 0; font: 500 13px/20px var(--font-sans); font-variant-numeric: tabular-nums; color: var(--text-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ch-flow-facts dd { margin: 0; font: 500 calc(13px + var(--type-shift))/calc(20px + var(--type-shift)) var(--font-sans); font-variant-numeric: tabular-nums; color: var(--text-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ch-flow-note { margin: 0; font: var(--t-caption); color: var(--text-secondary); text-wrap: pretty; }
 
-/* The last ten runs: one cell each, oldest on the left. */
-.ch-flow-runs { display: flex; align-items: center; gap: 10px; padding-top: 10px; box-shadow: inset 0 1px 0 var(--line-hairline); }
-.ch-flow-cells { display: flex; gap: 2px; }
-.ch-flow-cell { position: relative; width: 8px; height: 16px; border-radius: 2px; background: var(--chart-grid); transform-origin: 50% 100%; }
-.ch-flow-cells.is-armed:not(.is-seen) .ch-flow-cell { transform: scaleY(0); }
-.ch-flow-cells.is-seen .ch-flow-cell { animation: ch-grow-y var(--dur-grow) var(--ease-enter) both; animation-delay: calc(var(--i, 0) * var(--stagger)); }
-.ch-flow-cell[data-r="pass"] { background: var(--status-pass); }
-.ch-flow-cell[data-r="fail"] { background: var(--status-fail); }
-.ch-flow-cell[data-r="run"] { background: var(--status-info); }
-.ch-flow-cells:not(.is-armed) .ch-flow-cell[data-r="run"], .ch-flow-cells.is-seen .ch-flow-cell[data-r="run"] { animation: ch-grow-y var(--dur-grow) var(--ease-enter) both, ch-flow-breathe var(--dur-pulse) var(--ease-standard) var(--dur-grow) infinite; animation-delay: calc(var(--i, 0) * var(--stagger)), calc(var(--i, 0) * var(--stagger) + var(--dur-grow)); }
-@keyframes ch-flow-breathe { 50% { opacity: .35; } }
-.ch-flow-runs-note { margin-left: auto; font: var(--t-num-small); font-variant-numeric: tabular-nums; color: var(--text-tertiary); white-space: nowrap; }
-.ch-flow-runs-note b { font-weight: 500; color: var(--text-secondary); }
-.ch-flow-foot { display: flex; align-items: center; gap: 8px; padding-top: 10px; box-shadow: inset 0 1px 0 var(--line-hairline); font: var(--t-caption); color: var(--text-tertiary); }
+/* Who may use it and when it was published, under a hairline. */
+.ch-flow-foot { display: flex; align-items: baseline; gap: 12px; margin-top: auto; padding-top: 10px; box-shadow: inset 0 1px 0 var(--line-hairline); font: var(--t-caption); color: var(--text-tertiary); }
+.ch-flow-scope { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-secondary); }
+.ch-flow-when { flex: none; font: var(--t-num-small); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* Its own page: the line of facts, who may use it, the tabs with their counts. */
+.ch-flow-page { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; min-width: 0; }
+.ch-flow-page-facts { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 0; font: var(--t-small); color: var(--text-secondary); }
+.ch-flow-page-scope { margin: 0; font: var(--t-small); color: var(--text-primary); }

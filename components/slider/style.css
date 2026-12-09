@@ -1,6 +1,6 @@
 /* A slider: label and readout above, the track, then the step names under it. */
 .ch-slider { --fill: 50%; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
-.ch-slider-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; font: 500 13px/20px var(--font-sans); color: var(--text-secondary); }
+.ch-slider-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; font: 500 calc(13px + var(--type-shift))/calc(20px + var(--type-shift)) var(--font-sans); color: var(--text-secondary); }
 .ch-slider-out { font: var(--t-num); font-variant-numeric: tabular-nums; color: var(--text-primary); }
 .ch-slider-track { position: relative; display: flex; align-items: center; height: 20px; }
 

@@ -69,9 +69,9 @@ CH.ready(() => {
         c.later(320, () => toSearch(c));
       },
       settle: (c) => { toSearch(c); c.$('[data-ck-keys]')?.classList.remove('is-on'); } },
-    { label: '下面按任务、发布内容、记录分节，数量滚到结果数', motion: ['count'], hold: 1500,
+    { label: '下面按任务、发布内容、记录、成员分节，数量滚到结果数；没有匹配的一节写“没有匹配的记录”', motion: ['count'], hold: 1500,
       run: (c) => {
-        for (const [k, v] of [['tasks', 2], ['packs', 1], ['records', 3]]) { const el = c.$(`[data-ck-n="${k}"]`); if (el) CH.roll(el, v); }
+        for (const [k, v] of [['tasks', 2], ['packs', 1]]) { const el = c.$(`[data-ck-n="${k}"]`); if (el) CH.roll(el, v); }
       } },
     { label: '指针点“知识范围”，换成“公共空间”', motion: ['press', 'swap'], hold: 1300,
       run: (c) => {
@@ -84,17 +84,18 @@ CH.ready(() => {
         c.point('[data-ck-go]');
         c.later(650, () => {
           c.press();
+          swapText(url(c), 'hub.example.com/console/search?q=认证&scope=team');
           for (const r of c.$$('[data-ck-hits] tr[data-team="0"]')) r.classList.add('g-ck-out');
           c.later(230, () => narrow(c));
         });
       },
-      settle: (c) => narrow(c) },
+      settle: (c) => { const u = url(c); if (u) u.textContent = 'hub.example.com/console/search?q=认证&scope=team'; narrow(c); } },
     { label: '指针移到第一条结果上：整行悬停底色', motion: [], hold: 900,
       run: (c) => {
         c.point('[data-ck-hit="0"] .ch-table-title');
         c.$('[data-ck-hit="0"]')?.classList.add('g-ck-hover');
       } },
-    { label: '点开：页面换成这条知识，详情栏列出它的来源与分享', motion: ['press', 'page'], hold: 2600,
+    { label: '点开：页面换成它所在的文件夹“认证”，详情栏列出这条知识的来源与分享', motion: ['press', 'page'], hold: 2600,
       run: (c) => {
         c.press();
         c.later(160, () => {

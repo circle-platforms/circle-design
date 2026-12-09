@@ -1,21 +1,27 @@
-/* A unified diff: two line-number columns, a sign, the code. Added and removed rows wear pale status grounds. */
+/* A change as the product draws it: one gutter (the sign, and the line number in an approval's preview), then
+   the code, which wraps under itself. Added and removed rows wear pale status grounds. */
 .ch-diff { display: flex; flex-direction: column; min-width: 0; margin: 0; overflow: hidden; border-radius: var(--radius-lg); background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line-hairline); }
 .ch-diff-head { display: flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 6px 0 12px; box-shadow: inset 0 -1px 0 var(--line-hairline); }
 .ch-diff-head > .ch-i { flex: none; width: 14px; height: 14px; color: var(--text-tertiary); }
-.ch-diff-path { display: flex; min-width: 0; overflow: hidden; white-space: nowrap; font: 400 12px/18px var(--font-mono); color: var(--text-primary); }
+.ch-diff-path { display: flex; min-width: 0; overflow: hidden; white-space: nowrap; font: 400 calc(12px + var(--type-shift))/calc(18px + var(--type-shift)) var(--font-mono); color: var(--text-primary); text-decoration: none; }
+a.ch-diff-path:hover { text-decoration: underline; text-underline-offset: 2px; }
+a.ch-diff-path:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 1px; border-radius: 2px; }
 .ch-diff-dir { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; color: var(--text-tertiary); }
-.ch-diff-tag { flex: none; font: var(--t-caption); color: var(--text-tertiary); }
-.ch-diff-stat { flex: none; display: inline-flex; gap: 6px; font: var(--t-code-small); font-variant-numeric: tabular-nums; }
+.ch-diff-tag { flex: none; margin-left: auto; padding-left: 8px; font: var(--t-caption); color: var(--text-tertiary); }
+.ch-diff-stat { flex: none; display: inline-flex; gap: 6px; margin-left: auto; padding-left: 8px; font: var(--t-code-small); font-variant-numeric: tabular-nums; }
 .ch-diff-stat .is-add { color: var(--status-pass-text); }
 .ch-diff-stat .is-del { color: var(--status-fail-text); }
 .ch-diff-tools { margin-left: auto; display: inline-flex; gap: 2px; flex: none; }
 
-.ch-diff-body { overflow-x: auto; padding: 4px 0 6px; font: 400 12px/20px var(--font-mono); color: var(--text-secondary); }
-.ch-diff-rows { display: flex; flex-direction: column; min-width: fit-content; }
-.ch-diff-row { display: grid; grid-template-columns: 4.5ch 4.5ch 2.5ch minmax(0, 1fr); align-items: start; min-height: 20px; }
-.ch-diff-num { padding-right: 1ch; text-align: right; color: var(--text-tertiary); font-variant-numeric: tabular-nums; user-select: none; }
-.ch-diff-sign { text-align: center; color: var(--text-tertiary); user-select: none; }
-.ch-diff-code { padding-right: 16px; white-space: pre; }
+.ch-diff-body { max-height: 340px; overflow-y: auto; padding: 4px 0 6px; font: 400 calc(12px + var(--type-shift))/calc(20px + var(--type-shift)) var(--font-mono); color: var(--text-secondary); }
+.ch-diff-body:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -2px; }
+.ch-diff-rows { display: flex; flex-direction: column; min-width: 0; }
+/* The gutter: the sign, then the line number when the change has one; nothing scrolls sideways. */
+.ch-diff-row { display: grid; grid-template-columns: 2ch 5ch minmax(0, 1fr); align-items: start; min-height: 20px; padding: 0 10px 0 6px; }
+.ch-diff--plain .ch-diff-row { grid-template-columns: 2ch minmax(0, 1fr); }
+.ch-diff-sign { order: -1; text-align: center; color: var(--text-tertiary); user-select: none; }
+.ch-diff-num { padding-right: 2ch; text-align: right; color: var(--text-tertiary); font-variant-numeric: tabular-nums; user-select: none; }
+.ch-diff-code { min-width: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
 .ch-diff-row.is-add { background: var(--status-pass-bg); }
 .ch-diff-row.is-add .ch-diff-sign, .ch-diff-row.is-add .ch-diff-num { color: var(--status-pass-text); }
 .ch-diff-row.is-add .ch-diff-code { color: var(--text-primary); }
@@ -27,11 +33,13 @@
 .is-add > .ch-diff-code .ch-diff-word { background: color-mix(in srgb, var(--status-pass) 28%, transparent); }
 .is-del > .ch-diff-code .ch-diff-word { background: color-mix(in srgb, var(--status-fail) 26%, transparent); }
 
-/* Where a hunk starts: plain words, no @@. */
-.ch-diff-hunk { display: flex; align-items: center; gap: 8px; min-height: 28px; padding: 0 12px; margin: 4px 0 2px; color: var(--text-tertiary); font: var(--t-caption); }
-.ch-diff-hunk code { font: var(--t-code-small); color: var(--text-secondary); }
+/* Where a hunk starts: the @@ line whole, quiet, on a pale ground. */
+.ch-diff-hunk { min-height: 20px; padding: 0 10px 0 8px; background: var(--surface-hover); color: var(--text-tertiary); white-space: pre-wrap; overflow-wrap: anywhere; }
+.ch-diff-hunk code { font: inherit; color: var(--text-secondary); }
+/* The small one, under a tool call and in the changes panel. */
+.ch-diff--compact .ch-diff-body { max-height: 220px; }
 
-/* Unchanged lines between hunks, folded behind a full-width button. */
+/* Older pages fold unchanged lines behind a button; the product shows the change as the tool gave it. */
 .ch-diff-gap { display: flex; align-items: center; gap: 6px; width: 100%; min-height: 28px; margin: 2px 0; padding: 0 12px; border: 0; background: var(--surface-hover); color: var(--text-tertiary); font: var(--t-caption); text-align: left; transition: background-color var(--dur-fast), color var(--dur-fast); }
 .ch-diff-gap:hover { background: var(--surface-pressed); color: var(--text-secondary); }
 .ch-diff-gap > .ch-i { width: 12px; height: 12px; }

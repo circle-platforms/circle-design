@@ -20,7 +20,7 @@ a.ch-card-row:hover { background: var(--surface-hover); text-decoration: none; }
 a.ch-card-row:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -2px; }
 .ch-card-row > .ch-dot { margin-top: 8px; }
 .ch-card-row-main { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; }
-.ch-card-row-title { font: 500 14px/22px var(--font-sans); color: var(--text-primary); overflow-wrap: anywhere; }
+.ch-card-row-title { font: 500 calc(14px + var(--type-shift))/calc(22px + var(--type-shift)) var(--font-sans); color: var(--text-primary); overflow-wrap: anywhere; }
 .ch-card-row-meta { font: var(--t-small); color: var(--text-tertiary); overflow-wrap: anywhere; }
 .ch-card-row-end { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; flex: none; max-width: 50%; margin-left: auto; font: var(--t-small); color: var(--text-tertiary); text-align: right; }
 .ch-card-row.is-new { animation: ch-rise var(--dur-slow) var(--ease-enter) both, ch-flash var(--dur-flash) var(--ease-standard); }
@@ -41,6 +41,14 @@ a.ch-card-row:focus-visible { outline: 2px solid var(--focus-ring); outline-offs
 .ch-tile-link { position: absolute; inset: -1px; border-radius: inherit; }
 .ch-tile-link:hover { box-shadow: inset 0 0 0 1px var(--line-control); }
 .ch-tile-link:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+
+/* Filter tiles (proposal): each tile is the link to the list it counts, a name and a number and nothing under them. The one
+   whose list is showing is boxed in the primary text colour; the box moves when another tile is chosen. */
+.ch-tiles--filter > .ch-tile { color: inherit; text-decoration: none; transition: border-color var(--dur-base) var(--ease-standard), box-shadow var(--dur-base) var(--ease-standard), background-color var(--dur-fast) var(--ease-standard); }
+.ch-tiles--filter > a.ch-tile:hover { border-color: var(--line-control); background: var(--surface-hover); text-decoration: none; }
+.ch-tiles--filter > a.ch-tile:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.ch-tiles--filter > a.ch-tile[aria-current] { border-color: var(--text-primary); box-shadow: inset 0 0 0 1px var(--text-primary); background: var(--surface-1); }
+.ch-tiles--filter .ch-tile-value { margin-top: 6px; }
 
 /* A main column beside a narrower one, and a stack of cards. */
 .ch-board { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 16px; align-items: start; }

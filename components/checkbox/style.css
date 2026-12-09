@@ -40,7 +40,7 @@
 
 /* A group: a legend, then the rows; a select-all row may lead it. */
 .ch-check-group { display: flex; flex-direction: column; gap: 10px; min-width: 0; margin: 0; padding: 0; border: 0; }
-.ch-check-group > legend { padding: 0; margin-bottom: 10px; font: 500 13px/20px var(--font-sans); color: var(--text-secondary); }
+.ch-check-group > legend { padding: 0; margin-bottom: 10px; font: 500 calc(13px + var(--type-shift))/calc(20px + var(--type-shift)) var(--font-sans); color: var(--text-secondary); }
 .ch-check-group--nested { padding-left: 26px; gap: 8px; }
 
 @media (forced-colors: active) {

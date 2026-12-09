@@ -1,144 +1,8 @@
-/* Circle 组件库 · 底座：字体、主题、动效变量、全局元素与共用的小部件。
-   组件只引用这里和 tokens.css 的设定名，不写死颜色、时长和字号。 */
-
-/* Chinese characters fill their whole square and read larger than Latin text at one size:
-   'Circle CJK' draws only the Chinese characters, from the system's own Chinese font, at 92%. */
-@font-face {
-  font-family: 'Circle CJK';
-  font-weight: 100 449;
-  size-adjust: 92%;
-  unicode-range: U+2E80-2FDF, U+3000-303F, U+3040-30FF, U+3100-31FF, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+FE30-FE4F, U+FF00-FFEF;
-  src: local('PingFangSC-Regular'), local('PingFang SC Regular'), local('MicrosoftYaHei'), local('Microsoft YaHei'), local('NotoSansCJKsc-Regular'), local('Noto Sans CJK SC Regular'), local('SourceHanSansSC-Regular');
-}
-@font-face {
-  font-family: 'Circle CJK';
-  font-weight: 450 549;
-  size-adjust: 92%;
-  unicode-range: U+2E80-2FDF, U+3000-303F, U+3040-30FF, U+3100-31FF, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+FE30-FE4F, U+FF00-FFEF;
-  src: local('PingFangSC-Medium'), local('PingFang SC Medium'), local('MicrosoftYaHei'), local('Microsoft YaHei'), local('NotoSansCJKsc-Medium'), local('Noto Sans CJK SC Medium'), local('SourceHanSansSC-Medium');
-}
-@font-face {
-  font-family: 'Circle CJK';
-  font-weight: 550 1000;
-  size-adjust: 92%;
-  unicode-range: U+2E80-2FDF, U+3000-303F, U+3040-30FF, U+3100-31FF, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+FE30-FE4F, U+FF00-FFEF;
-  src: local('PingFangSC-Semibold'), local('PingFang SC Semibold'), local('MicrosoftYaHei-Bold'), local('Microsoft YaHei Bold'), local('NotoSansCJKsc-Bold'), local('Noto Sans CJK SC Bold'), local('SourceHanSansSC-Bold');
-}
-
-@property --ring-angle { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
-@property --beam-angle { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
-
-:root {
-  color-scheme: light dark;
-
-  /* Icons: Lucide, 14 or 16 px, stroke follows the text colour. */
-  --icon-stroke: 1.75;
-
-  /* A compact control for actions inside rows and chips. */
-  --control-height-xs: 26px;
-
-  /* Layers above the page. */
-  --z-sticky: 10;
-  --z-popover: 40;
-  --z-dialog: 50;
-  --z-toast: 60;
-
-  /* Motion. Rich enough to feel alive, always tied to something happening. */
-  --dur-fast: 120ms;     /* hover, press, selection colour */
-  --dur-base: 200ms;     /* popovers, menus and toasts appearing, values swapping */
-  --dur-slow: 320ms;     /* panels sliding in, a selection gliding to its new place, expanding */
-  --dur-emph: 420ms;     /* the one entrance a screen is built around: a hero, a result, a finished run */
-  --dur-count: 900ms;    /* numbers counting up to a new value */
-  --dur-grow: 640ms;     /* bars growing and lines drawing the first time a chart is seen */
-  --dur-flash: 1200ms;   /* a changed row fading back from its highlight; colour only, kept under reduced motion */
-  --dur-sheen: 1800ms;   /* light sweeping across placeholders and "正在…" text */
-  --dur-pulse: 2000ms;   /* the live dot's ring */
-  --dur-caret: 1060ms;   /* the streaming caret */
-  --dur-spin: 800ms;     /* spinners */
-  --dur-progress: 1400ms;/* indeterminate progress */
-  --dur-twinkle: 1600ms; /* sparkles around something the model just made */
-  --dur-orbit: 2400ms;   /* the Hub mark's satellites while the Hub works */
-  --dur-beam: 3200ms;    /* a light travelling round the frame of something live */
-  --dur-ring: 3600ms;    /* the Circle composer's ring while Circle works */
-  --dur-drape: 22s;      /* the brand-colour backdrop folding over itself */
-  --ease-standard: cubic-bezier(.2, .8, .2, 1);
-  --ease-enter: cubic-bezier(.22, 1, .36, 1);
-  --ease-exit: cubic-bezier(.4, 0, 1, 1);
-  --ease-pop: cubic-bezier(.34, 1.56, .64, 1);  /* a springy overshoot for things that pop out of their trigger */
-  --ease-glide: cubic-bezier(.65, 0, .25, 1);   /* a selection travelling: leaves gently, arrives softly */
-  --rise: 8px;           /* entering content travels up this far */
-  --rise-blur: 2px;      /* and comes into focus from this blur */
-  --pop-scale: .96;      /* popping surfaces grow from this */
-  --swap-blur: 6px;      /* content swapped in place passes through this blur */
-  --stagger: 40ms;       /* list items entering one after another, at most ten of them */
-
-  /* The brand colours as a flowing field: the composer ring, gradient text, the live beam, the backdrop. */
-  --brand-gradient: linear-gradient(90deg, var(--brand-blue), var(--brand-violet) 35%, var(--brand-red) 68%, var(--brand-orange));
-
-  /* Floating surfaces in the dark theme catch a faint light on their top edge. */
-  --edge-light: light-dark(transparent, rgba(255, 255, 255, .05));
-
-  /* The surface an element sits on, for cut-out rings (stacked avatars, dots on icons). Panels set their own. */
-  --ground: var(--surface-1);
-
-  /* Pages without an area stay neutral; their charts use chart-1. */
-  --area: var(--text-secondary);
-  --area-chart: var(--chart-1);
-}
-
-[data-theme="light"] { color-scheme: light; }
-[data-theme="dark"] { color-scheme: dark; }
-
-/* Reduced motion: nothing moves. Durations collapse to zero, so every transition and animation that uses
-   them lands on its end state at once; the changed-row highlight keeps its colour fade. */
-@media (prefers-reduced-motion: reduce) {
-  :root:not([data-motion="full"]) {
-    --dur-fast: 0ms; --dur-base: 0ms; --dur-slow: 0ms; --dur-emph: 0ms; --dur-count: 0ms; --dur-grow: 0ms; --dur-sheen: 0ms;
-    --dur-pulse: 0ms; --dur-caret: 0ms; --dur-spin: 0ms; --dur-progress: 0ms; --dur-twinkle: 0ms; --dur-orbit: 0ms;
-    --dur-beam: 0ms; --dur-ring: 0ms; --dur-drape: 0ms; --stagger: 0ms;
-  }
-}
-:root[data-motion="reduce"] {
-  --dur-fast: 0ms; --dur-base: 0ms; --dur-slow: 0ms; --dur-emph: 0ms; --dur-count: 0ms; --dur-grow: 0ms; --dur-sheen: 0ms;
-  --dur-pulse: 0ms; --dur-caret: 0ms; --dur-spin: 0ms; --dur-progress: 0ms; --dur-twinkle: 0ms; --dur-orbit: 0ms;
-  --dur-beam: 0ms; --dur-ring: 0ms; --dur-drape: 0ms; --stagger: 0ms;
-}
-
-/* The page's area: its accent and the colour of its single-series charts. */
-.area-knowledge { --area: var(--area-knowledge); --area-chart: var(--chart-1); }
-.area-workflow { --area: var(--area-workflow); --area-chart: var(--chart-4); }
-.area-task { --area: var(--area-task); --area-chart: var(--chart-2); }
-.area-alert { --area: var(--area-alert); }
-
-*, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
-body {
-  margin: 0;
-  background: var(--surface-0);
-  color: var(--text-primary);
-  font: var(--t-body);
-  font-synthesis: none;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  text-rendering: optimizeLegibility;
-}
-h1, h2, h3, h4, p, ul, ol, dl, figure, blockquote { margin: 0; }
-button, input, select, textarea { font: inherit; color: inherit; letter-spacing: inherit; }
-button { cursor: pointer; }
-img, svg { display: block; }
-a { color: var(--text-link); text-decoration: none; }
-a:hover { text-decoration: underline; text-underline-offset: 2px; }
-:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
-::selection { background: color-mix(in srgb, var(--focus-ring) 32%, transparent); }
-* { scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--line-control) 60%, transparent) transparent; }
+/* Circle 组件库 · 底座（三）共用的小部件：图标、点、浮层、动效模式、标志。只用 ch- 开头的类名，不碰元素本身。 */
 
 /* Icons inline next to text: never shrink, follow the text colour. */
 .ch-i { display: inline-block; flex: none; fill: none; stroke: currentColor; stroke-width: var(--icon-stroke); stroke-linecap: round; stroke-linejoin: round; vertical-align: -0.2em; }
 
-/* One typeface for everything people read: the sans, Chinese through Circle CJK. Digits are tabular everywhere so
-   counts, times and columns line up without a monospaced face (the font shorthand would reset this per element,
-   hence the forced rule). The monospaced face is only for code: code blocks, terminal output, diffs. */
-*, *::before, *::after { font-variant-numeric: tabular-nums !important; }
 .ch-mono { font-family: var(--font-mono); }
 .ch-num { font-variant-numeric: tabular-nums; }
 .ch-time { font: var(--t-num-small); color: var(--text-tertiary); white-space: nowrap; }
@@ -192,10 +56,7 @@ a:hover { text-decoration: underline; text-underline-offset: 2px; }
 @keyframes ch-grow-x { from { transform: scaleX(0); } }
 /* 描线 line: a chart line or connector drawn from its start (give the path pathLength="1"). */
 @keyframes ch-drawline { from { stroke-dashoffset: 1; } }
-/* 星闪 twinkle: a sparkle flaring and fading. */
-@keyframes ch-twinkle { 0%, 100% { opacity: 0; transform: scale(.3) rotate(0deg); } 45% { opacity: 1; transform: scale(1) rotate(45deg); } }
-/* 渐变扫过 sweep: the brand gradient passing through text once. */
-@keyframes ch-sweep { from { background-position: 100% 0; } to { background-position: 0 0; } }
+/* A light turning round a frame: kept for the components that draw their own (toast, banner, search field…). */
 @keyframes ch-beam { to { --beam-angle: 360deg; } }
 /* 淡入 fade: a value replaced in place. */
 @keyframes ch-fade { from { opacity: 0; } }
@@ -223,10 +84,33 @@ a:hover { text-decoration: underline; text-underline-offset: 2px; }
 .ch-m-grow-x { transform-box: fill-box; transform-origin: 0 50%; animation: ch-grow-x var(--dur-grow) var(--ease-enter) both; animation-delay: calc(var(--i, 0) * var(--stagger)); }
 .ch-m-drawline { stroke-dasharray: 1; animation: ch-drawline var(--dur-grow) var(--ease-enter) both; animation-delay: calc(var(--i, 0) * var(--stagger)); }
 .ch-m-emph { animation: ch-rise var(--dur-emph) var(--ease-enter) both; }
-/* Text in the brand gradient; with .is-sweep the colours pass through it once when it is first seen. */
-.ch-gradtext { color: transparent; background: var(--brand-gradient) 0 0 / 100% 100%; -webkit-background-clip: text; background-clip: text; }
-.ch-gradtext.is-sweep { background: linear-gradient(90deg, var(--text-primary) 0 30%, var(--brand-blue) 42%, var(--brand-violet) 52%, var(--brand-red) 62%, var(--brand-orange) 70%, var(--text-primary) 82% 100%) 0 0 / 320% 100% no-repeat; -webkit-background-clip: text; background-clip: text; background-position: 100% 0; }
-.ch-gradtext.is-sweep.is-seen { animation: ch-sweep calc(var(--dur-emph) * 4) var(--ease-standard) both; background-position: 0 0; }
+/* Text printed in pearl ink. One spectrum – blue, violet, rose, amber, blended in oklch so no step goes muddy – lies
+   three times as wide as the text, so the letters show a short stretch of it and that stretch drifts slowly. A sheen
+   crosses now and then, like foil catching the light. With .is-sweep the text starts as plain text and the colour wipes
+   in from the left, a bright edge leading, the first time it is seen. It stays real, selectable text throughout.
+   Reduced motion shows the finished colour, still. */
+.ch-gradtext {
+  --ink-1: light-dark(color-mix(in oklch, var(--brand-blue) 90%, black), var(--brand-blue));
+  --ink-2: light-dark(color-mix(in oklch, var(--brand-violet) 90%, black), color-mix(in oklch, var(--brand-violet) 88%, white));
+  --ink-3: light-dark(color-mix(in oklch, var(--brand-red) 92%, black), color-mix(in oklch, var(--brand-red) 84%, white));
+  --ink-4: light-dark(var(--brand-orange), color-mix(in oklch, var(--brand-orange) 90%, white));
+  --ink-shine: light-dark(color-mix(in oklab, white 70%, var(--brand-violet)), white);
+  --ink: linear-gradient(105deg, transparent calc(var(--ink-glint) - 11%), color-mix(in srgb, var(--ink-shine) 72%, transparent) var(--ink-glint), transparent calc(var(--ink-glint) + 11%)),
+    linear-gradient(90deg in oklch, var(--ink-1), var(--ink-2) 45%, var(--ink-3) 80%, var(--ink-4)) var(--ink-x) 0 / 300% 100%;
+  color: transparent;
+  background: var(--ink);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  animation: ch-ink-drift var(--dur-drape) ease-in-out infinite alternate, ch-ink-glint calc(var(--dur-drape) * .42) var(--ease-standard) infinite;
+}
+.ch-gradtext.is-sweep { --ink-sweep: -20%; background: linear-gradient(90deg, transparent calc(var(--ink-sweep) - 18%), var(--ink-shine) calc(var(--ink-sweep) - 2%), var(--text-primary) var(--ink-sweep)), var(--ink); -webkit-background-clip: text; background-clip: text; }
+.ch-gradtext.is-sweep.is-seen { animation: ch-ink-sweep calc(var(--dur-emph) * 3.4) var(--ease-glide) forwards, ch-ink-drift var(--dur-drape) ease-in-out infinite alternate, ch-ink-glint calc(var(--dur-drape) * .42) var(--ease-standard) calc(var(--dur-emph) * 5) infinite; }
+/* The drift stays in the cool half – blue through violet to magenta – so result text never reads as the failure red. */
+@keyframes ch-ink-drift { from { --ink-x: 4%; } to { --ink-x: 46%; } }
+@keyframes ch-ink-glint { 0%, 68% { --ink-glint: -40%; } 100% { --ink-glint: 140%; } }
+@keyframes ch-ink-sweep { from { --ink-sweep: -20%; } to { --ink-sweep: 140%; } }
 @media (forced-colors: active) { .ch-gradtext { color: CanvasText; background: none; } }
 .ch-m-pop { animation: ch-pop var(--dur-slow) var(--ease-pop) both; }
 .ch-m-fade { animation: ch-fade var(--dur-base) var(--ease-standard) both; }

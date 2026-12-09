@@ -1,27 +1,35 @@
-<demo title="会话与抽屉" note="拖动中间的线，或 Tab 到线上用 ← →（按住 Shift 一次走得更多）；双击复原，Enter 收起左边" layout="fill" pad="none">
-  <div class="ch-split g-split-frame" data-default="60%">
-    <div class="ch-split-pane g-split-convo" id="sp-convo">
-      <p class="g-split-label">会话</p>
-      <div class="g-split-msg g-split-msg--me">把刷新令牌过期的处理补上，再跑一遍测试。</div>
-      <div class="ch-toolcalls">
-        <div class="ch-toolcall" data-state="done"><div class="ch-toolcall-row">{{i file-text 14 ch-toolcall-icon}}<span class="ch-toolcall-verb">读取</span><code class="ch-toolcall-obj">src/auth/refresh.ts</code><span class="ch-toolcall-end"><span class="ch-toolcall-time">0.4 秒</span></span></div></div>
-        <div class="ch-toolcall" data-state="done"><div class="ch-toolcall-row">{{i pencil 14 ch-toolcall-icon}}<span class="ch-toolcall-verb">编辑</span><code class="ch-toolcall-obj">src/auth/refresh.ts</code><span class="ch-toolcall-end"><span class="ch-toolcall-time">1.2 秒</span></span></div></div>
+<demo title="概览与抽屉" note="抽屉在右，拖动它左边的线，或 Tab 到线上用 ← →：← 变宽、→ 变窄，每次 16 像素，按住 Shift 64 像素；Home 最窄，End 最宽。概览宽度不变，让出地方的是会话" layout="fill" pad="none">
+  <div class="ch-split ch-split--end g-split-frame" data-min="290" data-default="380" data-rest-min="420">
+    <div class="ch-split-pane g-split-main">
+      <div class="g-split-convo">
+        <p class="g-split-label">会话</p>
+        <div class="g-split-msg">把刷新令牌过期的处理补上，再跑一遍测试。</div>
+        <div class="ch-toolcalls">
+          <div class="ch-toolcall" data-state="done"><div class="ch-toolcall-row">{{i file-text 14 ch-toolcall-icon}}<span class="ch-toolcall-verb">read_file</span><span class="ch-toolcall-obj">src/auth/refresh.ts</span><span class="ch-toolcall-end"><span class="ch-toolcall-time">0.4 秒</span>{{i check 13 ch-toolcall-done}}<span class="ch-visually-hidden">完成</span></span></div></div>
+          <div class="ch-toolcall" data-state="done"><div class="ch-toolcall-row">{{i file-diff 14 ch-toolcall-icon}}<span class="ch-toolcall-verb">edit_file</span><span class="ch-toolcall-obj">src/auth/refresh.ts</span><span class="ch-toolcall-end"><span class="ch-toolcall-diff"><span class="is-add">+12</span> <span class="is-del">−3</span></span><span class="ch-toolcall-time">1.2 秒</span>{{i check 13 ch-toolcall-done}}<span class="ch-visually-hidden">完成</span></span></div></div>
+        </div>
+        <p class="g-split-text">刷新令牌过期时现在返回 401，并提示重新登录。测试全部通过。</p>
       </div>
-      <p class="g-split-text">刷新令牌过期时现在返回 401，并提示重新登录。测试全部通过。</p>
+      <div class="g-split-overview">
+        <p class="g-split-label">概览</p>
+        <div class="g-split-tile"><span>上下文</span><span class="g-split-dim">38%</span></div>
+        <div class="g-split-tile"><span>改动</span><span class="g-split-dim">2 个文件</span></div>
+        <div class="g-split-tile"><span>后台任务</span><span class="g-split-dim">没有</span></div>
+      </div>
     </div>
-    <div class="ch-split-handle" aria-label="调整会话与抽屉的宽度"></div>
-    <div class="ch-split-pane g-split-drawer">
-      <p class="g-split-label">改动</p>
+    <div class="ch-split-handle" aria-label="调整抽屉宽度"></div>
+    <div class="ch-split-pane g-split-drawer" id="sp-drawer">
+      <p class="g-split-label">改动 · src/auth/refresh.ts</p>
       <pre class="g-split-code"><span class="g-split-del">-    throw new Error('refresh failed')</span>
 <span class="g-split-add">+    return unauthorized('刷新令牌已过期，请重新登录')</span></pre>
     </div>
   </div>
 </demo>
 
-<demo title="上下分栏" note="编辑区在上、终端在下；用 ↑ ↓ 调整" layout="fill" pad="none">
-  <div class="ch-split ch-split--rows g-split-frame g-split-frame--rows" data-default="55%">
-    <div class="ch-split-pane g-split-editor" id="sp-editor">
-      <p class="g-split-label">refresh.ts</p>
+<demo title="文件与文件索引" note="文件抽屉里，打开的文件在左，文件索引在右。默认 240 像素，可调 180–420，并给文件留出至少 240；← → 每次 16 像素，按住 Shift 48 像素，Home / End 到最窄最宽。宽度存在本机，刷新后还在" layout="fill" pad="none">
+  <div class="ch-split ch-split--end g-split-frame" data-min="180" data-max="420" data-default="240" data-rest-min="240" data-step-shift="48" data-ch-split-key="files-index">
+    <div class="ch-split-pane g-split-file">
+      <p class="g-split-label">src/auth/refresh.ts</p>
       <pre class="g-split-code">export function refresh(token) {
   if (isExpired(token)) {
     return unauthorized('刷新令牌已过期，请重新登录')
@@ -29,12 +37,20 @@
   return issue(token.user)
 }</pre>
     </div>
-    <div class="ch-split-handle" aria-label="调整编辑区与终端的高度"></div>
-    <div class="ch-split-pane g-split-term">
-      <p class="g-split-label">终端</p>
-      <pre class="g-split-code">$ npm test -- auth
-✔ 刷新令牌过期后要求重新登录 (9 ms)
-共 5 项 · 通过 5</pre>
+    <div class="ch-split-handle" aria-label="调整上下文索引宽度"></div>
+    <div class="ch-split-pane g-split-index" id="sp-index">
+      <ul class="g-split-tree" aria-label="文件">
+        <li>{{i folder-open 14}}src</li>
+        <li class="g-split-tree-in">{{i folder-open 14}}auth</li>
+        <li class="g-split-tree-in2">{{i file-code 14}}login.ts</li>
+        <li class="g-split-tree-in2 is-current">{{i file-code 14}}refresh.ts</li>
+        <li class="g-split-tree-in2">{{i file-code 14}}session.ts</li>
+        <li class="g-split-tree-in">{{i file-code 14}}server.ts</li>
+        <li>{{i folder 14}}tests</li>
+        <li>{{i folder 14}}docs</li>
+        <li>{{i file-text 14}}package.json</li>
+        <li>{{i file-text 14}}README.md</li>
+      </ul>
     </div>
   </div>
 </demo>

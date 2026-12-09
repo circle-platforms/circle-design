@@ -9,16 +9,16 @@
   </div>
 </demo>
 
-<demo title="跟在名字后面" note="导航、标签页、筛选、按钮里的位置" surface="0" layout="stack">
+<demo title="跟在名字后面" note="控制台的标签页、知识库的范围、筛选里：名字后面一个全数，千位加分隔符" surface="0" layout="stack">
   <div class="g-count-ctx">
-    <ul class="g-count-nav">
-      <li><a href="#"><span>知识库</span><span class="ch-count">128</span></a></li>
-      <li><a href="#" aria-current="page"><span>会话</span><span class="ch-count ch-count--new">3</span></a></li>
-      <li><a href="#"><span>记录</span><span class="ch-count">0</span></a></li>
-      <li><a href="#"><span>连接</span><span class="ch-count ch-count--alert">1</span></a></li>
+    <ul class="g-count-nav" aria-label="知识库范围">
+      <li><a href="#" aria-current="page"><span>全部</span><span class="ch-count">1,284</span></a></li>
+      <li><a href="#"><span>我的</span><span class="ch-count">312</span></a></li>
+      <li><a href="#"><span>公共空间</span><span class="ch-count">972</span></a></li>
     </ul>
     <div class="g-col">
-      <div class="g-count-tabs" role="presentation"><span data-on>全部 <span class="ch-count">24</span></span><span>未通过 <span class="ch-count ch-count--pill">3</span></span><span>无结论 <span class="ch-count ch-count--pill">189</span></span></div>
+      <div class="g-count-tabs" role="presentation"><span data-on>任务 <span class="ch-count">115</span></span><span>全部运行</span><span>等待回应中的请求 <span class="ch-count">431 项，共 482 条</span></span></div>
+      <div class="g-count-tabs" role="presentation"><span data-on>业务系统 <span class="ch-count">5</span></span><span>业务系统接入 <span class="ch-count">8</span></span><span>客户端 <span class="ch-count">57</span></span><span>运行环境 <span class="ch-count">6</span></span><span>组件 <span class="ch-count">1</span></span></div>
       <div class="g-row"><button type="button" class="ch-btn ch-btn--secondary ch-btn--sm">筛选<span class="ch-count ch-count--pill">2</span></button><button type="button" class="ch-icon-btn" aria-label="通知，3 条新消息" interestfor="ct-1">{{i bell}}<span class="ch-icon-btn-dot"></span></button><div popover="hint" id="ct-1" class="ch-tooltip">通知 · 3 条新消息</div></div>
     </div>
   </div>

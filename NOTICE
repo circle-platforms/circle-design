@@ -1,0 +1,47 @@
+Circle Design (circle-design)
+Copyright (c) 2026 qingshanfeihu
+
+The design system, component library and showcase screens shared by the Circle
+workbench and the circle-hub console, developed by qingshanfeihu and the
+Circle contributors (https://github.com/circle-platforms/circle-design).
+
+Licensed under the Apache License, Version 2.0 (the "License"); you may not
+use this product except in compliance with the License. A copy of the License
+is in the LICENSE file next to this one and at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Design specifications
+---------------------
+
+The written design specifications (the rules, wording and explanations in the
+pages, CONVENTIONS.md and the components' meta.json) derive from the design
+specification in circle-hub's docs/design/circle-design-system, licensed under
+the Creative Commons Attribution 4.0 International License (CC BY 4.0,
+https://creativecommons.org/licenses/by/4.0/). Quoting, reusing or adapting
+them requires a clear attribution to Circle Hub and qingshanfeihu and a link
+to the original at https://github.com/circle-platforms/circle-hub.
+pages/changes.html lists every change made here relative to that original.
+
+Third-party components
+----------------------
+
+Icons: Lucide (https://lucide.dev), ISC License, Copyright (c) 2026 Lucide
+Icons and Contributors. The license text is in vendor/lucide/LICENSE; the
+package ships it as dist/LUCIDE-LICENSE next to the icons.
+
+Trademarks
+----------
+
+"Circle", "Circle Hub", the Circle logo, the circle-hub mark and the Circle
+application icons are trademarks or service marks of qingshanfeihu.
+
+The open-source licenses above grant rights to the code and the related
+documentation only. They do not grant any right to use the Circle or
+Circle Hub names, the Circle logo, the circle-hub mark, the application icons
+or any related trademark or service mark, in particular to name, brand,
+promote or endorse a modified version, a fork, a product or a service, without
+the express written permission of the trademark owner. Section 6 of the
+Apache License applies. Truthful, non-misleading statements that a work is
+derived from or works with Circle or Circle Hub are not restricted by this
+notice.

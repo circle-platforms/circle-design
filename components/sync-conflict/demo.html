@@ -1,44 +1,85 @@
-<demo title="选一个版本，或合并" note="点一栏选中它，按钮写出要做的事；点“合并…”编辑合起来的内容；点右上角重播" layout="stack" replay>
-  <section class="ch-conflict" data-ch-conflict data-g-conflict aria-labelledby="g-cf-t">
-    <header class="ch-conflict-head">
-      <span class="ch-conflict-state" data-g-conflict-state><span class="ch-badge ch-badge--warn">{{i triangle-alert 12}}有冲突</span></span>
-      <h3 class="ch-conflict-title" id="g-cf-t">访问令牌有效期 30 分钟</h3>
-      <p class="ch-conflict-sub">本机和团队服务器上都改过这一条。选一个版本保留，或者合并后保存；没选的版本会存进版本记录。</p>
-    </header>
-    <div class="ch-conflict-sides" role="radiogroup" aria-label="保留哪个版本">
-      <label class="ch-conflict-side">
-        <input type="radio" name="g-cf" value="local" data-action="保留本机版本">
-        <span class="ch-conflict-side-head"><span class="ch-conflict-where">{{i laptop 14}}本机</span><span class="ch-conflict-who">张三 · Circle · 今天 10:24</span></span>
-        <p class="ch-conflict-text">访问令牌有效期 30 分钟，<del>到期前 5 分钟</del><ins>过期后</ins>客户端用刷新令牌换取新令牌。刷新令牌有效期 14 天。</p>
-        <span class="ch-conflict-diffs">2 处不同</span>
-      </label>
-      <label class="ch-conflict-side">
-        <input type="radio" name="g-cf" value="server" data-action="使用团队服务器的版本">
-        <span class="ch-conflict-side-head"><span class="ch-conflict-where">{{i cloud 14}}团队服务器</span><span class="ch-conflict-who">李四 · Cursor · 今天 10:31</span></span>
-        <p class="ch-conflict-text">访问令牌有效期 30 分钟，到期前 5 分钟客户端用刷新令牌换取新令牌。刷新令牌有效期 <del>14</del><ins>7</ins> 天。</p>
-        <span class="ch-conflict-diffs">2 处不同</span>
-      </label>
+<demo title="处理冲突" note="工作台的对话框：换“候选内容”会把那一份载入上面的文本框，可以再改；“检查更改”后看预览，再“确认替换”。点右上角重播" layout="stack" surface="0" replay>
+  <div class="ch-dialog ch-conflict g-conflict-frame" role="group" aria-labelledby="cf-1-title" data-ch-conflict data-g-conflict>
+    <div class="ch-dialog-head">
+      <div class="ch-dialog-titles"><h1 class="ch-dialog-title" id="cf-1-title">处理冲突</h1></div>
+      <button type="button" class="ch-icon-btn" aria-label="关闭对话框" data-g-conflict-reset>{{i x}}</button>
     </div>
-    <div class="ch-conflict-merge" hidden>
-      <label for="g-cf-merge">合并后的内容</label>
-      <textarea id="g-cf-merge">访问令牌有效期 30 分钟，过期后客户端用刷新令牌换取新令牌。刷新令牌有效期 7 天。</textarea>
+    <div class="ch-dialog-body">
+      <div class="ch-conflict-edit">
+        <div class="ch-field"><label class="ch-field-label" for="cf-1-text">内容</label><div class="ch-input ch-textarea" data-vars="--ta-min:6"><textarea id="cf-1-text" rows="8"></textarea></div></div>
+        <div class="ch-field"><label class="ch-field-label" for="cf-1-pick">候选内容</label><select id="cf-1-pick" class="ch-select"><option value="a">候选内容 1 · 测试环境使用顺序</option><option value="b">候选内容 2 · 测试环境使用顺序</option></select></div>
+      </div>
+      <div class="ch-conflict-preview" hidden><p class="ch-conflict-preview-title"></p><pre class="ch-conflict-preview-text"></pre><p>确认后将保存已检查的本机内容</p></div>
+      <p class="ch-conflict-done" hidden>{{i circle-check 16 ch-m-draw}}<span>已处理冲突</span></p>
     </div>
-    <p class="ch-conflict-done" hidden data-g-conflict-done>{{i circle-check 16 ch-m-draw}}<span data-g-conflict-done-text>已保留本机版本 · 团队服务器的版本已存进版本记录</span></p>
-    <footer class="ch-conflict-foot" data-g-conflict-foot>
-      <span class="ch-conflict-note">解决之前，Circle 读到的是团队服务器上的版本</span>
-      <button type="button" class="ch-btn ch-btn--ghost ch-btn--sm" aria-expanded="false" data-ch-conflict-merge>合并…</button>
-      <button type="button" class="ch-btn ch-btn--primary ch-btn--sm" aria-disabled="true" data-ch-conflict-apply>选一个版本</button>
-    </footer>
-  </section>
+    <div class="ch-dialog-foot">
+      <button type="button" class="ch-btn ch-btn--ghost" data-g-conflict-reset>取消</button>
+      <button type="button" class="ch-btn ch-btn--primary" data-ch-conflict-go>检查更改</button>
+    </div>
+    <template data-ch-conflict-candidate="a">- 优先使用 apv 10.5.1 的测试环境；离线时改用 apv 10.5。
+- 用完后释放环境，并在用例里写明用了哪一套。</template>
+    <template data-ch-conflict-candidate="b">- 优先使用 apv 10.5 的测试环境。
+- 用完后释放环境。</template>
+  </div>
 </demo>
 
-<demo title="窄屏" note="两栏上下排，其他不变" layout="stack">
-  <div class="g-conflict-narrow">
-    <section class="ch-conflict" aria-label="同步冲突">
-      <div class="ch-conflict-sides" role="radiogroup" aria-label="保留哪个版本">
-        <label class="ch-conflict-side"><input type="radio" name="g-cf2" value="local" checked><span class="ch-conflict-side-head"><span class="ch-conflict-where">{{i laptop 14}}本机</span><span class="ch-conflict-who">张三 · 今天 10:24</span></span><p class="ch-conflict-text">刷新令牌有效期 <del>7</del><ins>14</ins> 天。</p></label>
-        <label class="ch-conflict-side"><input type="radio" name="g-cf2" value="server"><span class="ch-conflict-side-head"><span class="ch-conflict-where">{{i cloud 14}}团队服务器</span><span class="ch-conflict-who">李四 · 今天 10:31</span></span><p class="ch-conflict-text">刷新令牌有效期 <del>14</del><ins>7</ins> 天。</p></label>
+<demo title="从哪里进入" note="工作台：有冲突的内容在列表、筛选和侧栏同步状态里都写“有冲突”；详情只留“处理冲突…”，点它打开“处理冲突”对话框" layout="stack" surface="1">
+  <div class="g-grid g-conflict-where">
+    <div class="g-ex is-start">
+      <div class="g-conflict-detail">
+        <div class="g-conflict-tags"><span>记忆</span><span class="ch-conflict-state"><span class="ch-dot"></span>有冲突</span><span>本会话已加载先前内容</span></div>
+        <strong class="g-conflict-name">接口错误码写进预期结果</strong>
+        <div class="g-row">
+          <button type="button" class="ch-btn ch-btn--secondary ch-btn--sm">版本记录</button>
+          <button type="button" class="ch-btn ch-btn--primary ch-btn--sm" command="show-modal" commandfor="cf-2">处理冲突…</button>
+        </div>
+        <p class="g-note" hidden data-g-conflict-out>已处理冲突</p>
       </div>
-    </section>
+      <span class="g-ex-label">详情的操作</span>
+    </div>
+    <div class="g-ex is-start">
+      <div class="ch-chip-row" role="group" aria-label="筛选">
+        <button type="button" class="ch-chip" aria-pressed="false" data-toggle="manual">全部</button>
+        <button type="button" class="ch-chip" aria-pressed="false" data-toggle="manual">已启用</button>
+        <button type="button" class="ch-chip" aria-pressed="false" data-toggle="manual">已停用</button>
+        <button type="button" class="ch-chip" aria-pressed="true" data-toggle="manual">有冲突</button>
+      </div>
+      <span class="g-ex-label">筛选</span>
+    </div>
+    <div class="g-ex is-start">
+      <button type="button" class="ch-conflict-sync"><span class="ch-dot"></span><span>有冲突 · 团队服务器</span></button>
+      <span class="g-ex-label">侧栏底部的同步状态</span>
+    </div>
+    <div class="g-ex is-start">
+      <p class="ch-conflict-refusal" role="alert">{{i circle-alert 14}}<span>先处理此内容的冲突，再进行修改</span></p>
+      <span class="g-ex-label">对有冲突的内容做别的修改</span>
+    </div>
+  </div>
+  <dialog id="cf-2" class="ch-dialog ch-conflict" aria-labelledby="cf-2-title" closedby="closerequest" data-ch-conflict data-g-conflict>
+    <div class="ch-dialog-head">
+      <div class="ch-dialog-titles"><h1 class="ch-dialog-title" id="cf-2-title">处理冲突</h1></div>
+      <button type="button" class="ch-icon-btn" commandfor="cf-2" command="close" aria-label="关闭对话框">{{i x}}</button>
+    </div>
+    <div class="ch-dialog-body">
+      <div class="ch-conflict-edit">
+        <div class="ch-field"><label class="ch-field-label" for="cf-2-text">内容</label><div class="ch-input ch-textarea" data-vars="--ta-min:6"><textarea id="cf-2-text" rows="8" autofocus></textarea></div></div>
+        <div class="ch-field"><label class="ch-field-label" for="cf-2-pick">候选内容</label><select id="cf-2-pick" class="ch-select"><option value="a">候选内容 1 · 接口错误码写进预期结果</option><option value="b">候选内容 2 · 接口错误码写进预期结果</option></select></div>
+      </div>
+      <div class="ch-conflict-preview" hidden><p class="ch-conflict-preview-title"></p><pre class="ch-conflict-preview-text"></pre><p>确认后将保存已检查的本机内容</p></div>
+      <p class="ch-conflict-done" hidden>{{i circle-check 16 ch-m-draw}}<span>已处理冲突</span></p>
+    </div>
+    <div class="ch-dialog-foot">
+      <button type="button" class="ch-btn ch-btn--ghost" commandfor="cf-2" command="close">取消</button>
+      <button type="button" class="ch-btn ch-btn--primary" data-ch-conflict-go>检查更改</button>
+    </div>
+    <template data-ch-conflict-candidate="a">接口返回的错误码写进用例的预期结果，写错误码本身，不写“返回错误”。</template>
+    <template data-ch-conflict-candidate="b">接口返回的错误码和错误信息都写进用例的预期结果。</template>
+  </dialog>
+</demo>
+
+<demo title="控制台" note="知识库“我的”“全部”范围的同步方式一行；控制台不能处理冲突，只写明有几处、要回客户端选择" layout="stack" surface="1">
+  <div class="g-conflict-console">
+    <p class="ch-conflict-line">同步方式：同步到 Hub <span class="ch-badge ch-badge--warn">{{i triangle-alert 12}}有冲突</span> · 上次同步 今天 10:24 · <a class="ch-btn ch-btn--ghost ch-btn--xs" href="#">更改…</a></p>
+    <p class="ch-conflict-line">有冲突 2：冲突版本保留，等待客户端选择后同步；未解决的记忆不用于新会话。</p>
   </div>
 </demo>

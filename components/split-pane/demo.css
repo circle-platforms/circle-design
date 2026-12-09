@@ -1,13 +1,24 @@
 .g-split-frame { height: 340px; border-radius: 14px; overflow: hidden; background: var(--surface-1); }
-.g-split-frame--rows { height: 360px; }
-.g-split-convo, .g-split-editor { display: flex; flex-direction: column; gap: 12px; padding: 18px 20px; }
-.g-split-drawer, .g-split-term { display: flex; flex-direction: column; gap: 10px; padding: 18px 16px; background: var(--surface-2); }
-.g-split-term { background: var(--surface-sunken); }
-.g-split-label { margin: 0; font: var(--t-label); letter-spacing: var(--t-label-ls); color: var(--text-tertiary); }
+.g-split-main { display: grid; grid-template-columns: minmax(0, 1fr) 180px; overflow: hidden; }
+.g-split-convo { display: flex; flex-direction: column; gap: 12px; min-width: 0; padding: 18px 20px; overflow: auto; }
+.g-split-overview { display: flex; flex-direction: column; gap: 8px; min-width: 0; padding: 18px 14px; box-shadow: inset 1px 0 0 var(--line-hairline); overflow: auto; }
+.g-split-tile { display: flex; justify-content: space-between; gap: 8px; padding: 10px 12px; border-radius: var(--radius-md); background: var(--surface-2); font: var(--t-small); color: var(--text-primary); }
+.g-split-dim { color: var(--text-tertiary); white-space: nowrap; }
+.g-split-drawer, .g-split-index { display: flex; flex-direction: column; gap: 10px; padding: 18px 16px; background: var(--surface-2); }
+.g-split-file { display: flex; flex-direction: column; gap: 10px; padding: 18px 20px; }
+.g-split-label { margin: 0; font: var(--t-label); letter-spacing: var(--t-label-ls); color: var(--text-tertiary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .g-split-msg { align-self: flex-end; max-width: 86%; padding: 10px 12px; border-radius: var(--radius-lg); background: var(--surface-2); font: var(--t-small); color: var(--text-primary); }
 .g-split-text { margin: 0; font: var(--t-small); line-height: 1.7; color: var(--text-primary); }
-.g-split-code { margin: 0; font: 400 12px/18px var(--font-sans); color: var(--text-secondary); white-space: pre-wrap; overflow-wrap: anywhere; }
+.g-split-code { margin: 0; font: var(--t-code-small); color: var(--text-secondary); white-space: pre-wrap; overflow-wrap: anywhere; }
 .g-split-add { color: var(--status-pass-text); }
 .g-split-del { color: var(--status-fail-text); }
-.g-split-card { --split-min: 60px; width: 230px; height: 120px; border-radius: var(--radius-md); box-shadow: inset 0 0 0 1px var(--line-hairline); }
-.g-split-card .g-split-convo, .g-split-card .g-split-drawer { padding: 12px; }
+.g-split-tree { display: flex; flex-direction: column; gap: 1px; margin: 0; padding: 0; list-style: none; }
+.g-split-tree > li { display: flex; align-items: center; gap: 6px; min-height: 26px; padding: 0 8px; border-radius: var(--radius-sm); font: var(--t-small); color: var(--text-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.g-split-tree > li > svg { flex: none; color: var(--text-tertiary); }
+.g-split-tree > li.is-current { background: var(--surface-pressed); color: var(--text-primary); }
+.g-split-tree-in { padding-left: 22px; }
+.g-split-tree > .g-split-tree-in { padding-left: 22px; }
+.g-split-tree > .g-split-tree-in2 { padding-left: 36px; }
+.g-split-card { width: 230px; height: 120px; border-radius: var(--radius-md); box-shadow: inset 0 0 0 1px var(--line-hairline); }
+.g-split-card .g-split-overview, .g-split-card .g-split-drawer { padding: 12px; box-shadow: none; }
+.g-split-card .g-split-tile { padding: 6px 8px; }

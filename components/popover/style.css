@@ -5,13 +5,13 @@
 .ch-popover--wide { width: 380px; }
 .ch-popover:not([popover]), .ch-popover:popover-open { display: flex; flex-direction: column; }
 .ch-popover-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 8px 2px 14px; }
-.ch-popover-title { margin: 0; font: var(--t-section-title); font-size: 14px; }
+.ch-popover-title { margin: 0; font: var(--t-section-title); font-size: calc(14px + var(--type-shift)); }
 .ch-popover-body { display: flex; flex-direction: column; gap: 14px; padding: 8px 14px 14px; font: var(--t-small); color: var(--text-secondary); text-wrap: pretty; }
 .ch-popover-body > p { margin: 0; }
 .ch-popover-section { display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 0; border: 0; min-width: 0; }
 .ch-popover-section > legend, .ch-popover-label { padding: 0; margin-bottom: 2px; font: var(--t-label); letter-spacing: var(--t-label-ls); color: var(--text-tertiary); }
 .ch-popover-foot { display: flex; align-items: center; justify-content: flex-end; gap: 8px; padding: 10px 14px; box-shadow: inset 0 1px 0 var(--line-hairline); }
 .ch-popover-foot > :first-child:not(:only-child) { margin-right: auto; }
-.ch-popover-count { display: inline-grid; place-items: center; min-width: 18px; height: 18px; padding: 0 5px; border-radius: var(--radius-pill); background: var(--inverse-surface); color: var(--text-inverse); font: 600 11px/1 var(--font-sans); font-variant-numeric: tabular-nums; }
+.ch-popover-count { display: inline-grid; place-items: center; min-width: 18px; height: 18px; padding: 0 5px; border-radius: var(--radius-pill); background: var(--inverse-surface); color: var(--text-inverse); font: 600 calc(11px + var(--type-shift))/1 var(--font-sans); font-variant-numeric: tabular-nums; }
 .ch-popover-count[hidden] { display: none; }
 .ch-popover-copy { display: flex; gap: 6px; }

@@ -1,6 +1,6 @@
 /* Field: a label above, the control, then a hint or an error. */
 .ch-field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
-.ch-field-label { display: flex; align-items: center; gap: 4px; min-height: 20px; font: 500 13px/20px var(--font-sans); color: var(--text-secondary); }
+.ch-field-label { display: flex; align-items: center; gap: 4px; min-height: 20px; font: 500 calc(13px + var(--type-shift))/calc(20px + var(--type-shift)) var(--font-sans); color: var(--text-secondary); }
 .ch-field-req { color: var(--status-fail-text); font-weight: 500; }
 .ch-field-opt { margin-left: 2px; font: var(--t-caption); color: var(--text-tertiary); font-weight: 400; }
 .ch-field-foot { display: flex; align-items: flex-start; gap: 12px; min-width: 0; }
@@ -68,7 +68,7 @@
 .ch-input > :disabled { cursor: not-allowed; }
 
 .ch-input--sm { --input-h: var(--control-height-sm); padding: 0 8px; gap: 6px; }
-.ch-input--sm > input, .ch-input--sm > select { font: var(--t-caption); font-size: 12px; }
+.ch-input--sm > input, .ch-input--sm > select { font: var(--t-caption); font-size: calc(12px + var(--type-shift)); }
 
 /* A native select inside the box: the chevron is drawn by an icon that lets clicks through. */
 .ch-input--select { padding: 0; cursor: pointer; }

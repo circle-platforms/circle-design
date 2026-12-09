@@ -1,29 +1,32 @@
-<demo title="主区里：只用标题" note="分区标题 15 像素，数量紧跟，操作在右；分区之间只有留白" layout="stack">
+<demo title="主区里：只用标题" note="分区标题 15 像素，数量紧跟，操作（有的话）在右；分区之间只有留白。控制台搜索页按任务、发布内容、记录分节" layout="stack">
   <div class="ch-sections">
     <section class="ch-section" aria-labelledby="sc-1">
-      <div class="ch-section-head"><h3 class="ch-section-title" id="sc-1">最近的会话<span class="ch-section-count">8</span></h3><div class="ch-section-actions"><a class="ch-section-link" href="#">查看全部</a></div></div>
+      <div class="ch-section-head"><h3 class="ch-section-title" id="sc-1">任务<span class="ch-section-count">2 个</span></h3></div>
       <ul class="g-section-lines">
-        <li><span>张三 · Circle 1.22.0 · 生成用例</span><span class="ch-time">今天 09:40</span></li>
-        <li><span>李四 · Claude Code · 查阅知识</span><span class="ch-time">今天 09:12</span></li>
-        <li><span>王五 · Cursor · 更新条目</span><span class="ch-time">昨天 18:30</span></li>
+        <li><span>生成用例 · 张三</span><span class="ch-time">今天 14:02</span></li>
+        <li><span>接口巡检 · 李四</span><span class="ch-time">昨天 11:08</span></li>
       </ul>
     </section>
     <section class="ch-section" aria-labelledby="sc-2">
-      <div class="ch-section-head"><h3 class="ch-section-title" id="sc-2">业务系统<span class="ch-section-count">5</span></h3><div class="ch-section-actions"><button type="button" class="ch-btn ch-btn--ghost ch-btn--xs">{{i plus 13}}新建连接</button></div></div>
-      <p class="ch-section-text">近 7 天读取 4,812 次，出错 23 次，用时中位数 0.8 秒。</p>
+      <div class="ch-section-head"><h3 class="ch-section-title" id="sc-2">记录<span class="ch-section-count">3 条</span></h3></div>
+      <p class="ch-section-text">仅查找了最近的 300 条调用记录，或匹配多于 10 条；可能还有其他匹配。</p>
     </section>
   </div>
 </demo>
 
-<demo title="详情栏里：标签" note="12 像素的分区标签，分区之间 22 像素" layout="stack" surface="2">
+<demo title="详情栏里：标签" note="12 像素的分区标签，分区之间 22 像素。知识条目的详情：来源、分享、版本记录" layout="stack" surface="2">
   <div class="ch-sections ch-sections--panel">
     <section class="ch-section" aria-labelledby="sc-3">
-      <div class="ch-section-head"><h4 class="ch-section-label" id="sc-3">来源<span class="ch-section-count">2</span></h4><div class="ch-section-actions"><button type="button" class="ch-icon-btn ch-icon-btn--sm" aria-label="添加来源" interestfor="sc-t1">{{i plus 14}}</button><div popover="hint" id="sc-t1" class="ch-tooltip">添加来源</div></div></div>
+      <div class="ch-section-head"><h4 class="ch-section-label" id="sc-3">来源<span class="ch-section-count">2</span></h4></div>
       <p class="ch-section-text">错误码对照表.xlsx · 第 12–14 行<br>接口规范 › 认证 · 第 3 节</p>
     </section>
     <section class="ch-section" aria-labelledby="sc-4">
-      <div class="ch-section-head"><h4 class="ch-section-label" id="sc-4">分享</h4></div>
-      <p class="ch-section-text">已分享给李四、王五</p>
+      <div class="ch-section-head"><h4 class="ch-section-label" id="sc-4">分享</h4><div class="ch-section-actions"><button type="button" class="ch-btn ch-btn--ghost ch-btn--xs">分享…</button></div></div>
+      <p class="ch-section-text">分享范围：已分享给 2 名成员（李四、王五）</p>
+    </section>
+    <section class="ch-section" aria-labelledby="sc-5v">
+      <div class="ch-section-head"><h4 class="ch-section-label" id="sc-5v">版本记录<span class="ch-section-count">3</span></h4></div>
+      <p class="ch-section-text">张三 · 今天 09:12 修订<br>张三 · 11-28 16:40 新建</p>
     </section>
   </div>
 </demo>

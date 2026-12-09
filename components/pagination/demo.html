@@ -1,3 +1,14 @@
+<demo title="总数读不到时：只给下一页" note="控制台按游标往后翻：事实行写本页有多少、按什么排，没有页码和总数；到最后一页时“下一页”不出现" layout="stack">
+  <nav class="ch-pager" aria-label="分页">
+    <span class="ch-pager-info">本页 <b>30</b> 次运行 · 按开始时间排列</span>
+    <div class="ch-pager-pages"><a class="ch-btn ch-btn--secondary ch-btn--sm" href="#">下一页{{i chevron-right 14}}</a></div>
+  </nav>
+  <nav class="ch-pager" aria-label="分页">
+    <span class="ch-pager-info">本页 <b>50</b> 条 · 新的在前</span>
+    <div class="ch-pager-pages"><a class="ch-btn ch-btn--secondary ch-btn--sm" href="#">下一页{{i chevron-right 14}}</a></div>
+  </nav>
+</demo>
+
 <demo title="翻页" note="点页码或左右按钮：事实行淡入替换" layout="stack">
   <nav class="ch-pager" aria-label="分页" data-g-pager data-total="342" data-size="100">
     <span class="ch-pager-info" aria-live="off">显示 <b>101–200</b> / 共 <b>342</b></span>

@@ -1,6 +1,14 @@
-.g-mention-composer { padding: 12px 14px; border-radius: var(--radius-lg); background: var(--surface-sunken); box-shadow: inset 0 0 0 1px var(--line-control); transition: box-shadow var(--dur-fast) var(--ease-standard); }
+.g-mention-wrap { display: flex; flex-direction: column; gap: 10px; margin-top: auto; }
+.g-mention-composer { padding: 12px 14px; border-radius: var(--radius-xl); background: var(--surface-sunken); box-shadow: inset 0 0 0 1px var(--line-control); transition: box-shadow var(--dur-fast) var(--ease-standard); }
 .g-mention-composer:focus-within { box-shadow: inset 0 0 0 1px var(--focus-ring); }
-.g-mention-ta { display: block; width: 100%; min-height: 66px; padding: 0; border: 0; outline: 0; resize: none; background: transparent; color: var(--text-primary); font: var(--t-body); field-sizing: content; }
+.g-mention-ta { display: block; width: 100%; min-height: 44px; padding: 0; border: 0; outline: 0; resize: none; background: transparent; color: var(--text-primary); font: var(--t-body); field-sizing: content; }
 .g-mention-ta::placeholder { color: var(--text-tertiary); }
-.g-mention-sample { max-width: 320px; font: var(--t-body); color: var(--text-primary); }
-.g-mention-card { width: 252px; }
+.g-mention-out { margin: 0; }
+.g-mention-static { display: flex; flex-direction: column; gap: 7px; }
+.g-mention-static-list { width: 100%; }
+.g-mention-box { padding: 12px 14px; border-radius: var(--radius-xl); background: var(--surface-sunken); box-shadow: inset 0 0 0 1px var(--focus-ring); font: var(--t-body); color: var(--text-primary); }
+.g-mention-box i, .g-mention-card-box i { display: inline-block; width: 1px; height: 16px; margin-left: 1px; vertical-align: -3px; background: var(--text-primary); }
+.g-mention-card { display: flex; flex-direction: column; gap: 6px; width: 252px; }
+.g-mention-card-menu { width: 100%; }
+.g-mention-card-box { padding: 7px 10px; border-radius: var(--radius-lg); background: var(--surface-sunken); box-shadow: inset 0 0 0 1px var(--focus-ring); font: var(--t-small); color: var(--text-primary); }
+.g-mention-card-box i { height: 14px; vertical-align: -2px; }

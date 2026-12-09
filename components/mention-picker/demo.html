@@ -1,35 +1,30 @@
-<demo title="在输入区里" note="在句中任何位置输入 @ 打开；输入文件名的一部分筛选，Enter 或 Tab 填入路径。邮箱里的 @ 不会打开" layout="stack" height="320">
-  <div class="g-mention-composer">
-    <textarea class="g-mention-ta" rows="3" aria-label="给 Circle 发消息" placeholder="试试输入：看一下 @refresh" data-ch-mention="mp-list"></textarea>
+<demo title="在输入区里" note="@ 在消息开头或空格之后、并且这个 @ 词在整条消息末尾时，输入框正上方列出当前会话工作区的文件：路径里包含输入的字（区分大小写），最多 7 项。↑↓ 选择，Tab 或 Enter 把“@输入的字”换成“@完整路径 ”，Esc 收起" layout="stack" height="360">
+  <div class="g-mention-wrap">
+    <div class="g-mention-composer">
+      <textarea class="g-mention-ta" rows="2" aria-label="消息" placeholder="问任何问题，或描述一个改动…" data-ch-mention="mp-list"></textarea>
+    </div>
+    <p class="g-note g-mention-out" data-g-mention-out>试试输入：看一下 @auth</p>
   </div>
-  <div id="mp-list" popover="manual" class="ch-float ch-menu ch-mention" aria-label="提及">
-    <div class="ch-menu-group" role="group" aria-labelledby="mp-g1">
-      <div class="ch-menu-heading" id="mp-g1">文件</div>
-      <div class="ch-menu-item" role="option" data-value="src/auth/refresh.ts">{{i file-code 14}}<span class="ch-menu-label ch-mention-path">refresh.ts</span><span class="ch-mention-dir">src/auth</span></div>
-      <div class="ch-menu-item" role="option" data-value="src/auth/login.ts">{{i file-code 14}}<span class="ch-menu-label ch-mention-path">login.ts</span><span class="ch-mention-dir">src/auth</span></div>
-      <div class="ch-menu-item" role="option" data-value="tests/auth/refresh.test.ts">{{i file-code 14}}<span class="ch-menu-label ch-mention-path">refresh.test.ts</span><span class="ch-mention-dir">tests/auth</span></div>
-      <div class="ch-menu-item" role="option" data-value="docs/错误码对照表.xlsx" data-search="cuowuma">{{i file-spreadsheet 14}}<span class="ch-menu-label ch-mention-path">错误码对照表.xlsx</span><span class="ch-mention-dir">docs</span></div>
-    </div>
-    <div class="ch-menu-group" role="group" aria-labelledby="mp-g2">
-      <div class="ch-menu-heading" id="mp-g2">文件夹</div>
-      <div class="ch-menu-item" role="option" data-value="src/auth/">{{i folder 14}}<span class="ch-menu-label ch-mention-path">src/auth/</span><span class="ch-menu-meta">6 个文件</span></div>
-    </div>
-    <div class="ch-menu-group" role="group" aria-labelledby="mp-g3">
-      <div class="ch-menu-heading" id="mp-g3">助手</div>
-      <div class="ch-menu-item" role="option" data-value="代码审查" data-search="review shencha">{{i bot 14}}<span class="ch-menu-label">代码审查</span><span class="ch-menu-meta">检查改动里的问题</span></div>
-      <div class="ch-menu-item" role="option" data-value="测试编写" data-search="test ceshi">{{i bot 14}}<span class="ch-menu-label">测试编写</span><span class="ch-menu-meta">为改动补测试</span></div>
-    </div>
-    <div class="ch-menu-empty" hidden><strong>没有和“<span data-ch-q></span>”相关的文件或助手</strong>文件要在当前项目里才能提及</div>
+  <div id="mp-list" popover="manual" class="ch-float ch-menu ch-mention" aria-label="输入补全">
+    <div class="ch-menu-item" role="option" data-value="src/auth/login.ts"><span class="ch-menu-label ch-mention-path">@src/auth/login.ts</span><span class="ch-mention-lang">typescript</span></div>
+    <div class="ch-menu-item" role="option" data-value="src/auth/refresh.ts"><span class="ch-menu-label ch-mention-path">@src/auth/refresh.ts</span><span class="ch-mention-lang">typescript</span></div>
+    <div class="ch-menu-item" role="option" data-value="src/auth/session.ts"><span class="ch-menu-label ch-mention-path">@src/auth/session.ts</span><span class="ch-mention-lang">typescript</span></div>
+    <div class="ch-menu-item" role="option" data-value="src/server.ts"><span class="ch-menu-label ch-mention-path">@src/server.ts</span><span class="ch-mention-lang">typescript</span></div>
+    <div class="ch-menu-item" role="option" data-value="tests/auth/refresh.test.ts"><span class="ch-menu-label ch-mention-path">@tests/auth/refresh.test.ts</span><span class="ch-mention-lang">typescript</span></div>
+    <div class="ch-menu-item" role="option" data-value="docs/接口规范.md"><span class="ch-menu-label ch-mention-path">@docs/接口规范.md</span><span class="ch-mention-lang">markdown</span></div>
+    <div class="ch-menu-item" role="option" data-value="docs/错误码对照表.xlsx"><span class="ch-menu-label ch-mention-path">@docs/错误码对照表.xlsx</span><span class="ch-mention-lang">text</span></div>
+    <div class="ch-menu-item" role="option" data-value="scripts/seed.py"><span class="ch-menu-label ch-mention-path">@scripts/seed.py</span><span class="ch-mention-lang">python</span></div>
+    <div class="ch-menu-item" role="option" data-value="package.json"><span class="ch-menu-label ch-mention-path">@package.json</span><span class="ch-mention-lang">json</span></div>
+    <div class="ch-menu-item" role="option" data-value="README.md"><span class="ch-menu-label ch-mention-path">@README.md</span><span class="ch-mention-lang">markdown</span></div>
   </div>
 </demo>
 
-<demo title="样子" note="文件名在前、所在文件夹在后变淡；助手放在最后一组" layout="row">
-  <div class="ch-float ch-menu ch-mention" aria-hidden="true">
-    <div class="ch-menu-heading">文件</div>
-    <div class="ch-menu-item is-active">{{i file-code 14}}<span class="ch-menu-label ch-mention-path"><mark>refresh</mark>.ts</span><span class="ch-mention-dir">src/auth</span></div>
-    <div class="ch-menu-item">{{i file-code 14}}<span class="ch-menu-label ch-mention-path"><mark>refresh</mark>.test.ts</span><span class="ch-mention-dir">tests/auth</span></div>
-    <div class="ch-menu-heading">助手</div>
-    <div class="ch-menu-item">{{i bot 14}}<span class="ch-menu-label">代码审查</span><span class="ch-menu-meta">检查改动里的问题</span></div>
+<demo title="样子" note="列表在输入框正上方、和输入框一样宽；每项是“@完整路径”和灰色的语言名，输入的部分标出来" layout="stack">
+  <div class="g-mention-static" aria-hidden="true">
+    <div class="ch-float ch-menu ch-mention g-mention-static-list">
+      <div class="ch-menu-item is-active"><span class="ch-menu-label ch-mention-path">@src/auth/<mark>refresh</mark>.ts</span><span class="ch-mention-lang">typescript</span></div>
+      <div class="ch-menu-item"><span class="ch-menu-label ch-mention-path">@tests/auth/<mark>refresh</mark>.test.ts</span><span class="ch-mention-lang">typescript</span></div>
+    </div>
+    <div class="g-mention-box">看一下 @refresh<i></i></div>
   </div>
-  <p class="g-mention-sample">看一下 <span class="ch-mention-chip">{{i file-code 12}}src/auth/refresh.ts</span> 里过期判断的写法</p>
 </demo>

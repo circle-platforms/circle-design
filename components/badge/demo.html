@@ -1,48 +1,52 @@
 <demo title="五种状态" note="图标 + 文字 + 淡底；进行中的圈在转，减少动态效果时停下">
   <div class="g-grid">
-    <div class="g-ex"><span class="ch-badge ch-badge--pass">{{i check 12}}已通过</span><span class="g-ex-label">通过</span></div>
+    <div class="g-ex"><span class="ch-badge ch-badge--pass">{{i check 12}}通过</span><span class="g-ex-label">通过</span></div>
     <div class="g-ex"><span class="ch-badge ch-badge--fail">{{i x 12}}未通过</span><span class="g-ex-label">失败</span></div>
-    <div class="g-ex"><span class="ch-badge ch-badge--warn">{{i triangle-alert 12}}等待回应中</span><span class="g-ex-label">注意</span></div>
-    <div class="g-ex"><span class="ch-badge ch-badge--info">{{i loader-circle 12 ch-spinning}}正在运行</span><span class="g-ex-label">进行中</span></div>
+    <div class="g-ex"><span class="ch-badge ch-badge--warn">{{i triangle-alert 12}}被取代</span><span class="g-ex-label">注意</span></div>
+    <div class="g-ex"><span class="ch-badge ch-badge--info">{{i clock 12}}等待提交中</span><span class="g-ex-label">进行中</span></div>
     <div class="g-ex"><span class="ch-badge ch-badge--pending">{{i circle-dashed 12}}待验证</span><span class="g-ex-label">待定</span></div>
   </div>
 </demo>
 
-<demo title="常用的说法" note="同一种状态在不同对象上的写法">
+<demo title="常用的说法" note="同一种状态在不同对象上的写法，文字照产品的界面词">
   <div class="g-col g-badge-words">
-    <div class="g-row"><span class="ch-badge ch-badge--pass">{{i check 12}}已验证</span><span class="ch-badge ch-badge--pass">{{i check 12}}已合并</span><span class="ch-badge ch-badge--pass">{{i check 12}}已交付</span></div>
-    <div class="g-row"><span class="ch-badge ch-badge--fail">{{i x 12}}已拒收</span><span class="ch-badge ch-badge--fail">{{i x 12}}已撤回</span><span class="ch-badge ch-badge--fail">{{i x 12}}失败</span></div>
-    <div class="g-row"><span class="ch-badge ch-badge--warn">{{i triangle-alert 12}}被取代</span><span class="ch-badge ch-badge--warn">{{i triangle-alert 12}}有冲突</span><span class="ch-badge ch-badge--warn">{{i triangle-alert 12}}即将超额</span></div>
-    <div class="g-row"><span class="ch-badge ch-badge--info">{{i clock 12}}等待判定中</span><span class="ch-badge ch-badge--info">{{i loader-circle 12 ch-spinning}}正在读取</span></div>
-    <div class="g-row"><span class="ch-badge ch-badge--pending">{{i circle-dashed 12}}未检查</span><span class="ch-badge ch-badge--pending">{{i circle-dashed 12}}无结论</span></div>
+    <div class="g-row"><span class="ch-badge ch-badge--pass">{{i check 12}}已验证</span><span class="ch-badge ch-badge--pass">{{i check 12}}已交付</span><span class="ch-badge ch-badge--pass">{{i check 12}}已启用</span><span class="ch-badge ch-badge--pass">{{i check 12}}运行中</span></div>
+    <div class="g-row"><span class="ch-badge ch-badge--fail">{{i x 12}}已拒收</span><span class="ch-badge ch-badge--fail">{{i x 12}}已撤回</span><span class="ch-badge ch-badge--fail">{{i x 12}}检查出错</span><span class="ch-badge ch-badge--fail">{{i x 12}}2 条已逾期</span></div>
+    <div class="g-row"><span class="ch-badge ch-badge--warn">{{i triangle-alert 12}}被取代</span><span class="ch-badge ch-badge--warn">{{i triangle-alert 12}}有冲突</span><span class="ch-badge ch-badge--warn">{{i triangle-alert 12}}多处匹配</span><span class="ch-badge ch-badge--warn">{{i triangle-alert 12}}正在重连</span><span class="ch-badge ch-badge--warn">{{i triangle-alert 12}}剩余 12 天</span></div>
+    <div class="g-row"><span class="ch-badge ch-badge--info">{{i clock 12}}等待提交中</span><span class="ch-badge ch-badge--info">{{i clock 12}}等待发布中</span></div>
+    <div class="g-row"><span class="ch-badge ch-badge--pending">{{i circle-dashed 12}}无结论</span><span class="ch-badge ch-badge--pending">{{i circle-dashed 12}}未完成</span><span class="ch-badge ch-badge--pending">{{i circle-dashed 12}}已放弃</span><span class="ch-badge ch-badge--pending">{{i circle-dashed 12}}3 项未决</span><span class="ch-badge ch-badge--pending">{{i circle-dashed 12}}未绑定</span><span class="ch-badge ch-badge--pending">{{i circle-dashed 12}}已停用</span></div>
   </div>
 </demo>
 
 <demo title="紧凑版与数量" note="表格、列表行里用圆点 + 文字；数量用等宽数字">
   <div class="g-grid">
-    <div class="g-ex"><span class="ch-status ch-status--pass"><span class="ch-dot"></span>已通过</span><span class="g-ex-label">通过</span></div>
-    <div class="g-ex"><span class="ch-status ch-status--fail"><span class="ch-dot"></span>未通过</span><span class="g-ex-label">失败</span></div>
-    <div class="g-ex"><span class="ch-status ch-status--warn"><span class="ch-dot"></span>等待回应中</span><span class="g-ex-label">注意</span></div>
-    <div class="g-ex"><span class="ch-status ch-status--info"><span class="ch-dot ch-m-pulse"></span>正在运行</span><span class="g-ex-label">进行中</span></div>
-    <div class="g-ex"><span class="ch-status ch-status--pending"><span class="ch-dot"></span>待验证</span><span class="g-ex-label">待定</span></div>
+    <div class="g-ex"><span class="ch-status ch-status--pass"><span class="ch-dot"></span>已交付</span><span class="g-ex-label">通过</span></div>
+    <div class="g-ex"><span class="ch-status ch-status--fail"><span class="ch-dot"></span>已拒收</span><span class="g-ex-label">失败</span></div>
+    <div class="g-ex"><span class="ch-status ch-status--warn"><span class="ch-dot"></span>多处匹配</span><span class="g-ex-label">注意</span></div>
+    <div class="g-ex"><span class="ch-status ch-status--info"><span class="ch-dot ch-m-pulse"></span>等待提交中</span><span class="g-ex-label">进行中</span></div>
+    <div class="g-ex"><span class="ch-status ch-status--pending"><span class="ch-dot"></span>派发结果未确认</span><span class="g-ex-label">待定</span></div>
   </div>
-  <div class="g-row g-badge-counts"><span class="ch-badge ch-badge--pass">{{i check 12}}通过<b>102</b></span><span class="ch-badge ch-badge--fail">{{i x 12}}未通过<b>3</b></span><span class="ch-badge ch-badge--pending">{{i circle-dashed 12}}无结论<b>189</b></span><span class="ch-badge ch-badge--sm ch-badge--info">{{i loader-circle 11 ch-spinning}}小号</span></div>
+  <div class="g-row g-badge-counts"><span class="ch-badge ch-badge--pass">{{i check 12}}通过<b>102</b></span><span class="ch-badge ch-badge--fail">{{i x 12}}未通过<b>3</b></span><span class="ch-badge ch-badge--pending">{{i circle-dashed 12}}无结论<b>189</b></span><span class="ch-badge ch-badge--sm ch-badge--info">{{i clock 11}}小号</span></div>
 </demo>
 
 <demo title="状态变化" note="点“下一步”模拟实时更新：图标弹出、圆点跳变、文字淡入替换" layout="stack" replay>
   <div class="g-badge-live" data-g-badge-live>
-    <div class="g-badge-live-row"><span class="g-badge-live-name">原始用例 · 登录接口在会话过期时返回 401</span><span class="ch-badge ch-badge--info" data-g-badge-target>{{i clock 12}}等待判定中</span></div>
-    <div class="g-badge-live-row"><span class="g-badge-live-name">原始用例 · 刷新令牌过期后重新登录</span><span class="ch-status ch-status--info" data-g-status-target><span class="ch-dot ch-m-pulse"></span>等待判定中</span></div>
+    <div class="g-badge-live-row"><span class="g-badge-live-name">任务 · 登录与会话的用例</span><span class="ch-badge ch-badge--info" data-g-badge-target>{{i clock 12}}等待提交中</span></div>
+    <div class="g-badge-live-row"><span class="g-badge-live-name">知识条目 · 刷新令牌过期后要求重新登录</span><span class="ch-status ch-status--pending" data-g-status-target><span class="ch-dot"></span>待验证</span></div>
     <div class="g-row"><button type="button" class="ch-btn ch-btn--secondary ch-btn--sm" data-g-badge-next>下一步</button><span class="g-note" data-g-badge-step>1 / 4</span></div>
   </div>
 </demo>
 
 <demo title="去掉颜色也能分清" note="灰度下同一组标签：靠图标和文字区分，不只靠红绿">
   <div class="g-row g-badge-gray">
-    <span class="ch-badge ch-badge--pass">{{i check 12}}已通过</span>
+    <span class="ch-badge ch-badge--pass">{{i check 12}}通过</span>
     <span class="ch-badge ch-badge--fail">{{i x 12}}未通过</span>
     <span class="ch-badge ch-badge--warn">{{i triangle-alert 12}}被取代</span>
-    <span class="ch-badge ch-badge--info">{{i clock 12}}等待判定中</span>
+    <span class="ch-badge ch-badge--info">{{i clock 12}}等待提交中</span>
     <span class="ch-badge ch-badge--pending">{{i circle-dashed 12}}待验证</span>
   </div>
+</demo>
+
+<demo title="控制台现在的写法" note="由 markup.ts 生成，控制台的 badge() 输出的就是这些：前面一个同色圆点。组件库推荐的写法是上面的图标版，控制台会在之后换过来">
+  {{case badge/console}}
 </demo>

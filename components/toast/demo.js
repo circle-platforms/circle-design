@@ -4,7 +4,7 @@ CH.init('[data-g-toast]', (btn) => {
   btn.addEventListener('click', () => {
     switch (btn.dataset.gToast) {
       case 'pass':
-        CH.toast({ tone: 'pass', text: '已分享给 李四、王五' });
+        CH.toast({ tone: 'pass', text: '已分享给李四' });
         break;
       case 'undo':
         CH.toast({
@@ -21,9 +21,9 @@ CH.init('[data-g-toast]', (btn) => {
         CH.toast({ tone: 'fail', text: '分享到公共空间没有完成', hint: '服务器拒绝了：2 条来源在公共空间里读不到。把这两条来源分享到公共空间后再试。' });
         break;
       case 'many':
-        CH.toast({ tone: 'pass', text: '已验证 接口规范 › 认证' });
-        setTimeout(() => CH.toast({ tone: 'pass', text: '已验证 错误码对照表.xlsx' }), 320);
-        setTimeout(() => CH.toast({ text: '已复制链接' }), 640);
+        CH.toast({ tone: 'pass', text: '已保存条目' });
+        setTimeout(() => CH.toast({ tone: 'pass', text: '已新建文件夹 · 接口规范' }), 320);
+        setTimeout(() => CH.toast({ text: '已复制' }), 640);
         break;
     }
   });

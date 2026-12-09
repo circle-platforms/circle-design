@@ -1,4 +1,4 @@
-/* Long quotes fold to four lines; the button appears only when something is actually hidden. */
+/* Long quotes fold to three lines; the button appears only when something is actually hidden. */
 CH.init('.ch-source-quote[data-clamp]', (quote) => {
   const btn = quote.parentElement.querySelector('.ch-source-more');
   quote.classList.add('is-clamped');
@@ -10,7 +10,7 @@ CH.init('.ch-source-quote[data-clamp]', (quote) => {
     const open = btn.getAttribute('aria-expanded') !== 'true';
     btn.setAttribute('aria-expanded', String(open));
     quote.classList.toggle('is-clamped', !open);
-    btn.textContent = open ? '收起' : '展开全文';
+    btn.textContent = open ? '收起摘录' : '展开摘录';
   });
   new ResizeObserver(check).observe(quote);
   check();

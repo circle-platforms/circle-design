@@ -1,8 +1,8 @@
-<demo title="切换视图" note="点击或用方向键切换，选中块滑到新位置">
-  <div class="ch-seg" role="radiogroup" aria-label="显示方式">
-    <button type="button" role="radio" aria-checked="true" data-value="list">列表</button>
-    <button type="button" role="radio" aria-checked="false" data-value="table">表格</button>
-    <button type="button" role="radio" aria-checked="false" data-value="timeline">时间线</button>
+<demo title="主题与时间范围" note="控制台“设置 › 外观”的主题和“记录”页的时间范围；点击或用方向键切换，选中块滑到新位置">
+  <div class="ch-seg" role="radiogroup" aria-label="主题">
+    <button type="button" role="radio" aria-checked="true" data-value="system">跟随系统</button>
+    <button type="button" role="radio" aria-checked="false" data-value="light">浅色</button>
+    <button type="button" role="radio" aria-checked="false" data-value="dark">深色</button>
   </div>
   <div class="ch-seg" role="radiogroup" aria-label="时间范围">
     <button type="button" role="radio" aria-checked="false" data-value="7">近 7 天</button>
@@ -11,15 +11,7 @@
   </div>
 </demo>
 
-<demo title="图标" note="只有图标时每个选项都有名字和提示">
-  <div class="ch-seg" role="radiogroup" aria-label="主题">
-    <button type="button" role="radio" aria-checked="true" data-value="system" aria-label="跟随系统" interestfor="sg-1">{{i monitor 14}}</button>
-    <div popover="hint" id="sg-1" class="ch-tooltip">跟随系统</div>
-    <button type="button" role="radio" aria-checked="false" data-value="light" aria-label="浅色" interestfor="sg-2">{{i sun 14}}</button>
-    <div popover="hint" id="sg-2" class="ch-tooltip">浅色</div>
-    <button type="button" role="radio" aria-checked="false" data-value="dark" aria-label="深色" interestfor="sg-3">{{i moon 14}}</button>
-    <div popover="hint" id="sg-3" class="ch-tooltip">深色</div>
-  </div>
+<demo title="图标" note="只有图标时每个选项都有名字和提示；主题在两个产品里都写文字，不用图标">
   <div class="ch-seg" role="radiogroup" aria-label="布局">
     <button type="button" role="radio" aria-checked="false" data-value="rows" aria-label="按行" interestfor="sg-4">{{i rows-3 14}}</button>
     <div popover="hint" id="sg-4" class="ch-tooltip">按行</div>

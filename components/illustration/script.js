@@ -93,9 +93,5 @@
   };
   CH.init('[data-illo]', (slot) => {
     slot.innerHTML = CH.illo(slot.dataset.illo, { size: slot.dataset.size || '', label: slot.dataset.label || '' });
-    /* "All passed" earns a few sparkles once its checks are drawn. */
-    if (slot.dataset.illo === 'all-passed' && !slot.hasAttribute('data-twinkle')) {
-      CH.inView(slot, () => setTimeout(() => { if (typeof CH.twinkle === 'function') CH.twinkle(slot, { count: 4 }); }, CH.dur('dur-grow') * 1.4));
-    }
   });
 })();

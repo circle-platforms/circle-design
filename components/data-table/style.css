@@ -9,6 +9,8 @@
   overflow: clip;
 }
 .ch-table-wrap--on2 { --table-bg: var(--surface-2); }
+/* A table that is the whole body of a card: the card already frames it. */
+.ch-table-wrap--flush { --table-bg: transparent; border-radius: 0; box-shadow: none; }
 .ch-table-scroll { overflow: auto; overscroll-behavior-x: contain; }
 .ch-table-wrap--fixed .ch-table-scroll { max-height: var(--table-max, 320px); }
 
@@ -32,8 +34,10 @@
 .ch-table tbody tr:hover td { background: var(--surface-hover); }
 /* A row that just arrived rises into focus and flashes. */
 .ch-table tbody tr.is-new { animation: ch-rise var(--dur-slow) var(--ease-enter) both, ch-flash var(--dur-flash) var(--ease-standard); }
-.ch-table tbody tr.is-selected td { background: color-mix(in srgb, var(--area) 8%, transparent); }
-.ch-table tbody tr.is-selected:hover td { background: color-mix(in srgb, var(--area) 12%, transparent); }
+/* The chosen row (the one open in the inspector) and checked rows share the area's tint. */
+.ch-table tbody tr:is(.is-selected, .is-checked) td { background: color-mix(in srgb, var(--area) 8%, transparent); }
+.ch-table tbody tr:is(.is-selected, .is-checked):hover td { background: color-mix(in srgb, var(--area) 12%, transparent); }
+.ch-table[data-table-select] tbody tr { cursor: pointer; }
 .ch-table .is-num { text-align: right; font: var(--t-num); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .ch-table th.is-num { font: var(--t-label); letter-spacing: var(--t-label-ls); }
 .ch-table .is-nowrap { white-space: nowrap; }
@@ -41,6 +45,10 @@
 .ch-table-title { display: block; max-width: 36ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-primary); font-weight: 500; }
 a.ch-table-title:hover { color: var(--text-link); text-decoration: none; }
 .ch-table-sub { display: block; font: var(--t-caption); color: var(--text-tertiary); }
+/* A tool's own name, an error code: as the console writes them, in code type. */
+.ch-table-code { font: var(--t-code-small); color: var(--text-tertiary); }
+/* A status with its companion on one line, as 已交付 · 2 项未决. */
+.ch-table-inline { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
 
 /* Sorting: the button fills the header cell; the arrows say which way. */
 .ch-table-sort { display: inline-flex; align-items: center; gap: 4px; margin: -4px -6px; padding: 4px 6px; border: 0; border-radius: var(--radius-sm); background: transparent; color: inherit; font: inherit; letter-spacing: inherit; cursor: pointer; transition: background-color var(--dur-fast), color var(--dur-fast); }
@@ -59,6 +67,7 @@ a.ch-table-title:hover { color: var(--text-link); text-decoration: none; }
 /* Selection column. */
 .ch-table .ch-table-check { width: 1%; padding-right: 0; }
 .ch-table-checkbox { width: 16px; height: 16px; margin: 0; vertical-align: middle; accent-color: var(--area-knowledge); cursor: pointer; }
+.ch-table-checkbox[aria-disabled="true"] { opacity: .45; cursor: not-allowed; }
 
 /* The bar that appears once rows are checked. */
 .ch-table-bulk { display: flex; align-items: center; gap: 4px; min-height: 40px; padding: 4px 8px 4px 14px; background: color-mix(in srgb, var(--area) 8%, var(--table-bg)); box-shadow: inset 0 -1px 0 var(--line-hairline); font: var(--t-small); }
@@ -81,9 +90,9 @@ a.ch-table-title:hover { color: var(--text-link); text-decoration: none; }
   .ch-table tbody tr { position: relative; padding: 10px 14px; }
   .ch-table tbody tr + tr { box-shadow: inset 0 1px 0 var(--line-hairline); }
   .ch-table tbody tr + tr td, .ch-table td { box-shadow: none; }
-  .ch-table tbody tr:hover td, .ch-table tbody tr.is-selected td { background: transparent; }
+  .ch-table tbody tr:hover td, .ch-table tbody tr:is(.is-selected, .is-checked) td { background: transparent; }
   .ch-table tbody tr:hover { background: var(--surface-hover); }
-  .ch-table tbody tr.is-selected { background: color-mix(in srgb, var(--area) 8%, transparent); }
+  .ch-table tbody tr:is(.is-selected, .is-checked) { background: color-mix(in srgb, var(--area) 8%, transparent); }
   .ch-table td { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 3px 0; text-align: right; }
   .ch-table td[data-label]::before { content: attr(data-label); flex: none; font: var(--t-caption); color: var(--text-tertiary); text-align: left; }
   .ch-table td.is-primary { display: block; padding: 0 32px 6px 0; text-align: left; }
@@ -93,5 +102,5 @@ a.ch-table-title:hover { color: var(--text-link); text-decoration: none; }
 }
 
 @media (forced-colors: active) {
-  .ch-table tbody tr.is-selected td { outline: 1px solid Highlight; }
+  .ch-table tbody tr:is(.is-selected, .is-checked) td { outline: 1px solid Highlight; }
 }

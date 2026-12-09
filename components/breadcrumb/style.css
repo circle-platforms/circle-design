@@ -9,10 +9,12 @@
 .ch-crumbs-list.is-measuring > .ch-crumbs-item:last-child { flex: none; max-width: 16em; }
 .ch-crumbs-link { padding: 2px 4px; margin: -2px -4px; border-radius: var(--radius-xs); color: inherit; text-decoration: none; transition: color var(--dur-fast) var(--ease-standard), background-color var(--dur-fast) var(--ease-standard); }
 .ch-crumbs-link:hover { color: var(--text-primary); background: var(--surface-hover); text-decoration: none; }
-.ch-crumbs-current { min-width: 0; overflow: hidden; text-overflow: ellipsis; color: var(--text-secondary); }
+/* The page itself: a link to itself marked aria-current, told apart by colour and weight, not clickable-looking. */
+.ch-crumbs-current { min-width: 0; overflow: hidden; text-overflow: ellipsis; color: var(--text-secondary); font-weight: 500; text-decoration: none; }
+a.ch-crumbs-current:hover { color: var(--text-secondary); text-decoration: none; }
 
 /* The collapsed middle. */
-.ch-crumbs-more { display: inline-grid; place-items: center; width: 22px; height: 18px; padding: 0; border: 0; border-radius: var(--radius-xs); background: transparent; color: var(--text-tertiary); font: 600 12px/1 var(--font-sans); letter-spacing: .05em; cursor: pointer; transition: color var(--dur-fast), background-color var(--dur-fast); }
+.ch-crumbs-more { display: inline-grid; place-items: center; width: 22px; height: 18px; padding: 0; border: 0; border-radius: var(--radius-xs); background: transparent; color: var(--text-tertiary); font: 600 calc(12px + var(--type-shift))/1 var(--font-sans); letter-spacing: .05em; cursor: pointer; transition: color var(--dur-fast), background-color var(--dur-fast); }
 .ch-crumbs-more:hover, .ch-crumbs-more[aria-expanded="true"] { color: var(--text-primary); background: var(--surface-hover); }
 .ch-crumbs-menu { min-width: 180px; max-width: 280px; padding: 4px; --origin: top left; }
 .ch-crumbs-menu[popover] { position-area: block-end span-inline-end; position-try-fallbacks: flip-block, flip-inline; margin: 6px 0; }

@@ -1,46 +1,177 @@
-<demo title="记录" note="一句话说清谁做了什么；点开看技术详情" layout="fill">
-  <ul class="ch-audit-list" aria-label="记录">
+<demo title="调用记录" note="记录 › 调用记录 的同一批记录写成一句话：成员、工具（中文名加原名）、调用结果，时间在行尾；点开看详情栏里的那些字段。新的在前" layout="fill">
+  <ul class="ch-audit-list" aria-label="调用记录">
     <li class="ch-audit">
       <details open>
-        <summary><span class="ch-audit-icon" aria-hidden="true">{{i share-2 13}}</span><span class="ch-audit-text"><b>张三</b> 把 <span class="ch-audit-obj">接口规范 › 认证</span> 分享到公共空间<span class="ch-audit-client">Cursor</span></span><time class="ch-audit-time" datetime="2026-12-08T10:24:37+08:00">今天 10:24</time>{{i chevron-right 13 ch-audit-chev}}</summary>
+        <summary><span class="ch-audit-icon" aria-hidden="true">{{i book-open 13}}</span><span class="ch-audit-text"><b>张三</b> 读取知识 <span class="ch-audit-code">get_nodes</span></span><span class="ch-audit-result"><span class="ch-status ch-status--pass"><span class="ch-dot"></span>正常</span></span><time class="ch-audit-time" datetime="2026-12-09T10:24:37+08:00">今天 10:24</time>{{i chevron-right 13 ch-audit-chev}}</summary>
         <div class="ch-audit-body">
-          <dl class="ch-tech-list">
-            <div><dt>记录编号</dt><dd>aud_5e1c09b7d2f4</dd><button type="button" class="ch-tech-copy" aria-label="复制 记录编号">{{i copy 13}}</button></div>
-            <div><dt>请求编号</dt><dd>req_7b3d0c8e5f6a</dd><button type="button" class="ch-tech-copy" aria-label="复制 请求编号">{{i copy 13}}</button></div>
-            <div><dt>分享范围</dt><dd>仅自己可见 → 全员可见</dd><button type="button" class="ch-tech-copy" aria-label="复制 分享范围">{{i copy 13}}</button></div>
+          <dl class="ch-kv ch-kv--dense">
+            <div><dt>时间</dt><dd><time class="ch-when" datetime="2026-12-09T10:24:37+08:00">今天 10:24</time></dd></div>
+            <div><dt>成员</dt><dd>张三</dd></div>
+            <div><dt>调用结果</dt><dd>正常</dd></div>
+            <div><dt>核对结果</dt><dd>不适用</dd></div>
+            <div><dt>错误码</dt><dd>无</dd></div>
+            <div><dt>耗时</dt><dd>380 毫秒</dd></div>
+            <div><dt>任务</dt><dd><a class="ch-btn ch-btn--ghost ch-btn--xs" href="#">查看任务</a></dd></div>
           </dl>
-          <a class="ch-audit-open" href="#">打开 接口规范 › 认证</a>
+          <details class="ch-tech"><summary>{{i chevron-right 12 ch-tech-chev}}查看编号</summary><div class="ch-tech-body"><pre class="ch-tech-pre">{
+  "at": "2026-12-09T02:24:37.204Z",
+  "trace_id": "7a1c0e5d93b84f26a0d4c8e2b6f1a395",
+  "user": "usr_01jdk8m2p4r6t8v0x2z4b6d8f0",
+  "tool": "get_nodes",
+  "run": "run_01jef1c3e5g7j9l1n3q5s7u9w1",
+  "call_result": "ok",
+  "acceptance": null,
+  "error_code": null,
+  "duration_ms": 380
+}</pre></div></details>
         </div>
       </details>
     </li>
     <li class="ch-audit">
       <details>
-        <summary><span class="ch-audit-icon ch-audit-icon--fail" aria-hidden="true">{{i ban 13}}</span><span class="ch-audit-text ch-audit-text--fail"><b>服务器拒绝了</b> 王五 的请求：没有把条目分享到公共空间的权限。<span class="ch-audit-client">Cursor</span></span><time class="ch-audit-time" datetime="2026-12-08T09:31:02+08:00">今天 09:31</time>{{i chevron-right 13 ch-audit-chev}}</summary>
+        <summary><span class="ch-audit-icon ch-audit-icon--fail" aria-hidden="true">{{i send 13}}</span><span class="ch-audit-text"><b>李四</b> 提交结果 <span class="ch-audit-code">submit_result</span></span><span class="ch-audit-result"><span class="ch-status ch-status--fail"><span class="ch-dot"></span>出错 · 未受理</span></span><time class="ch-audit-time" datetime="2026-12-09T09:31:02+08:00">今天 09:31</time>{{i chevron-right 13 ch-audit-chev}}</summary>
         <div class="ch-audit-body">
-          <dl class="ch-tech-list">
-            <div><dt>错误码</dt><dd>FORBIDDEN_SHARE</dd><button type="button" class="ch-tech-copy" aria-label="复制 错误码">{{i copy 13}}</button></div>
-            <div><dt>请求编号</dt><dd>req_2b9e5c0f13d4</dd><button type="button" class="ch-tech-copy" aria-label="复制 请求编号">{{i copy 13}}</button></div>
+          <dl class="ch-kv ch-kv--dense">
+            <div><dt>时间</dt><dd><time class="ch-when" datetime="2026-12-09T09:31:02+08:00">今天 09:31</time></dd></div>
+            <div><dt>成员</dt><dd>李四</dd></div>
+            <div><dt>调用结果</dt><dd>出错</dd></div>
+            <div><dt>核对结果</dt><dd>未受理</dd></div>
+            <div><dt>错误码</dt><dd><span class="ch-audit-code">QUOTE_MISMATCH</span></dd></div>
+            <div><dt>耗时</dt><dd>1.2 秒</dd></div>
+            <div><dt>任务</dt><dd><a class="ch-btn ch-btn--ghost ch-btn--xs" href="#">查看任务</a></dd></div>
           </dl>
+          <details class="ch-tech"><summary>{{i chevron-right 12 ch-tech-chev}}查看编号</summary><div class="ch-tech-body"><pre class="ch-tech-pre">{
+  "at": "2026-12-09T01:31:02.611Z",
+  "tool": "submit_result",
+  "run": "run_01jef0b2d4f6h8k0m2p4r6t8v0",
+  "call_result": "error",
+  "acceptance": "not_accepted",
+  "error_code": "QUOTE_MISMATCH",
+  "duration_ms": 1204
+}</pre></div></details>
         </div>
       </details>
     </li>
     <li class="ch-audit">
       <details>
-        <summary><span class="ch-audit-icon" aria-hidden="true">{{i key-round 13}}</span><span class="ch-audit-text"><b>李四</b> 签发了令牌“夜间巡检脚本”，只读<span class="ch-audit-client">控制台</span></span><time class="ch-audit-time" datetime="2026-12-07T18:02:00+08:00">昨天 18:02</time>{{i chevron-right 13 ch-audit-chev}}</summary>
-        <div class="ch-audit-body"><dl class="ch-tech-list"><div><dt>令牌编号</dt><dd>tok_41d07a6e8f2c</dd><button type="button" class="ch-tech-copy" aria-label="复制 令牌编号">{{i copy 13}}</button></div></dl></div>
+        <summary><span class="ch-audit-icon" aria-hidden="true">{{i play 13}}</span><span class="ch-audit-text"><b>王五</b> 启动任务 <span class="ch-audit-code">start_run</span></span><span class="ch-audit-result"><span class="ch-status ch-status--pass"><span class="ch-dot"></span>正常</span></span><time class="ch-audit-time" datetime="2026-12-09T09:02:15+08:00">今天 09:02</time>{{i chevron-right 13 ch-audit-chev}}</summary>
+        <div class="ch-audit-body">
+          <dl class="ch-kv ch-kv--dense">
+            <div><dt>时间</dt><dd><time class="ch-when" datetime="2026-12-09T09:02:15+08:00">今天 09:02</time></dd></div>
+            <div><dt>成员</dt><dd>王五</dd></div>
+            <div><dt>调用结果</dt><dd>正常</dd></div>
+            <div><dt>核对结果</dt><dd>不适用</dd></div>
+            <div><dt>错误码</dt><dd>无</dd></div>
+            <div><dt>耗时</dt><dd>840 毫秒</dd></div>
+            <div><dt>任务</dt><dd><a class="ch-btn ch-btn--ghost ch-btn--xs" href="#">查看任务</a></dd></div>
+          </dl>
+          <details class="ch-tech"><summary>{{i chevron-right 12 ch-tech-chev}}查看编号</summary><div class="ch-tech-body"><pre class="ch-tech-pre">{
+  "tool": "start_run",
+  "call_result": "ok",
+  "duration_ms": 840
+}</pre></div></details>
+        </div>
       </details>
     </li>
     <li class="ch-audit">
       <details>
-        <summary><span class="ch-audit-icon" aria-hidden="true">{{i user-cog 13}}</span><span class="ch-audit-text"><b>李四</b> 把 王五 的角色从 成员 改为 管理员<span class="ch-audit-client">控制台</span></span><time class="ch-audit-time" datetime="2026-12-06T11:05:00+08:00">12-06</time>{{i chevron-right 13 ch-audit-chev}}</summary>
-        <div class="ch-audit-body"><dl class="ch-tech-list"><div><dt>记录编号</dt><dd>aud_0f13d42b9e5c</dd><button type="button" class="ch-tech-copy" aria-label="复制 记录编号">{{i copy 13}}</button></div></dl></div>
+        <summary><span class="ch-audit-icon" aria-hidden="true">{{i list 13}}</span><span class="ch-audit-text"><b>赵六</b> 查询工作流 <span class="ch-audit-code">list_task_packs</span></span><span class="ch-audit-result"><span class="ch-status ch-status--pass"><span class="ch-dot"></span>正常</span></span><time class="ch-audit-time" datetime="2026-12-08T16:20:44+08:00">昨天</time>{{i chevron-right 13 ch-audit-chev}}</summary>
+        <div class="ch-audit-body">
+          <dl class="ch-kv ch-kv--dense">
+            <div><dt>时间</dt><dd><time class="ch-when" datetime="2026-12-08T16:20:44+08:00">昨天</time></dd></div>
+            <div><dt>成员</dt><dd>赵六</dd></div>
+            <div><dt>调用结果</dt><dd>正常</dd></div>
+            <div><dt>核对结果</dt><dd>不适用</dd></div>
+            <div><dt>错误码</dt><dd>无</dd></div>
+            <div><dt>耗时</dt><dd>96 毫秒</dd></div>
+            <div><dt>任务</dt><dd>无</dd></div>
+          </dl>
+          <details class="ch-tech"><summary>{{i chevron-right 12 ch-tech-chev}}查看编号</summary><div class="ch-tech-body"><pre class="ch-tech-pre">{
+  "tool": "list_task_packs",
+  "run": null,
+  "call_result": "ok",
+  "duration_ms": 96
+}</pre></div></details>
+        </div>
       </details>
     </li>
     <li class="ch-audit">
       <details>
-        <summary><span class="ch-audit-icon" aria-hidden="true">{{i log-in 13}}</span><span class="ch-audit-text"><b>赵六</b> 第一次登录<span class="ch-audit-client">Google Antigravity</span></span><time class="ch-audit-time" datetime="2026-12-05T08:47:00+08:00">12-05</time>{{i chevron-right 13 ch-audit-chev}}</summary>
-        <div class="ch-audit-body"><dl class="ch-tech-list"><div><dt>客户端名字</dt><dd>Google Antigravity（来自 OAuth 注册 client_name）</dd><button type="button" class="ch-tech-copy" aria-label="复制 客户端名字">{{i copy 13}}</button></div></dl></div>
+        <summary><span class="ch-audit-icon ch-audit-icon--fail" aria-hidden="true">{{i upload 13}}</span><span class="ch-audit-text"><b>张三</b> 上传文件 <span class="ch-audit-code">upload_file</span></span><span class="ch-audit-result"><span class="ch-status ch-status--fail"><span class="ch-dot"></span>出错</span></span><time class="ch-audit-time" datetime="2026-12-06T11:05:09+08:00">12-06</time>{{i chevron-right 13 ch-audit-chev}}</summary>
+        <div class="ch-audit-body">
+          <dl class="ch-kv ch-kv--dense">
+            <div><dt>时间</dt><dd><time class="ch-when" datetime="2026-12-06T11:05:09+08:00">12-06</time></dd></div>
+            <div><dt>成员</dt><dd>张三</dd></div>
+            <div><dt>调用结果</dt><dd>出错</dd></div>
+            <div><dt>核对结果</dt><dd>不适用</dd></div>
+            <div><dt>错误码</dt><dd><span class="ch-audit-code">CREDENTIAL_IN_UPLOAD</span></dd></div>
+            <div><dt>耗时</dt><dd>2.6 秒</dd></div>
+            <div><dt>任务</dt><dd><a class="ch-btn ch-btn--ghost ch-btn--xs" href="#">查看任务</a></dd></div>
+          </dl>
+          <details class="ch-tech"><summary>{{i chevron-right 12 ch-tech-chev}}查看编号</summary><div class="ch-tech-body"><pre class="ch-tech-pre">{
+  "tool": "upload_file",
+  "call_result": "error",
+  "error_code": "CREDENTIAL_IN_UPLOAD",
+  "duration_ms": 2614
+}</pre></div></details>
+        </div>
       </details>
     </li>
   </ul>
+</demo>
+
+<demo title="分享记录" note="记录 › 分享记录：分享设置只有一句话，不能展开；分享到公共空间点开看拒收码、说明和来源条目" layout="fill">
+  <ul class="ch-audit-list" aria-label="分享记录">
+    <li class="ch-audit"><div class="ch-audit-row"><span class="ch-audit-icon" aria-hidden="true">{{i share-2 13}}</span><span class="ch-audit-text"><b>张三</b> 已分享 <span class="ch-audit-obj">接口规范 › 认证</span><span class="ch-audit-aside">指定成员：李四</span></span><time class="ch-audit-time" datetime="2026-12-09T10:12:00+08:00">今天 10:12</time>{{i chevron-right 13 ch-audit-chev}}</div></li>
+    <li class="ch-audit">
+      <details>
+        <summary><span class="ch-audit-icon" aria-hidden="true">{{i users 13}}</span><span class="ch-audit-text"><b>李四</b> 分享到公共空间 <span class="ch-audit-obj">接口规范 › 认证</span></span><span class="ch-audit-result"><span class="ch-status ch-status--pass"><span class="ch-dot"></span>已合并</span></span><time class="ch-audit-time" datetime="2026-12-09T09:40:00+08:00">今天 09:40</time>{{i chevron-right 13 ch-audit-chev}}</summary>
+        <div class="ch-audit-body">
+          <dl class="ch-kv ch-kv--dense">
+            <div><dt>拒收码</dt><dd>无</dd></div>
+          </dl>
+          <details class="ch-tech"><summary>{{i chevron-right 12 ch-tech-chev}}查看编号</summary><div class="ch-tech-body"><dl class="ch-tech-list"><div><dt>来源条目</dt><dd>tree:3f9a0c…/接口规范/认证@7d21e4…</dd><button type="button" class="ch-tech-copy" aria-label="复制 来源条目">{{i copy 13}}</button></div></dl></div></details>
+        </div>
+      </details>
+    </li>
+    <li class="ch-audit">
+      <details open>
+        <summary><span class="ch-audit-icon ch-audit-icon--fail" aria-hidden="true">{{i users 13}}</span><span class="ch-audit-text"><b>王五</b> 分享到公共空间 <span class="ch-audit-obj">接口规范 › 错误码</span></span><span class="ch-audit-result"><span class="ch-status ch-status--fail"><span class="ch-dot"></span>已拒收</span></span><time class="ch-audit-time" datetime="2026-12-08T15:02:00+08:00">昨天</time>{{i chevron-right 13 ch-audit-chev}}</summary>
+        <div class="ch-audit-body">
+          <dl class="ch-kv ch-kv--dense">
+            <div><dt>拒收码</dt><dd><span class="ch-audit-code">SHARE_DUPLICATE</span></dd></div>
+            <div><dt>说明</dt><dd>团队空间已包含相同内容</dd></div>
+          </dl>
+          <details class="ch-tech"><summary>{{i chevron-right 12 ch-tech-chev}}查看编号</summary><div class="ch-tech-body"><dl class="ch-tech-list"><div><dt>来源条目</dt><dd>tree:3f9a0c…/接口规范/错误码@b8c15f…</dd><button type="button" class="ch-tech-copy" aria-label="复制 来源条目">{{i copy 13}}</button></div></dl></div></details>
+        </div>
+      </details>
+    </li>
+    <li class="ch-audit"><div class="ch-audit-row"><span class="ch-audit-icon" aria-hidden="true">{{i undo-2 13}}</span><span class="ch-audit-text"><b>张三</b> 已收回分享 <span class="ch-audit-obj">接口规范 › 认证</span><span class="ch-audit-aside">全体管理员</span></span><time class="ch-audit-time" datetime="2026-12-05T17:30:00+08:00">12-05</time>{{i chevron-right 13 ch-audit-chev}}</div></li>
+  </ul>
+</demo>
+
+<demo title="控制台现在的样子" note="分享记录页签是几张小表，每张一个标题；本页没有记录的一类只写一行小字。上面的一句话写法只换排法，内容就是这些列" layout="fill">
+  <div class="g-audit-tables">
+    <section class="ch-card">
+      <div class="ch-card-head"><h2 class="ch-card-title">我的知识分享记录</h2></div>
+      <div class="ch-card-body"><p class="g-audit-none">本页没有匹配的分享设置记录</p></div>
+    </section>
+    <section class="ch-card">
+      <div class="ch-card-head"><h2 class="ch-card-title">分享到公共空间记录</h2></div>
+      <div class="ch-card-body" data-flush>
+        <div class="ch-table-wrap ch-table-wrap--flush">
+          <div class="ch-table-scroll" tabindex="0" role="region" aria-label="分享到公共空间记录">
+            <table class="ch-table">
+              <caption class="ch-visually-hidden">分享到公共空间记录</caption>
+              <thead><tr><th scope="col">时间</th><th scope="col">分享人</th><th scope="col">公共空间文件夹</th><th scope="col">状态</th><th scope="col">拒收码</th><th scope="col">说明</th><th scope="col">来源条目</th></tr></thead>
+              <tbody>
+                <tr><td class="is-nowrap" data-label="时间"><time class="ch-when ch-when--mono" datetime="2026-12-09T09:40:00+08:00">今天 09:40</time></td><td data-label="分享人">李四</td><td class="is-primary" data-label="公共空间文件夹">接口规范 › 认证</td><td data-label="状态"><span class="ch-status ch-status--pass"><span class="ch-dot"></span>已合并</span></td><td data-label="拒收码">无</td><td data-label="说明"></td><td data-label="来源条目"><details class="ch-tech"><summary>{{i chevron-right 12 ch-tech-chev}}查看编号</summary><div class="ch-tech-body"><pre class="ch-tech-pre">tree:3f9a0c…/接口规范/认证@7d21e4…</pre></div></details></td></tr>
+                <tr><td class="is-nowrap" data-label="时间"><time class="ch-when ch-when--mono" datetime="2026-12-08T15:02:00+08:00">昨天</time></td><td data-label="分享人">王五</td><td class="is-primary" data-label="公共空间文件夹">接口规范 › 错误码</td><td data-label="状态"><span class="ch-status ch-status--fail"><span class="ch-dot"></span>已拒收</span></td><td data-label="拒收码"><span class="ch-audit-code">SHARE_DUPLICATE</span></td><td data-label="说明">团队空间已包含相同内容</td><td data-label="来源条目"><details class="ch-tech"><summary>{{i chevron-right 12 ch-tech-chev}}查看编号</summary><div class="ch-tech-body"><pre class="ch-tech-pre">tree:3f9a0c…/接口规范/错误码@b8c15f…</pre></div></details></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
 </demo>

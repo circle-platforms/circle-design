@@ -1,88 +1,119 @@
-<demo title="排序与实时更新" note="点表头排序，每一行滑到新位置；数字和时间先从大到小、从新到旧" layout="fill" replay>
+<demo title="任务表与实时更新" note="控制台 任务 › 任务 页签：整行可点进任务页。结果照状态标签的词和颜色；“2 项未决”“1 项请求等待回应中”跟在结果旁边和下面。点下面的按钮模拟实时更新" layout="fill" replay>
   <div class="ch-table-wrap" data-g-table-live>
-    <div class="ch-table-scroll">
+    <div class="ch-table-scroll" tabindex="0" role="region" aria-label="任务">
       <table class="ch-table">
-        <caption class="ch-visually-hidden">最近的会话</caption>
-        <thead><tr>
-          <th scope="col"><button type="button" class="ch-table-sort">会话</button></th>
-          <th scope="col"><button type="button" class="ch-table-sort">成员</button></th>
-          <th scope="col">客户端</th>
-          <th scope="col" aria-sort="descending"><button type="button" class="ch-table-sort" data-type="date">开始</button></th>
-          <th scope="col" class="is-num"><button type="button" class="ch-table-sort">事件</button></th>
-          <th scope="col">结果</th>
-        </tr></thead>
+        <caption class="ch-visually-hidden">任务</caption>
+        <thead><tr><th scope="col">任务</th><th scope="col">执行人</th><th scope="col">最近一次运行</th><th scope="col">已交付条目</th><th scope="col">结果</th></tr></thead>
         <tbody>
-          <tr><td class="is-primary" data-label="会话"><a class="ch-table-title" href="#">检查测试环境 · 预发布 2 号机</a></td><td data-label="成员">李四</td><td data-label="客户端" class="is-nowrap">Claude Code</td><td class="is-nowrap" data-label="开始" data-value="2026-12-08T10:41:00+08:00"><time class="ch-when ch-when--mono" datetime="2026-12-08T10:41:00+08:00">今天 10:41</time></td><td class="is-num" data-label="事件" data-g-table-events>4</td><td data-label="结果"><span class="ch-status ch-status--info"><span class="ch-dot ch-m-pulse"></span>正在运行</span></td></tr>
-          <tr><td class="is-primary" data-label="会话"><a class="ch-table-title" href="#">根据需求生成用例 · 登录与会话</a></td><td data-label="成员">张三</td><td data-label="客户端" class="is-nowrap">Circle 1.22.0</td><td class="is-nowrap" data-label="开始" data-value="2026-12-08T09:02:00+08:00"><time class="ch-when ch-when--mono" datetime="2026-12-08T09:02:00+08:00">今天 09:02</time></td><td class="is-num" data-label="事件">17</td><td data-label="结果"><span class="ch-status ch-status--pass"><span class="ch-dot"></span>已交付</span></td></tr>
-          <tr><td class="is-primary" data-label="会话"><a class="ch-table-title" href="#">查阅产品手册 · apv 10.5 负载均衡</a></td><td data-label="成员">王五</td><td data-label="客户端" class="is-nowrap">Cursor</td><td class="is-nowrap" data-label="开始" data-value="2026-12-07T16:20:00+08:00"><time class="ch-when ch-when--mono" datetime="2026-12-07T16:20:00+08:00">昨天 16:20</time></td><td class="is-num" data-label="事件">2</td><td data-label="结果"><span class="ch-status ch-status--fail"><span class="ch-dot"></span>未完成</span></td></tr>
-          <tr><td class="is-primary" data-label="会话"><a class="ch-table-title" href="#">根据缺陷生成用例 · 上传超时</a></td><td data-label="成员">赵六</td><td data-label="客户端" class="is-nowrap">Google Antigravity</td><td class="is-nowrap" data-label="开始" data-value="2026-12-06T14:03:00+08:00"><time class="ch-when ch-when--mono" datetime="2026-12-06T14:03:00+08:00">12-06</time></td><td class="is-num" data-label="事件">9</td><td data-label="结果"><span class="ch-status ch-status--pass"><span class="ch-dot"></span>已交付</span></td></tr>
-          <tr><td class="is-primary" data-label="会话"><a class="ch-table-title" href="#">整理错误码对照表</a></td><td data-label="成员">张三</td><td data-label="客户端" class="is-nowrap">Circle 1.22.0</td><td class="is-nowrap" data-label="开始" data-value="2026-12-05T11:30:00+08:00"><time class="ch-when ch-when--mono" datetime="2026-12-05T11:30:00+08:00">12-05</time></td><td class="is-num" data-label="事件">23</td><td data-label="结果"><span class="ch-status ch-status--warn"><span class="ch-dot"></span>等待回应中</span></td></tr>
-          <tr><td class="is-primary" data-label="会话"><a class="ch-table-title" href="#">回归范围分析 · 10.5.1</a></td><td data-label="成员">孙七</td><td data-label="客户端" class="is-nowrap">客户端</td><td class="is-nowrap" data-label="开始" data-value="2026-12-04T17:05:00+08:00"><time class="ch-when ch-when--mono" datetime="2026-12-04T17:05:00+08:00">12-04</time></td><td class="is-num" data-label="事件">6</td><td data-label="结果"><span class="ch-status ch-status--pass"><span class="ch-dot"></span>已交付</span></td></tr>
+          <tr data-g-table-await><td class="is-primary" data-label="任务"><a class="ch-table-title" href="#">接口回归测试</a><span class="ch-table-sub">apv / 10.5</span></td><td data-label="执行人">张三</td><td class="is-nowrap" data-label="最近一次运行"><time class="ch-when ch-when--mono" datetime="2026-12-09T10:41:00+08:00">今天 10:41</time></td><td class="is-nowrap" data-label="已交付条目" data-g-table-items></td><td data-label="结果" data-g-table-result><span class="ch-status ch-status--info"><span class="ch-dot ch-m-pulse"></span>等待提交中</span></td></tr>
+          <tr><td class="is-primary" data-label="任务"><a class="ch-table-title" href="#">登录功能验证</a><span class="ch-table-sub">apv / 10.5</span></td><td data-label="执行人">李四</td><td class="is-nowrap" data-label="最近一次运行"><time class="ch-when ch-when--mono" datetime="2026-12-09T09:02:00+08:00">今天 09:02</time><span class="ch-table-sub">共运行 3 次</span></td><td class="is-nowrap" data-label="已交付条目">17 / 17</td><td data-label="结果"><span class="ch-status ch-status--pass"><span class="ch-dot"></span>已交付</span></td></tr>
+          <tr><td class="is-primary" data-label="任务"><a class="ch-table-title" href="#">配置下发验证</a></td><td data-label="执行人">王五</td><td class="is-nowrap" data-label="最近一次运行"><time class="ch-when ch-when--mono" datetime="2026-12-08T16:20:00+08:00">昨天</time></td><td class="is-nowrap" data-label="已交付条目">12 / 14</td><td data-label="结果"><span class="ch-table-inline"><span class="ch-status ch-status--warn"><span class="ch-dot"></span>已交付</span><span class="ch-badge ch-badge--sm ch-badge--pending">{{i circle-dashed 11}}2 项未决</span></span></td></tr>
+          <tr><td class="is-primary" data-label="任务"><a class="ch-table-title" href="#">版本发布检查</a></td><td data-label="执行人">机器人</td><td class="is-nowrap" data-label="最近一次运行"><time class="ch-when ch-when--mono" datetime="2026-12-06T14:03:00+08:00">12-06</time></td><td class="is-nowrap" data-label="已交付条目">5 / 9</td><td data-label="结果"><span class="ch-status ch-status--pending"><span class="ch-dot"></span>未完成</span><span class="ch-table-sub">1 项请求等待回应中</span></td></tr>
+          <tr><td class="is-primary" data-label="任务"><a class="ch-table-title" href="#">接口回归测试</a><span class="ch-table-sub">apv / 10.4</span></td><td data-label="执行人">赵六</td><td class="is-nowrap" data-label="最近一次运行"><time class="ch-when ch-when--mono" datetime="2026-12-05T11:30:00+08:00">12-05</time></td><td class="is-nowrap" data-label="已交付条目">0 / 8</td><td data-label="结果"><span class="ch-status ch-status--fail"><span class="ch-dot"></span>已拒收</span></td></tr>
+          <tr><td class="is-primary" data-label="任务"><a class="ch-table-title" href="#">配置下发验证</a></td><td data-label="执行人">本机 Circle</td><td class="is-nowrap" data-label="最近一次运行"><time class="ch-when ch-when--mono" datetime="2026-12-04T17:05:00+08:00">12-04</time></td><td class="is-nowrap" data-label="已交付条目">3 / 3</td><td data-label="结果"><span class="ch-status ch-status--pending"><span class="ch-dot"></span>派发结果未确认</span></td></tr>
+          <tr><td class="is-primary" data-label="任务"><a class="ch-table-title" href="#">登录功能验证</a></td><td data-label="执行人">张三</td><td class="is-nowrap" data-label="最近一次运行"><time class="ch-when ch-when--mono" datetime="2026-12-03T10:12:00+08:00">12-03</time></td><td class="is-nowrap" data-label="已交付条目"></td><td data-label="结果"><span class="ch-status ch-status--pending"><span class="ch-dot"></span>已放弃</span></td></tr>
         </tbody>
       </table>
     </div>
   </div>
-  <div class="g-table-tools"><button type="button" class="ch-btn ch-btn--secondary ch-btn--sm" data-g-table-add>{{i plus 14}}模拟新会话</button><button type="button" class="ch-btn ch-btn--ghost ch-btn--sm" data-g-table-tick>模拟事件增加</button><span class="g-note">新行由虚到实浮上来并高亮；变了的数字滚到新值</span></div>
+  <div class="g-table-tools"><button type="button" class="ch-btn ch-btn--secondary ch-btn--sm" data-g-table-add>{{i plus 14}}模拟新任务</button><button type="button" class="ch-btn ch-btn--ghost ch-btn--sm" data-g-table-done>模拟交付</button><span class="g-note">新行由虚到实浮上来并高亮；交付时条目数滚到新值，结果模糊交叉换成“已交付”</span></div>
 </demo>
 
-<demo title="勾选与批量操作" note="勾选后顶部出现“已选 n 条”；按住 Shift 点可以选一段" layout="fill">
+<demo title="选中一行" note="记录 › 调用记录：点一行或用 Tab 到行首的时间后按 ↑ ↓，选中的一行区域色淡底，控制台在右侧打开它的详情。耗时是数字，右对齐、等宽、千位分隔" layout="fill">
+  <div class="g-table-select" data-g-table-select>
+    <p class="g-table-facts">本页 6 条 · 新的在前</p>
+    <div class="ch-table-wrap">
+      <div class="ch-table-scroll" tabindex="0" role="region" aria-label="调用记录">
+        <table class="ch-table" data-table-select>
+          <caption class="ch-visually-hidden">调用记录</caption>
+          <thead><tr><th scope="col">时间</th><th scope="col">成员</th><th scope="col">工具</th><th scope="col">调用结果</th><th scope="col">回执</th><th scope="col">错误码</th><th scope="col" class="is-num">耗时（毫秒）</th><th scope="col">任务</th></tr></thead>
+          <tbody>
+            <tr class="is-selected" aria-selected="true"><td class="is-primary is-nowrap" data-label="时间"><a class="ch-table-title" href="#"><time datetime="2026-12-09T10:24:37+08:00">今天 10:24</time></a></td><td data-label="成员">张三</td><td class="is-nowrap" data-label="工具">读取知识 <span class="ch-table-code">get_nodes</span></td><td data-label="调用结果"><span class="ch-status ch-status--pass"><span class="ch-dot"></span>正常</span></td><td data-label="回执"></td><td data-label="错误码"></td><td class="is-num" data-label="耗时（毫秒）">380</td><td data-label="任务"><a class="ch-btn ch-btn--ghost ch-btn--xs" href="#">查看任务</a></td></tr>
+            <tr><td class="is-primary is-nowrap" data-label="时间"><a class="ch-table-title" href="#"><time datetime="2026-12-09T09:31:02+08:00">今天 09:31</time></a></td><td data-label="成员">李四</td><td class="is-nowrap" data-label="工具">提交结果 <span class="ch-table-code">submit_result</span></td><td data-label="调用结果"><span class="ch-status ch-status--fail"><span class="ch-dot"></span>出错</span></td><td data-label="回执">未受理</td><td data-label="错误码"><span class="ch-table-code">QUOTE_MISMATCH</span></td><td class="is-num" data-label="耗时（毫秒）">1,204</td><td data-label="任务"><a class="ch-btn ch-btn--ghost ch-btn--xs" href="#">查看任务</a></td></tr>
+            <tr><td class="is-primary is-nowrap" data-label="时间"><a class="ch-table-title" href="#"><time datetime="2026-12-09T09:02:15+08:00">今天 09:02</time></a></td><td data-label="成员">王五</td><td class="is-nowrap" data-label="工具">启动任务 <span class="ch-table-code">start_run</span></td><td data-label="调用结果"><span class="ch-status ch-status--pass"><span class="ch-dot"></span>正常</span></td><td data-label="回执"></td><td data-label="错误码"></td><td class="is-num" data-label="耗时（毫秒）">840</td><td data-label="任务"><a class="ch-btn ch-btn--ghost ch-btn--xs" href="#">查看任务</a></td></tr>
+            <tr><td class="is-primary is-nowrap" data-label="时间"><a class="ch-table-title" href="#"><time datetime="2026-12-08T16:20:44+08:00">昨天</time></a></td><td data-label="成员">赵六</td><td class="is-nowrap" data-label="工具">查询工作流 <span class="ch-table-code">list_task_packs</span></td><td data-label="调用结果"><span class="ch-status ch-status--pass"><span class="ch-dot"></span>正常</span></td><td data-label="回执"></td><td data-label="错误码"></td><td class="is-num" data-label="耗时（毫秒）">96</td><td data-label="任务"></td></tr>
+            <tr><td class="is-primary is-nowrap" data-label="时间"><a class="ch-table-title" href="#"><time datetime="2026-12-06T11:05:09+08:00">12-06</time></a></td><td data-label="成员">张三</td><td class="is-nowrap" data-label="工具">上传文件 <span class="ch-table-code">upload_file</span></td><td data-label="调用结果"><span class="ch-status ch-status--fail"><span class="ch-dot"></span>出错</span></td><td data-label="回执"></td><td data-label="错误码"><span class="ch-table-code">CREDENTIAL_IN_UPLOAD</span></td><td class="is-num" data-label="耗时（毫秒）">2,614</td><td data-label="任务"><a class="ch-btn ch-btn--ghost ch-btn--xs" href="#">查看任务</a></td></tr>
+            <tr><td class="is-primary is-nowrap" data-label="时间"><a class="ch-table-title" href="#"><time datetime="2026-12-06T10:58:40+08:00">12-06</time></a></td><td data-label="成员">李四</td><td class="is-nowrap" data-label="工具">提交结果 <span class="ch-table-code">submit_result</span></td><td data-label="调用结果"><span class="ch-status ch-status--pass"><span class="ch-dot"></span>正常</span></td><td data-label="回执">已受理</td><td data-label="错误码"></td><td class="is-num" data-label="耗时（毫秒）">1,880</td><td data-label="任务"><a class="ch-btn ch-btn--ghost ch-btn--xs" href="#">查看任务</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <p class="g-note" data-g-table-picked aria-hidden="true">右侧详情：读取知识 · 今天 10:24</p>
+  </div>
+</demo>
+
+<demo title="勾选与批量操作" note="知识库里我的条目表：只有本人的已验证条目能勾，其余勾选框不可用，悬停看原因；勾上以后表上面出现“已选 n 条”和“分享到公共空间…”" layout="fill">
   <div class="ch-table-wrap area-knowledge">
-    <div class="ch-table-bulk" hidden><span class="ch-table-bulk-count">已选 0 条</span><button type="button" class="ch-btn ch-btn--ghost ch-btn--xs">{{i share-2 13}}分享…</button><button type="button" class="ch-btn ch-btn--ghost ch-btn--xs">{{i download 13}}导出</button><button type="button" class="ch-btn ch-btn--ghost ch-btn--xs ch-table-bulk-end" data-table-clear>取消选择</button></div>
-    <div class="ch-table-scroll">
+    <div class="ch-table-bulk" hidden><span class="ch-table-bulk-count">已选 0 条</span><button type="button" class="ch-btn ch-btn--secondary ch-btn--xs ch-table-bulk-end">分享到公共空间…</button></div>
+    <div class="ch-table-scroll" tabindex="0" role="region" aria-label="知识条目">
       <table class="ch-table">
-        <caption class="ch-visually-hidden">知识条目</caption>
+        <caption class="ch-visually-hidden">接口规范 › 认证 中的知识</caption>
         <thead><tr>
-          <th scope="col" class="ch-table-check"><input type="checkbox" class="ch-table-checkbox" aria-label="全选"></th>
-          <th scope="col"><button type="button" class="ch-table-sort">条目</button></th>
-          <th scope="col">位置</th>
-          <th scope="col" class="is-num"><button type="button" class="ch-table-sort">被引用</button></th>
+          <th scope="col" class="ch-table-check">选择</th>
+          <th scope="col">陈述</th>
+          <th scope="col"><span class="g-table-tip" tabindex="0" interestfor="g-table-kinds">类型</span><div popover="hint" id="g-table-kinds" class="ch-tooltip">定义、行为、用例、缺陷、观察、步骤、常见误区</div></th>
+          <th scope="col">分享范围</th>
           <th scope="col">状态</th>
+          <th scope="col" class="is-num">被引用</th>
         </tr></thead>
         <tbody>
-          <tr><td class="ch-table-check"><input type="checkbox" class="ch-table-checkbox" aria-label="选择 登录接口在会话过期时返回 401"></td><td class="is-primary" data-label="条目"><a class="ch-table-title" href="#">登录接口在会话过期时返回 401</a></td><td data-label="位置" class="is-muted">接口规范 › 认证</td><td class="is-num" data-label="被引用">38</td><td data-label="状态"><span class="ch-status ch-status--pass"><span class="ch-dot"></span>已验证</span></td></tr>
-          <tr><td class="ch-table-check"><input type="checkbox" class="ch-table-checkbox" aria-label="选择 刷新令牌过期后要求重新登录"></td><td class="is-primary" data-label="条目"><a class="ch-table-title" href="#">刷新令牌过期后要求重新登录</a></td><td data-label="位置" class="is-muted">接口规范 › 认证</td><td class="is-num" data-label="被引用">12</td><td data-label="状态"><span class="ch-status ch-status--pending"><span class="ch-dot"></span>待验证</span></td></tr>
-          <tr><td class="ch-table-check"><input type="checkbox" class="ch-table-checkbox" aria-label="选择 错误码 4012 表示令牌已被收回"></td><td class="is-primary" data-label="条目"><a class="ch-table-title" href="#">错误码 4012 表示令牌已被收回</a></td><td data-label="位置" class="is-muted">错误码对照表.xlsx</td><td class="is-num" data-label="被引用">1,204</td><td data-label="状态"><span class="ch-status ch-status--warn"><span class="ch-dot"></span>有冲突</span></td></tr>
-          <tr><td class="ch-table-check"><input type="checkbox" class="ch-table-checkbox" aria-label="选择 上传文件的大小上限是 20 MB"></td><td class="is-primary" data-label="条目"><a class="ch-table-title" href="#">上传文件的大小上限是 20 MB</a></td><td data-label="位置" class="is-muted">接口规范 › 上传</td><td class="is-num" data-label="被引用">0</td><td data-label="状态"><span class="ch-status ch-status--warn"><span class="ch-dot"></span>被取代</span></td></tr>
+          <tr><td class="ch-table-check"><input type="checkbox" class="ch-table-checkbox" aria-label="选择条目：登录接口在会话过期时返回 401"></td><td class="is-primary" data-label="陈述"><a class="ch-table-title" href="#">登录接口在会话过期时返回 401</a></td><td data-label="类型">行为</td><td data-label="分享范围" class="is-muted">仅自己可见</td><td data-label="状态"><span class="ch-status ch-status--pass"><span class="ch-dot"></span>已验证</span></td><td class="is-num" data-label="被引用">38</td></tr>
+          <tr><td class="ch-table-check"><input type="checkbox" class="ch-table-checkbox" aria-disabled="true" aria-label="无法选择条目：刷新令牌过期后要求重新登录" interestfor="g-table-nocheck-1"><div popover="hint" id="g-table-nocheck-1" class="ch-tooltip">只有本人的已验证条目可以分享到公共空间</div></td><td class="is-primary" data-label="陈述"><a class="ch-table-title" href="#">刷新令牌过期后要求重新登录</a></td><td data-label="类型">行为</td><td data-label="分享范围" class="is-muted">仅自己可见</td><td data-label="状态"><span class="ch-status ch-status--pending"><span class="ch-dot"></span>待验证</span></td><td class="is-num" data-label="被引用">12</td></tr>
+          <tr><td class="ch-table-check"><input type="checkbox" class="ch-table-checkbox" aria-label="选择条目：错误码 4012 表示令牌已被吊销"></td><td class="is-primary" data-label="陈述"><a class="ch-table-title" href="#">错误码 4012 表示令牌已被吊销</a></td><td data-label="类型">定义</td><td data-label="分享范围" class="is-muted">仅自己可见</td><td data-label="状态"><span class="ch-status ch-status--pass"><span class="ch-dot"></span>已验证</span></td><td class="is-num" data-label="被引用">1,204</td></tr>
+          <tr><td class="ch-table-check"><input type="checkbox" class="ch-table-checkbox" aria-disabled="true" aria-label="无法选择条目：上传文件的大小上限是 20 MB" interestfor="g-table-nocheck-2"><div popover="hint" id="g-table-nocheck-2" class="ch-tooltip">只有本人的已验证条目可以分享到公共空间</div></td><td class="is-primary" data-label="陈述"><a class="ch-table-title" href="#">上传文件的大小上限是 20 MB</a></td><td data-label="类型">定义</td><td data-label="分享范围" class="is-muted">仅自己可见</td><td data-label="状态"><span class="ch-status ch-status--warn"><span class="ch-dot"></span>被取代</span></td><td class="is-num" data-label="被引用">0</td></tr>
         </tbody>
       </table>
     </div>
   </div>
 </demo>
 
-<demo title="表头吸顶" note="固定高度的表格区域里滚动，表头留在顶上" layout="fill">
+<demo title="排序与表头吸顶（工作台）" note="工作台 知识库 › 工作流：按 名称、类型、状态 排，默认按名称从 A 到 Z，再点同一列反过来；每一行滑到新位置。区域固定高度，滚动时表头留在顶上" layout="fill">
   <div class="ch-table-wrap ch-table-wrap--fixed" data-vars="--table-max:248px">
-    <div class="ch-table-scroll" tabindex="0" aria-label="业务系统，可滚动">
+    <div class="ch-table-scroll" tabindex="0" role="region" aria-label="工作流，可滚动">
       <table class="ch-table">
-        <caption class="ch-visually-hidden">业务系统的读取情况</caption>
-        <thead><tr><th scope="col"><button type="button" class="ch-table-sort">业务系统</button></th><th scope="col" class="is-num" aria-sort="descending"><button type="button" class="ch-table-sort">读取</button></th><th scope="col" class="is-num"><button type="button" class="ch-table-sort">出错</button></th><th scope="col" class="is-num"><button type="button" class="ch-table-sort" data-type="number">用时中位数</button></th></tr></thead>
+        <caption class="ch-visually-hidden">工作流</caption>
+        <thead><tr><th scope="col" aria-sort="ascending"><button type="button" class="ch-table-sort">名称</button></th><th scope="col"><button type="button" class="ch-table-sort">类型</button></th><th scope="col"><button type="button" class="ch-table-sort">状态</button></th><th scope="col">位置</th></tr></thead>
         <tbody>
-          <tr><td class="is-primary" data-label="业务系统">缺陷管理</td><td class="is-num" data-label="读取">2,418</td><td class="is-num" data-label="出错">12</td><td class="is-num" data-label="用时中位数" data-value="0.8">0.8 秒</td></tr>
-          <tr><td class="is-primary" data-label="业务系统">需求管理</td><td class="is-num" data-label="读取">1,960</td><td class="is-num" data-label="出错">3</td><td class="is-num" data-label="用时中位数" data-value="1.1">1.1 秒</td></tr>
-          <tr><td class="is-primary" data-label="业务系统">版本发布</td><td class="is-num" data-label="读取">884</td><td class="is-num" data-label="出错">0</td><td class="is-num" data-label="用时中位数" data-value="0.4">0.4 秒</td></tr>
-          <tr><td class="is-primary" data-label="业务系统">测试环境</td><td class="is-num" data-label="读取">612</td><td class="is-num" data-label="出错">41</td><td class="is-num" data-label="用时中位数" data-value="3.6">3.6 秒</td></tr>
-          <tr><td class="is-primary" data-label="业务系统">产品手册</td><td class="is-num" data-label="读取">580</td><td class="is-num" data-label="出错">0</td><td class="is-num" data-label="用时中位数" data-value="0.2">0.2 秒</td></tr>
-          <tr><td class="is-primary" data-label="业务系统">代码仓库</td><td class="is-num" data-label="读取">433</td><td class="is-num" data-label="出错">2</td><td class="is-num" data-label="用时中位数" data-value="0.6">0.6 秒</td></tr>
-          <tr><td class="is-primary" data-label="业务系统">构建记录</td><td class="is-num" data-label="读取">390</td><td class="is-num" data-label="出错">7</td><td class="is-num" data-label="用时中位数" data-value="2.2">2.2 秒</td></tr>
-          <tr><td class="is-primary" data-label="业务系统">工单</td><td class="is-num" data-label="读取">212</td><td class="is-num" data-label="出错">1</td><td class="is-num" data-label="用时中位数" data-value="0.9">0.9 秒</td></tr>
-          <tr><td class="is-primary" data-label="业务系统">文档中心</td><td class="is-num" data-label="读取">158</td><td class="is-num" data-label="出错">0</td><td class="is-num" data-label="用时中位数" data-value="0.5">0.5 秒</td></tr>
-          <tr><td class="is-primary" data-label="业务系统">设备台账</td><td class="is-num" data-label="读取">74</td><td class="is-num" data-label="出错">9</td><td class="is-num" data-label="用时中位数" data-value="4.8">4.8 秒</td></tr>
+          <tr><td class="is-primary" data-label="名称"><span class="ch-table-title">版本发布检查</span></td><td data-label="类型">工作流</td><td data-label="状态"><span class="ch-status ch-status--pending"><span class="ch-dot"></span>仅有清单</span></td><td data-label="位置" class="is-muted">我的 › 发布</td></tr>
+          <tr><td class="is-primary" data-label="名称"><span class="ch-table-title">错误码整理</span></td><td data-label="类型">通用技能</td><td data-label="状态"><span class="ch-status ch-status--warn"><span class="ch-dot"></span>文件不可用</span></td><td data-label="位置" class="is-muted">我的 › 接口</td></tr>
+          <tr><td class="is-primary" data-label="名称"><span class="ch-table-title">登录功能验证</span></td><td data-label="类型">工作流</td><td data-label="状态"><span class="ch-status ch-status--pass"><span class="ch-dot"></span>本机可用</span></td><td data-label="位置" class="is-muted">我的 › 登录</td></tr>
+          <tr><td class="is-primary" data-label="名称"><span class="ch-table-title">回归范围评估</span></td><td data-label="类型">工作流</td><td data-label="状态"><span class="ch-status ch-status--pending"><span class="ch-dot"></span>已停用</span></td><td data-label="位置" class="is-muted">我的 › 回归</td></tr>
+          <tr><td class="is-primary" data-label="名称"><span class="ch-table-title">接口回归测试</span></td><td data-label="类型">工作流</td><td data-label="状态"><span class="ch-status ch-status--pass"><span class="ch-dot"></span>本机可用</span></td><td data-label="位置" class="is-muted">我的 › 接口</td></tr>
+          <tr><td class="is-primary" data-label="名称"><span class="ch-table-title">接口文档对照</span></td><td data-label="类型">通用技能</td><td data-label="状态"><span class="ch-status ch-status--pass"><span class="ch-dot"></span>本机可用</span></td><td data-label="位置" class="is-muted">我的 › 接口</td></tr>
+          <tr><td class="is-primary" data-label="名称"><span class="ch-table-title">配置下发验证</span></td><td data-label="类型">工作流</td><td data-label="状态"><span class="ch-status ch-status--pending"><span class="ch-dot"></span>已停用</span></td><td data-label="位置" class="is-muted">我的 › 配置</td></tr>
+          <tr><td class="is-primary" data-label="名称"><span class="ch-table-title">缺陷复现步骤</span></td><td data-label="类型">通用技能</td><td data-label="状态"><span class="ch-status ch-status--pending"><span class="ch-dot"></span>仅有清单</span></td><td data-label="位置" class="is-muted">我的 › 缺陷</td></tr>
+          <tr><td class="is-primary" data-label="名称"><span class="ch-table-title">用例写作规范</span></td><td data-label="类型">通用技能</td><td data-label="状态"><span class="ch-status ch-status--pass"><span class="ch-dot"></span>本机可用</span></td><td data-label="位置" class="is-muted">我的 › 用例</td></tr>
         </tbody>
       </table>
     </div>
   </div>
 </demo>
 
-<demo title="加载" note="第一次加载用占位行；重新加载保留原内容并变淡" layout="fill" replay>
+<demo title="空表" note="没有行时不画表头：标题、一句话，最多一个主按钮" layout="row">
+  <div class="g-grid g-table-empties">
+    <div class="ch-empty ch-empty--center ch-empty--compact ch-empty--framed">
+      <h3 class="ch-empty-title">接口 中还没有知识</h3>
+      <p class="ch-empty-text">可以在此新建笔记；提供来源时需附逐字引文，没有来源的笔记记为待验证。</p>
+      <div class="ch-empty-actions"><a class="ch-btn ch-btn--primary ch-btn--sm" href="#">在此新建知识</a></div>
+    </div>
+    <div class="ch-empty ch-empty--center ch-empty--compact ch-empty--framed">
+      <h3 class="ch-empty-title">尚无任务</h3>
+      <p class="ch-empty-text">客户端启动任务后在此列出。</p>
+    </div>
+  </div>
+</demo>
+
+<demo title="加载" note="左：异步加载的表第一次用占位行保留布局（组件库准备的，控制台由服务器出页，没有占位行）。右：换页或刷新时保留原内容并变淡，新内容到了再替换" layout="fill" replay>
   <div class="g-table-pair">
     <div class="ch-table-wrap" aria-busy="true" data-g-table-first>
       <div class="ch-table-scroll">
         <table class="ch-table">
           <caption class="ch-visually-hidden">凭据，正在加载</caption>
-          <thead><tr><th scope="col">凭据</th><th scope="col">范围</th><th scope="col" class="is-num">最近使用</th></tr></thead>
+          <thead><tr><th scope="col">名称</th><th scope="col">设置人</th><th scope="col">更新时间</th><th scope="col">内容</th></tr></thead>
           <tbody>
-            <tr class="is-placeholder" aria-hidden="true"><td><span class="ch-table-skel" data-vars="--w:72%"></span></td><td><span class="ch-table-skel" data-vars="--w:48%"></span></td><td class="is-num"><span class="ch-table-skel" data-vars="--w:56px"></span></td></tr>
-            <tr class="is-placeholder" aria-hidden="true"><td><span class="ch-table-skel" data-vars="--w:58%"></span></td><td><span class="ch-table-skel" data-vars="--w:40%"></span></td><td class="is-num"><span class="ch-table-skel" data-vars="--w:44px"></span></td></tr>
-            <tr class="is-placeholder" aria-hidden="true"><td><span class="ch-table-skel" data-vars="--w:66%"></span></td><td><span class="ch-table-skel" data-vars="--w:52%"></span></td><td class="is-num"><span class="ch-table-skel" data-vars="--w:50px"></span></td></tr>
+            <tr class="is-placeholder" aria-hidden="true"><td><span class="ch-table-skel" data-vars="--w:80%"></span></td><td><span class="ch-table-skel" data-vars="--w:36px"></span></td><td><span class="ch-table-skel" data-vars="--w:56px"></span></td><td><span class="ch-table-skel" data-vars="--w:64px"></span></td></tr>
+            <tr class="is-placeholder" aria-hidden="true"><td><span class="ch-table-skel" data-vars="--w:66%"></span></td><td><span class="ch-table-skel" data-vars="--w:36px"></span></td><td><span class="ch-table-skel" data-vars="--w:44px"></span></td><td><span class="ch-table-skel" data-vars="--w:64px"></span></td></tr>
+            <tr class="is-placeholder" aria-hidden="true"><td><span class="ch-table-skel" data-vars="--w:74%"></span></td><td><span class="ch-table-skel" data-vars="--w:36px"></span></td><td><span class="ch-table-skel" data-vars="--w:50px"></span></td><td><span class="ch-table-skel" data-vars="--w:64px"></span></td></tr>
           </tbody>
         </table>
       </div>
@@ -92,11 +123,11 @@
         <div class="ch-table-scroll">
           <table class="ch-table">
             <caption class="ch-visually-hidden">凭据</caption>
-            <thead><tr><th scope="col">凭据</th><th scope="col">范围</th><th scope="col" class="is-num">最近使用</th></tr></thead>
+            <thead><tr><th scope="col">名称</th><th scope="col">设置人</th><th scope="col">更新时间</th><th scope="col">内容</th></tr></thead>
             <tbody>
-              <tr><td class="is-primary" data-label="凭据">测试机 · 张三</td><td data-label="范围" class="is-muted">知识库、工作流</td><td class="is-num ch-when--mono" data-label="最近使用">今天 10:24</td></tr>
-              <tr><td class="is-primary" data-label="凭据">夜间巡检脚本</td><td data-label="范围" class="is-muted">只读</td><td class="is-num ch-when--mono" data-label="最近使用">11-30</td></tr>
-              <tr><td class="is-primary" data-label="凭据">CI 机器</td><td data-label="范围" class="is-muted">工作流</td><td class="is-num ch-when--mono" data-label="最近使用">10-02</td></tr>
+              <tr><td class="is-primary" data-label="名称"><span class="ch-table-title">DEFECTS_API_TOKEN</span></td><td data-label="设置人">张三</td><td class="is-nowrap" data-label="更新时间"><span class="ch-when ch-when--mono">今天 09:12</span></td><td data-label="内容" class="is-muted">已加密</td></tr>
+              <tr><td class="is-primary" data-label="名称"><span class="ch-table-title">REQUIREMENTS_PASSWORD</span></td><td data-label="设置人">李四</td><td class="is-nowrap" data-label="更新时间"><span class="ch-when ch-when--mono">12-02</span></td><td data-label="内容" class="is-muted">已加密</td></tr>
+              <tr><td class="is-primary" data-label="名称"><span class="ch-table-title">BUILDS_READER_TOKEN</span></td><td data-label="设置人">张三</td><td class="is-nowrap" data-label="更新时间"><span class="ch-when ch-when--mono">10-08</span></td><td data-label="内容"><span class="ch-status ch-status--pending"><span class="ch-dot"></span>已吊销</span></td></tr>
             </tbody>
           </table>
         </div>
@@ -106,17 +137,21 @@
   </div>
 </demo>
 
-<demo title="窄宽度折成卡片" note="表格区域窄于 560 像素时，每行一张卡：主列作标题，其余写成“名称 值”" layout="stack">
+<demo title="窄宽度折成卡片" note="表格区域窄于 560 像素时，每行一张卡：主列作标题，其余写成“名称 值”，勾选框在右上。控制台的知识条目表在窗口窄于 760 像素时也这样折" layout="stack">
   <div class="g-table-narrow">
-    <div class="ch-table-wrap">
+    <div class="ch-table-wrap area-knowledge">
       <table class="ch-table">
-        <caption class="ch-visually-hidden">最近的会话</caption>
-        <thead><tr><th scope="col" class="ch-table-check"><input type="checkbox" class="ch-table-checkbox" aria-label="全选"></th><th scope="col">会话</th><th scope="col">成员</th><th scope="col" class="is-num">事件</th><th scope="col">结果</th></tr></thead>
+        <caption class="ch-visually-hidden">接口规范 › 认证 中的知识</caption>
+        <thead><tr><th scope="col" class="ch-table-check">选择</th><th scope="col">陈述</th><th scope="col">类型</th><th scope="col">状态</th><th scope="col" class="is-num">被引用</th></tr></thead>
         <tbody>
-          <tr><td class="ch-table-check"><input type="checkbox" class="ch-table-checkbox" aria-label="选择 根据需求生成用例"></td><td class="is-primary" data-label="会话"><a class="ch-table-title" href="#">根据需求生成用例 · 登录与会话</a></td><td data-label="成员">张三</td><td class="is-num" data-label="事件">17</td><td data-label="结果"><span class="ch-status ch-status--pass"><span class="ch-dot"></span>已交付</span></td></tr>
-          <tr><td class="ch-table-check"><input type="checkbox" class="ch-table-checkbox" aria-label="选择 检查测试环境"></td><td class="is-primary" data-label="会话"><a class="ch-table-title" href="#">检查测试环境 · 预发布 2 号机</a></td><td data-label="成员">李四</td><td class="is-num" data-label="事件">4</td><td data-label="结果"><span class="ch-status ch-status--info"><span class="ch-dot ch-m-pulse"></span>正在运行</span></td></tr>
+          <tr><td class="ch-table-check"><input type="checkbox" class="ch-table-checkbox" aria-label="选择条目：登录接口在会话过期时返回 401"></td><td class="is-primary" data-label="陈述"><a class="ch-table-title" href="#">登录接口在会话过期时返回 401</a></td><td data-label="类型">行为</td><td data-label="状态"><span class="ch-status ch-status--pass"><span class="ch-dot"></span>已验证</span></td><td class="is-num" data-label="被引用">38</td></tr>
+          <tr><td class="ch-table-check"><input type="checkbox" class="ch-table-checkbox" aria-disabled="true" aria-label="无法选择条目：刷新令牌过期后要求重新登录" interestfor="g-table-nocheck-3"><div popover="hint" id="g-table-nocheck-3" class="ch-tooltip">只有本人的已验证条目可以分享到公共空间</div></td><td class="is-primary" data-label="陈述"><a class="ch-table-title" href="#">刷新令牌过期后要求重新登录</a></td><td data-label="类型">行为</td><td data-label="状态"><span class="ch-status ch-status--pending"><span class="ch-dot"></span>待验证</span></td><td class="is-num" data-label="被引用">12</td></tr>
         </tbody>
       </table>
     </div>
   </div>
+</demo>
+
+<demo title="控制台现在的写法" note="由 markup.ts 生成，控制台的 table() 输出的就是这个：表名给读屏，数字列右对齐，选中的一行带标记" layout="stack">
+  {{case data-table/console}}
 </demo>

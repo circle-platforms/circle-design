@@ -1,30 +1,30 @@
-<demo title="横排" note="点“下一步”：对勾描出来，连线填满，下一步亮起" layout="stack" replay>
+<demo title="横排" note="点“下一步”：对勾描出来，连线填满，下一步亮起。发布工作流的四步" layout="stack" replay>
   <div class="g-col g-steps-live" data-g-steps-live>
-    <ol class="ch-steps" aria-label="生成用例的步骤">
-      <li class="ch-steps-item" data-state="done"><span class="ch-steps-mark">{{i check 12}}</span><span class="ch-steps-text"><span class="ch-steps-title">读取来源<span class="ch-visually-hidden">，已完成</span></span><span class="ch-steps-meta">3 份 · 12 秒</span></span></li>
-      <li class="ch-steps-item" data-state="current" aria-current="step"><span class="ch-steps-mark">2</span><span class="ch-steps-text"><span class="ch-steps-title">生成用例<span class="ch-visually-hidden">，进行中</span></span><span class="ch-steps-meta">正在生成 12 / 17</span></span></li>
-      <li class="ch-steps-item" data-state="pending"><span class="ch-steps-mark">3</span><span class="ch-steps-text"><span class="ch-steps-title">检查<span class="ch-visually-hidden">，未开始</span></span><span class="ch-steps-meta">7 项检查</span></span></li>
-      <li class="ch-steps-item" data-state="pending"><span class="ch-steps-mark">4</span><span class="ch-steps-text"><span class="ch-steps-title">交付<span class="ch-visually-hidden">，未开始</span></span><span class="ch-steps-meta">写入用例库</span></span></li>
+    <ol class="ch-steps" aria-label="发布工作流的步骤">
+      <li class="ch-steps-item" data-state="done"><span class="ch-steps-mark">{{i check 12}}</span><span class="ch-steps-text"><span class="ch-steps-title">上传<span class="ch-visually-hidden">，已完成</span></span><span class="ch-steps-meta">已上传 · 今天 14:02</span></span></li>
+      <li class="ch-steps-item" data-state="current" aria-current="step"><span class="ch-steps-mark">2</span><span class="ch-steps-text"><span class="ch-steps-title">发布校验<span class="ch-visually-hidden">，进行中</span></span><span class="ch-steps-meta">正在校验</span></span></li>
+      <li class="ch-steps-item" data-state="pending"><span class="ch-steps-mark">3</span><span class="ch-steps-text"><span class="ch-steps-title">发布<span class="ch-visually-hidden">，未开始</span></span><span class="ch-steps-meta">暂存 30 分钟内有效</span></span></li>
+      <li class="ch-steps-item" data-state="pending"><span class="ch-steps-mark">4</span><span class="ch-steps-text"><span class="ch-steps-title">完成<span class="ch-visually-hidden">，未开始</span></span></span></li>
     </ol>
     <div class="g-row"><button type="button" class="ch-btn ch-btn--secondary ch-btn--sm" data-g-steps-next>下一步</button><span class="g-note" data-g-steps-say></span></div>
   </div>
 </demo>
 
 <demo title="失败" note="失败的步骤写原因和处理办法，后面的步骤不动" layout="stack">
-  <ol class="ch-steps" aria-label="部署测试环境的步骤">
-    <li class="ch-steps-item" data-state="done"><span class="ch-steps-mark">{{i check 12}}</span><span class="ch-steps-text"><span class="ch-steps-title">申请环境<span class="ch-visually-hidden">，已完成</span></span><span class="ch-steps-meta">环境 3 · 2 秒</span></span></li>
-    <li class="ch-steps-item" data-state="failed" aria-current="step"><span class="ch-steps-mark">{{i x 12}}</span><span class="ch-steps-text"><span class="ch-steps-title">安装版本<span class="ch-visually-hidden">，失败</span></span><span class="ch-steps-meta">版本包下载失败，检查构建服务器后重试</span></span></li>
-    <li class="ch-steps-item" data-state="pending"><span class="ch-steps-mark">3</span><span class="ch-steps-text"><span class="ch-steps-title">冒烟检查<span class="ch-visually-hidden">，未开始</span></span></span></li>
+  <ol class="ch-steps" aria-label="发布工作流的步骤">
+    <li class="ch-steps-item" data-state="done"><span class="ch-steps-mark">{{i check 12}}</span><span class="ch-steps-text"><span class="ch-steps-title">上传<span class="ch-visually-hidden">，已完成</span></span><span class="ch-steps-meta">已上传 · 今天 14:02</span></span></li>
+    <li class="ch-steps-item" data-state="failed" aria-current="step"><span class="ch-steps-mark">{{i x 12}}</span><span class="ch-steps-text"><span class="ch-steps-title">发布校验<span class="ch-visually-hidden">，失败</span></span><span class="ch-steps-meta">发布校验有错误，未暂存；按每条问题的处理修改后重新上传</span></span></li>
+    <li class="ch-steps-item" data-state="pending"><span class="ch-steps-mark">3</span><span class="ch-steps-text"><span class="ch-steps-title">发布<span class="ch-visually-hidden">，未开始</span></span></span></li>
+    <li class="ch-steps-item" data-state="pending"><span class="ch-steps-mark">4</span><span class="ch-steps-text"><span class="ch-steps-title">完成<span class="ch-visually-hidden">，未开始</span></span></span></li>
   </ol>
 </demo>
 
-<demo title="竖排与计划" note="详情栏里用竖排；工作台的计划当前步骤用紫色" layout="row">
+<demo title="竖排与计划" note="窄处和详情栏里用竖排：连接客户端的三步；工作台的计划当前步骤用紫色" layout="row">
   <div class="g-grid g-steps-grid">
-    <ol class="ch-steps ch-steps--vertical" aria-label="交付的步骤">
-      <li class="ch-steps-item" data-state="done"><span class="ch-steps-mark">{{i check 12}}</span><span class="ch-steps-text"><span class="ch-steps-title">读取来源<span class="ch-visually-hidden">，已完成</span></span><span class="ch-steps-meta">3 份 · 今天 09:41</span></span></li>
-      <li class="ch-steps-item" data-state="done"><span class="ch-steps-mark">{{i check 12}}</span><span class="ch-steps-text"><span class="ch-steps-title">生成用例<span class="ch-visually-hidden">，已完成</span></span><span class="ch-steps-meta">17 条 · 用时 2 小时 21 分</span></span></li>
-      <li class="ch-steps-item" data-state="current" aria-current="step"><span class="ch-steps-mark">3</span><span class="ch-steps-text"><span class="ch-steps-title">检查<span class="ch-visually-hidden">，进行中</span></span><span class="ch-steps-meta">等待判定中 · 4 / 7</span></span></li>
-      <li class="ch-steps-item" data-state="pending"><span class="ch-steps-mark">4</span><span class="ch-steps-text"><span class="ch-steps-title">交付<span class="ch-visually-hidden">，未开始</span></span></span></li>
+    <ol class="ch-steps ch-steps--vertical" aria-label="连接客户端的步骤">
+      <li class="ch-steps-item" data-state="done"><span class="ch-steps-mark">{{i check 12}}</span><span class="ch-steps-text"><span class="ch-steps-title">设备码<span class="ch-visually-hidden">，已完成</span></span><span class="ch-steps-meta">输入客户端显示的设备码</span></span></li>
+      <li class="ch-steps-item" data-state="current" aria-current="step"><span class="ch-steps-mark">2</span><span class="ch-steps-text"><span class="ch-steps-title">确认连接<span class="ch-visually-hidden">，进行中</span></span><span class="ch-steps-meta">允许 Cursor 连接本 Hub</span></span></li>
+      <li class="ch-steps-item" data-state="pending"><span class="ch-steps-mark">3</span><span class="ch-steps-text"><span class="ch-steps-title">完成<span class="ch-visually-hidden">，未开始</span></span></span></li>
     </ol>
     <ol class="ch-steps ch-steps--vertical ch-steps--plan" aria-label="计划">
       <li class="ch-steps-item" data-state="done"><span class="ch-steps-mark">{{i check 12}}</span><span class="ch-steps-text"><span class="ch-steps-title">读懂刷新令牌的流程<span class="ch-visually-hidden">，已完成</span></span></span></li>

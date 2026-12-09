@@ -1,26 +1,34 @@
-/* The composer: a sunken well with the send key inside its lower right corner; its frame says whose turn it is.
-   The border grows from 1 to 2 px with the state and the padding gives the pixel back, so nothing inside moves. */
+/* The composer: a sunken well with the round keys inside its lower right corner. Its frame takes the approval mode's
+   colour (manual keeps the control line); while a turn works a ring of the brand colours runs round it, and it stands
+   still while the turn waits on the person. The border grows from 1 to 2 px with a mode and the padding gives the pixel
+   back, so nothing inside moves. */
 .ch-composer {
   --bw: 1px;
   --edge: var(--line-control);
+  --keys: 53px;
   position: relative;
   display: flex;
   flex-direction: column;
   gap: 8px;
-  min-height: 48px;
-  padding: calc(13px - var(--bw)) calc(53px - var(--bw)) calc(13px - var(--bw)) calc(17px - var(--bw));
+  min-height: 46px;
+  padding: calc(12px - var(--bw)) calc(var(--keys) - var(--bw)) calc(12px - var(--bw)) calc(18px - var(--bw));
   border: var(--bw) solid var(--edge);
   border-radius: 16px;
   background: var(--surface-sunken);
   transition: border-color var(--dur-base) var(--ease-standard);
 }
 .ch-composer:focus-within { --edge: var(--focus-ring); }
-.ch-composer[data-state="plan"] { --bw: 2px; --edge: var(--brand-violet); }
-.ch-composer[data-state="attention"] { --bw: 2px; --edge: var(--brand-orange); }
-.ch-composer[data-state="working"] { --bw: 2px; --edge: transparent; }
+.ch-composer[data-mode="accept-edits"] { --bw: 2px; --edge: var(--area-knowledge); }
+.ch-composer[data-mode="plan"] { --bw: 2px; --edge: var(--area-workflow); }
+.ch-composer[data-mode="auto"] { --bw: 2px; --edge: var(--area-task); }
+/* Working, waiting or paused, the pause or resume key sits left of send. */
+.ch-composer:is([data-state="working"], [data-state="waiting"], [data-state="paused"]) { --keys: 91px; }
+/* In manual mode the ring takes the frame's place. */
+.ch-composer:is([data-state="working"], [data-state="waiting"]):not([data-mode="accept-edits"], [data-mode="plan"], [data-mode="auto"]) { --bw: 2px; --edge: transparent; }
 
-/* The ring: the brand colours as a conic band, masked to the frame and turned by --ring-angle. It fades in when
-   Circle starts and out when it stops; with reduced motion it stands still. */
+/* The ring: the brand colours as a conic band, masked to the frame and turned by --ring-angle. It fades in when the
+   turn starts, stands still while the turn waits on the person, and fades out when the turn ends. With a mode, the
+   mode's colour stays round the frame and the ring runs just inside it. With reduced motion it stands still. */
 .ch-composer::before {
   content: "";
   position: absolute;
@@ -35,8 +43,10 @@
   pointer-events: none;
   transition: opacity var(--dur-slow) var(--ease-standard);
 }
-.ch-composer[data-state="working"]::before { opacity: 1; animation: ch-ring var(--dur-ring) linear infinite; }
-/* And a soft light follows the ring round the frame: blue on one side, red opposite, in step with the turn. */
+.ch-composer:is([data-mode="accept-edits"], [data-mode="plan"], [data-mode="auto"])::before { inset: 1px; border-radius: 13px; }
+.ch-composer:is([data-state="working"], [data-state="waiting"])::before { opacity: 1; animation: ch-ring var(--dur-ring) linear infinite; }
+.ch-composer[data-state="waiting"]::before { animation-play-state: paused; }
+/* And a soft light follows the ring round the frame while it turns: blue on one side, red opposite. */
 .ch-composer[data-state="working"] { --glow-a: color-mix(in srgb, var(--brand-blue) 55%, transparent); --glow-b: color-mix(in srgb, var(--brand-red) 45%, transparent); animation: ch-composer-glow var(--dur-ring) linear infinite; }
 @keyframes ch-composer-glow {
   0%, 100% { box-shadow: 0 -5px 22px -7px var(--glow-a), 0 5px 22px -7px var(--glow-b); }
@@ -49,40 +59,12 @@
   87.5% { box-shadow: -3.5px -3.5px 22px -7px var(--glow-a), 3.5px 3.5px 22px -7px var(--glow-b); }
 }
 
-/* Attachments above the text. */
-.ch-composer-atts { display: flex; flex-wrap: wrap; gap: 6px; }
-.ch-composer-att {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  max-width: 260px;
-  height: 28px;
-  padding: 0 3px 0 8px;
-  overflow: hidden;
-  border-radius: var(--radius-sm);
-  background: var(--surface-2);
-  box-shadow: inset 0 0 0 1px var(--line-hairline);
-  color: var(--text-primary);
-  font: var(--t-caption);
-}
-.ch-composer-att > .ch-i { width: 14px; height: 14px; color: var(--text-tertiary); }
-.ch-composer-att-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.ch-composer-att-size { flex: none; font: var(--t-num-small); color: var(--text-tertiary); }
-.ch-composer-att-x { display: grid; place-items: center; flex: none; width: 22px; height: 22px; padding: 0; border: 0; border-radius: var(--radius-xs); background: transparent; color: var(--text-tertiary); transition: background-color var(--dur-fast), color var(--dur-fast); }
-.ch-composer-att-x:hover { background: var(--surface-hover); color: var(--text-primary); }
-.ch-composer-att.is-failed { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--status-fail) 55%, transparent); color: var(--status-fail-text); }
-.ch-composer-att.is-failed > .ch-i { color: var(--status-fail); }
-/* Uploading: a 2 px line along the bottom fills to --v. */
-.ch-composer-att.is-uploading::after { content: ""; position: absolute; left: 0; bottom: 0; height: 2px; width: var(--v, 0%); background: var(--status-info); transition: width var(--dur-slow) var(--ease-standard); }
-.ch-composer-att.is-leaving { animation: ch-out calc(var(--dur-base) * .67) var(--ease-exit) both; }
-
-/* One line when empty; the text grows with its content up to ten lines. */
+/* One line when empty; the text grows with its content up to 180 px, then scrolls inside the well. */
 .ch-composer-input {
   display: block;
   width: 100%;
   min-height: 22px;
-  max-height: calc(10 * 22px);
+  max-height: 158px;
   margin: 0;
   padding: 0;
   border: 0;
@@ -96,40 +78,35 @@
 }
 .ch-composer-input::placeholder { color: var(--text-tertiary); }
 
-/* The bar under the well: attach, permission mode, then model and effort on the right. Plan mode turns the mode
-   violet; a short hint between the two sides says what Esc or the waiting request means right now. */
-.ch-composer-bar { display: flex; align-items: center; gap: 2px; min-height: 32px; margin-top: 6px; padding: 0 2px 0 4px; }
-.ch-composer-chip {
+/* Attachments under the text: pictures, PDFs and long pasted text, each a name that opens it and an x. */
+.ch-composer-atts { display: flex; flex-wrap: wrap; gap: 6px; }
+.ch-composer-att {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  height: 28px;
-  padding: 0 6px 0 7px;
-  border: 0;
-  border-radius: var(--radius-md);
-  background: transparent;
+  gap: 2px;
+  max-width: 260px;
+  height: 26px;
+  padding: 0 2px 0 4px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  box-shadow: inset 0 0 0 1px var(--line-hairline);
   color: var(--text-secondary);
-  font: var(--t-small);
-  white-space: nowrap;
-  transition: background-color var(--dur-fast), color var(--dur-fast);
+  font: var(--t-caption);
 }
-.ch-composer-chip:hover { background: var(--surface-hover); color: var(--text-primary); }
-.ch-composer-chip:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 1px; }
-.ch-composer-chip > .ch-i { width: 14px; height: 14px; color: var(--text-secondary); }
-.ch-composer-chip > .ch-i:last-child { width: 12px; height: 12px; color: var(--text-tertiary); }
-.ch-composer-dot { flex: none; width: 6px; height: 6px; margin-right: 1px; border-radius: 50%; background: var(--status-pass); }
-.ch-composer-hint { flex: 1; min-width: 0; padding: 0 8px; overflow: hidden; color: var(--text-tertiary); font: var(--t-caption); text-align: right; text-overflow: ellipsis; white-space: nowrap; }
-.ch-composer-hint:empty { visibility: hidden; }
-.ch-composer[data-state="plan"] + .ch-composer-bar .ch-composer-mode { color: var(--area-workflow); }
-.ch-composer[data-state="plan"] + .ch-composer-bar .ch-composer-mode > .ch-i:first-child { color: var(--area-workflow); }
-.ch-composer[data-state="attention"] + .ch-composer-bar .ch-composer-hint { color: var(--status-warn-text); }
+.ch-composer-att-name { display: inline-flex; align-items: center; gap: 5px; min-width: 0; height: 22px; padding: 0 4px; border: 0; border-radius: var(--radius-xs); background: transparent; color: inherit; font: inherit; cursor: pointer; }
+.ch-composer-att-name > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ch-composer-att-name > .ch-i { flex: none; width: 12px; height: 12px; color: var(--text-tertiary); }
+.ch-composer-att-name:hover { color: var(--text-primary); }
+.ch-composer-att-x { display: grid; place-items: center; flex: none; width: 22px; height: 22px; padding: 0; border: 0; border-radius: var(--radius-xs); background: transparent; color: var(--text-tertiary); cursor: pointer; transition: background-color var(--dur-fast), color var(--dur-fast); }
+.ch-composer-att-x:hover { background: var(--surface-hover); color: var(--text-primary); }
+.ch-composer-att :is(button):focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 1px; }
+.ch-composer-att.is-new { animation: ch-pop var(--dur-base) var(--ease-pop) both; }
+.ch-composer-att.is-leaving { animation: ch-out calc(var(--dur-base) * .67) var(--ease-exit) both; }
 
-/* Send: a 32 px round key in the lower right corner, solid only when there is something to send. While Circle
-   works it turns into a quiet stop, a soft disc with a small rounded square, so the ring stays the one thing moving. */
-.ch-composer-send {
-  position: absolute;
-  right: calc(9px - var(--bw));
-  bottom: calc(8px - var(--bw));
+/* The round keys in the lower right corner: pause or resume while a turn is on, and send. Send is solid only when
+   there is something to send; it still sends while Circle works (Circle reads it after its current step). */
+.ch-composer-keys { position: absolute; right: calc(9px - var(--bw)); bottom: calc(7px - var(--bw)); display: flex; align-items: center; gap: 6px; }
+.ch-composer-send, .ch-composer-pause {
   display: grid;
   place-items: center;
   width: 32px;
@@ -137,22 +114,98 @@
   padding: 0;
   border: 0;
   border-radius: 50%;
-  background: var(--inverse-surface);
-  color: var(--text-inverse);
+  cursor: pointer;
   transition: background-color var(--dur-fast) var(--ease-standard), color var(--dur-fast) var(--ease-standard), scale var(--dur-fast) var(--ease-standard);
 }
+.ch-composer-send { background: var(--inverse-surface); color: var(--text-inverse); }
 .ch-composer-send > .ch-i { width: 16px; height: 16px; stroke-width: 2.25; }
 .ch-composer-send:hover { background: color-mix(in srgb, var(--inverse-surface) 86%, var(--surface-1)); }
-.ch-composer-send:active:not([aria-disabled="true"]) { scale: .92; }
-.ch-composer-send:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.ch-composer-send:active:not([aria-disabled="true"]), .ch-composer-pause:active { scale: .92; }
 .ch-composer-send[aria-disabled="true"] { background: var(--surface-pressed); color: var(--text-tertiary); cursor: not-allowed; }
-.ch-composer-send .ch-composer-stop { display: none; }
-.ch-composer[data-state="working"] .ch-composer-send { background: var(--surface-pressed); color: var(--text-primary); cursor: pointer; box-shadow: inset 0 0 0 1px var(--line-hairline); }
-.ch-composer[data-state="working"] .ch-composer-send:hover { background: color-mix(in srgb, var(--text-primary) 16%, transparent); }
-.ch-composer[data-state="working"] .ch-composer-send .ch-composer-go { display: none; }
-.ch-composer[data-state="working"] .ch-composer-send .ch-composer-stop { display: block; width: 10px; height: 10px; fill: currentColor; stroke: none; }
+.ch-composer-send:focus-visible, .ch-composer-pause:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+/* Pause is a quiet disc with a small rounded square, so the ring stays the one thing moving; paused, it shows play. */
+.ch-composer-pause { display: none; background: var(--surface-pressed); color: var(--text-primary); box-shadow: inset 0 0 0 1px var(--line-hairline); }
+.ch-composer-pause:hover { background: color-mix(in srgb, var(--text-primary) 16%, transparent); }
+.ch-composer:is([data-state="working"], [data-state="waiting"], [data-state="paused"]) .ch-composer-pause { display: grid; animation: ch-pop var(--dur-base) var(--ease-pop) both; }
+.ch-composer-pause > .ch-i { width: 12px; height: 12px; fill: currentColor; stroke: none; }
+.ch-composer-pause > .ch-composer-play { display: none; width: 14px; height: 14px; margin-left: 2px; }
+.ch-composer[data-state="paused"] .ch-composer-pause > .ch-composer-play { display: block; }
+.ch-composer[data-state="paused"] .ch-composer-pause > .ch-composer-stop { display: none; }
+
+/* Above the well: requests waiting for the person, and the messages queued for later. */
+.ch-composer-pending {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  margin-bottom: 9px;
+  padding: 7px 10px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--surface-2);
+  box-shadow: inset 0 0 0 1px var(--line-hairline);
+  color: var(--text-secondary);
+  font: var(--t-caption);
+  text-align: left;
+  cursor: pointer;
+  animation: ch-rise var(--dur-slow) var(--ease-enter) both;
+}
+.ch-composer-pending[hidden] { display: none; }
+.ch-composer-pending > span { flex: 1; min-width: 0; }
+.ch-composer-pending > .ch-i { width: 13px; height: 13px; color: var(--text-tertiary); transition: translate var(--dur-fast) var(--ease-standard); }
+.ch-composer-pending:hover { color: var(--text-primary); }
+.ch-composer-pending:hover > .ch-i { translate: 2px 0; }
+.ch-composer-pending:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.ch-composer-pending::before { content: ""; flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--status-warn); }
+
+.ch-composer-queue { margin-bottom: 10px; border-radius: 12px; box-shadow: inset 0 0 0 1px var(--line-hairline); overflow: hidden; }
+.ch-composer-queue > summary { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 7px 12px; list-style: none; color: var(--text-secondary); font: var(--t-caption); cursor: pointer; }
+.ch-composer-queue > summary::-webkit-details-marker { display: none; }
+.ch-composer-queue > summary:hover { color: var(--text-primary); }
+.ch-composer-queue > summary:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -2px; border-radius: 12px; }
+.ch-composer-queue > summary > .ch-i { width: 15px; height: 15px; color: var(--text-tertiary); transition: rotate var(--dur-base) var(--ease-standard); }
+.ch-composer-queue[open] > summary > .ch-i { rotate: 180deg; }
+.ch-composer-queue::details-content { interpolate-size: allow-keywords; overflow: clip; transition: block-size var(--dur-slow) var(--ease-standard), content-visibility var(--dur-slow); transition-behavior: allow-discrete; }
+.ch-composer-queue:not([open])::details-content { block-size: 0; }
+.ch-composer-queue-list { margin: 0; padding: 0 6px; list-style: none; }
+.ch-composer-queue-list > li { display: flex; align-items: center; gap: 8px; min-height: 32px; padding: 0 0 0 6px; border-radius: var(--radius-sm); }
+.ch-composer-queue-list > li:hover { background: var(--surface-hover); }
+.ch-composer-queue-list p { flex: 1; min-width: 0; margin: 0; overflow: hidden; color: var(--text-primary); font: var(--t-small); text-overflow: ellipsis; white-space: nowrap; }
+.ch-composer-queue-foot { display: flex; justify-content: flex-end; padding: 4px 8px 8px; }
+
+/* The bar under the well: attach and the approval mode on the left; model and thinking depth on the right. */
+.ch-composer-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 32px; margin-top: 7px; padding: 0 2px; }
+.ch-composer-bar > div { display: flex; align-items: center; gap: 2px; min-width: 0; }
+.ch-composer-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 28px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--text-secondary);
+  font: var(--t-small);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--dur-fast), color var(--dur-fast);
+}
+.ch-composer-chip:hover, .ch-composer-chip[aria-expanded="true"] { background: var(--surface-hover); color: var(--text-primary); }
+.ch-composer-chip:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 1px; }
+.ch-composer-chip > .ch-i { width: 13px; height: 13px; color: var(--text-tertiary); }
+.ch-composer-chip > .ch-i:last-child { width: 11px; height: 11px; }
+/* The mode word takes the frame's colour. */
+.ch-composer-mode[data-mode="accept-edits"] { color: var(--area-knowledge); }
+.ch-composer-mode[data-mode="plan"] { color: var(--area-workflow); }
+.ch-composer-mode[data-mode="auto"] { color: var(--area-task); }
+.ch-composer-mode[data-mode] > .ch-i { color: inherit; }
+.ch-composer-mode > span.ch-m-swap { display: inline-block; }
 
 @media (forced-colors: active) {
   .ch-composer::before { display: none; }
-  .ch-composer[data-state="working"] { border-color: Highlight; }
+  .ch-composer:is([data-state="working"], [data-state="waiting"]) { border-color: Highlight; }
 }
+
+/* The approval mode menu opens upward from its button, left edges aligned. */
+.ch-composer-modes[popover] { --origin: bottom left; position-area: block-start span-inline-end; position-try-fallbacks: flip-block; min-width: 290px; max-width: 340px; }

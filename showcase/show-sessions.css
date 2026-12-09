@@ -1,0 +1,15 @@
+/* ── 会话总览（提议） ── */
+/* The console fills the window: the navigation and the main area take its height, the page runs past the bottom. */
+.g-ss-app { --app-h: 100%; }
+.g-ss-app .ch-app-layout { grid-template-rows: minmax(0, 1fr); }
+.g-ss-app .ch-app-pane > * { flex: none; }
+/* The overview and the session page share the main area; one shows at a time. The detail column comes with an event. */
+.g-ss-view { display: flex; flex-direction: column; gap: var(--space-4); min-width: 0; }
+.g-ss-view[hidden], .g-ss-app [data-ss-side][hidden] { display: none; }
+.g-ss-below { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: start; }
+.g-ss-origin, .g-ss-where { margin: 0; font: var(--t-small); color: var(--text-tertiary); }
+.g-ss-more { color: var(--text-tertiary); }
+.g-ss-more[hidden] { display: none; }
+.g-ss-picked { background: var(--surface-pressed); }
+.g-ss-out { animation: ch-out var(--dur-base) var(--ease-exit) forwards; }
+@container ch-app (width < 1180px) { .g-ss-below { grid-template-columns: minmax(0, 1fr); } }

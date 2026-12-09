@@ -1,51 +1,51 @@
-<demo title="打开命令面板" note="点按钮，或在这一页按 ⌘K / Ctrl K。输入筛选，↑↓ 选择，Enter 打开，Esc 或点外面关闭" layout="stack" height="180">
+<demo title="打开搜索" note="工作台：点按钮，或在这一页按 ⌘K / Ctrl K。输入筛选，↑↓ 选择，Enter 打开，Esc 或点外面关闭" layout="stack" height="180">
   <div class="g-col g-cmdk-demo">
-    <button type="button" class="ch-btn ch-btn--secondary g-cmdk-open" command="show-modal" commandfor="cmdk-1">{{i search 14}}搜索或运行命令<kbd>⌘K</kbd></button>
-    <p class="g-note" data-g-cmdk-out>还没有运行</p>
+    <button type="button" class="ch-btn ch-btn--secondary g-cmdk-open" command="show-modal" commandfor="cmdk-1">{{i search 14}}搜索<kbd>⌘K</kbd></button>
+    <p class="g-note" data-g-cmdk-out>还没有打开</p>
   </div>
-  <dialog id="cmdk-1" class="ch-cmdk" closedby="any" aria-label="命令面板" data-ch-cmdk data-ch-cmdk-hotkey>
-    <div class="ch-cmdk-search">{{i search 16}}<input type="text" autofocus autocomplete="off" spellcheck="false" placeholder="搜索页面、知识与操作" aria-label="搜索页面、知识与操作"><kbd class="ch-cmdk-key">Esc</kbd></div>
+  <dialog id="cmdk-1" class="ch-cmdk" closedby="any" aria-label="搜索" data-ch-cmdk data-ch-cmdk-hotkey>
+    <div class="ch-cmdk-search">{{i search 16}}<input type="text" autofocus autocomplete="off" spellcheck="false" placeholder="会话、文件、页面或以往消息" aria-label="全局搜索"><kbd class="ch-cmdk-key">Esc</kbd></div>
     <div class="ch-cmdk-results" aria-label="结果">
       <div class="ch-menu-group" role="group" aria-labelledby="ck-g1">
-        <div class="ch-menu-heading" id="ck-g1">最近</div>
-        <div class="ch-menu-item" role="option" data-search="denglu dl 401">{{i file-text 14}}<span class="ch-menu-label">登录接口在会话过期时返回 401</span><span class="ch-menu-meta">接口规范 › 认证</span></div>
-        <div class="ch-menu-item" role="option" data-search="cuowuma cwm">{{i file-spreadsheet 14}}<span class="ch-menu-label">错误码对照表.xlsx</span><span class="ch-menu-meta">来源</span></div>
-        <div class="ch-menu-item" role="option" data-search="xiufu xf huihua">{{i message-square 14}}<span class="ch-menu-label">修复刷新令牌过期后的 500</span><span class="ch-menu-meta">会话 · 张三</span></div>
+        <div class="ch-menu-heading" id="ck-g1">命令</div>
+        <div class="ch-menu-item" role="option" data-search="命令 xinhuihua xhh new">{{i plus 14}}<span class="ch-menu-label">新会话</span><kbd class="ch-menu-kbd">⌘N</kbd></div>
+        <div class="ch-menu-item" role="option" data-search="命令 yasuo ys compact">{{i scissors 14}}<span class="ch-menu-label">压缩上下文</span></div>
+        <div class="ch-menu-item" role="option" data-search="命令 fencha fc fork">{{i git-fork 14}}<span class="ch-menu-label">分叉</span></div>
+        <div class="ch-menu-item" role="option" data-search="命令 daochu dc export">{{i download 14}}<span class="ch-menu-label">导出</span></div>
+        <div class="ch-menu-item" role="option" data-search="命令 chongmingming cmm rename">{{i pencil 14}}<span class="ch-menu-label">重命名</span></div>
       </div>
       <div class="ch-menu-group" role="group" aria-labelledby="ck-g2">
-        <div class="ch-menu-heading" id="ck-g2">页面</div>
-        <div class="ch-menu-item" role="option" data-search="zonglan zl overview">{{i house 14}}<span class="ch-menu-label">总览</span><kbd class="ch-menu-kbd">G O</kbd></div>
-        <div class="ch-menu-item" role="option" data-search="zhishiku zsk knowledge">{{i book-open 14}}<span class="ch-menu-label">知识库</span><kbd class="ch-menu-kbd">G K</kbd></div>
-        <div class="ch-menu-item" role="option" data-search="gongzuoliu gzl workflow">{{i workflow 14}}<span class="ch-menu-label">工作流</span><kbd class="ch-menu-kbd">G W</kbd></div>
-        <div class="ch-menu-item" role="option" data-search="huihua hh session">{{i message-square 14}}<span class="ch-menu-label">会话</span><kbd class="ch-menu-kbd">G S</kbd></div>
-        <div class="ch-menu-item" role="option" data-search="tuandui td team">{{i users 14}}<span class="ch-menu-label">团队</span></div>
-        <div class="ch-menu-item" role="option" data-search="shezhi sz settings">{{i settings 14}}<span class="ch-menu-label">设置</span></div>
+        <div class="ch-menu-heading" id="ck-g2">会话</div>
+        <div class="ch-menu-item" role="option" data-search="会话 接口测试 xiufu xf">{{i message-square 14}}<span class="ch-menu-label">修复刷新令牌过期后的 500</span><span class="ch-menu-meta">会话 · 接口测试</span></div>
+        <div class="ch-menu-item" role="option" data-search="会话 接口测试 shengcheng sc">{{i message-square 14}}<span class="ch-menu-label">生成登录接口的用例</span><span class="ch-menu-meta">会话 · 接口测试</span></div>
       </div>
       <div class="ch-menu-group" role="group" aria-labelledby="ck-g3">
-        <div class="ch-menu-heading" id="ck-g3">操作</div>
-        <div class="ch-menu-item" role="option" data-search="xinjian xj new">{{i plus 14}}<span class="ch-menu-label">新建知识条目…</span><kbd class="ch-menu-kbd">N</kbd></div>
-        <div class="ch-menu-item" role="option" data-search="fenxiang fx share">{{i share-2 14}}<span class="ch-menu-label">分享到公共空间…</span></div>
-        <div class="ch-menu-item" role="option" data-search="lianjie lj link">{{i link 14}}<span class="ch-menu-label">复制当前页链接</span></div>
-        <div class="ch-menu-item" role="option" data-search="zhuti zt shense ss theme">{{i moon 14}}<span class="ch-menu-label">切换到深色主题</span></div>
+        <div class="ch-menu-heading" id="ck-g3">页面与设置</div>
+        <div class="ch-menu-item" role="option" data-search="页面 suoyouhuihua syhh sessions">{{i messages-square 14}}<span class="ch-menu-label">所有会话</span><span class="ch-menu-meta">页面</span></div>
+        <div class="ch-menu-item" role="option" data-search="设置 kuaijiejian kjj shortcuts">{{i settings 14}}<span class="ch-menu-label">快捷键</span><span class="ch-menu-meta">设置</span></div>
       </div>
-      <div class="ch-menu-empty" hidden><strong>没有找到“<span data-ch-q></span>”</strong>试试更短的词；知识的正文可以到知识库里搜索</div>
+      <div class="ch-menu-group" role="group" aria-labelledby="ck-g4">
+        <div class="ch-menu-heading" id="ck-g4">文件与以往消息</div>
+        <div class="ch-menu-item" role="option" data-search="文件 auth refresh">{{i file 14}}<span class="ch-menu-label">src/auth/refresh.ts</span><span class="ch-menu-meta">文件</span></div>
+        <div class="ch-menu-item" role="option" data-search="消息记录 denglu dl 401">{{i history 14}}<span class="ch-menu-label">登录接口在会话过期时返回 401 吗？</span><span class="ch-menu-meta">消息记录</span></div>
+      </div>
+      <div class="ch-menu-empty" hidden><strong>没有找到“<span data-ch-q></span>”</strong>试试更短的词；会话里的内容按以往消息查找</div>
     </div>
-    <div class="ch-cmdk-foot"><span><kbd>↑↓</kbd> 选择</span><span><kbd>Enter</kbd> 打开</span><span><kbd>Esc</kbd> 关闭</span><span>拼音首字母也能找到</span></div>
+    <div class="ch-cmdk-foot"><span><kbd>↑↓</kbd> 选择</span><span><kbd>Enter</kbd> 打开</span><span><kbd>Esc</kbd> 关闭</span><span><kbd>⌘P</kbd> 只找文件</span></div>
   </dialog>
 </demo>
 
-<demo title="样子" note="输入框在最上，结果分组，底部写明按键；匹配的字高亮" layout="center" height="420" surface="0">
+<demo title="样子" note="输入框在最上，结果分组，每项右边写它是什么，底部写明按键；匹配的字高亮" layout="center" height="420" surface="0">
   <div class="ch-cmdk g-cmdk-static" aria-hidden="true">
-    <div class="ch-cmdk-search">{{i search 16}}<span class="g-cmdk-q">分享</span><kbd class="ch-cmdk-key">Esc</kbd></div>
+    <div class="ch-cmdk-search">{{i search 16}}<span class="g-cmdk-q">令牌</span><kbd class="ch-cmdk-key">Esc</kbd></div>
     <div class="ch-cmdk-results">
       <div class="ch-menu-group">
-        <div class="ch-menu-heading">操作</div>
-        <div class="ch-menu-item is-active">{{i share-2 14}}<span class="ch-menu-label"><mark>分享</mark>到团队…</span></div>
-        <div class="ch-menu-item">{{i users 14}}<span class="ch-menu-label">查看<mark>分享</mark>给我的知识</span><span class="ch-menu-meta">与我共享</span></div>
+        <div class="ch-menu-heading">会话</div>
+        <div class="ch-menu-item is-active">{{i message-square 14}}<span class="ch-menu-label">修复刷新<mark>令牌</mark>过期后的 500</span><span class="ch-menu-meta">会话 · 接口测试</span></div>
       </div>
       <div class="ch-menu-group">
-        <div class="ch-menu-heading">最近</div>
-        <div class="ch-menu-item">{{i file-text 14}}<span class="ch-menu-label">接口规范的<mark>分享</mark>设置</span><span class="ch-menu-meta">知识库</span></div>
+        <div class="ch-menu-heading">文件与以往消息</div>
+        <div class="ch-menu-item">{{i history 14}}<span class="ch-menu-label">刷新<mark>令牌</mark>也过期时要重新登录吗？</span><span class="ch-menu-meta">消息记录</span></div>
       </div>
     </div>
     <div class="ch-cmdk-foot"><span><kbd>↑↓</kbd> 选择</span><span><kbd>Enter</kbd> 打开</span><span><kbd>Esc</kbd> 关闭</span></div>

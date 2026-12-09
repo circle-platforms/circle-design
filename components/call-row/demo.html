@@ -1,34 +1,197 @@
-<demo title="一次运行里的调用" note="点任意一行看参数和结果；令牌显示为“已隐藏”" layout="fill">
-  <ul class="ch-calls" aria-label="调用记录">
-    <li class="ch-calls-head" aria-hidden="true"><span>时间</span><span>调用</span><span>谁</span><span>结果</span><span>用时</span><span></span></li>
-    <li><details class="ch-call" data-result="ok" open>
-      <summary><span class="ch-call-time">14:02:17</span><span class="ch-call-what"><span class="ch-call-verb">读取知识</span><span class="ch-call-obj">接口规范 › 认证</span></span><span class="ch-call-who">张三 · Circle</span><span class="ch-call-result"><span class="ch-dot"></span>成功</span><span class="ch-call-dur">0.4 秒</span>{{i chevron-right 14 ch-call-chev}}</summary>
-      <div class="ch-call-body">
-        <div><span class="ch-call-label">参数</span><dl class="ch-call-args"><div><dt>位置</dt><dd>接口规范 › 认证</dd></div><div><dt>搜索</dt><dd>“401 过期”</dd></div><div><dt>令牌</dt><dd class="is-hidden">{{i eye-off 12}}已隐藏</dd></div></dl></div>
-        <p class="ch-call-out">返回 3 条知识 · 2.1 KB</p>
-        <details class="ch-tech"><summary>{{i chevron-right 12 ch-tech-chev}}技术详情</summary><div class="ch-tech-body"><dl class="ch-tech-list"><div><dt>工具</dt><dd>get_nodes</dd><button type="button" class="ch-tech-copy" aria-label="复制 工具">{{i copy 13}}</button></div><div><dt>调用编号</dt><dd>call_4c7e1a90d2f3</dd><button type="button" class="ch-tech-copy" aria-label="复制 调用编号">{{i copy 13}}</button></div></dl></div></details>
-      </div>
-    </details></li>
-    <li><details class="ch-call" data-result="refused">
-      <summary><span class="ch-call-time">14:02:31</span><span class="ch-call-what"><span class="ch-call-verb">提交结果</span><span class="ch-call-obj">17 条用例</span></span><span class="ch-call-who">张三 · Circle</span><span class="ch-call-result"><span class="ch-dot"></span>被拒绝</span><span class="ch-call-dur">1.2 秒</span>{{i chevron-right 14 ch-call-chev}}</summary>
-      <div class="ch-call-body">
-        <p class="ch-refusal-text"><b>服务器拒绝了：</b>引用的原文找不到：接口规范 › 认证 › 第 4 段。<span class="ch-refusal-fix">先读取这一段，再引用读到的地址；其余 16 条不用改。</span></p>
-        <div><span class="ch-call-label">参数</span><dl class="ch-call-args"><div><dt>条目</dt><dd>17 条</dd></div><div><dt>引用</dt><dd>接口规范 › 认证 › 第 4 段</dd></div></dl></div>
-      </div>
-    </details></li>
-    <li><details class="ch-call" data-result="error">
-      <summary><span class="ch-call-time">13:41:30</span><span class="ch-call-what"><span class="ch-call-verb">读取缺陷</span><span class="ch-call-obj">缺陷系统 · 10427</span></span><span class="ch-call-who">李四 · Cursor</span><span class="ch-call-result"><span class="ch-dot"></span>超时</span><span class="ch-call-dur">30.0 秒</span>{{i chevron-right 14 ch-call-chev}}</summary>
-      <div class="ch-call-body"><p class="ch-call-out">缺陷系统 30 秒内没有响应。稍后重试同一个请求。</p></div>
-    </details></li>
-    <li><details class="ch-call" data-result="running">
-      <summary><span class="ch-call-time">14:03:02</span><span class="ch-call-what"><span class="ch-call-verb">开始运行</span><span class="ch-call-obj">生成用例</span></span><span class="ch-call-who">王五 · Claude Code</span><span class="ch-call-result"><span class="ch-dot ch-m-pulse"></span>正在处理</span><span class="ch-call-dur">—</span>{{i chevron-right 14 ch-call-chev}}</summary>
-      <div class="ch-call-body"><div><span class="ch-call-label">参数</span><dl class="ch-call-args"><div><dt>工作流</dt><dd>生成用例</dd></div><div><dt>需求</dt><dd>需求 › 认证 › 会话过期</dd></div></dl></div></div>
-    </details></li>
-  </ul>
+<demo title="记录页的调用记录" note="管理员看到的样子；点一行或行尾的箭头，在原处展开这条记录的详情。↑ ↓ 在行间移动，Esc 收起" layout="fill">
+  <div class="g-call-page">
+    <p class="g-call-facts">本页 7 条 · 新的在前</p>
+    <div class="ch-calls">
+      <table class="ch-calls-table">
+        <caption class="ch-visually-hidden">调用记录</caption>
+        <thead><tr><th scope="col">时间</th><th scope="col" class="ch-calls-member">成员</th><th scope="col">工具</th><th scope="col">调用结果</th><th scope="col" class="ch-calls-receipt">回执</th><th scope="col" class="ch-calls-code">错误码</th><th scope="col" class="ch-calls-ms">耗时（毫秒）</th><th scope="col" class="ch-calls-run">任务</th><th scope="col" class="ch-calls-end"><span class="ch-visually-hidden">详情</span></th></tr></thead>
+        <tbody class="ch-call" data-result="error">
+          <tr class="ch-call-row"><td><time class="ch-call-time" datetime="2026-12-09T14:02:31+08:00">今天 14:02</time></td><td class="ch-calls-member">张三</td><td class="ch-call-tool">提交结果 <span class="ch-call-code ch-call-code--name">submit_result</span></td><td><span class="ch-call-result"><span class="ch-dot"></span>出错</span></td><td class="ch-calls-receipt">未受理</td><td class="ch-calls-code"><span class="ch-call-code">SUBMISSION_SCHEMA_VIOLATION</span></td><td class="ch-calls-ms">1,240</td><td class="ch-calls-run"><a href="#">查看任务<span class="ch-visually-hidden">（今天 14:02 的调用）</span></a></td><td class="ch-calls-end"><button type="button" class="ch-call-toggle" aria-expanded="false" aria-controls="cr-a1" aria-label="详情：提交结果，今天 14:02">{{i chevron-right 14}}</button></td></tr>
+          <tr class="ch-call-more" id="cr-a1"><td colspan="9"><div class="ch-call-fold" inert><div class="ch-call-body">
+            <div class="ch-call-head"><span class="ch-tag">调用记录</span><strong class="ch-call-title">提交结果</strong></div>
+            <dl class="ch-kv">
+              <div><dt>时间</dt><dd><time class="ch-when" datetime="2026-12-09T14:02:31+08:00">今天 14:02</time></dd></div>
+              <div><dt>成员</dt><dd>张三</dd></div>
+              <div><dt>调用结果</dt><dd>出错</dd></div>
+              <div><dt>核对结果</dt><dd>未受理</dd></div>
+              <div><dt>错误码</dt><dd><span class="ch-call-code">SUBMISSION_SCHEMA_VIOLATION</span></dd></div>
+              <div><dt>耗时</dt><dd>1.2 秒</dd></div>
+              <div><dt>任务</dt><dd><a href="#">查看任务</a></dd></div>
+            </dl>
+            <details class="ch-tech"><summary>{{i chevron-right 12 ch-tech-chev}}查看编号</summary><div class="ch-tech-body"><pre class="ch-tech-pre">{
+  "at": "2026-12-09T06:02:31.418Z",
+  "trace_id": "4bf92f3577b34da6a3ce929d0e0e4736",
+  "span_id": "00f067aa0ba902b7",
+  "user": "usr_01jf3k8m2n4p6q8r0s2t4v6w8x",
+  "tool": "submit_result",
+  "run": "run_01jf3k9a1b3c5d7e9f1g3h5j7k",
+  "args_size": 18342,
+  "call_result": "error",
+  "acceptance": "not_accepted",
+  "error_code": "SUBMISSION_SCHEMA_VIOLATION",
+  "duration_ms": 1240
+}</pre></div></details>
+          </div></div></td></tr>
+        </tbody>
+        <tbody class="ch-call" data-result="ok">
+          <tr class="ch-call-row"><td><time class="ch-call-time" datetime="2026-12-09T14:01:12+08:00">今天 14:01</time></td><td class="ch-calls-member">张三</td><td class="ch-call-tool">读取知识 <span class="ch-call-code ch-call-code--name">get_nodes</span></td><td><span class="ch-call-result"><span class="ch-dot"></span>正常</span></td><td class="ch-calls-receipt"><span class="ch-visually-hidden">不适用</span></td><td class="ch-calls-code"><span class="ch-visually-hidden">无</span></td><td class="ch-calls-ms">380</td><td class="ch-calls-run"><a href="#">查看任务<span class="ch-visually-hidden">（今天 14:01 的调用）</span></a></td><td class="ch-calls-end"><button type="button" class="ch-call-toggle" aria-expanded="false" aria-controls="cr-a2" aria-label="详情：读取知识，今天 14:01">{{i chevron-right 14}}</button></td></tr>
+          <tr class="ch-call-more" id="cr-a2"><td colspan="9"><div class="ch-call-fold" inert><div class="ch-call-body">
+            <div class="ch-call-head"><span class="ch-tag">调用记录</span><strong class="ch-call-title">读取知识</strong></div>
+            <dl class="ch-kv">
+              <div><dt>时间</dt><dd><time class="ch-when" datetime="2026-12-09T14:01:12+08:00">今天 14:01</time></dd></div>
+              <div><dt>成员</dt><dd>张三</dd></div>
+              <div><dt>调用结果</dt><dd>正常</dd></div>
+              <div><dt>核对结果</dt><dd>不适用</dd></div>
+              <div><dt>错误码</dt><dd>无</dd></div>
+              <div><dt>耗时</dt><dd>380 毫秒</dd></div>
+              <div><dt>任务</dt><dd><a href="#">查看任务</a></dd></div>
+            </dl>
+          </div></div></td></tr>
+        </tbody>
+        <tbody class="ch-call" data-result="ok">
+          <tr class="ch-call-row"><td><time class="ch-call-time" datetime="2026-12-09T13:58:40+08:00">今天 13:58</time></td><td class="ch-calls-member">张三</td><td class="ch-call-tool">启动任务 <span class="ch-call-code ch-call-code--name">start_run</span></td><td><span class="ch-call-result"><span class="ch-dot"></span>正常</span></td><td class="ch-calls-receipt"><span class="ch-visually-hidden">不适用</span></td><td class="ch-calls-code"><span class="ch-visually-hidden">无</span></td><td class="ch-calls-ms">820</td><td class="ch-calls-run"><a href="#">查看任务<span class="ch-visually-hidden">（今天 13:58 的调用）</span></a></td><td class="ch-calls-end"><button type="button" class="ch-call-toggle" aria-expanded="false" aria-controls="cr-a3" aria-label="详情：启动任务，今天 13:58">{{i chevron-right 14}}</button></td></tr>
+          <tr class="ch-call-more" id="cr-a3"><td colspan="9"><div class="ch-call-fold" inert><div class="ch-call-body">
+            <div class="ch-call-head"><span class="ch-tag">调用记录</span><strong class="ch-call-title">启动任务</strong></div>
+            <dl class="ch-kv">
+              <div><dt>时间</dt><dd><time class="ch-when" datetime="2026-12-09T13:58:40+08:00">今天 13:58</time></dd></div>
+              <div><dt>成员</dt><dd>张三</dd></div>
+              <div><dt>调用结果</dt><dd>正常</dd></div>
+              <div><dt>核对结果</dt><dd>不适用</dd></div>
+              <div><dt>错误码</dt><dd>无</dd></div>
+              <div><dt>耗时</dt><dd>820 毫秒</dd></div>
+              <div><dt>任务</dt><dd><a href="#">查看任务</a></dd></div>
+            </dl>
+          </div></div></td></tr>
+        </tbody>
+        <tbody class="ch-call" data-result="ok">
+          <tr class="ch-call-row"><td><time class="ch-call-time" datetime="2026-12-09T13:57:05+08:00">今天 13:57</time></td><td class="ch-calls-member">张三</td><td class="ch-call-tool">查询工作流 <span class="ch-call-code ch-call-code--name">list_task_packs</span></td><td><span class="ch-call-result"><span class="ch-dot"></span>正常</span></td><td class="ch-calls-receipt"><span class="ch-visually-hidden">不适用</span></td><td class="ch-calls-code"><span class="ch-visually-hidden">无</span></td><td class="ch-calls-ms">96</td><td class="ch-calls-run"><span class="ch-visually-hidden">无</span></td><td class="ch-calls-end"><button type="button" class="ch-call-toggle" aria-expanded="false" aria-controls="cr-a4" aria-label="详情：查询工作流，今天 13:57">{{i chevron-right 14}}</button></td></tr>
+          <tr class="ch-call-more" id="cr-a4"><td colspan="9"><div class="ch-call-fold" inert><div class="ch-call-body">
+            <div class="ch-call-head"><span class="ch-tag">调用记录</span><strong class="ch-call-title">查询工作流</strong></div>
+            <dl class="ch-kv">
+              <div><dt>时间</dt><dd><time class="ch-when" datetime="2026-12-09T13:57:05+08:00">今天 13:57</time></dd></div>
+              <div><dt>成员</dt><dd>张三</dd></div>
+              <div><dt>调用结果</dt><dd>正常</dd></div>
+              <div><dt>核对结果</dt><dd>不适用</dd></div>
+              <div><dt>错误码</dt><dd>无</dd></div>
+              <div><dt>耗时</dt><dd>96 毫秒</dd></div>
+              <div><dt>任务</dt><dd>无</dd></div>
+            </dl>
+          </div></div></td></tr>
+        </tbody>
+        <tbody class="ch-call is-open" data-result="error">
+          <tr class="ch-call-row"><td><time class="ch-call-time" datetime="2026-12-09T13:41:07+08:00">今天 13:41</time></td><td class="ch-calls-member">李四</td><td class="ch-call-tool">读取知识 <span class="ch-call-code ch-call-code--name">get_nodes</span></td><td><span class="ch-call-result"><span class="ch-dot"></span>出错</span></td><td class="ch-calls-receipt"><span class="ch-visually-hidden">不适用</span></td><td class="ch-calls-code"><span class="ch-call-code">SOURCE_UNAVAILABLE</span></td><td class="ch-calls-ms">2,310</td><td class="ch-calls-run"><a href="#">查看任务<span class="ch-visually-hidden">（今天 13:41 的调用）</span></a></td><td class="ch-calls-end"><button type="button" class="ch-call-toggle" aria-expanded="true" aria-controls="cr-a5" aria-label="详情：读取知识，今天 13:41">{{i chevron-right 14}}</button></td></tr>
+          <tr class="ch-call-more" id="cr-a5"><td colspan="9"><div class="ch-call-fold"><div class="ch-call-body">
+            <div class="ch-call-head"><span class="ch-tag">调用记录</span><strong class="ch-call-title">读取知识</strong></div>
+            <dl class="ch-kv">
+              <div><dt>时间</dt><dd><time class="ch-when" datetime="2026-12-09T13:41:07+08:00">今天 13:41</time></dd></div>
+              <div><dt>成员</dt><dd>李四</dd></div>
+              <div><dt>调用结果</dt><dd>出错</dd></div>
+              <div><dt>核对结果</dt><dd>不适用</dd></div>
+              <div><dt>错误码</dt><dd><span class="ch-call-code">SOURCE_UNAVAILABLE</span></dd></div>
+              <div><dt>耗时</dt><dd>2.3 秒</dd></div>
+              <div><dt>任务</dt><dd><a href="#">查看任务</a></dd></div>
+            </dl>
+            <section class="ch-call-note" aria-label="管理员备注"><h4 class="ch-call-label">管理员备注</h4><p class="ch-call-note-text">get_nodes: the credential for 需求系统 was refused by the source (HTTP 401)</p></section>
+            <details class="ch-tech"><summary>{{i chevron-right 12 ch-tech-chev}}查看编号</summary><div class="ch-tech-body"><pre class="ch-tech-pre">{
+  "at": "2026-12-09T05:41:07.052Z",
+  "trace_id": "0af7651916cd43dd8448eb211c80319c",
+  "span_id": "b7ad6b7169203331",
+  "user": "usr_01jf2w5y7z9a1b3c5d7e9f1g3h",
+  "tool": "get_nodes",
+  "run": "run_01jf2w4q6r8s0t2u4v6w8x0y2z",
+  "args_size": 214,
+  "call_result": "error",
+  "acceptance": null,
+  "error_code": "SOURCE_UNAVAILABLE",
+  "duration_ms": 2310,
+  "admin_note": "get_nodes: the credential for 需求系统 was refused by the source (HTTP 401)"
+}</pre></div></details>
+          </div></div></td></tr>
+        </tbody>
+        <tbody class="ch-call" data-result="transport_failure">
+          <tr class="ch-call-row"><td><time class="ch-call-time" datetime="2026-12-09T13:40:51+08:00">今天 13:40</time></td><td class="ch-calls-member">王五</td><td class="ch-call-tool"><span class="ch-call-code">mcp</span></td><td><span class="ch-call-result"><span class="ch-dot"></span>传输失败</span></td><td class="ch-calls-receipt"><span class="ch-visually-hidden">不适用</span></td><td class="ch-calls-code"><span class="ch-visually-hidden">无</span></td><td class="ch-calls-ms">12</td><td class="ch-calls-run"><span class="ch-visually-hidden">无</span></td><td class="ch-calls-end"><button type="button" class="ch-call-toggle" aria-expanded="false" aria-controls="cr-a6" aria-label="详情：mcp，今天 13:40">{{i chevron-right 14}}</button></td></tr>
+          <tr class="ch-call-more" id="cr-a6"><td colspan="9"><div class="ch-call-fold" inert><div class="ch-call-body">
+            <div class="ch-call-head"><span class="ch-tag">调用记录</span><strong class="ch-call-title">mcp</strong></div>
+            <dl class="ch-kv">
+              <div><dt>时间</dt><dd><time class="ch-when" datetime="2026-12-09T13:40:51+08:00">今天 13:40</time></dd></div>
+              <div><dt>成员</dt><dd>王五</dd></div>
+              <div><dt>调用结果</dt><dd>传输失败</dd></div>
+              <div><dt>核对结果</dt><dd>不适用</dd></div>
+              <div><dt>错误码</dt><dd>无</dd></div>
+              <div><dt>耗时</dt><dd>12 毫秒</dd></div>
+              <div><dt>任务</dt><dd>无</dd></div>
+            </dl>
+          </div></div></td></tr>
+        </tbody>
+        <tbody class="ch-call" data-result="ok">
+          <tr class="ch-call-row"><td><time class="ch-call-time" datetime="2026-12-08T17:20:44+08:00">昨天</time></td><td class="ch-calls-member">李四</td><td class="ch-call-tool">提交结果 <span class="ch-call-code ch-call-code--name">submit_result</span></td><td><span class="ch-call-result"><span class="ch-dot"></span>正常</span></td><td class="ch-calls-receipt">已受理</td><td class="ch-calls-code"><span class="ch-visually-hidden">无</span></td><td class="ch-calls-ms">1,180</td><td class="ch-calls-run"><a href="#">查看任务<span class="ch-visually-hidden">（昨天的调用）</span></a></td><td class="ch-calls-end"><button type="button" class="ch-call-toggle" aria-expanded="false" aria-controls="cr-a7" aria-label="详情：提交结果，昨天">{{i chevron-right 14}}</button></td></tr>
+          <tr class="ch-call-more" id="cr-a7"><td colspan="9"><div class="ch-call-fold" inert><div class="ch-call-body">
+            <div class="ch-call-head"><span class="ch-tag">调用记录</span><strong class="ch-call-title">提交结果</strong></div>
+            <dl class="ch-kv">
+              <div><dt>时间</dt><dd><time class="ch-when" datetime="2026-12-08T17:20:44+08:00">昨天</time></dd></div>
+              <div><dt>成员</dt><dd>李四</dd></div>
+              <div><dt>调用结果</dt><dd>正常</dd></div>
+              <div><dt>核对结果</dt><dd>已受理</dd></div>
+              <div><dt>错误码</dt><dd>无</dd></div>
+              <div><dt>耗时</dt><dd>1.2 秒</dd></div>
+              <div><dt>任务</dt><dd><a href="#">查看任务</a></dd></div>
+            </dl>
+          </div></div></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
 </demo>
 
-<demo title="实时" note="新来的调用从顶部进入，整行淡蓝高亮一次；点右上角重播" layout="fill" replay>
-  <ul class="ch-calls" aria-label="最新调用" data-g-calls-live>
-    <li><details class="ch-call" data-result="ok"><summary><span class="ch-call-time">14:01:55</span><span class="ch-call-what"><span class="ch-call-verb">读取知识</span><span class="ch-call-obj">错误码 › E1042</span></span><span class="ch-call-who">张三 · Circle</span><span class="ch-call-result"><span class="ch-dot"></span>成功</span><span class="ch-call-dur">0.3 秒</span>{{i chevron-right 14 ch-call-chev}}</summary><div class="ch-call-body"><p class="ch-call-out">返回 1 条知识</p></div></details></li>
-  </ul>
+<demo title="窄的地方" note="宽度不够时先收起回执、错误码、耗时，再收起成员和任务；收起的都在展开后的详情里" layout="center">
+  <div class="g-call-narrow">
+    <div class="ch-calls">
+      <table class="ch-calls-table">
+        <caption class="ch-visually-hidden">调用记录</caption>
+        <thead><tr><th scope="col">时间</th><th scope="col" class="ch-calls-member">成员</th><th scope="col">工具</th><th scope="col">调用结果</th><th scope="col" class="ch-calls-receipt">回执</th><th scope="col" class="ch-calls-code">错误码</th><th scope="col" class="ch-calls-ms">耗时（毫秒）</th><th scope="col" class="ch-calls-run">任务</th><th scope="col" class="ch-calls-end"><span class="ch-visually-hidden">详情</span></th></tr></thead>
+        <tbody class="ch-call is-open" data-result="error">
+          <tr class="ch-call-row"><td><time class="ch-call-time" datetime="2026-12-09T14:02:31+08:00">今天 14:02</time></td><td class="ch-calls-member">张三</td><td class="ch-call-tool">提交结果 <span class="ch-call-code ch-call-code--name">submit_result</span></td><td><span class="ch-call-result"><span class="ch-dot"></span>出错</span></td><td class="ch-calls-receipt">未受理</td><td class="ch-calls-code"><span class="ch-call-code">SUBMISSION_SCHEMA_VIOLATION</span></td><td class="ch-calls-ms">1,240</td><td class="ch-calls-run"><a href="#">查看任务<span class="ch-visually-hidden">（今天 14:02 的调用）</span></a></td><td class="ch-calls-end"><button type="button" class="ch-call-toggle" aria-expanded="true" aria-controls="cr-b1" aria-label="详情：提交结果，今天 14:02">{{i chevron-right 14}}</button></td></tr>
+          <tr class="ch-call-more" id="cr-b1"><td colspan="9"><div class="ch-call-fold"><div class="ch-call-body">
+            <dl class="ch-kv">
+              <div><dt>时间</dt><dd><time class="ch-when" datetime="2026-12-09T14:02:31+08:00">今天 14:02</time></dd></div>
+              <div><dt>成员</dt><dd>张三</dd></div>
+              <div><dt>调用结果</dt><dd>出错</dd></div>
+              <div><dt>核对结果</dt><dd>未受理</dd></div>
+              <div><dt>错误码</dt><dd><span class="ch-call-code">SUBMISSION_SCHEMA_VIOLATION</span></dd></div>
+              <div><dt>耗时</dt><dd>1.2 秒</dd></div>
+              <div><dt>任务</dt><dd><a href="#">查看任务</a></dd></div>
+            </dl>
+          </div></div></td></tr>
+        </tbody>
+        <tbody class="ch-call" data-result="ok">
+          <tr class="ch-call-row"><td><time class="ch-call-time" datetime="2026-12-09T14:01:12+08:00">今天 14:01</time></td><td class="ch-calls-member">张三</td><td class="ch-call-tool">读取知识 <span class="ch-call-code ch-call-code--name">get_nodes</span></td><td><span class="ch-call-result"><span class="ch-dot"></span>正常</span></td><td class="ch-calls-receipt"><span class="ch-visually-hidden">不适用</span></td><td class="ch-calls-code"><span class="ch-visually-hidden">无</span></td><td class="ch-calls-ms">380</td><td class="ch-calls-run"><a href="#">查看任务<span class="ch-visually-hidden">（今天 14:01 的调用）</span></a></td><td class="ch-calls-end"><button type="button" class="ch-call-toggle" aria-expanded="false" aria-controls="cr-b2" aria-label="详情：读取知识，今天 14:01">{{i chevron-right 14}}</button></td></tr>
+          <tr class="ch-call-more" id="cr-b2"><td colspan="9"><div class="ch-call-fold" inert><div class="ch-call-body">
+            <dl class="ch-kv">
+              <div><dt>时间</dt><dd><time class="ch-when" datetime="2026-12-09T14:01:12+08:00">今天 14:01</time></dd></div>
+              <div><dt>成员</dt><dd>张三</dd></div>
+              <div><dt>调用结果</dt><dd>正常</dd></div>
+              <div><dt>核对结果</dt><dd>不适用</dd></div>
+              <div><dt>错误码</dt><dd>无</dd></div>
+              <div><dt>耗时</dt><dd>380 毫秒</dd></div>
+              <div><dt>任务</dt><dd><a href="#">查看任务</a></dd></div>
+            </dl>
+          </div></div></td></tr>
+        </tbody>
+        <tbody class="ch-call" data-result="transport_failure">
+          <tr class="ch-call-row"><td><time class="ch-call-time" datetime="2026-12-09T13:40:51+08:00">今天 13:40</time></td><td class="ch-calls-member">王五</td><td class="ch-call-tool"><span class="ch-call-code">mcp</span></td><td><span class="ch-call-result"><span class="ch-dot"></span>传输失败</span></td><td class="ch-calls-receipt"><span class="ch-visually-hidden">不适用</span></td><td class="ch-calls-code"><span class="ch-visually-hidden">无</span></td><td class="ch-calls-ms">12</td><td class="ch-calls-run"><span class="ch-visually-hidden">无</span></td><td class="ch-calls-end"><button type="button" class="ch-call-toggle" aria-expanded="false" aria-controls="cr-b3" aria-label="详情：mcp，今天 13:40">{{i chevron-right 14}}</button></td></tr>
+          <tr class="ch-call-more" id="cr-b3"><td colspan="9"><div class="ch-call-fold" inert><div class="ch-call-body">
+            <dl class="ch-kv">
+              <div><dt>时间</dt><dd><time class="ch-when" datetime="2026-12-09T13:40:51+08:00">今天 13:40</time></dd></div>
+              <div><dt>成员</dt><dd>王五</dd></div>
+              <div><dt>调用结果</dt><dd>传输失败</dd></div>
+              <div><dt>核对结果</dt><dd>不适用</dd></div>
+              <div><dt>错误码</dt><dd>无</dd></div>
+              <div><dt>耗时</dt><dd>12 毫秒</dd></div>
+              <div><dt>任务</dt><dd>无</dd></div>
+            </dl>
+          </div></div></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
 </demo>

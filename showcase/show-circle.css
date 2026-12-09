@@ -3,6 +3,3 @@
 .g-swork-app .ch-wb-convo, .g-swork-app .ch-overview-list { scrollbar-width: none; }
 .g-swork-app .ch-wb-convo::-webkit-scrollbar, .g-swork-app .ch-overview-list::-webkit-scrollbar { display: none; }
 .g-swork-app .ch-wb-thread { padding-bottom: 8px; }
-.g-swork-empty { margin: 2px 0 4px; color: var(--text-tertiary); font: var(--t-small); }
-/* Sparkles round the new pull request row; the row stays a row while they play. */
-.g-swork-app .ch-overview-row.ch-twinkle { display: flex; }

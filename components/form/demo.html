@@ -1,88 +1,85 @@
-<demo title="新建工作流" note="直接点“创建工作流”看出错的样子：字段下方各自标出，顶部汇总可以点过去；填好后再提交" layout="fill">
+<demo title="新建条目" note="知识库“我的”文件夹里新建一条知识。直接点“保存条目”看出错的样子：字段下方各自标出，顶部汇总可以点过去；填好后再保存" layout="fill">
   <div class="g-form-wrap">
-    <form class="ch-form" data-ch-form data-g-form>
+    <form class="ch-form" data-ch-form data-g-form data-fail-title="条目未保存">
       <header class="ch-form-head">
-        <h2 class="ch-form-title">新建工作流</h2>
-        <p class="ch-form-desc">工作流带验收标准：每次运行，Hub 都会对照它逐条判定结果。</p>
+        <h2 class="ch-form-title">新建条目</h2>
+        <p class="ch-form-desc">没有来源的笔记记为待验证；提供来源时逐字核对引文与路径，验证不代表陈述内容已被判为事实。</p>
       </header>
       <div class="ch-form-summary" role="alert" tabindex="-1" hidden></div>
 
       <section class="ch-form-section" aria-labelledby="fm-s1">
-        <div class="ch-form-section-head"><h3 id="fm-s1">基本信息</h3><p>名称和说明显示在工作流列表里，团队成员搜索时也用它们</p></div>
+        <div class="ch-form-section-head"><h3 id="fm-s1">条目</h3><p>陈述写一件可以核对的事；文件夹决定谁能读到它</p></div>
         <div class="ch-form-fields">
           <div class="ch-field">
-            <label class="ch-field-label" for="fm-name">名称<span class="ch-field-req" aria-hidden="true">*</span></label>
-            <div class="ch-input"><input id="fm-name" name="name" type="text" required placeholder="例如：登录接口回归" aria-describedby="fm-name-hint"></div>
-            <div class="ch-field-foot"><p class="ch-field-hint" id="fm-name-hint">动作 + 对象，一眼看出它做什么</p><span class="ch-field-count" data-max="30"></span></div>
+            <label class="ch-field-label" for="fm-statement">陈述<span class="ch-field-req" aria-hidden="true">*</span></label>
+            <div class="ch-input ch-textarea"><textarea id="fm-statement" name="statement" required placeholder="例如：会话过期后调用登录接口返回 401"></textarea></div>
           </div>
-          <fieldset class="ch-radio-group area-workflow">
-            <legend>类型</legend>
-            <div class="ch-radio-cards">
-              <label class="ch-radio ch-radio--card"><input type="radio" name="kind" value="workflow" checked><span class="ch-radio-icon">{{i workflow}}</span><span class="ch-radio-text"><span class="ch-radio-title">工作流</span><span class="ch-radio-hint">带验收标准，每次运行都逐条判定</span></span></label>
-              <label class="ch-radio ch-radio--card"><input type="radio" name="kind" value="skill"><span class="ch-radio-icon">{{i sparkles}}</span><span class="ch-radio-text"><span class="ch-radio-title">通用技能</span><span class="ch-radio-hint">给 Circle 读的做法说明，不判定结果</span></span></label>
+          <div class="ch-form-row">
+            <div class="ch-field">
+              <label class="ch-field-label" for="fm-kind">类型</label>
+              <select id="fm-kind" name="kind" class="ch-select">
+                <button><selectedcontent></selectedcontent></button>
+                <option value="definition">定义</option>
+                <option value="behaviour">行为</option>
+                <option value="case">用例</option>
+                <option value="defect">缺陷</option>
+                <option value="observation" selected>观察</option>
+                <option value="procedure">步骤</option>
+                <option value="pitfall">常见误区</option>
+              </select>
             </div>
-          </fieldset>
-          <div class="ch-field">
-            <label class="ch-field-label" for="fm-desc">说明<span class="ch-field-opt">可选</span></label>
-            <div class="ch-input ch-textarea ch-textarea--short"><textarea id="fm-desc" name="desc" placeholder="例如：每晚回归登录、刷新令牌与退出的接口行为"></textarea></div>
-            <div class="ch-field-foot"><span class="ch-field-count" data-max="120"></span></div>
+            <div class="ch-field">
+              <label class="ch-field-label" for="fm-path">文件夹路径<span class="ch-field-req" aria-hidden="true">*</span></label>
+              <div class="ch-input"><input id="fm-path" name="path" type="text" required value="/接口规范/认证" data-max="2000"></div>
+            </div>
           </div>
         </div>
       </section>
 
       <section class="ch-form-section" aria-labelledby="fm-s2">
-        <div class="ch-form-section-head"><h3 id="fm-s2">验收</h3><p>判定时逐条对照；写不清楚的标准会被判为无结论</p></div>
+        <div class="ch-form-section-head"><h3 id="fm-s2">来源</h3><p>选一份这个文件夹里的原文，或填写别的引用；两处都填时以填写的引用为准</p></div>
         <div class="ch-form-fields">
           <div class="ch-field">
-            <label class="ch-field-label" for="fm-accept">验收标准<span class="ch-field-req" aria-hidden="true">*</span></label>
-            <div class="ch-input ch-textarea"><textarea id="fm-accept" name="accept" required data-msg-required="至少写一条验收标准" placeholder="一行一条，例如：会话过期后调用登录接口返回 401" aria-describedby="fm-accept-hint"></textarea></div>
-            <div class="ch-field-foot"><p class="ch-field-hint" id="fm-accept-hint">一行一条，写前置条件、操作和预期结果</p></div>
+            <label class="ch-field-label" for="fm-pick">来源 1（从这个文件夹的原文中选）</label>
+            <select id="fm-pick" name="source_pick_0" class="ch-select">
+              <button><selectedcontent></selectedcontent></button>
+              <option value="" selected>不从原文中选</option>
+              <option value="a">错误码对照表.xlsx</option>
+              <option value="b">接口规范.md</option>
+            </select>
           </div>
           <div class="ch-field">
-            <label class="ch-field-label" for="fm-product">适用产品</label>
-            <div class="ch-input ch-input--select"><select id="fm-product" name="product"><option>apv 10.5</option><option>apv 10.5.1</option><option>apv 10.4.6</option><option>不限产品</option></select>{{i chevron-down 14}}</div>
+            <label class="ch-field-label" for="fm-ground">来源引用 1</label>
+            <div class="ch-input"><input id="fm-ground" name="ground_0" type="text" aria-describedby="fm-ground-hint"></div>
+            <div class="ch-field-foot"><p class="ch-field-hint" id="fm-ground-hint">原文、知识条目或记录的引用；从上面选了原文时可留空</p></div>
           </div>
-          <div class="ch-form-row">
-            <div class="ch-field">
-              <label class="ch-field-label" for="fm-timeout">判定超时</label>
-              <div class="ch-input ch-number">
-                <button type="button" class="ch-number-step" data-step="-1" aria-label="减少 30 秒">{{i minus 14}}</button>
-                <input id="fm-timeout" name="timeout" type="text" inputmode="numeric" value="900" data-min="30" data-max="600" data-step="30" data-unit="秒" aria-describedby="fm-timeout-hint">
-                <span class="ch-input-affix">秒</span>
-                <button type="button" class="ch-number-step" data-step="1" aria-label="增加 30 秒">{{i plus 14}}</button>
-              </div>
-              <div class="ch-field-foot"><p class="ch-field-hint" id="fm-timeout-hint">30–600 秒</p></div>
-            </div>
-            <div class="ch-field">
-              <label class="ch-field-label" for="fm-conc">同时运行</label>
-              <div class="ch-input ch-number">
-                <button type="button" class="ch-number-step" data-step="-1" aria-label="减少 1 个">{{i minus 14}}</button>
-                <input id="fm-conc" name="concurrency" type="text" inputmode="numeric" value="4" data-min="1" data-max="8" data-unit="个">
-                <span class="ch-input-affix">个</span>
-                <button type="button" class="ch-number-step" data-step="1" aria-label="增加 1 个">{{i plus 14}}</button>
-              </div>
-              <div class="ch-field-foot"><p class="ch-field-hint">最多 8 个</p></div>
-            </div>
+          <div class="ch-field">
+            <label class="ch-field-label" for="fm-quote">逐字引文 1</label>
+            <div class="ch-input ch-textarea ch-textarea--short"><textarea id="fm-quote" name="quotation_0" placeholder="从原文里原样复制"></textarea></div>
           </div>
         </div>
       </section>
 
       <section class="ch-form-section" aria-labelledby="fm-s3">
-        <div class="ch-form-section-head"><h3 id="fm-s3">分享</h3><p>之后可以随时在工作流的“分享”里修改</p></div>
+        <div class="ch-form-section-head"><h3 id="fm-s3">结构化数据与适用条件</h3><p>都可以留空</p></div>
         <div class="ch-form-fields">
-          <fieldset class="ch-radio-group">
-            <legend class="ch-visually-hidden">谁能用</legend>
-            <label class="ch-radio"><input type="radio" name="share" value="me" checked><span class="ch-radio-text">仅自己可见<span class="ch-radio-hint">只在“我的”里出现</span></span></label>
-            <label class="ch-radio"><input type="radio" name="share" value="all"><span class="ch-radio-text">全员可见<span class="ch-radio-hint">公共空间里的每个人都能运行和引用</span></span></label>
-          </fieldset>
-          <label class="ch-switch"><span class="ch-switch-text"><span class="ch-switch-label">分享后通知成员</span><span class="ch-switch-hint">选“全员可见”时，团队成员会收到一条消息</span></span><input type="checkbox" switch role="switch" class="ch-switch-ctl" name="notify" checked></label>
+          <div class="ch-field">
+            <label class="ch-field-label" for="fm-data">结构化数据（可选 JSON）</label>
+            <div class="ch-input ch-textarea ch-textarea--short"><textarea id="fm-data" name="data" placeholder="{}" data-pattern="^\s*\{[\s\S]*\}\s*$" data-msg="这里填的不是 JSON 对象。写成 {&quot;字段&quot;:&quot;值&quot;} 这样；不需要时留空。" aria-describedby="fm-data-hint"></textarea></div>
+            <div class="ch-field-foot"><p class="ch-field-hint" id="fm-data-hint">留空表示没有；填写须是 JSON 对象，例如 {"字段":"值"}</p></div>
+          </div>
+          <div class="ch-field">
+            <label class="ch-field-label" for="fm-appl">适用条件（可选 JSON）</label>
+            <div class="ch-input ch-textarea ch-textarea--short"><textarea id="fm-appl" name="applicability" placeholder="留空表示未声明" data-pattern="^\s*\{[\s\S]*\}\s*$" data-msg="这里填的不是 JSON 对象。写成 {&quot;产品线&quot;:&quot;值&quot;} 这样；没有适用条件时留空。" aria-describedby="fm-appl-hint"></textarea></div>
+            <div class="ch-field-foot"><p class="ch-field-hint" id="fm-appl-hint">产品线、版本和运行环境等条件，须是 JSON 对象</p></div>
+          </div>
         </div>
       </section>
 
       <footer class="ch-form-actions">
-        <span class="ch-form-note">创建后可以在工作流里继续修改</span>
-        <button type="button" class="ch-btn ch-btn--ghost">取消</button>
-        <button type="submit" class="ch-btn ch-btn--primary">创建工作流</button>
+        <span class="ch-form-note">保存后可以在条目详情里编辑；修改会创建新条目并取代旧条目</span>
+        <button type="button" class="ch-btn ch-btn--ghost">取消并返回</button>
+        <button type="submit" class="ch-btn ch-btn--primary">保存条目</button>
       </footer>
     </form>
   </div>

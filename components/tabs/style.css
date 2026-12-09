@@ -33,7 +33,7 @@
   border-radius: 0;
   background: transparent;
   color: var(--text-tertiary);
-  font: 500 13px/1 var(--font-sans);
+  font: 500 calc(13px + var(--type-shift))/1 var(--font-sans);
   white-space: nowrap;
   text-decoration: none;
   cursor: pointer;
@@ -69,7 +69,7 @@
 
 /* Small: toolbars and panels. */
 .ch-tabs--sm .ch-tabs-list { --tab-h: 32px; gap: 16px; }
-.ch-tabs--sm .ch-tabs-tab { font-size: 12px; }
+.ch-tabs--sm .ch-tabs-tab { font-size: calc(12px + var(--type-shift)); }
 
 /* Icon tabs: square targets for tight drawer heads; the underline still names the choice. */
 .ch-tabs--icons .ch-tabs-list { --tab-h: 34px; gap: 2px; box-shadow: none; }

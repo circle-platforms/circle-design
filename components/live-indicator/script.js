@@ -1,9 +1,11 @@
 /* CH.live(el, { state, time }): set a live indicator's state and the time of the last update.
    States: live · paused · reconnecting · offline. The button pauses, resumes or retries and reports a ch-change event. */
 (() => {
-  const WORDS = { live: '实时更新', paused: '已暂停', reconnecting: '连接已断开 · 正在重连', offline: '无法重连' };
+  const WORDS = { live: '实时更新', paused: '已暂停', reconnecting: '连接中断，正在重新连接', offline: '无法重连' };
   const BUTTON = { live: ['暂停', '暂停实时更新'], paused: ['继续', '继续实时更新'], offline: ['重试', '重新连接'] };
-  const ANNOUNCE = { paused: '已暂停实时更新', live: '已恢复实时更新', reconnecting: '连接已断开，正在重连', offline: '无法重连' };
+  const ANNOUNCE = { paused: '已暂停实时更新', live: '已恢复实时更新', reconnecting: '连接中断，正在重新连接', offline: '无法重连' };
+  /* While the connection is down the time says how old the page's data is. */
+  const SEP = { reconnecting: '· 数据截至' };
 
   const swap = (el) => { el.classList.remove('ch-m-swap'); void el.offsetWidth; el.classList.add('ch-m-swap'); };
 
@@ -16,9 +18,8 @@
       if (prev) swap(word);
       const sep = el.querySelector('.ch-live-sep');
       const stamp = el.querySelector('.ch-live-time');
-      const showTime = state !== 'reconnecting';
-      if (sep) sep.hidden = !showTime;
-      if (stamp) stamp.hidden = !showTime;
+      if (sep) { sep.hidden = false; sep.textContent = SEP[state] || '· 截至'; }
+      if (stamp) stamp.hidden = false;
       const btn = el.querySelector('.ch-live-btn');
       if (btn) {
         btn.hidden = !BUTTON[state];

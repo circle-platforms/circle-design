@@ -1,65 +1,30 @@
-.ch-conflict {
-  --flash: color-mix(in srgb, var(--status-pass) 14%, transparent);
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  min-width: 0;
-  container-type: inline-size;
-}
-.ch-conflict-head { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
-.ch-conflict-state { display: inline-flex; }
-.ch-conflict-title { margin: 0; font: var(--t-section-title); color: var(--text-primary); text-wrap: balance; }
-.ch-conflict-sub { margin: 0; font: var(--t-small); color: var(--text-secondary); text-wrap: pretty; max-width: 68ch; }
+/* Resolving a conflict, inside the "处理冲突" dialog: the content box over the candidate choice, then the preview. */
+.ch-conflict { --flash: color-mix(in srgb, var(--status-pass) 12%, transparent); }
+.ch-conflict-edit { display: flex; flex-direction: column; gap: 14px; }
+.ch-conflict-edit[hidden], .ch-conflict-preview[hidden], .ch-conflict-done[hidden] { display: none; }
 
-/* The two versions, side by side; one is chosen like a radio. */
-.ch-conflict-sides { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-@container (width < 560px) { .ch-conflict-sides { grid-template-columns: minmax(0, 1fr); } }
-.ch-conflict-side {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  min-width: 0;
-  padding: 12px;
-  border-radius: var(--radius-lg);
-  background: var(--surface-1);
-  box-shadow: inset 0 0 0 1px var(--line-hairline);
-  cursor: pointer;
-  transition: background-color var(--dur-fast) var(--ease-standard), box-shadow var(--dur-fast) var(--ease-standard), opacity var(--dur-base) var(--ease-standard);
-}
-.ch-conflict-side:hover { box-shadow: inset 0 0 0 1px var(--line-control); }
-.ch-conflict-side input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
-.ch-conflict-side:has(input:focus-visible) { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
-.ch-conflict-side:has(input:checked) { background: color-mix(in srgb, var(--area-knowledge) 8%, var(--surface-1)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--area-knowledge) 45%, transparent); }
-.ch-conflict-sides:has(input:checked) .ch-conflict-side:not(:has(input:checked)) { opacity: .6; }
-.ch-conflict-side-head { display: flex; align-items: center; gap: 8px; min-width: 0; }
-.ch-conflict-where { display: inline-flex; align-items: center; gap: 6px; font: 600 13px/20px var(--font-sans); color: var(--text-primary); white-space: nowrap; }
-.ch-conflict-where > .ch-i { width: 14px; height: 14px; color: var(--text-tertiary); }
-.ch-conflict-who { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: var(--t-caption); color: var(--text-tertiary); }
-/* The radio mark in the corner. */
-.ch-conflict-side-head::after { content: ""; flex: none; margin-left: auto; width: 16px; height: 16px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--line-control); transition: box-shadow var(--dur-base) var(--ease-pop); }
-.ch-conflict-side:has(input:checked) .ch-conflict-side-head::after { box-shadow: inset 0 0 0 5px var(--area-knowledge); }
-.ch-conflict-text { margin: 0; font: 400 13px/21px var(--font-sans); color: var(--text-primary); text-wrap: pretty; overflow-wrap: break-word; }
-.ch-conflict-text del { padding: 0 2px; border-radius: 3px; background: var(--status-fail-bg); color: var(--status-fail-text); text-decoration-color: color-mix(in srgb, var(--status-fail-text) 70%, transparent); }
-.ch-conflict-text ins { padding: 0 2px; border-radius: 3px; background: var(--status-pass-bg); color: var(--status-pass-text); text-decoration: none; }
-.ch-conflict-diffs { font: var(--t-caption); color: var(--text-tertiary); }
+/* After "检查更改": the title and the text that will be saved, swapping in where the fields were. */
+.ch-conflict-preview { display: flex; flex-direction: column; gap: 10px; }
+.ch-conflict-preview:not([hidden]) { animation: ch-swap-in var(--dur-slow) var(--ease-enter) both; }
+.ch-conflict-preview > p { margin: 0; }
+.ch-conflict-preview-title { font: var(--t-body-strong); color: var(--text-primary); }
+.ch-conflict-preview-text { margin: 0; max-height: 40vh; overflow: auto; padding: 10px 12px; border-radius: var(--radius-md); background: var(--surface-sunken); color: var(--text-primary); font: var(--t-small); white-space: pre-wrap; overflow-wrap: anywhere; }
 
-/* Merging: one editable text, filled with both sides. */
-.ch-conflict-merge { display: flex; flex-direction: column; gap: 8px; }
-.ch-conflict-merge[hidden] { display: none; }
-.ch-conflict-merge label { font: var(--t-label); letter-spacing: var(--t-label-ls); color: var(--text-tertiary); }
-.ch-conflict-merge textarea { width: 100%; min-height: 96px; padding: 10px 12px; border: 0; border-radius: var(--radius-md); background: var(--surface-sunken); box-shadow: inset 0 0 0 1px var(--line-control); color: var(--text-primary); font: 400 13px/21px var(--font-sans); resize: vertical; field-sizing: content; }
-.ch-conflict-merge textarea:focus { outline: none; box-shadow: inset 0 0 0 1px var(--focus-ring), 0 0 0 3px color-mix(in srgb, var(--focus-ring) 22%, transparent); }
-
-.ch-conflict-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding-top: 12px; box-shadow: inset 0 1px 0 var(--line-hairline); }
-.ch-conflict-foot > :first-child { margin-right: auto; }
-.ch-conflict-note { font: var(--t-caption); color: var(--text-tertiary); }
-
-/* Resolved: what was kept, where the other one went. */
-.ch-conflict-done { display: flex; align-items: center; gap: 8px; margin: 0; padding: 10px 12px; border-radius: var(--radius-md); background: var(--status-pass-bg); color: var(--status-pass-text); font: var(--t-small); }
-.ch-conflict-done[hidden] { display: none; }
+/* Resolved: the check is drawn once. */
+.ch-conflict-done { display: flex; align-items: center; gap: 8px; margin: 0; padding: 10px 12px; border-radius: var(--radius-md); background: var(--status-pass-bg); color: var(--text-primary); font: var(--t-small); }
 .ch-conflict-done:not([hidden]) { animation: ch-swap-in var(--dur-slow) var(--ease-enter) both; }
-.ch-conflict-done > .ch-i { --len: 10; }
-.ch-conflict-done > .ch-i { flex: none; }
-.ch-conflict-done span { color: var(--text-primary); }
-.ch-conflict-sides[hidden], .ch-conflict-foot[hidden] { display: none; }
+.ch-conflict-done > .ch-i { --len: 10; flex: none; color: var(--status-pass-text); }
+
+/* Where a conflict shows: the state in words, the sidebar's sync line, a refused change. */
+.ch-conflict-state { display: inline-flex; align-items: center; gap: 6px; color: var(--status-warn-text); white-space: nowrap; }
+.ch-conflict-state > .ch-dot, .ch-conflict-sync > .ch-dot { background: var(--status-warn); }
+.ch-conflict-sync { display: inline-flex; align-items: center; gap: 8px; max-width: 100%; min-width: 0; padding: 4px 0; border: 0; background: transparent; color: var(--status-warn-text); font: 400 calc(11px + var(--type-shift))/calc(16px + var(--type-shift)) var(--font-sans); text-align: left; cursor: pointer; }
+.ch-conflict-sync > span:last-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ch-conflict-sync:hover > span:last-child { text-decoration: underline; text-underline-offset: 3px; }
+.ch-conflict-sync:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; border-radius: var(--radius-xs); }
+.ch-conflict-refusal { display: flex; align-items: center; gap: 8px; margin: 0; color: var(--status-fail-text); font: var(--t-small); overflow-wrap: anywhere; }
+.ch-conflict-refusal > .ch-i { flex: none; width: 14px; height: 14px; }
+
+/* Console: the sync line on the knowledge page says how many, and that the client chooses. */
+.ch-conflict-line { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; margin: 0; font: var(--t-small); color: var(--text-secondary); }
+.ch-conflict-line + .ch-conflict-line { margin-top: 6px; font: var(--t-caption); color: var(--text-tertiary); }

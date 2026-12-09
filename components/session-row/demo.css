@@ -1,3 +1,6 @@
-.g-session-row-live { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
-.g-session-row-live > ul { width: 100%; }
-.g-session-row-card { width: 100%; }
+.g-session-side { width: 100%; max-width: 260px; margin-inline: auto; }
+.g-session-page { display: flex; flex-direction: column; gap: 10px; width: 100%; max-width: 680px; margin-inline: auto; }
+.g-session-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; }
+.g-session-search { flex: 1 1 200px; max-width: 300px; }
+.g-session-row-card { width: 100%; max-width: 240px; }
+.g-session-hub { width: 100%; border: 0; border-radius: 0; }

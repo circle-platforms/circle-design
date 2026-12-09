@@ -1,44 +1,113 @@
-<demo title="工作流与通用技能" note="卡片依次浮上来，最近 10 次的小格从底边逐个长出，次数滚到实际值；整张可点，Tab 只停在名字和“更多操作”上" layout="fill" replay>
-  <ul class="ch-flows ch-m-stagger" aria-label="工作流">
+<demo title="卡片" note="同一组事实排成网格：类型与所属、状态、验收要求与检查项几项、版本、使用范围、发布时间。卡片依次浮上来，项数滚到实际值；整张可点，Tab 只停在名字上" layout="fill" replay>
+  <ul class="ch-flows ch-m-stagger" aria-label="工作流与通用技能">
     <li><article class="ch-flow">
       <header class="ch-flow-head">
         <span class="ch-flow-icon">{{i workflow 16}}</span>
-        <div class="ch-flow-names"><h3 class="ch-flow-name"><a class="ch-flow-link" href="#">生成测试用例</a></h3><span class="ch-flow-kind">工作流 · 团队</span></div>
-        <button type="button" class="ch-icon-btn ch-icon-btn--sm ch-flow-more" aria-label="生成测试用例的更多操作">{{i ellipsis 14}}</button>
+        <div class="ch-flow-names"><h3 class="ch-flow-name"><a class="ch-flow-link" href="#">接口回归测试</a></h3><span class="ch-flow-kind">工作流 · 公共空间</span></div>
+        <span class="ch-flow-state ch-status ch-status--pass"><span class="ch-dot"></span>已发布</span>
       </header>
-      <p class="ch-flow-desc">从需求或缺陷生成测试用例，逐条对照验收检查后交付。</p>
-      <dl class="ch-flow-facts"><div><dt>验收</dt><dd>7 项检查</dd></div><div><dt>近 30 天</dt><dd><span data-count-to="42">42</span> 次</dd></div><div><dt>最近</dt><dd>今天 10:24</dd></div></dl>
-      <div class="ch-flow-runs"><span class="ch-flow-cells" role="img" aria-label="最近 10 次：8 次通过，1 次未通过，1 次正在运行"><span class="ch-flow-cell" data-r="pass" title="11-30 · 已通过"></span><span class="ch-flow-cell" data-r="pass" title="12-01 · 已通过"></span><span class="ch-flow-cell" data-r="fail" title="12-02 · 未通过"></span><span class="ch-flow-cell" data-r="pass" title="12-03 · 已通过"></span><span class="ch-flow-cell" data-r="pass" title="12-04 · 已通过"></span><span class="ch-flow-cell" data-r="pass" title="12-05 · 已通过"></span><span class="ch-flow-cell" data-r="pass" title="12-06 · 已通过"></span><span class="ch-flow-cell" data-r="pass" title="12-07 · 已通过"></span><span class="ch-flow-cell" data-r="pass" title="今天 09:12 · 已通过"></span><span class="ch-flow-cell" data-r="run" title="今天 10:24 · 正在运行"></span></span><span class="ch-flow-runs-note">通过 <b data-count-to="8">8</b> / 10</span></div>
+      <dl class="ch-flow-facts"><div><dt>验收要求</dt><dd><span data-count-to="7">7</span> 项</dd></div><div><dt>检查项</dt><dd><span data-count-to="5">5</span> 项</dd></div><div><dt>版本</dt><dd>1.3.0</dd></div></dl>
+      <div class="ch-flow-foot"><span class="ch-flow-scope">团队 接口组、团队 平台组</span><span class="ch-flow-when">发布于 12-05</span></div>
     </article></li>
     <li><article class="ch-flow">
       <header class="ch-flow-head">
-        <span class="ch-flow-icon">{{i list-checks 16}}</span>
-        <div class="ch-flow-names"><h3 class="ch-flow-name"><a class="ch-flow-link" href="#">回归范围评估</a></h3><span class="ch-flow-kind">工作流 · 团队</span></div>
-        <button type="button" class="ch-icon-btn ch-icon-btn--sm ch-flow-more" aria-label="回归范围评估的更多操作">{{i ellipsis 14}}</button>
+        <span class="ch-flow-icon">{{i workflow 16}}</span>
+        <div class="ch-flow-names"><h3 class="ch-flow-name"><a class="ch-flow-link" href="#">登录功能验证</a></h3><span class="ch-flow-kind">工作流 · 我的</span></div>
+        <span class="ch-flow-state ch-status ch-status--pass"><span class="ch-dot"></span>已发布</span>
       </header>
-      <p class="ch-flow-desc">根据这次的改动列出要回归的原始用例，并说明为什么要回归。</p>
-      <dl class="ch-flow-facts"><div><dt>验收</dt><dd>4 项检查</dd></div><div><dt>近 30 天</dt><dd><span data-count-to="9">9</span> 次</dd></div><div><dt>最近</dt><dd>12-05</dd></div></dl>
-      <div class="ch-flow-runs"><span class="ch-flow-cells" role="img" aria-label="最近 10 次里有 9 次记录：7 次通过，2 次未通过"><span class="ch-flow-cell" title="没有记录"></span><span class="ch-flow-cell" data-r="pass" title="11-12 · 已通过"></span><span class="ch-flow-cell" data-r="pass" title="11-14 · 已通过"></span><span class="ch-flow-cell" data-r="fail" title="11-19 · 未通过"></span><span class="ch-flow-cell" data-r="fail" title="11-19 · 未通过"></span><span class="ch-flow-cell" data-r="pass" title="11-21 · 已通过"></span><span class="ch-flow-cell" data-r="pass" title="11-26 · 已通过"></span><span class="ch-flow-cell" data-r="pass" title="12-01 · 已通过"></span><span class="ch-flow-cell" data-r="pass" title="12-03 · 已通过"></span><span class="ch-flow-cell" data-r="pass" title="12-05 · 已通过"></span></span><span class="ch-flow-runs-note">通过 <b data-count-to="7">7</b> / 9</span></div>
+      <dl class="ch-flow-facts"><div><dt>验收要求</dt><dd><span data-count-to="4">4</span> 项</dd></div><div><dt>检查项</dt><dd><span data-count-to="3">3</span> 项</dd></div><div><dt>版本</dt><dd>0.2.0</dd></div></dl>
+      <div class="ch-flow-foot"><span class="ch-flow-scope">仅自己可见</span><span class="ch-flow-when">发布于 今天 09:40</span></div>
     </article></li>
     <li><article class="ch-flow ch-flow--skill">
       <header class="ch-flow-head">
         <span class="ch-flow-icon">{{i puzzle 16}}</span>
-        <div class="ch-flow-names"><h3 class="ch-flow-name"><a class="ch-flow-link" href="#">用例写作规范</a></h3><span class="ch-flow-kind">通用技能 · 团队</span></div>
-        <button type="button" class="ch-icon-btn ch-icon-btn--sm ch-flow-more" aria-label="用例写作规范的更多操作">{{i ellipsis 14}}</button>
+        <div class="ch-flow-names"><h3 class="ch-flow-name"><a class="ch-flow-link" href="#">用例写作规范</a></h3><span class="ch-flow-kind">通用技能 · 公共空间</span></div>
+        <span class="ch-flow-state ch-status ch-status--pass"><span class="ch-dot"></span>已安装</span>
       </header>
-      <p class="ch-flow-desc">每一步写清操作和预期结果；预期结果写可以核对的值，不写“正常”。</p>
-      <dl class="ch-flow-facts"><div><dt>文件</dt><dd>3 个</dd></div><div><dt>近 30 天读取</dt><dd><span data-count-to="18">18</span> 次</dd></div><div><dt>更新</dt><dd>11-02</dd></div></dl>
-      <div class="ch-flow-foot">没有验收，只供读取</div>
+      <dl class="ch-flow-facts"><div><dt>版本</dt><dd>2.1.0</dd></div></dl>
+      <p class="ch-flow-note">技能不设验收要求，不单独启动核验任务。</p>
+      <div class="ch-flow-foot"><span class="ch-flow-scope">全员可见</span><span class="ch-flow-when">发布于 11-02</span></div>
     </article></li>
-    <li><article class="ch-flow">
+    <li><article class="ch-flow" data-state="retired">
       <header class="ch-flow-head">
         <span class="ch-flow-icon">{{i workflow 16}}</span>
-        <div class="ch-flow-names"><h3 class="ch-flow-name"><a class="ch-flow-link" href="#">测试环境巡检</a></h3><span class="ch-flow-kind">工作流 · 我的</span></div>
-        <button type="button" class="ch-icon-btn ch-icon-btn--sm ch-flow-more" aria-label="测试环境巡检的更多操作">{{i ellipsis 14}}</button>
+        <div class="ch-flow-names"><h3 class="ch-flow-name"><a class="ch-flow-link" href="#">配置下发验证</a></h3><span class="ch-flow-kind">工作流 · 与我共享</span></div>
+        <span class="ch-flow-state ch-status ch-status--pending"><span class="ch-dot"></span>已退役</span>
       </header>
-      <p class="ch-flow-desc">逐台检查测试环境能否连上、版本是否一致，写出不一致的地方。</p>
-      <dl class="ch-flow-facts"><div><dt>验收</dt><dd>3 项检查</dd></div><div><dt>近 30 天</dt><dd>0 次</dd></div><div><dt>最近</dt><dd>—</dd></div></dl>
-      <div class="ch-flow-foot">还没有运行过</div>
+      <dl class="ch-flow-facts"><div><dt>验收要求</dt><dd><span data-count-to="3">3</span> 项</dd></div><div><dt>检查项</dt><dd><span data-count-to="2">2</span> 项</dd></div><div><dt>版本</dt><dd>1.0.4</dd></div></dl>
+      <div class="ch-flow-foot"><span class="ch-flow-scope">已分享给 3 名成员</span><span class="ch-flow-when">发布于 10-20</span></div>
     </article></li>
   </ul>
+</demo>
+
+<demo title="工作流页" note="控制台 内容 › 工作流 现在的样子：页头两个操作，一张表；“全部”下多一列“所属”，我的在前、与我共享其次、公共空间最后。点一行进入它的页面" layout="fill">
+  <div class="g-flow-page">
+    <div class="g-flow-bar">
+      <div class="ch-seg ch-seg--sm" role="radiogroup" aria-label="空间"><button type="button" role="radio" aria-checked="true" data-value="all">全部 <span class="ch-count">4</span></button><button type="button" role="radio" aria-checked="false" data-value="personal">我的 <span class="ch-count">1</span></button><button type="button" role="radio" aria-checked="false" data-value="shared">与我共享 <span class="ch-count">1</span></button><button type="button" role="radio" aria-checked="false" data-value="team">公共空间 <span class="ch-count">2</span></button></div>
+      <span class="g-flow-actions"><a class="ch-btn ch-btn--secondary ch-btn--sm" href="#">{{i upload 14}}发布我的工作流</a><a class="ch-btn ch-btn--primary ch-btn--sm" href="#">{{i upload 14}}发布到团队</a></span>
+    </div>
+    <div class="ch-table-wrap area-workflow">
+      <div class="ch-table-scroll" tabindex="0" role="region" aria-label="工作流">
+        <table class="ch-table">
+          <caption class="ch-visually-hidden">工作流</caption>
+          <thead><tr><th scope="col">名称</th><th scope="col">所属</th><th scope="col">使用范围</th><th scope="col">发布时间</th><th scope="col">状态</th></tr></thead>
+          <tbody>
+            <tr><td class="is-primary" data-label="名称"><a class="ch-table-title" href="#">登录功能验证</a></td><td data-label="所属">我的</td><td data-label="使用范围">仅自己可见</td><td class="is-nowrap" data-label="发布时间"><time class="ch-when ch-when--mono" datetime="2026-12-09T09:40:00+08:00">今天 09:40</time></td><td data-label="状态"><span class="ch-status ch-status--pass"><span class="ch-dot"></span>已发布</span></td></tr>
+            <tr><td class="is-primary" data-label="名称"><a class="ch-table-title" href="#">配置下发验证</a></td><td data-label="所属">与我共享</td><td data-label="使用范围">已分享给 3 名成员</td><td class="is-nowrap" data-label="发布时间"><time class="ch-when ch-when--mono" datetime="2026-10-20T15:12:00+08:00">10-20</time></td><td data-label="状态"><span class="ch-status ch-status--pending"><span class="ch-dot"></span>已退役</span></td></tr>
+            <tr><td class="is-primary" data-label="名称"><a class="ch-table-title" href="#">接口回归测试</a></td><td data-label="所属">公共空间</td><td data-label="使用范围">团队 接口组、团队 平台组</td><td class="is-nowrap" data-label="发布时间"><time class="ch-when ch-when--mono" datetime="2026-12-05T10:30:00+08:00">12-05</time></td><td data-label="状态"><span class="ch-status ch-status--pass"><span class="ch-dot"></span>已发布</span></td></tr>
+            <tr><td class="is-primary" data-label="名称"><a class="ch-table-title" href="#">版本发布检查</a></td><td data-label="所属">公共空间</td><td data-label="使用范围">尚未指定成员</td><td class="is-nowrap" data-label="发布时间"><time class="ch-when ch-when--mono" datetime="2026-11-28T16:00:00+08:00">11-28</time></td><td data-label="状态"><span class="ch-status ch-status--pass"><span class="ch-dot"></span>已发布</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</demo>
+
+<demo title="技能页与安装状态" note="内容 › 技能：公共空间里的通用技能写安装状态，不写“已发布”。没有发布权时“发布到团队”不可用，悬停看原因" layout="fill">
+  <div class="g-flow-page">
+    <div class="g-flow-bar">
+      <div class="ch-seg ch-seg--sm" role="radiogroup" aria-label="空间"><button type="button" role="radio" aria-checked="false" data-value="all">全部 <span class="ch-count">4</span></button><button type="button" role="radio" aria-checked="false" data-value="personal">我的 <span class="ch-count">0</span></button><button type="button" role="radio" aria-checked="true" data-value="team">公共空间 <span class="ch-count">4</span></button></div>
+      <span class="g-flow-actions"><a class="ch-btn ch-btn--secondary ch-btn--sm" href="#">{{i upload 14}}发布我的通用技能</a><button type="button" class="ch-btn ch-btn--secondary ch-btn--sm" aria-disabled="true" interestfor="g-flow-nopub">{{i upload 14}}发布到团队</button></span>
+      <div popover="hint" id="g-flow-nopub" class="ch-tooltip">没有发布权。可以先把我的通用技能分享给指定成员使用；发布权由管理员在团队页设置</div>
+    </div>
+    <div class="ch-table-wrap area-workflow">
+      <div class="ch-table-scroll" tabindex="0" role="region" aria-label="技能">
+        <table class="ch-table">
+          <caption class="ch-visually-hidden">通用技能</caption>
+          <thead><tr><th scope="col">名称</th><th scope="col">使用范围</th><th scope="col">发布时间</th><th scope="col">状态</th></tr></thead>
+          <tbody>
+            <tr><td class="is-primary" data-label="名称"><a class="ch-table-title" href="#">Hub 通用文档</a></td><td data-label="使用范围">全员可见</td><td class="is-nowrap" data-label="发布时间"><time class="ch-when ch-when--mono" datetime="2026-11-30T09:00:00+08:00">11-30</time></td><td data-label="状态"><span class="ch-status ch-status--pass"><span class="ch-dot"></span>随 Hub 提供</span></td></tr>
+            <tr><td class="is-primary" data-label="名称"><a class="ch-table-title" href="#">用例写作规范</a></td><td data-label="使用范围">全员可见</td><td class="is-nowrap" data-label="发布时间"><time class="ch-when ch-when--mono" datetime="2026-11-02T14:20:00+08:00">11-02</time></td><td data-label="状态"><span class="ch-status ch-status--pass"><span class="ch-dot"></span>已安装</span></td></tr>
+            <tr><td class="is-primary" data-label="名称"><a class="ch-table-title" href="#">错误码整理</a></td><td data-label="使用范围">全员可见</td><td class="is-nowrap" data-label="发布时间"><time class="ch-when ch-when--mono" datetime="2026-12-07T11:10:00+08:00">12-07</time></td><td data-label="状态"><span class="ch-status ch-status--info"><span class="ch-dot"></span>已安装其他版本</span></td></tr>
+            <tr><td class="is-primary" data-label="名称"><a class="ch-table-title" href="#">缺陷复现步骤</a></td><td data-label="使用范围">全员可见</td><td class="is-nowrap" data-label="发布时间"><time class="ch-when ch-when--mono" datetime="2026-12-08T17:45:00+08:00">昨天</time></td><td data-label="状态"><span class="ch-status ch-status--pending"><span class="ch-dot"></span>未安装</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</demo>
+
+<demo title="它自己的页面" note="点一行进入：页头一行事实、使用范围，页签各带数量。通用技能只有“版本记录”“技术信息”两个页签，状态旁再写安装状态" layout="stack">
+  <div class="g-flow-heads">
+    <section class="ch-flow-page" aria-labelledby="g-flow-p1">
+      <h3 class="g-flow-title" id="g-flow-p1">接口回归测试</h3>
+      <p class="ch-flow-page-facts"><span class="ch-badge ch-badge--pass">{{i check 12}}已发布</span><span>公共空间 · 所有者 张三 · 发布于 <time class="ch-when" datetime="2026-12-05T10:30:00+08:00">12-05</time></span></p>
+      <p class="ch-flow-page-scope">使用范围：团队 接口组、团队 平台组</p>
+      <div class="ch-seg ch-seg--sm" role="radiogroup" aria-label="工作流内容"><button type="button" role="radio" aria-checked="true" data-value="requirements">验收要求 <span class="ch-count">7</span></button><button type="button" role="radio" aria-checked="false" data-value="checks">检查项 <span class="ch-count">5</span></button><button type="button" role="radio" aria-checked="false" data-value="versions">版本记录 <span class="ch-count">3</span></button><button type="button" role="radio" aria-checked="false" data-value="technical">技术信息</button></div>
+    </section>
+    <section class="ch-flow-page" aria-labelledby="g-flow-p2">
+      <h3 class="g-flow-title" id="g-flow-p2">错误码整理</h3>
+      <p class="ch-flow-page-facts"><span class="ch-badge ch-badge--pass">{{i check 12}}已发布</span><span class="ch-badge ch-badge--info">{{i clock 12}}已安装其他版本</span><span>公共空间 · 所有者 李四 · 发布于 <time class="ch-when" datetime="2026-12-07T11:10:00+08:00">12-07</time></span></p>
+      <p class="ch-flow-page-scope">使用范围：全员可见</p>
+      <div class="ch-seg ch-seg--sm" role="radiogroup" aria-label="通用技能内容"><button type="button" role="radio" aria-checked="true" data-value="versions">版本记录 <span class="ch-count">2</span></button><button type="button" role="radio" aria-checked="false" data-value="technical">技术信息</button></div>
+    </section>
+  </div>
+</demo>
+
+<demo title="一个都没有" note="按所看的空间写：全部、我的、与我共享各一句" layout="row">
+  <div class="g-grid g-flow-empties">
+    <div class="ch-empty ch-empty--center ch-empty--compact ch-empty--framed"><h3 class="ch-empty-title">尚无可用的工作流</h3><p class="ch-empty-text">发布或获得分配后在此列出。</p></div>
+    <div class="ch-empty ch-empty--center ch-empty--compact ch-empty--framed"><h3 class="ch-empty-title">尚无可用的工作流</h3><p class="ch-empty-text">发布我的工作流后只有本人可用，之后可以分享给成员或发布到团队。</p></div>
+    <div class="ch-empty ch-empty--center ch-empty--compact ch-empty--framed"><h3 class="ch-empty-title">尚无可用的工作流</h3><p class="ch-empty-text">其他成员分享的工作流在此列出。</p></div>
+  </div>
 </demo>

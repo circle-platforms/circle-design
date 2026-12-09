@@ -10,19 +10,21 @@
   background: transparent;
   box-shadow: inset 0 0 0 1px var(--line-control);
   color: var(--text-secondary);
-  font: 500 12px/1 var(--font-sans);
+  font: 500 calc(12px + var(--type-shift))/1 var(--font-sans);
   white-space: nowrap;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
   transition: background-color var(--dur-fast) var(--ease-standard), color var(--dur-fast) var(--ease-standard), box-shadow var(--dur-fast) var(--ease-standard), scale var(--dur-fast) var(--ease-standard);
 }
 .ch-chip:hover { background: var(--surface-hover); color: var(--text-primary); }
+/* A chip that is a link (the console's filters change the address): no underline. */
+a.ch-chip, a.ch-chip:hover { text-decoration: none; }
 .ch-chip:active { scale: .97; }
 .ch-chip > .ch-i { width: 13px; height: 13px; }
-.ch-chip[aria-pressed="true"], .ch-chip.is-active { background: var(--surface-pressed); box-shadow: inset 0 0 0 1px transparent; color: var(--text-primary); }
-.ch-chip[aria-pressed="true"]:hover, .ch-chip.is-active:hover { background-image: linear-gradient(var(--surface-hover), var(--surface-hover)); }
+.ch-chip[aria-pressed="true"], .ch-chip[aria-current="true"], .ch-chip.is-active { background: var(--surface-pressed); box-shadow: inset 0 0 0 1px transparent; color: var(--text-primary); }
+.ch-chip[aria-pressed="true"]:hover, .ch-chip[aria-current="true"]:hover, .ch-chip.is-active:hover { background-image: linear-gradient(var(--surface-hover), var(--surface-hover)); }
 .ch-chip-count { font: var(--t-num-small); font-variant-numeric: tabular-nums; color: var(--text-tertiary); }
-.ch-chip[aria-pressed="true"] .ch-chip-count { color: var(--text-secondary); }
+.ch-chip:is([aria-pressed="true"], [aria-current="true"]) .ch-chip-count { color: var(--text-secondary); }
 .ch-chip-value { color: var(--text-primary); max-width: 16em; overflow: hidden; text-overflow: ellipsis; }
 
 /* A chip with options: a chevron that flips while its popover is open. */

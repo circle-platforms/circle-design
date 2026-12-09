@@ -1,24 +1,24 @@
-<demo title="新建的令牌" note="只显示这一次：可以临时显示（20 秒后自动遮回），复制的总是完整的值；这里是假值" layout="stack">
+<demo title="新签发的访问令牌" note="团队页签发令牌、添加成员选访问令牌时，结果页只显示这一次：可以临时显示（20 秒后自动遮回），复制的总是完整的值；这里是假值" layout="stack">
   <div class="g-secret-panel">
-    <p class="ch-secret-once" role="note">{{i triangle-alert 14}}<span><strong>只显示这一次。</strong>关闭后无法再查看，现在复制，保存到安全的地方。</span></p>
+    <p class="ch-secret-once" role="note">{{i triangle-alert 14}}<span><strong>下面的令牌只显示这一次：</strong>现在复制，保存到只有使用者能读的地方。离开这页就再也看不到它。</span></p>
     <div class="ch-field">
-      <label class="ch-field-label" for="sf-1">访问令牌 · CI 读取</label>
+      <label class="ch-field-label" for="sf-1">访问令牌 · 客户端</label>
       <div class="ch-input ch-secret">
         {{i key-round 14}}
         <input id="sf-1" type="password" readonly value="chp_demo_9f2Kx7Lm4Qa8Zt" autocomplete="off" spellcheck="false" aria-describedby="sf-1-facts">
         <button type="button" class="ch-secret-toggle" aria-pressed="false" aria-label="显示令牌" interestfor="sf-tip">{{i eye 14 ch-secret-show}}{{i eye-off 14 ch-secret-hide}}</button>
         <button type="button" class="ch-copy" aria-label="复制令牌" data-copy-target="#sf-1" data-copy-what="令牌"><span class="ch-copy-marks">{{i copy 14 ch-copy-idle}}{{i check 14 ch-copy-done}}</span></button>
       </div>
-      <p class="ch-secret-facts" id="sf-1-facts"><span>只读</span><span>知识库、工作流</span><span>30 天后过期 · 2027-01-07</span></p>
+      <p class="ch-secret-facts" id="sf-1-facts"><span>只用于连接客户端，不能登录控制台</span><span>保存为客户端的密钥 CIRCLE_HUB_TOKEN</span></p>
     </div>
     <div popover="hint" id="sf-tip" class="ch-tooltip">显示令牌 · 20 秒后自动遮回</div>
   </div>
 </demo>
 
-<demo title="已经创建的令牌" note="之后只显示末尾 4 位，不再提供显示与复制" layout="stack">
+<demo title="已经保存的凭据" note="设置页的“凭据”：只写已加密，不显示内容，也不提供显示与复制；改的时候重新填写，页面不回显旧密钥" layout="stack">
   <ul class="g-secret-list">
-    <li><span class="g-secret-name">CI 读取</span><span class="ch-secret-tail g-secret-tail">{{i key-round 13}}chp_••••<b>a8Zt</b></span><span class="g-secret-meta">只读 · 3 天前使用</span></li>
-    <li><span class="g-secret-name">张三的 Cursor</span><span class="ch-secret-tail g-secret-tail">{{i key-round 13}}chp_••••<b>8KqQ</b></span><span class="g-secret-meta">读写 · 今天 10:24 使用</span></li>
-    <li><span class="g-secret-name">夜间回归</span><span class="ch-secret-tail g-secret-tail">{{i key-round 13}}chp_••••<b>m2Lx</b></span><span class="g-secret-meta">只读 · 9 天未使用</span></li>
+    <li><span class="g-secret-name">缺陷管理 · 读取账号</span><span class="ch-secret-tail g-secret-tail">{{i key-round 13}}•••••••• 已加密</span><span class="g-secret-meta">张三 · 今天 10:24 更新</span></li>
+    <li><span class="g-secret-name">构建流水线 · 访问密钥</span><span class="ch-secret-tail g-secret-tail">{{i key-round 13}}•••••••• 已加密</span><span class="g-secret-meta">李四 · 11-28 更新</span></li>
+    <li><span class="g-secret-name">测试床 · 登录密码</span><span class="ch-secret-tail g-secret-tail">{{i key-round 13}}•••••••• 已加密</span><span class="g-secret-meta">张三 · 11-20 更新</span></li>
   </ul>
 </demo>

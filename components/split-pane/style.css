@@ -1,26 +1,30 @@
-/* Two panes and a draggable separator. The first pane's size lives in --split. */
+/* Two panes and a draggable separator. The separator sets one pane's size in pixels (--split): the first pane,
+   or with ch-split--end the second, as the workbench's drawer and file index are both sized from their left edge. */
 .ch-split {
   --split: 50%;
-  --split-min: 160px;
   display: grid;
-  grid-template-columns: minmax(var(--split-min), var(--split)) 9px minmax(var(--split-min), 1fr);
+  grid-template-columns: minmax(0, var(--split)) 1px minmax(0, 1fr);
   min-width: 0;
   min-height: 0;
 }
-.ch-split--rows { grid-template-columns: none; grid-template-rows: minmax(var(--split-min), var(--split)) 9px minmax(var(--split-min), 1fr); }
+.ch-split--end { grid-template-columns: minmax(0, 1fr) 1px minmax(0, var(--split)); }
+.ch-split--rows { grid-template-columns: none; grid-template-rows: minmax(0, var(--split)) 1px minmax(0, 1fr); }
+.ch-split--rows.ch-split--end { grid-template-rows: minmax(0, 1fr) 1px minmax(0, var(--split)); }
 .ch-split-pane { min-width: 0; min-height: 0; overflow: auto; }
 
+/* A 1px rule in the layout; the grip reaches past it on both sides so it is easy to catch. */
 .ch-split-handle {
   position: relative;
+  z-index: 1;
   display: flex;
   align-items: stretch;
   justify-content: center;
-  margin: 0;
+  margin: 0 -4px;
   cursor: col-resize;
   touch-action: none;
   outline: none;
 }
-.ch-split--rows > .ch-split-handle { flex-direction: column; cursor: row-resize; }
+.ch-split--rows > .ch-split-handle { flex-direction: column; margin: -4px 0; cursor: row-resize; }
 .ch-split-handle::before { content: ""; width: 1px; background: var(--line-hairline); transition: background-color var(--dur-fast) var(--ease-standard), width var(--dur-fast) var(--ease-standard), height var(--dur-fast) var(--ease-standard); }
 .ch-split--rows > .ch-split-handle::before { width: auto; height: 1px; }
 .ch-split-handle::after { content: ""; position: absolute; top: 50%; left: 50%; width: 4px; height: 28px; border-radius: 2px; background: var(--focus-ring); translate: -50% -50%; opacity: 0; transition: opacity var(--dur-fast) var(--ease-standard); }
@@ -28,11 +32,13 @@
 .ch-split-handle:hover::before, .ch-split-handle:focus-visible::before, .ch-split-handle.is-dragging::before { width: 2px; background: var(--focus-ring); }
 .ch-split--rows > .ch-split-handle:hover::before, .ch-split--rows > .ch-split-handle:focus-visible::before, .ch-split--rows > .ch-split-handle.is-dragging::before { width: auto; height: 2px; }
 .ch-split-handle:hover::after, .ch-split-handle:focus-visible::after, .ch-split-handle.is-dragging::after { opacity: 1; }
-/* Keyboard steps, Enter and double-click glide to the new size; a drag follows the pointer. */
+
+/* Keyboard steps glide to the new size; a drag follows the pointer. */
 .ch-split.is-snapping { transition: grid-template-columns var(--dur-slow) var(--ease-glide), grid-template-rows var(--dur-slow) var(--ease-glide); }
-.ch-split.is-dragging { user-select: none; cursor: col-resize; }
-.ch-split--rows.is-dragging { cursor: row-resize; }
 .ch-split.is-dragging .ch-split-pane { pointer-events: none; }
+/* While dragging, nothing on the page selects and the pointer stays a resize arrow everywhere. */
+:root:has(.ch-split.is-dragging) { user-select: none; cursor: col-resize; }
+:root:has(.ch-split--rows.is-dragging) { cursor: row-resize; }
 
 @media (forced-colors: active) {
   .ch-split-handle::before { background: CanvasText; }

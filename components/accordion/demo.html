@@ -1,17 +1,17 @@
 <demo title="说明与规则" note="各段互不影响；点“全部展开”一次打开" layout="stack">
-  <section class="ch-accordion" aria-label="知识条目的规则">
+  <section class="ch-accordion" aria-label="知识库的说明">
     <div class="ch-accordion-tools"><button type="button" class="ch-btn ch-btn--ghost ch-btn--xs" data-ch-accordion-all>全部展开</button></div>
     <details class="ch-accordion-item" open>
-      <summary>{{i chevron-right 14 ch-accordion-chev}}<span class="ch-accordion-title">为什么条目显示“待验证”</span></summary>
-      <div class="ch-accordion-body"><p>条目的来源还没有被核对过。打开条目里的每条来源，确认引文与原文一致后，条目会变为“已验证”。</p></div>
+      <summary>{{i chevron-right 14 ch-accordion-chev}}<span class="ch-accordion-title">知识、记忆和原文有什么不同</span></summary>
+      <div class="ch-accordion-body"><p>知识是带来源的陈述，可以分享到公共空间，供任务引用。记忆是客户端会话用的偏好和习惯，不作为任务的来源。原文是上传或读取到的原始文件，供知识逐字引用。左侧按内容属于谁来选：本人的、其他成员分享的、公共空间的。</p></div>
     </details>
     <details class="ch-accordion-item">
-      <summary>{{i chevron-right 14 ch-accordion-chev}}<span class="ch-accordion-title">怎样分享到公共空间</span></summary>
-      <div class="ch-accordion-body"><p>在条目右上角选“分享到公共空间…”。分享前会先检查来源：待验证的来源要先处理，团队成员才能看到同样的原文。</p></div>
+      <summary>{{i chevron-right 14 ch-accordion-chev}}<span class="ch-accordion-title">“已验证”说明什么</span></summary>
+      <div class="ch-accordion-body"><p>已逐字核对来源引文与路径，不代表陈述已获事实确认。</p></div>
     </details>
     <details class="ch-accordion-item">
-      <summary>{{i chevron-right 14 ch-accordion-chev}}<span class="ch-accordion-title">版本记录保留多久</span><span class="ch-accordion-meta">一直保留</span></summary>
-      <div class="ch-accordion-body"><p>每次更新都会留下一个版本，写明谁在哪个客户端改的、改了什么。版本不会自动删除，可以随时对比任意两个版本。</p></div>
+      <summary>{{i chevron-right 14 ch-accordion-chev}}<span class="ch-accordion-title">知识版本记录</span><span class="ch-accordion-meta">12 个版本</span></summary>
+      <div class="ch-accordion-body"><p>知识版本是空间的版本快照；产品版本是条目的适用条件，两者分别选择。版本记录仅本人或管理员可浏览。</p></div>
     </details>
   </section>
 </demo>
@@ -19,16 +19,16 @@
 <demo title="详情栏里的紧凑版" note="在 surface-2 上，标题 13 像素，右侧放数量" layout="stack" surface="2">
   <div class="ch-accordion ch-accordion--sm">
     <details class="ch-accordion-item" open>
-      <summary>{{i chevron-right 14 ch-accordion-chev}}<span class="ch-accordion-title">使用情况</span><span class="ch-accordion-meta">近 30 天 38 次</span></summary>
-      <div class="ch-accordion-body"><p>被 6 个会话引用，最近一次是今天 10:24，张三 · Circle 1.22.0。</p></div>
+      <summary>{{i chevron-right 14 ch-accordion-chev}}<span class="ch-accordion-title">被引用次数</span><span class="ch-accordion-meta">近 30 天 38 次</span></summary>
+      <div class="ch-accordion-body"><p>近 30 天被引用 38 次（按引用该节点或其条目的核对正确的提交计）。</p></div>
     </details>
     <details class="ch-accordion-item">
       <summary>{{i chevron-right 14 ch-accordion-chev}}<span class="ch-accordion-title">分享</span><span class="ch-accordion-meta">李四、王五</span></summary>
       <div class="ch-accordion-body"><p>已分享给李四、王五；团队其他成员看不到。</p></div>
     </details>
     <details class="ch-accordion-item">
-      <summary>{{i chevron-right 14 ch-accordion-chev}}<span class="ch-accordion-title">技术详情</span></summary>
-      <div class="ch-accordion-body"><p class="g-accordion-mono">条目编号 kn_8f2c41 · 版本 6 · 同步于今天 10:24</p></div>
+      <summary>{{i chevron-right 14 ch-accordion-chev}}<span class="ch-accordion-title">查看技术信息</span></summary>
+      <div class="ch-accordion-body"><p class="g-accordion-mono">引用 tree:7a1b3c9d/认证@ent_41d07a6e · 作者 张三</p></div>
     </details>
   </div>
 </demo>

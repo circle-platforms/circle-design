@@ -1,0 +1,114 @@
+/* Circle 组件库 · 底座（一）设定：字体、注册的属性、主题、动效变量、页面的区域色。
+   组件只引用这里和 tokens.json 生成的设定名，不写死颜色、时长和字号。每个产品都要这一份。 */
+
+/* Chinese characters fill their whole square and read larger than Latin text at one size:
+   'Circle CJK' draws only the Chinese characters, from the system's own Chinese font, at 92%. */
+@font-face {
+  font-family: 'Circle CJK';
+  font-weight: 100 449;
+  size-adjust: 92%;
+  unicode-range: U+2E80-2FDF, U+3000-303F, U+3040-30FF, U+3100-31FF, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+FE30-FE4F, U+FF00-FFEF;
+  src: local('PingFangSC-Regular'), local('PingFang SC Regular'), local('MicrosoftYaHei'), local('Microsoft YaHei'), local('NotoSansCJKsc-Regular'), local('Noto Sans CJK SC Regular'), local('SourceHanSansSC-Regular');
+}
+@font-face {
+  font-family: 'Circle CJK';
+  font-weight: 450 549;
+  size-adjust: 92%;
+  unicode-range: U+2E80-2FDF, U+3000-303F, U+3040-30FF, U+3100-31FF, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+FE30-FE4F, U+FF00-FFEF;
+  src: local('PingFangSC-Medium'), local('PingFang SC Medium'), local('MicrosoftYaHei'), local('Microsoft YaHei'), local('NotoSansCJKsc-Medium'), local('Noto Sans CJK SC Medium'), local('SourceHanSansSC-Medium');
+}
+@font-face {
+  font-family: 'Circle CJK';
+  font-weight: 550 1000;
+  size-adjust: 92%;
+  unicode-range: U+2E80-2FDF, U+3000-303F, U+3040-30FF, U+3100-31FF, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+FE30-FE4F, U+FF00-FFEF;
+  src: local('PingFangSC-Semibold'), local('PingFang SC Semibold'), local('MicrosoftYaHei-Bold'), local('Microsoft YaHei Bold'), local('NotoSansCJKsc-Bold'), local('Noto Sans CJK SC Bold'), local('SourceHanSansSC-Bold');
+}
+
+@property --ring-angle { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+@property --beam-angle { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+/* Gradient text: which part of the spectrum shows in the letters, where the sheen is, how far the colour has wiped in. */
+@property --ink-x { syntax: '<percentage>'; inherits: false; initial-value: 30%; }
+@property --ink-glint { syntax: '<percentage>'; inherits: false; initial-value: -40%; }
+@property --ink-sweep { syntax: '<percentage>'; inherits: false; initial-value: 140%; }
+
+:root {
+  color-scheme: light dark;
+
+  /* Icons: Lucide, 14 or 16 px, stroke follows the text colour. */
+  --icon-stroke: 1.75;
+
+  /* A compact control for actions inside rows and chips. */
+  --control-height-xs: 26px;
+
+  /* Layers above the page. */
+  --z-sticky: 10;
+  --z-popover: 40;
+  --z-dialog: 50;
+  --z-toast: 60;
+
+  /* Motion. Rich enough to feel alive, always tied to something happening. */
+  --dur-fast: 120ms;     /* hover, press, selection colour */
+  --dur-base: 200ms;     /* popovers, menus and toasts appearing, values swapping */
+  --dur-slow: 320ms;     /* panels sliding in, a selection gliding to its new place, expanding */
+  --dur-emph: 420ms;     /* the one entrance a screen is built around: a hero, a result, a finished run */
+  --dur-count: 900ms;    /* numbers counting up to a new value */
+  --dur-grow: 640ms;     /* bars growing and lines drawing the first time a chart is seen */
+  --dur-flash: 1200ms;   /* a changed row fading back from its highlight; colour only, kept under reduced motion */
+  --dur-sheen: 1800ms;   /* light sweeping across placeholders and "正在…" text */
+  --dur-pulse: 2000ms;   /* the live dot's ring */
+  --dur-caret: 1060ms;   /* the streaming caret */
+  --dur-spin: 800ms;     /* spinners */
+  --dur-progress: 1400ms;/* indeterminate progress */
+  --dur-orbit: 2400ms;   /* the Hub mark's satellites while the Hub works */
+  --dur-beam: 3200ms;    /* the pace of the light on something live: the glide of 流光, a lap of a frame light */
+  --dur-ring: 3600ms;    /* the Circle composer's ring while Circle works */
+  --dur-drape: 22s;      /* slow ambient light: the horizon's drift, the ink's drift in gradient text */
+  --ease-standard: cubic-bezier(.2, .8, .2, 1);
+  --ease-enter: cubic-bezier(.22, 1, .36, 1);
+  --ease-exit: cubic-bezier(.4, 0, 1, 1);
+  --ease-pop: cubic-bezier(.34, 1.56, .64, 1);  /* a springy overshoot for things that pop out of their trigger */
+  --ease-glide: cubic-bezier(.65, 0, .25, 1);   /* a selection travelling: leaves gently, arrives softly */
+  --rise: 8px;           /* entering content travels up this far */
+  --rise-blur: 2px;      /* and comes into focus from this blur */
+  --pop-scale: .96;      /* popping surfaces grow from this */
+  --swap-blur: 6px;      /* content swapped in place passes through this blur */
+  --stagger: 40ms;       /* list items entering one after another, at most ten of them */
+
+  /* The brand colours side by side: the composer ring and the frame lights. */
+  --brand-gradient: linear-gradient(90deg, var(--brand-blue), var(--brand-violet) 35%, var(--brand-red) 68%, var(--brand-orange));
+
+  /* Floating surfaces in the dark theme catch a faint light on their top edge. */
+  --edge-light: light-dark(transparent, rgba(255, 255, 255, .05));
+
+  /* The surface an element sits on, for cut-out rings (stacked avatars, dots on icons). Panels set their own. */
+  --ground: var(--surface-1);
+
+  /* Pages without an area stay neutral; their charts use chart-1. */
+  --area: var(--text-secondary);
+  --area-chart: var(--chart-1);
+}
+
+[data-theme="light"] { color-scheme: light; }
+[data-theme="dark"] { color-scheme: dark; }
+
+/* Reduced motion: nothing moves. Durations collapse to zero, so every transition and animation that uses
+   them lands on its end state at once; the changed-row highlight keeps its colour fade. */
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-motion="full"]) {
+    --dur-fast: 0ms; --dur-base: 0ms; --dur-slow: 0ms; --dur-emph: 0ms; --dur-count: 0ms; --dur-grow: 0ms; --dur-sheen: 0ms;
+    --dur-pulse: 0ms; --dur-caret: 0ms; --dur-spin: 0ms; --dur-progress: 0ms; --dur-orbit: 0ms;
+    --dur-beam: 0ms; --dur-ring: 0ms; --dur-drape: 0ms; --stagger: 0ms;
+  }
+}
+:root[data-motion="reduce"] {
+  --dur-fast: 0ms; --dur-base: 0ms; --dur-slow: 0ms; --dur-emph: 0ms; --dur-count: 0ms; --dur-grow: 0ms; --dur-sheen: 0ms;
+  --dur-pulse: 0ms; --dur-caret: 0ms; --dur-spin: 0ms; --dur-progress: 0ms; --dur-orbit: 0ms;
+  --dur-beam: 0ms; --dur-ring: 0ms; --dur-drape: 0ms; --stagger: 0ms;
+}
+
+/* The page's area: its accent and the colour of its single-series charts. */
+.area-knowledge { --area: var(--area-knowledge); --area-chart: var(--chart-1); }
+.area-workflow { --area: var(--area-workflow); --area-chart: var(--chart-4); }
+.area-task { --area: var(--area-task); --area-chart: var(--chart-2); }
+.area-alert { --area: var(--area-alert); }

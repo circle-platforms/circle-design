@@ -1,25 +1,46 @@
-/* The composer's model button and its menu (a ch-menu with three groups). */
+/* The two buttons under the message box, model and thinking depth, and their menus (ch-menu). */
 .ch-model {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  height: var(--control-height-xs);
-  padding: 0 6px 0 8px;
+  gap: 5px;
+  height: 28px;
+  min-width: 0;
+  max-width: 100%;
+  padding: 0 8px;
   border: 0;
   border-radius: var(--radius-sm);
   background: transparent;
   color: var(--text-secondary);
-  font: 500 12px/1 var(--font-sans);
+  font: 500 calc(12px + var(--type-shift))/1 var(--font-sans);
   white-space: nowrap;
   cursor: pointer;
   transition: background-color var(--dur-fast) var(--ease-standard), color var(--dur-fast) var(--ease-standard);
 }
+.ch-model > .ch-i { flex: none; color: var(--text-tertiary); }
 .ch-model:hover { background: var(--surface-hover); color: var(--text-primary); }
-.ch-model-effort { color: var(--text-tertiary); font-weight: 400; }
-.ch-model-effort::before { content: "·"; margin-right: 6px; }
-.ch-model-fast { width: 12px; height: 12px; color: var(--status-warn); }
-.ch-model:not([data-fast]) .ch-model-fast { display: none; }
+.ch-model:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 1px; }
 
-/* The menu opens upward: the composer lives at the bottom of the window. */
-.ch-model-menu[popover] { --origin: bottom left; position-area: block-start span-inline-end; position-try-fallbacks: flip-block, flip-inline; min-width: 300px; }
-.ch-model-note { margin: 4px -4px -4px; padding: 8px 12px; box-shadow: inset 0 1px 0 var(--line-hairline); font: var(--t-caption); color: var(--text-tertiary); }
+/* The connection light: whether the runtime behind the window can take a turn. */
+.ch-model-dot { position: relative; width: 7px; height: 7px; flex: none; border-radius: 50%; background: var(--status-muted); transition: background-color var(--dur-base) var(--ease-standard); }
+.ch-model-dot[data-state="ready"] { background: var(--status-pass); }
+.ch-model-dot:is([data-state="not-configured"], [data-state="restarting"]) { background: var(--status-warn); }
+.ch-model-dot[data-state="stopped"] { background: var(--status-fail); }
+.ch-model-name { min-width: 0; max-width: 190px; overflow: hidden; text-overflow: ellipsis; }
+
+/* Runtime stopped, restarting, or no model connected: the same place says so in the attention colour. */
+.ch-model--attention, .ch-model--attention:hover { color: var(--status-warn-text); }
+.ch-model[aria-disabled="true"] { opacity: .45; cursor: not-allowed; }
+.ch-model[aria-disabled="true"]:hover { background: transparent; }
+
+/* The menus open upward (the composer sits at the bottom of the window), right edges aligned with the button. */
+.ch-model-menu[popover] {
+  --origin: bottom right;
+  margin: 7px 0;
+  min-width: 220px;
+  max-width: min(480px, calc(100vw - 16px));
+  max-height: min(360px, calc(100dvh - 32px));
+  position-area: block-start span-inline-start;
+  position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+}
+.ch-model-menu--effort[popover] { min-width: 260px; max-height: min(440px, calc(100dvh - 32px)); }
+.ch-model-level { font-weight: 600; }

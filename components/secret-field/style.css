@@ -1,10 +1,10 @@
 /* A secret: a read-only well in mono, a show toggle and a copy button at the end. */
 .ch-secret { padding-right: 4px; gap: 6px; }
-.ch-secret > input { font: 400 12px/18px var(--font-sans); letter-spacing: .02em; color: var(--text-primary); }
+.ch-secret > input { font: 400 calc(12px + var(--type-shift))/calc(18px + var(--type-shift)) var(--font-sans); letter-spacing: .02em; color: var(--text-primary); }
 .ch-secret > input[type="password"] { letter-spacing: .18em; }
 /* Decoding: the real field is hidden under a layer of characters that settle from left to right. */
 .ch-secret.is-decoding > input { color: transparent; }
-.ch-secret-scramble { position: absolute; overflow: hidden; pointer-events: none; font: 400 12px/18px var(--font-sans); letter-spacing: .02em; color: var(--text-primary); white-space: pre; }
+.ch-secret-scramble { position: absolute; overflow: hidden; pointer-events: none; font: 400 calc(12px + var(--type-shift))/calc(18px + var(--type-shift)) var(--font-sans); letter-spacing: .02em; color: var(--text-primary); white-space: pre; }
 .ch-secret-noise { color: var(--text-tertiary); }
 .ch-secret-toggle { display: inline-grid; place-items: center; flex: none; width: 26px; height: 26px; padding: 0; border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--text-tertiary); cursor: pointer; transition: background-color var(--dur-fast), color var(--dur-fast); }
 .ch-secret-toggle:hover { background: var(--surface-hover); color: var(--text-primary); }
@@ -23,6 +23,6 @@
 .ch-secret-facts { display: flex; flex-wrap: wrap; gap: 4px 12px; margin: 0; font: var(--t-caption); color: var(--text-tertiary); }
 
 /* A stored secret: only the last four characters, never shown again. */
-.ch-secret-tail { display: inline-flex; align-items: center; gap: 6px; font: 400 12px/18px var(--font-sans); color: var(--text-secondary); white-space: nowrap; }
+.ch-secret-tail { display: inline-flex; align-items: center; gap: 6px; font: 400 calc(12px + var(--type-shift))/calc(18px + var(--type-shift)) var(--font-sans); color: var(--text-secondary); white-space: nowrap; }
 .ch-secret-tail > .ch-i { width: 13px; height: 13px; color: var(--text-tertiary); }
 .ch-secret-tail b { font-weight: 500; color: var(--text-primary); }

@@ -1,7 +1,7 @@
-/* A plan: numbered intentions on a surface-2 block, threaded by a thin line through their dots. */
+/* A plan: the steps Circle set itself, threaded by a thin line through their dots. */
 .ch-plan { display: flex; flex-direction: column; gap: 6px; min-width: 0; padding: 10px 12px 12px 14px; border-radius: var(--radius-lg); background: var(--surface-2); font: var(--t-small); color: var(--text-secondary); }
 .ch-plan-head { display: flex; align-items: center; gap: 8px; min-height: 26px; }
-.ch-plan-title { font: 500 12px/18px var(--font-sans); color: var(--text-tertiary); }
+.ch-plan-title { font: 500 calc(12px + var(--type-shift))/calc(18px + var(--type-shift)) var(--font-sans); color: var(--text-tertiary); }
 .ch-plan-state { font: var(--t-caption); color: var(--area-workflow); font-weight: 500; }
 .ch-plan-count { margin-left: auto; font: var(--t-num-small); font-variant-numeric: tabular-nums; color: var(--text-tertiary); }
 .ch-plan-count.is-new { animation: ch-swap-in var(--dur-slow) var(--ease-enter) both; }
@@ -26,13 +26,13 @@
 .ch-plan-step:not(:last-child)::after { content: ""; position: absolute; left: 6.5px; top: 19px; bottom: -7px; width: 1px; background: var(--line-hairline); }
 .ch-plan-text { min-width: 0; text-wrap: pretty; }
 .ch-plan-step.is-done { color: var(--text-tertiary); }
-.ch-plan-step.is-done .ch-plan-mark::before { background: var(--status-pass); box-shadow: none; }
-.ch-plan-step.is-done:not(:last-child)::after { background: color-mix(in srgb, var(--status-pass) 45%, transparent); }
+.ch-plan-step.is-done .ch-plan-mark::before { background: var(--text-tertiary); box-shadow: none; }
+.ch-plan-step.is-done:not(:last-child)::after { background: var(--line-control); }
 .ch-plan-step.is-current { color: var(--text-primary); font-weight: 500; }
-.ch-plan-step.is-current .ch-plan-mark::before { background: var(--area-workflow); box-shadow: none; }
+.ch-plan-step.is-current .ch-plan-mark::before { background: var(--status-info); box-shadow: none; }
 /* The current step's dot is one cursor that glides down the thread to the next step, breathing while Circle
    works on it; the dot it leaves behind pops into the done colour. */
-.ch-plan-cursor { position: absolute; left: 3.5px; top: 0; width: 7px; height: 7px; border-radius: 50%; background: var(--area-workflow); translate: 0 var(--y, 0); transition: translate var(--dur-emph) var(--ease-glide), opacity var(--dur-base) var(--ease-standard); pointer-events: none; }
+.ch-plan-cursor { position: absolute; left: 3.5px; top: 0; width: 7px; height: 7px; border-radius: 50%; background: var(--status-info); translate: 0 var(--y, 0); transition: translate var(--dur-emph) var(--ease-glide), opacity var(--dur-base) var(--ease-standard); pointer-events: none; }
 .ch-plan-cursor.is-instant { transition: none; }
 .ch-plan-cursor.is-gone { opacity: 0; }
 .ch-plan.is-running .ch-plan-cursor::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: inherit; animation: ch-pulse var(--dur-pulse) var(--ease-exit) infinite; }
@@ -43,6 +43,37 @@
 .ch-plan-step.is-failed .ch-plan-mark::before { background: var(--status-fail); box-shadow: none; }
 .ch-plan-note { display: block; margin-top: 1px; font: var(--t-caption); font-weight: 400; color: var(--text-tertiary); }
 
-/* Proposed in plan mode: two actions under the steps. */
+/* A long plan shows five steps around the current one; the rest come back with "再显示 3 个". */
+.ch-plan-step.is-extra { display: none; }
+.ch-plan.is-more .ch-plan-step.is-extra { display: flex; animation: ch-rise var(--dur-slow) var(--ease-enter) both; }
+.ch-plan-more { display: inline-flex; align-items: center; gap: 4px; align-self: flex-start; height: var(--control-height-xs); margin-left: -4px; padding: 0 8px 0 4px; border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--text-tertiary); font: var(--t-small); cursor: pointer; transition: background-color var(--dur-fast) var(--ease-standard), color var(--dur-fast) var(--ease-standard); }
+.ch-plan-more:hover { background: var(--surface-hover); color: var(--text-secondary); }
+.ch-plan-more:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 1px; }
+.ch-plan-more > .ch-i { width: 12px; height: 12px; transition: rotate var(--dur-base) var(--ease-standard); }
+.ch-plan-more[aria-expanded="true"] > .ch-i { rotate: 180deg; }
+
+/* Done: the plan leaves "in progress"; one quiet line in the conversation says so. */
+.ch-plan-done { margin: 0; font: var(--t-small); color: var(--text-tertiary); }
+
+/* Plan mode: the plan as a document where files open, kept current while Circle writes it. */
+.ch-plan-doc { display: flex; flex-direction: column; min-width: 0; border-radius: var(--radius-lg); background: var(--surface-1); box-shadow: inset 0 0 0 1px var(--line-hairline); overflow: hidden; }
+.ch-plan-doc-head { display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 6px 0 14px; box-shadow: inset 0 -1px 0 var(--line-hairline); font: var(--t-small); color: var(--text-secondary); }
+.ch-plan-doc-head > .ch-i { flex: none; width: 15px; height: 15px; color: var(--text-tertiary); }
+.ch-plan-doc-head > strong { font-weight: 500; color: var(--text-primary); }
+.ch-plan-doc-when { font: var(--t-caption); color: var(--text-tertiary); }
+.ch-plan-doc-head > button { margin-left: auto; }
+.ch-plan-doc-body { padding: 14px 16px 16px; }
+
+/* Plan mode: what to do with a finished plan — one choice, the plan file beside it, then send. */
+.ch-plan-card { display: flex; flex-direction: column; gap: 10px; min-width: 0; padding: 12px 14px 14px; border-radius: var(--radius-lg); background: var(--surface-2); font: var(--t-small); color: var(--text-secondary); animation: ch-rise var(--dur-emph) var(--ease-pop) both; }
+.ch-plan-card-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; }
+.ch-plan-card-head > .ch-i { flex: none; align-self: center; width: 14px; height: 14px; color: var(--area-workflow); }
+.ch-plan-card-head > strong { font: var(--t-body-strong); color: var(--text-primary); }
+.ch-plan-file { align-self: flex-start; color: var(--text-secondary); font: var(--t-small); text-decoration: none; }
+.ch-plan-file:hover { color: var(--text-primary); text-decoration: underline; text-underline-offset: 2px; }
+.ch-plan-words[hidden] { display: none; }
+.ch-plan-card-foot { display: flex; gap: 8px; padding-top: 2px; }
+
+/* Older pages: two actions under proposed steps. */
 .ch-plan-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 6px; padding-top: 10px; box-shadow: inset 0 1px 0 var(--line-hairline); }
 .ch-plan-actions-note { margin-right: auto; font: var(--t-caption); color: var(--text-tertiary); }

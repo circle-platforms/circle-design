@@ -1,2 +1,4 @@
-.g-refusal-convo { display: flex; flex-direction: column; gap: 4px; }
 .g-refusal-card { width: 100%; max-width: 260px; }
+.g-refusal-dialog, .g-refusal-settings { display: flex; flex-direction: column; gap: 14px; width: 100%; max-width: 440px; padding: 18px 20px; border-radius: var(--radius-lg); background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line-hairline); }
+.g-refusal-dialog-title { margin: 0; font: var(--t-panel-title); color: var(--text-primary); }
+.g-refusal-dialog-foot { display: flex; justify-content: flex-end; gap: 8px; }

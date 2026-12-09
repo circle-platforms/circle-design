@@ -1,16 +1,28 @@
-<demo title="概览里的后台任务卡" note="运行中的命令逐秒走表；点“结束一个”看状态跳变成已完成" layout="stack" surface="1" replay>
+<demo title="概览里的后台任务卡" note="运行中的命令走表；点“结束一个”看状态跳成“完成”，标题行的数字减一" layout="stack" surface="1" replay>
   <div class="g-jobs-demo" data-g-jobs>
     <details class="ch-overview-card ch-jobs" open>
-      <summary class="ch-overview-head">后台任务{{i chevron-down 14 ch-overview-chev}}<span class="ch-overview-summary" data-g-jobs-sum>2 个运行中</span></summary>
+      <summary class="ch-overview-head">后台任务{{i chevron-down 14 ch-overview-chev}}<span class="ch-overview-summary" data-g-jobs-sum>2</span></summary>
       <div class="ch-overview-body">
-        <button type="button" class="ch-overview-row" data-g-jobs-a>{{i square-terminal}}<span class="ch-overview-name">npm run dev</span><span class="ch-overview-detail">localhost:5173</span><span class="ch-overview-end"><span class="ch-overview-dot" data-state="run"></span><span data-ov-word>12 分 4 秒</span></span></button>
-        <button type="button" class="ch-overview-row" data-g-jobs-b>{{i square-terminal}}<span class="ch-overview-name">npm test -- --watch</span><span class="ch-overview-detail">circle-auth</span><span class="ch-overview-end"><span class="ch-overview-dot" data-state="run"></span><span data-ov-word>48 秒</span></span></button>
-        <p class="ch-jobs-out">✔ 刷新令牌过期后要求重新登录 (9 ms)</p>
-        <button type="button" class="ch-overview-row">{{i square-terminal}}<span class="ch-overview-name">npm run build</span><span class="ch-overview-end"><span data-ov-word>已完成</span></span></button>
-        <button type="button" class="ch-overview-row">{{i square-terminal}}<span class="ch-overview-name">npm run e2e</span><span class="ch-overview-end is-fail"><span data-ov-word>失败</span></span></button>
+        <button type="button" class="ch-overview-row" title="npm run dev -- --port 5173" data-g-jobs-a>{{i activity}}<span class="ch-overview-name">npm run dev</span><span class="ch-overview-end"><span class="ch-overview-dot" data-state="run"></span><span data-ov-word>12m 4s</span></span></button>
+        <button type="button" class="ch-overview-row" title="npm test -- --watch" data-g-jobs-b>{{i activity}}<span class="ch-overview-name">npm test -- --watch</span><span class="ch-overview-end"><span class="ch-overview-dot" data-state="run"></span><span data-ov-word>48s</span></span></button>
+        <button type="button" class="ch-overview-row is-done" title="npm run build">{{i activity}}<span class="ch-overview-name">npm run build</span><span class="ch-overview-end"><span class="ch-overview-dot" data-state="done"></span><span data-ov-word title="1m 12s">完成</span></span></button>
+        <button type="button" class="ch-overview-row" title="npm run e2e">{{i activity}}<span class="ch-overview-name">npm run e2e</span><span class="ch-overview-end is-fail"><span class="ch-overview-dot" data-state="fail"></span><span data-ov-word title="3m 40s">失败</span></span></button>
+        <button type="button" class="ch-overview-row is-done" title="npm run lint">{{i activity}}<span class="ch-overview-name">npm run lint</span><span class="ch-overview-end"><span class="ch-overview-dot" data-state="idle"></span><span data-ov-word title="9s">已停止</span></span></button>
         <button type="button" class="ch-overview-more">再显示 2 个</button>
       </div>
     </details>
     <div class="g-row"><button type="button" class="ch-btn ch-btn--secondary ch-btn--sm" data-g-jobs-end>结束一个</button></div>
   </div>
+</demo>
+
+<demo title="几种状态" note="进行中的在前；结束的悬停看用时" layout="stack" surface="1">
+  <details class="ch-overview-card ch-jobs g-jobs-states" open>
+    <summary class="ch-overview-head">后台任务{{i chevron-down 14 ch-overview-chev}}<span class="ch-overview-summary">3</span></summary>
+    <div class="ch-overview-body">
+      <button type="button" class="ch-overview-row">{{i activity}}<span class="ch-overview-name">npm run seed</span><span class="ch-overview-end is-wait"><span class="ch-overview-dot" data-state="wait"></span><span>等待回应中</span></span></button>
+      <button type="button" class="ch-overview-row">{{i activity}}<span class="ch-overview-name">docker compose up</span><span class="ch-overview-end"><span class="ch-overview-dot" data-state="run"></span><span>正在停止</span></span></button>
+      <button type="button" class="ch-overview-row">{{i activity}}<span class="ch-overview-name">npm run migrate</span><span class="ch-overview-end"><span class="ch-overview-dot" data-state="run"></span><span>运行中</span></span></button>
+      <button type="button" class="ch-overview-row is-done">{{i activity}}<span class="ch-overview-name">npm run typecheck</span><span class="ch-overview-end"><span class="ch-overview-dot" data-state="idle"></span><span title="2m 5s">已中断</span></span></button>
+    </div>
+  </details>
 </demo>

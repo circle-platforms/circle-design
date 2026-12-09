@@ -1,30 +1,28 @@
-<demo title="一个整体的组成" note="段宽按数量，段间 2 像素；悬停某一段看数量与占比" layout="stack">
+<demo title="检查项结果" note="总览的“检查项结果”：段宽按数量，段间 2 像素；悬停某一段看数量与占比；未知单独一段，不算进通过或未通过" layout="stack">
   <div class="ch-parts-box">
-    <div class="ch-parts-head"><strong>公共空间的来源</strong><span class="ch-mono">共 1,286 条</span></div>
-    <div class="ch-parts" role="img" aria-label="公共空间的来源：产品手册 712 条，接口规范 318 条，会话沉淀 186 条，其他 70 条">
-      <span class="ch-parts-seg" data-s="1" data-vars="--v:712" data-tip="产品手册\n712 条 · 55%"></span>
-      <span class="ch-parts-seg" data-s="2" data-vars="--v:318" data-tip="接口规范\n318 条 · 25%"></span>
-      <span class="ch-parts-seg" data-s="3" data-vars="--v:186" data-tip="会话沉淀\n186 条 · 14%"></span>
-      <span class="ch-parts-seg" data-s="other" data-vars="--v:70" data-tip="其他\n70 条 · 5%"></span>
+    <div class="ch-parts-head"><strong>检查项结果分布</strong><span class="ch-mono">共 1,322 项</span></div>
+    <div class="ch-parts" role="img" aria-label="检查项结果分布：通过 1,186 项，未通过 41 项，未知 95 项">
+      <span class="ch-parts-seg" data-s="pass" data-vars="--v:1186" data-tip="通过\n1,186 项 · 90%"></span>
+      <span class="ch-parts-seg" data-s="fail" data-vars="--v:41" data-tip="未通过\n41 项 · 3%"></span>
+      <span class="ch-parts-seg is-hollow" data-s="muted" data-vars="--v:95" data-tip="未知\n95 项 · 7%"></span>
     </div>
-    <ul class="ch-legend"><li class="ch-legend-item" data-s="1">产品手册 <b>712</b></li><li class="ch-legend-item" data-s="2">接口规范 <b>318</b></li><li class="ch-legend-item" data-s="3">会话沉淀 <b>186</b></li><li class="ch-legend-item" data-s="other">其他 <b>70</b></li></ul>
+    <ul class="ch-legend"><li class="ch-legend-item" data-s="pass">通过 <b>1,186</b></li><li class="ch-legend-item" data-s="fail">未通过 <b>41</b></li><li class="ch-legend-item is-hollow" data-s="muted">未知 <b>95</b></li></ul>
   </div>
 </demo>
 
-<demo title="状态的组成" note="用状态色，实心、斜纹、空心区分，文字写全" layout="stack">
+<demo title="调用状态" note="记录 › 统计：调用结果的组成，状态色配文字" layout="stack">
   <div class="ch-parts-box">
-    <div class="ch-parts-head"><strong>知识条目</strong><span class="ch-mono">共 214 条</span></div>
-    <div class="ch-parts" role="img" aria-label="知识条目：已验证 168 条，待验证 31 条，有冲突 9 条，被取代 6 条">
-      <span class="ch-parts-seg" data-s="pass" data-vars="--v:168" data-tip="已验证\n168 条 · 79%"></span>
-      <span class="ch-parts-seg is-hollow" data-s="muted" data-vars="--v:31" data-tip="待验证\n31 条 · 14%"></span>
-      <span class="ch-parts-seg" data-s="warn" data-vars="--v:9" data-tip="有冲突\n9 条 · 4%"></span>
-      <span class="ch-parts-seg is-hatched" data-s="warn" data-vars="--v:6" data-tip="被取代\n6 条 · 3%"></span>
+    <div class="ch-parts-head"><strong>调用状态</strong><span class="ch-mono">共 1,451 次</span></div>
+    <div class="ch-parts" role="img" aria-label="调用状态：正常 1,402 次，出错 37 次，传输失败 12 次">
+      <span class="ch-parts-seg" data-s="pass" data-vars="--v:1402" data-tip="正常\n1,402 次 · 97%"></span>
+      <span class="ch-parts-seg" data-s="fail" data-vars="--v:37" data-tip="出错\n37 次 · 3%"></span>
+      <span class="ch-parts-seg" data-s="warn" data-vars="--v:12" data-tip="传输失败\n12 次 · 1%"></span>
     </div>
-    <ul class="ch-legend"><li class="ch-legend-item" data-s="pass">已验证 <b>168</b></li><li class="ch-legend-item is-hollow" data-s="muted">待验证 <b>31</b></li><li class="ch-legend-item" data-s="warn">有冲突 <b>9</b></li><li class="ch-legend-item is-hatched" data-s="warn">被取代 <b>6</b></li></ul>
+    <ul class="ch-legend"><li class="ch-legend-item" data-s="pass">正常 <b>1,402</b></li><li class="ch-legend-item" data-s="fail">出错 <b>37</b></li><li class="ch-legend-item" data-s="warn">传输失败 <b>12</b></li></ul>
   </div>
 </demo>
 
-<demo title="几个整体对齐比较" note="每个工作流一根细条，上下对齐；灰色是还没交付的部分" layout="stack">
+<demo title="几个整体对齐比较" note="每个任务一根细条，上下对齐；灰色是还没交付的条目" layout="stack">
   <div class="g-parts-bar-table">
     <div class="g-parts-bar-row"><span>生成用例</span><div class="ch-parts ch-parts--thin" role="img" aria-label="生成用例：交付 17 条，未交付 0 条"><span class="ch-parts-seg" data-s="4" data-vars="--v:17" data-tip="生成用例 · 已交付\n17 条"></span></div><span class="ch-mono">17 / 17</span></div>
     <div class="g-parts-bar-row"><span>回归范围</span><div class="ch-parts ch-parts--thin" role="img" aria-label="回归范围：交付 9 条，未交付 3 条"><span class="ch-parts-seg" data-s="4" data-vars="--v:9" data-tip="回归范围 · 已交付\n9 条"></span><span class="ch-parts-seg is-rest" data-vars="--v:3" data-tip="回归范围 · 未交付\n3 条"></span></div><span class="ch-mono">9 / 12</span></div>

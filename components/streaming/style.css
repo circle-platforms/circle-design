@@ -5,7 +5,7 @@
 .ch-stream-text p { margin: 0; }
 .ch-stream-text ul, .ch-stream-text ol { margin: 0; padding-left: 1.35em; display: flex; flex-direction: column; gap: 4px; }
 .ch-stream-text li::marker { color: var(--text-tertiary); }
-.ch-stream-text code { padding: 1px 5px; border-radius: var(--radius-xs); background: var(--surface-2); font: 400 12.5px/1 var(--font-sans); }
+.ch-stream-text code { padding: 1px 5px; border-radius: var(--radius-xs); background: var(--surface-2); font: 400 calc(12.5px + var(--type-shift))/1 var(--font-sans); }
 /* New text comes in word by word, each one coming into focus from a blur, a few milliseconds after the last. */
 .ch-stream-word { animation: ch-swap-in var(--dur-slow) var(--ease-enter) both; animation-delay: calc(var(--i, 0) * var(--stagger) * .5); }
 
@@ -13,14 +13,31 @@
 .ch-stream-caret { display: inline-block; width: .5em; height: 1.05em; margin-left: 2px; vertical-align: -.16em; border-radius: 2px; background: var(--text-secondary); animation: ch-caret var(--dur-caret) steps(1, end) infinite; }
 .ch-stream:not([data-state="streaming"]) .ch-stream-caret { display: none; }
 
-.ch-stream-bar { display: flex; align-items: center; gap: 8px; min-height: 26px; font: var(--t-caption); color: var(--text-tertiary); }
-.ch-stream-status { display: inline-flex; align-items: center; gap: 6px; }
+/* Under the reply while the turn runs: Circle's ring turning, and the turn's time and tokens. */
+.ch-stream-bar { display: flex; align-items: center; gap: 8px; min-height: 26px; font: var(--t-small); color: var(--text-tertiary); }
+.ch-stream-bar[hidden] { display: none; }
+.ch-stream-ring { flex: none; width: 13px; height: 13px; border-radius: 50%; background: var(--brand-gradient); -webkit-mask: radial-gradient(circle, transparent 3.5px, black 4px); mask: radial-gradient(circle, transparent 3.5px, black 4px); animation: ch-spin calc(var(--dur-spin) * 1.2) linear infinite; }
+.ch-stream-status { display: inline-flex; align-items: center; gap: 6px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .ch-stream-status > .ch-i { width: 12px; height: 12px; }
 .ch-stream[data-state="streaming"] .ch-stream-status { color: transparent; background: linear-gradient(90deg, var(--text-tertiary) 0 38%, var(--text-primary) 50%, var(--text-tertiary) 62% 100%) 0 0 / 250% 100% no-repeat; -webkit-background-clip: text; background-clip: text; animation: ch-sheen var(--dur-sheen) linear infinite; }
-.ch-stream[data-state="error"] .ch-stream-status { color: var(--status-fail-text); }
-.ch-stream-bar kbd { margin-left: 4px; font: var(--t-num-small); color: var(--text-tertiary); }
 
-/* "回到最新": a small floating pill when the person has scrolled up. */
-.ch-stream-latest { position: sticky; bottom: 8px; align-self: center; display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 12px; border: 0; border-radius: var(--radius-pill); background: var(--surface-3); box-shadow: var(--shadow-popover); color: var(--text-secondary); font: 500 12px/1 var(--font-sans); animation: ch-pop var(--dur-base) var(--ease-pop) both; }
-.ch-stream-latest > .ch-i { width: 12px; height: 12px; }
-.ch-stream-latest:hover { color: var(--text-primary); }
+/* Stopped: the words stay; lines under them say so. */
+.ch-stream-note { margin: 0; font: var(--t-small); color: var(--text-tertiary); }
+
+/* Failed: one line with the cause in the failure colour; opened, what the endpoint said and what to do next. */
+.ch-stream[data-state="error"] { flex-direction: row; align-items: flex-start; gap: 4px; }
+.ch-stream-fail { flex: 1; min-width: 0; }
+.ch-stream-fail > summary { display: flex; align-items: center; gap: 7px; width: fit-content; max-width: 100%; min-height: 28px; padding: 0 6px; margin-left: -6px; border-radius: var(--radius-sm); list-style: none; cursor: pointer; transition: background-color var(--dur-fast) var(--ease-standard); }
+.ch-stream-fail > summary::-webkit-details-marker { display: none; }
+.ch-stream-fail > summary:hover { background: var(--surface-hover); }
+.ch-stream-fail > summary:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 1px; }
+.ch-stream-cause { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--status-fail-text); font: var(--t-small); }
+.ch-stream-chev { flex: none; width: 13px; height: 13px; color: var(--text-tertiary); transition: rotate var(--dur-base) var(--ease-standard); }
+.ch-stream-fail[open] .ch-stream-chev { rotate: 90deg; }
+.ch-stream-fail::details-content { interpolate-size: allow-keywords; overflow: clip; transition: block-size var(--dur-slow) var(--ease-standard), content-visibility var(--dur-slow); transition-behavior: allow-discrete; }
+.ch-stream-fail:not([open])::details-content { block-size: 0; }
+.ch-stream-fail-body { display: flex; flex-direction: column; gap: 8px; padding: 6px 0 4px; }
+.ch-stream-detail { margin: 0; padding: 8px 10px; border-radius: var(--radius-sm); background: var(--surface-sunken); color: var(--text-secondary); font: var(--t-code-small); white-space: pre-wrap; overflow-wrap: anywhere; }
+.ch-stream-hint { margin: 0; font: var(--t-small); color: var(--text-secondary); }
+.ch-stream-acts { display: flex; flex-wrap: wrap; gap: 8px; }
+.ch-stream-copy { flex: none; }

@@ -1,52 +1,143 @@
-<demo title="全部交付" note="画面的主角：主数字用品牌渐变、从 0 滚到 17，整块由虚到实浮上来，圆勾描出对勾；点右上角重播" layout="stack" replay>
-  <section class="ch-delivery ch-m-emph" data-outcome="all" aria-labelledby="g-dl-1">
+<demo title="全部已交付" note="画面的主角：整块由虚到实浮上来，主数字用品牌渐变从 0 滚到 17，细条从左长出，圆勾描出对勾；点右上角重播" layout="stack" replay>
+  <section class="ch-delivery ch-m-emph" data-tone="pass" aria-labelledby="g-dl-1">
     <header class="ch-delivery-head">
       <span class="ch-delivery-mark" aria-hidden="true">{{i circle-check 20 ch-m-draw}}</span>
-      <div class="ch-delivery-titles"><h3 class="ch-delivery-title" id="g-dl-1">已交付 17 条</h3><p class="ch-delivery-sub">生成用例 · 今天 15:56 完成 · 用时 2 小时 47 分</p></div>
+      <div class="ch-delivery-titles"><h3 class="ch-delivery-title" id="g-dl-1">结果分类</h3><p class="ch-delivery-sub">修复轮数 已用 0，最多 2</p></div>
+      <span class="ch-delivery-state"><span class="ch-badge ch-badge--pass"><span class="ch-dot ch-dot--pass" aria-hidden="true"></span>已交付</span></span>
     </header>
+    <p class="ch-delivery-headline"><strong>回执：已受理；结果分类：已交付 17，已拒收 0，派发结果未确认 0，未完成 0；无结论 0</strong></p>
     <div class="ch-delivery-hero">
-      <p class="ch-delivery-main"><span class="ch-delivery-big ch-gradtext" data-count-to="17">17</span><span class="ch-delivery-of">/ 17 条已交付</span></p>
-      <dl class="ch-delivery-nums"><div><dt><i class="ch-delivery-key is-fail"></i>未通过</dt><dd>0</dd></div></dl>
+      <div class="ch-delivery-main">
+        <span class="ch-delivery-label"><i class="ch-delivery-key is-accepted"></i>已交付</span>
+        <span class="ch-delivery-value" aria-hidden="true"><span class="ch-delivery-big ch-gradtext" data-count-to="17">17</span><span class="ch-delivery-of">/ 17</span></span>
+        <span class="ch-visually-hidden">已交付 17 / 17</span>
+      </div>
+      <dl class="ch-delivery-nums">
+        <div><dt><i class="ch-delivery-key is-rejected"></i>已拒收</dt><dd>0</dd></div>
+        <div><dt><i class="ch-delivery-key is-quarantined"></i>派发结果未确认</dt><dd>0</dd></div>
+        <div><dt><i class="ch-delivery-key is-pending"></i>未完成</dt><dd>0</dd></div>
+        <div><dt>无结论</dt><dd>0</dd></div>
+      </dl>
     </div>
-    <div class="ch-delivery-bar" aria-hidden="true"><span class="is-pass" data-vars="--n:17"></span></div>
-    <div class="ch-delivery-out">
-      <div class="ch-delivery-path">{{i folder 16}}<span>测试用例 › 认证 › 会话过期</span><small>17 个文件 · 1.4 MB</small></div>
-      <div class="ch-delivery-actions"><button type="button" class="ch-btn ch-btn--secondary ch-btn--sm">打开</button><button type="button" class="ch-copy" aria-label="复制位置" data-copy="测试用例 › 认证 › 会话过期" data-copy-what="位置"><span class="ch-copy-marks">{{i copy 14 ch-copy-idle}}{{i check 14 ch-copy-done}}</span></button></div>
+    <div class="ch-delivery-bar" aria-hidden="true"><span class="is-accepted" data-vars="--n:17"></span></div>
+    <div class="ch-delivery-groups">
+      <section class="ch-delivery-group"><h4 class="ch-delivery-group-title"><span class="ch-dot ch-dot--pass" aria-hidden="true"></span>已交付的结果（已交付，17）</h4></section>
+      <section class="ch-delivery-group">
+        <h4 class="ch-delivery-group-title"><span class="ch-dot ch-dot--pending" aria-hidden="true"></span>仍需处理的事项（已拒收、派发结果未确认、未完成，0）</h4>
+        <div class="ch-delivery-part is-empty"><h5 class="ch-delivery-part-title">已拒收（0）</h5><p class="ch-delivery-none">没有条目</p></div>
+        <div class="ch-delivery-part is-empty"><h5 class="ch-delivery-part-title">派发结果未确认（0）</h5><p class="ch-delivery-none">没有条目</p></div>
+        <div class="ch-delivery-part is-empty"><h5 class="ch-delivery-part-title">未完成（0）</h5><p class="ch-delivery-none">没有条目</p></div>
+      </section>
     </div>
   </section>
 </demo>
 
-<demo title="部分交付" note="主数字仍是交付的条数；未通过的逐条写名字和原因，原因原样取自检查结果" layout="stack" replay>
-  <section class="ch-delivery ch-m-emph" data-outcome="partial" aria-labelledby="g-dl-2">
-    <header class="ch-delivery-head">
-      <span class="ch-delivery-mark" aria-hidden="true">{{i triangle-alert 20}}</span>
-      <div class="ch-delivery-titles"><h3 class="ch-delivery-title" id="g-dl-2">交付 15 条，2 条未通过</h3><p class="ch-delivery-sub">生成用例 · 今天 15:56 完成 · 用时 2 小时 47 分</p></div>
-    </header>
-    <div class="ch-delivery-hero">
-      <p class="ch-delivery-main"><span class="ch-delivery-big ch-gradtext" data-count-to="15">15</span><span class="ch-delivery-of">/ 17 条已交付</span></p>
-      <dl class="ch-delivery-nums"><div><dt><i class="ch-delivery-key is-fail"></i>未通过</dt><dd class="is-fail"><span data-count-to="2">2</span></dd></div></dl>
-    </div>
-    <div class="ch-delivery-bar" aria-hidden="true"><span class="is-pass" data-vars="--n:15"></span><span class="is-fail" data-vars="--n:2"></span></div>
-    <div class="ch-delivery-fails">
-      <h4 class="ch-delivery-label">未通过的 2 条</h4>
-      <ul>
-        <li><span class="ch-delivery-name">刷新令牌过期后要求重新登录</span><span class="ch-delivery-why">预期 401，实际 500</span></li>
-        <li><span class="ch-delivery-name">退出登录后旧令牌立即失效</span><span class="ch-delivery-why">用例里没有写退出后的令牌状态</span></li>
-      </ul>
-    </div>
-    <div class="ch-delivery-out">
-      <div class="ch-delivery-path">{{i folder 16}}<span>测试用例 › 认证 › 会话过期</span><small>15 个文件 · 1.2 MB</small></div>
-      <div class="ch-delivery-actions"><button type="button" class="ch-btn ch-btn--secondary ch-btn--sm">打开</button><button type="button" class="ch-copy" aria-label="复制位置" data-copy="测试用例 › 认证 › 会话过期" data-copy-what="位置"><span class="ch-copy-marks">{{i copy 14 ch-copy-idle}}{{i check 14 ch-copy-done}}</span></button></div>
-    </div>
-  </section>
-</demo>
-
-<demo title="没有交付" note="写原因和处理办法；没有输出就不写输出位置" layout="stack">
-  <section class="ch-delivery" data-outcome="none" aria-labelledby="g-dl-3">
+<demo title="已拒收" note="主数字仍是已交付的条目数；已拒收的逐条写名字和检查给出的码，码原样写、用等宽字体" layout="stack" replay>
+  <section class="ch-delivery ch-m-emph" data-tone="fail" aria-labelledby="g-dl-2">
     <header class="ch-delivery-head">
       <span class="ch-delivery-mark" aria-hidden="true">{{i circle-x 20}}</span>
-      <div class="ch-delivery-titles"><h3 class="ch-delivery-title" id="g-dl-3">没有交付</h3><p class="ch-delivery-sub">测试环境巡检 · 今天 08:34 停止 · 用时 4 分</p></div>
+      <div class="ch-delivery-titles"><h3 class="ch-delivery-title" id="g-dl-2">结果分类</h3><p class="ch-delivery-sub">修复轮数 已用 2，最多 2</p></div>
+      <span class="ch-delivery-state"><span class="ch-badge ch-badge--fail"><span class="ch-dot ch-dot--fail" aria-hidden="true"></span>已拒收</span></span>
     </header>
-    <p class="ch-delivery-fix">{{i circle-x 14}}<span>测试环境 B 连不上，3 项检查都没法运行。环境恢复后重新运行这个工作流。</span></p>
+    <p class="ch-delivery-headline"><strong>回执：已受理；结果分类：已交付 15，已拒收 2，派发结果未确认 0，未完成 0；无结论 3</strong></p>
+    <div class="ch-delivery-hero">
+      <div class="ch-delivery-main">
+        <span class="ch-delivery-label"><i class="ch-delivery-key is-accepted"></i>已交付</span>
+        <span class="ch-delivery-value" aria-hidden="true"><span class="ch-delivery-big ch-gradtext" data-count-to="15">15</span><span class="ch-delivery-of">/ 17</span></span>
+        <span class="ch-visually-hidden">已交付 15 / 17</span>
+      </div>
+      <dl class="ch-delivery-nums">
+        <div><dt><i class="ch-delivery-key is-rejected"></i>已拒收</dt><dd class="is-fail">2</dd></div>
+        <div><dt><i class="ch-delivery-key is-quarantined"></i>派发结果未确认</dt><dd>0</dd></div>
+        <div><dt><i class="ch-delivery-key is-pending"></i>未完成</dt><dd>0</dd></div>
+        <div><dt>无结论</dt><dd>3</dd></div>
+      </dl>
+    </div>
+    <div class="ch-delivery-bar" aria-hidden="true"><span class="is-accepted" data-vars="--n:15"></span><span class="is-rejected" data-vars="--n:2"></span></div>
+    <div class="ch-delivery-groups">
+      <section class="ch-delivery-group"><h4 class="ch-delivery-group-title"><span class="ch-dot ch-dot--pass" aria-hidden="true"></span>已交付的结果（已交付，15）</h4></section>
+      <section class="ch-delivery-group">
+        <h4 class="ch-delivery-group-title"><span class="ch-dot ch-dot--fail" aria-hidden="true"></span>仍需处理的事项（已拒收、派发结果未确认、未完成，2）</h4>
+        <div class="ch-delivery-part">
+          <h5 class="ch-delivery-part-title">已拒收（2）</h5>
+          <ul class="ch-delivery-items">
+            <li><span class="ch-delivery-name">刷新令牌过期后要求重新登录</span><code class="ch-delivery-why">gen-cases.expected_mismatch</code></li>
+            <li><span class="ch-delivery-name">退出登录后旧令牌立即失效</span><code class="ch-delivery-why">gen-cases.citation_unresolved</code></li>
+          </ul>
+        </div>
+        <div class="ch-delivery-part is-empty"><h5 class="ch-delivery-part-title">派发结果未确认（0）</h5><p class="ch-delivery-none">没有条目</p></div>
+        <div class="ch-delivery-part is-empty"><h5 class="ch-delivery-part-title">未完成（0）</h5><p class="ch-delivery-none">没有条目</p></div>
+      </section>
+    </div>
+  </section>
+</demo>
+
+<demo title="派发结果未确认与未完成" note="这两类写原因；结论里在数量后面括号写原因和条数" layout="stack">
+  <section class="ch-delivery" data-tone="pending" aria-labelledby="g-dl-3">
+    <header class="ch-delivery-head">
+      <span class="ch-delivery-mark" aria-hidden="true">{{i circle-dashed 20}}</span>
+      <div class="ch-delivery-titles"><h3 class="ch-delivery-title" id="g-dl-3">结果分类</h3><p class="ch-delivery-sub">修复轮数 已用 1，最多 2</p></div>
+      <span class="ch-delivery-state"><span class="ch-badge ch-badge--pending"><span class="ch-dot ch-dot--pending" aria-hidden="true"></span>派发结果未确认</span></span>
+    </header>
+    <p class="ch-delivery-headline"><strong>回执：已受理；结果分类：已交付 14，已拒收 0，派发结果未确认 1（完整性未证明 1），未完成 2（提交未覆盖 1，模型声明跳过 1）；无结论 3</strong></p>
+    <div class="ch-delivery-hero">
+      <div class="ch-delivery-main">
+        <span class="ch-delivery-label"><i class="ch-delivery-key is-accepted"></i>已交付</span>
+        <span class="ch-delivery-value" aria-hidden="true"><span class="ch-delivery-big ch-gradtext" data-count-to="14">14</span><span class="ch-delivery-of">/ 17</span></span>
+        <span class="ch-visually-hidden">已交付 14 / 17</span>
+      </div>
+      <dl class="ch-delivery-nums">
+        <div><dt><i class="ch-delivery-key is-rejected"></i>已拒收</dt><dd>0</dd></div>
+        <div><dt><i class="ch-delivery-key is-quarantined"></i>派发结果未确认</dt><dd>1</dd></div>
+        <div><dt><i class="ch-delivery-key is-pending"></i>未完成</dt><dd>2</dd></div>
+        <div><dt>无结论</dt><dd>3</dd></div>
+      </dl>
+    </div>
+    <div class="ch-delivery-bar" aria-hidden="true"><span class="is-accepted" data-vars="--n:14"></span><span class="is-quarantined" data-vars="--n:1"></span><span class="is-pending" data-vars="--n:2"></span></div>
+    <div class="ch-delivery-groups">
+      <section class="ch-delivery-group"><h4 class="ch-delivery-group-title"><span class="ch-dot ch-dot--pass" aria-hidden="true"></span>已交付的结果（已交付，14）</h4></section>
+      <section class="ch-delivery-group">
+        <h4 class="ch-delivery-group-title"><span class="ch-dot ch-dot--pending" aria-hidden="true"></span>仍需处理的事项（已拒收、派发结果未确认、未完成，3）</h4>
+        <div class="ch-delivery-part is-empty"><h5 class="ch-delivery-part-title">已拒收（0）</h5><p class="ch-delivery-none">没有条目</p></div>
+        <div class="ch-delivery-part">
+          <h5 class="ch-delivery-part-title">派发结果未确认（1）</h5>
+          <ul class="ch-delivery-items"><li><span class="ch-delivery-name">多端同时登录时只保留最新的会话</span><span class="ch-delivery-why">完整性未证明</span></li></ul>
+        </div>
+        <div class="ch-delivery-part">
+          <h5 class="ch-delivery-part-title">未完成（2）</h5>
+          <ul class="ch-delivery-items">
+            <li><span class="ch-delivery-name">令牌有效期内重复登录不签发新令牌</span><span class="ch-delivery-why">提交未覆盖</span></li>
+            <li><span class="ch-delivery-name">修改密码后其他会话全部下线</span><span class="ch-delivery-why">模型声明跳过</span></li>
+          </ul>
+        </div>
+      </section>
+    </div>
+  </section>
+</demo>
+
+<demo title="没有分区与还没有结果" note="未受理的提交不分区，只写回执；还没有结果时只写一句" layout="stack">
+  <section class="ch-delivery" data-tone="info" aria-labelledby="g-dl-4">
+    <header class="ch-delivery-head">
+      <span class="ch-delivery-mark" aria-hidden="true">{{i hourglass 20}}</span>
+      <div class="ch-delivery-titles"><h3 class="ch-delivery-title" id="g-dl-4">结果分类</h3></div>
+      <span class="ch-delivery-state"><span class="ch-badge ch-badge--info"><span class="ch-dot ch-dot--info" aria-hidden="true"></span>等待提交中</span></span>
+    </header>
+    <p class="ch-delivery-headline"><strong>回执：未受理；没有分区（未受理的提交不分区）</strong></p>
+  </section>
+  <section class="ch-delivery" data-tone="info" aria-labelledby="g-dl-5">
+    <header class="ch-delivery-head">
+      <span class="ch-delivery-mark" aria-hidden="true">{{i hourglass 20}}</span>
+      <div class="ch-delivery-titles"><h3 class="ch-delivery-title" id="g-dl-5">结果分类</h3></div>
+      <span class="ch-delivery-state"><span class="ch-badge ch-badge--info"><span class="ch-dot ch-dot--info" aria-hidden="true"></span>等待提交中</span></span>
+    </header>
+    <p class="ch-delivery-none">还没有校验结果</p>
+  </section>
+</demo>
+
+<demo title="已交付条目" note="任务列表和总览按任务计：一次运行里有条目没有交付时，这次运行的条目都不计入；悬停或聚焦名字看算法" layout="center" replay>
+  <section class="ch-delivery ch-delivery--figure" aria-labelledby="g-dl-6">
+    <h3 class="ch-delivery-figure-label" id="g-dl-6"><span class="ch-dot ch-dot--info" aria-hidden="true"></span><span class="ch-delivery-tip" tabindex="0" interestfor="g-dl-tip">已交付条目</span></h3>
+    <div popover="hint" id="g-dl-tip" class="ch-tooltip">每个条目按读到的运行里开始得最晚、且提交了结果的那次运行计，已放弃或尚未提交的运行不改变已有的结果；一次运行里有条目没有交付时，这次运行的条目都不计入。</div>
+    <p class="ch-delivery-value"><span class="ch-delivery-big ch-gradtext" data-count-to="15" aria-hidden="true">15</span><span class="ch-delivery-of" aria-hidden="true">/ 17</span><span class="ch-visually-hidden">15 / 17</span></p>
   </section>
 </demo>

@@ -1,5 +1,5 @@
 /* icons: copy check */
-/* Technical details: copy one line or all of them as "名称：值" lines. */
+/* Technical details: copy one line, one block (参数、输出), or all lines as "名称：值". */
 (() => {
   const write = async (text) => {
     try { await navigator.clipboard.writeText(text); return true; } catch {
@@ -27,9 +27,11 @@
     if (!one && !all) return;
     const tech = (one || all).closest('.ch-tech');
     if (one) {
-      const row = one.closest('.ch-tech-list > div');
-      const name = row.querySelector('dt').textContent.trim();
-      if (!(await write(row.querySelector('dd').textContent.trim()))) return CH.announce('没能复制，请手动选中后复制');
+      const block = one.closest('.ch-tech-block');
+      const row = block || one.closest('.ch-tech-list > div');
+      const name = block ? one.getAttribute('aria-label').replace(/^复制\s*/, '') : row.querySelector('dt').textContent.trim();
+      const value = (block ? block.querySelector('.ch-tech-pre') : row.querySelector('dd')).textContent.trim();
+      if (!(await write(value))) return CH.announce('没能复制，请手动选中后复制');
       flash(one, 13);
       CH.announce(`已复制${name}`);
     } else {

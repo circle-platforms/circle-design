@@ -2,7 +2,8 @@
 /* Forms marked data-ch-form: check on submit, mark each field, summarise at the top, focus the summary.
    A field's rules come from its input: required, data-max (characters), data-min / data-max on number fields,
    data-pattern with data-msg. When everything passes the form gets "ch-submit" (detail.data: FormData)
-   and its primary button turns busy; the page calls CH.formDone(form, message) or CH.formFail(form, reason). */
+   and its primary button turns busy; the page calls CH.formDone(form, message) or CH.formFail(form, reason).
+   A refused save names itself by data-fail-title on the form (“条目未保存”). */
 (() => {
   const labelOf = (input) => {
     const field = input.closest('.ch-field, fieldset');
@@ -103,7 +104,8 @@
     const box = summary(form);
     if (box) {
       box.hidden = false;
-      box.innerHTML = `${CH.icon('circle-alert', 14)}<div><strong>没有创建</strong><p></p></div>`;
+      box.innerHTML = `${CH.icon('circle-alert', 14)}<div><strong></strong><p></p></div>`;
+      box.querySelector('strong').textContent = form.dataset.failTitle || '没有保存';
       box.querySelector('p').textContent = reason;
       box.focus();
     }

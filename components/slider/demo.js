@@ -1,4 +1,4 @@
-/* Demo: the interface size slider resizes a sample of conversation text (13 / 14 / 15 / 17 px). */
+/* Demo: the stepped slider resizes a sample of text through the four text sizes of the workbench (13 / 14 / 15 / 17 px). */
 CH.init('[data-g-slider-font]', (box) => {
   const input = box.querySelector('input');
   const sample = box.parentElement.querySelector('[data-g-slider-sample]');

@@ -1,23 +1,23 @@
-<demo title="常见位置" note="从区域写到当前页；当前页不是链接" layout="stack">
+<demo title="常见位置" note="从区域写到当前页；当前页是指向自己的链接，标 aria-current，用次要文字色" layout="stack">
   <nav class="ch-crumbs" aria-label="位置">
     <ol class="ch-crumbs-list">
       <li class="ch-crumbs-item"><a class="ch-crumbs-link" href="#">知识库</a></li>
-      <li class="ch-crumbs-item"><a class="ch-crumbs-link" href="#">团队</a></li>
+      <li class="ch-crumbs-item"><a class="ch-crumbs-link" href="#">公共空间</a></li>
       <li class="ch-crumbs-item"><a class="ch-crumbs-link" href="#">接口规范</a></li>
-      <li class="ch-crumbs-item"><span class="ch-crumbs-current" aria-current="page">登录接口在会话过期时返回 401</span></li>
+      <li class="ch-crumbs-item"><a class="ch-crumbs-current" href="#" aria-current="page">认证</a></li>
     </ol>
   </nav>
   <nav class="ch-crumbs" aria-label="位置">
     <ol class="ch-crumbs-list">
-      <li class="ch-crumbs-item"><a class="ch-crumbs-link" href="#">会话</a></li>
-      <li class="ch-crumbs-item"><a class="ch-crumbs-link" href="#">张三 · Circle 1.22.0 · 今天 09:40</a></li>
-      <li class="ch-crumbs-item"><span class="ch-crumbs-current" aria-current="page">生成用例</span></li>
+      <li class="ch-crumbs-item"><a class="ch-crumbs-link" href="#">任务</a></li>
+      <li class="ch-crumbs-item"><a class="ch-crumbs-current" href="#" aria-current="page">生成用例</a></li>
     </ol>
   </nav>
   <nav class="ch-crumbs" aria-label="位置">
     <ol class="ch-crumbs-list">
-      <li class="ch-crumbs-item"><a class="ch-crumbs-link" href="#">设置</a></li>
-      <li class="ch-crumbs-item"><span class="ch-crumbs-current" aria-current="page">连接</span></li>
+      <li class="ch-crumbs-item"><a class="ch-crumbs-link" href="#">连接</a></li>
+      <li class="ch-crumbs-item"><a class="ch-crumbs-link" href="#">业务系统接入</a></li>
+      <li class="ch-crumbs-item"><a class="ch-crumbs-current" href="#" aria-current="page">缺陷管理</a></li>
     </ol>
   </nav>
 </demo>
@@ -28,13 +28,13 @@
       <li class="ch-crumbs-item"><a class="ch-crumbs-link" href="#">知识库</a></li>
       <li class="ch-crumbs-item"><button type="button" class="ch-crumbs-more" commandfor="cr-menu" command="toggle-popover" aria-label="显示被收起的 3 层" aria-expanded="false">…</button>
         <div class="ch-float ch-crumbs-menu" popover id="cr-menu">
-          <a href="#">{{i folder 14}}团队</a>
+          <a href="#">{{i folder 14}}公共空间</a>
           <a href="#">{{i folder 14}}产品手册</a>
           <a href="#">{{i folder 14}}apv 10.5</a>
         </div>
       </li>
       <li class="ch-crumbs-item"><a class="ch-crumbs-link" href="#">命令参考</a></li>
-      <li class="ch-crumbs-item"><span class="ch-crumbs-current" aria-current="page">show running-config</span></li>
+      <li class="ch-crumbs-item"><a class="ch-crumbs-current" href="#" aria-current="page">show running-config</a></li>
     </ol>
   </nav>
 </demo>
@@ -43,11 +43,11 @@
   <nav class="ch-crumbs" aria-label="位置" data-collapse>
     <ol class="ch-crumbs-list">
       <li class="ch-crumbs-item"><a class="ch-crumbs-link" href="#">知识库</a></li>
-      <li class="ch-crumbs-item"><a class="ch-crumbs-link" href="#">团队</a></li>
+      <li class="ch-crumbs-item"><a class="ch-crumbs-link" href="#">公共空间</a></li>
       <li class="ch-crumbs-item"><a class="ch-crumbs-link" href="#">产品手册</a></li>
       <li class="ch-crumbs-item"><a class="ch-crumbs-link" href="#">apv 10.5</a></li>
       <li class="ch-crumbs-item"><a class="ch-crumbs-link" href="#">命令参考</a></li>
-      <li class="ch-crumbs-item"><span class="ch-crumbs-current" aria-current="page">show running-config 的输出字段说明</span></li>
+      <li class="ch-crumbs-item"><a class="ch-crumbs-current" href="#" aria-current="page">show running-config 的输出字段说明</a></li>
     </ol>
   </nav>
 </demo>

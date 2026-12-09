@@ -3,7 +3,7 @@
    tone: neutral (default) · pass · fail · warn · info. Successful and neutral toasts leave after 3 s (6 s when they carry
    an action); failures, warnings and work in progress stay until closed or updated. A thin bar shows the time left and
    stops while the pointer or focus is on the toasts. Toasts wait while a modal dialog is open.
-   CH.toastLayout(container) places a stack (.ch-toasts.is-stacked): newest in front, older ones smaller and higher. */
+   CH.toastLayout(container) places a stack (.ch-toasts.is-stacked): newest in front at the top, older ones smaller and lower. */
 (() => {
   const ICON = { pass: 'circle-check', fail: 'circle-x', warn: 'triangle-alert', info: 'loader-circle' };
   const PEEK = 10, SHRINK = 0.05, VISIBLE = 3, GAP = 8;
@@ -24,8 +24,8 @@
       t.classList.toggle('is-front', i === 0);
       set('--h-open', `${t._chH}px`);
       set('--h-closed', `${i === 0 ? t._chH : frontH}px`);
-      set('--y-open', `${-acc}px`);
-      set('--y-closed', `${-i * PEEK}px`);
+      set('--y-open', `${acc}px`);
+      set('--y-closed', `${i * PEEK}px`);
       set('--s-closed', String(1 - i * SHRINK));
       set('--o-closed', i < VISIBLE ? '1' : '0');
       t.style.setProperty('z-index', String(100 - i));

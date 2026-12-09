@@ -1,7 +1,7 @@
 /* The Circle workbench: the side column · the conversation · the overview. Like the console frame it answers to
    its own width. The conversation and the overview share one ground; only the side column has a line. */
 .ch-wb { container: ch-wb / inline-size; --wb-h: 100vh; --wb-drawer-w: var(--inspector-width); min-width: 0; background: var(--surface-1); color: var(--text-primary); font: var(--t-body); }
-.ch-wb-layout { position: relative; display: grid; grid-template-columns: var(--nav-width) minmax(0, 1fr) var(--wb-drawer-w); height: var(--wb-h); overflow: hidden; transition: grid-template-columns var(--dur-slow) var(--ease-glide); }
+.ch-wb-layout { position: relative; display: grid; grid-template-columns: var(--nav-width) minmax(0, 1fr) var(--wb-drawer-w); grid-template-rows: 48px minmax(0, 1fr); height: var(--wb-h); overflow: hidden; transition: grid-template-columns var(--dur-slow) var(--ease-glide); }
 .ch-wb.is-nav-folded .ch-wb-layout { grid-template-columns: 0 minmax(0, 1fr) var(--wb-drawer-w); }
 .ch-wb.is-nav-folded .ch-wb-nav { visibility: hidden; transition: visibility var(--dur-slow) step-end; }
 
@@ -16,7 +16,21 @@
 .ch-wb-sitem:hover, .ch-wb-session:hover { background: var(--surface-hover); }
 .ch-wb-side-label { display: flex; align-items: center; gap: 6px; min-height: 30px; margin: 10px 0 0; padding: 0 10px; color: var(--text-tertiary); font: var(--t-caption); }
 .ch-wb-side-label > .ch-i { width: 14px; height: 14px; }
-.ch-wb-session { display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 10px 0 22px; border-radius: var(--radius-md); color: var(--text-primary); font: var(--t-small); text-decoration: none; transition: background-color var(--dur-fast); }
+/* A group header: “最近”, or a project folder (its icon opens with the group) with new-session and menu buttons that
+   show while the pointer or focus is on the header. */
+.ch-wb-group { display: flex; align-items: center; gap: 2px; min-height: 30px; margin: 10px 0 0; }
+.ch-wb-group-name { display: flex; flex: 1; align-items: center; gap: 6px; min-width: 0; height: 28px; padding: 0 10px; border: 0; border-radius: var(--radius-md); background: none; color: var(--text-tertiary); font: var(--t-caption); text-align: left; cursor: pointer; }
+.ch-wb-group-name > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ch-wb-group-name > .ch-i { flex: none; width: 13px; height: 13px; }
+.ch-wb-group-name:hover { color: var(--text-secondary); }
+.ch-wb-group-name:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -2px; }
+.ch-wb-group-actions { display: inline-flex; gap: 2px; opacity: 0; transition: opacity var(--dur-fast) var(--ease-standard); }
+.ch-wb-group:is(:hover, :focus-within) > .ch-wb-group-actions { opacity: 1; }
+/* The knowledge sync line under the wordmark, only while a sync server is bound. */
+.ch-wb-sync { display: flex; align-items: center; gap: 8px; height: 24px; margin-top: -6px; padding: 0 8px; border: 0; border-radius: var(--radius-sm); background: none; color: var(--text-tertiary); font: var(--t-caption); text-align: left; cursor: pointer; }
+.ch-wb-sync:hover { color: var(--text-primary); background: var(--surface-hover); }
+.ch-wb-sync:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -2px; }
+.ch-wb-session { display: flex; align-items: center; gap: 8px; height: 30px; padding: 0 10px 0 22px; border-radius: var(--radius-md); color: var(--text-primary); font: var(--t-small); text-decoration: none; transition: background-color var(--dur-fast); }
 .ch-wb-session-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ch-wb-session-state { display: inline-flex; flex: none; align-items: center; }
 .ch-wb-session[aria-current] { background: var(--surface-pressed); font-weight: 500; }
@@ -28,9 +42,15 @@
 .ch-wb-update > .ch-i { width: 14px; height: 14px; color: var(--status-info); }
 .ch-wb-update:hover { background: var(--surface-hover); }
 .ch-wb-brand { display: flex; align-items: center; gap: 8px; height: 32px; padding-left: 4px; }
-.ch-wb-word { flex: 1; font: 600 16px/1 var(--font-sans); letter-spacing: -.01em; }
+.ch-wb-word { flex: 1; font: 600 calc(16px + var(--type-shift))/1 var(--font-sans); letter-spacing: -.01em; }
 
-/* The conversation: a head with the session title and where it runs, the thread, the composer at the bottom. */
+/* The top bar runs over the conversation and the overview, as the workbench draws it: the sidebar button, the
+   session title and where it runs on the left, the drawer buttons at the right end. Below it, the conversation: the
+   thread, and the composer at the bottom. */
+.ch-wb-nav { grid-column: 1; grid-row: 1 / -1; }
+.ch-wb-head { grid-column: 2 / -1; grid-row: 1; min-width: 0; }
+.ch-wb-main { grid-column: 2; grid-row: 2; }
+.ch-wb-drawer { grid-column: 3; grid-row: 2; }
 .ch-wb-main { display: flex; flex-direction: column; min-width: 0; min-height: 0; background: var(--surface-1); }
 .ch-wb-head { display: flex; align-items: center; gap: 8px; height: 48px; flex: none; padding: 0 12px 0 14px; }
 .ch-wb-title { display: inline-flex; align-items: center; gap: 6px; min-width: 0; height: 32px; margin: 0 0 0 2px; padding: 0 6px; border: 0; border-radius: var(--radius-md); background: none; color: var(--text-primary); font: var(--t-section-title); cursor: pointer; }
@@ -45,33 +65,40 @@
 /* The side column button says whether the column shows, but it is not a menu: it never looks pressed. */
 .ch-wb .ch-wb-navbtn[aria-expanded="true"]:not(:hover) { background: transparent; color: var(--text-tertiary); }
 .ch-wb-convo { flex: 1; min-height: 0; overflow-y: auto; padding: 12px 28px 24px; }
-.ch-wb-thread { display: flex; flex-direction: column; gap: 16px; max-width: 760px; margin: 0 auto; }
+.ch-wb-thread { display: flex; flex-direction: column; gap: 16px; max-width: 1280px; margin: 0 auto; }
 .ch-wb-compose { flex: none; padding: 0 28px 10px; }
-.ch-wb-compose > * { max-width: 760px; margin-inline: auto; }
+.ch-wb-compose > * { max-width: 1280px; margin-inline: auto; }
 
 /* The overview column: same ground as the conversation, no line between them. */
 .ch-wb-drawer { display: flex; flex-direction: column; min-width: 0; min-height: 0; background: var(--surface-1); }
 .ch-wb-drawer > * { flex: 1; min-height: 0; }
 .ch-wb-close { position: absolute; z-index: 1; top: 11px; right: 10px; }
-.ch-wb-toggle, .ch-wb-close { display: none; }
+.ch-wb-close { display: none; }
 .ch-wb-scrim { display: none; }
 
-/* Under 1180 px the overview becomes a button in the conversation head and slides in over the conversation. */
-@container ch-wb (width < 1180px) {
+/* Wide: the “概览” button folds the overview column away and back. */
+@container ch-wb (width >= 1050px) {
+  .ch-wb.is-drawer-folded .ch-wb-layout { grid-template-columns: var(--nav-width) minmax(0, 1fr) 0; }
+  .ch-wb.is-drawer-folded.is-nav-folded .ch-wb-layout { grid-template-columns: 0 minmax(0, 1fr) 0; }
+  .ch-wb.is-drawer-folded .ch-wb-drawer { visibility: hidden; transition: visibility var(--dur-slow) step-end; }
+}
+/* Under 1050 px the overview no longer sits beside the conversation: the “概览” button lays it over the conversation. */
+@container ch-wb (width < 1050px) {
   .ch-wb-layout { grid-template-columns: var(--nav-width) minmax(0, 1fr); }
   .ch-wb.is-nav-folded .ch-wb-layout { grid-template-columns: 0 minmax(0, 1fr); }
-  .ch-wb-toggle, .ch-wb-close { display: inline-grid; }
+  .ch-wb-close { display: inline-grid; }
   .ch-wb-scrim { display: block; position: absolute; inset: 0; z-index: 2; background: var(--scrim); opacity: 0; visibility: hidden; transition: opacity var(--dur-slow) var(--ease-standard), visibility var(--dur-slow) step-end; }
   .ch-wb.is-drawer-open .ch-wb-scrim, .ch-wb.is-nav-open .ch-wb-scrim { opacity: 1; visibility: visible; transition: opacity var(--dur-slow) var(--ease-standard), visibility var(--dur-slow) step-start; }
-  .ch-wb-drawer { position: absolute; z-index: 3; top: 0; right: 0; bottom: 0; width: min(var(--wb-drawer-w), 88%); box-shadow: var(--shadow-dialog); translate: 100% 0; visibility: hidden; transition: translate calc(var(--dur-slow) * .67) var(--ease-exit), visibility calc(var(--dur-slow) * .67) step-end; }
+  .ch-wb-drawer { grid-area: auto; position: absolute; z-index: 3; top: 48px; right: 0; bottom: 0; width: min(var(--wb-drawer-w), 88%); box-shadow: var(--shadow-dialog); translate: 100% 0; visibility: hidden; transition: translate calc(var(--dur-slow) * .67) var(--ease-exit), visibility calc(var(--dur-slow) * .67) step-end; }
   .ch-wb.is-drawer-open .ch-wb-drawer { translate: 0 0; visibility: visible; transition: translate var(--dur-slow) var(--ease-glide), visibility var(--dur-slow) step-start; }
 }
 /* Under 760 px the side column folds into the same head button and slides in from the left. */
 @container ch-wb (width < 760px) {
   .ch-wb-layout, .ch-wb.is-nav-folded .ch-wb-layout { grid-template-columns: minmax(0, 1fr); }
-  .ch-wb-head { padding-left: 8px; }
+  .ch-wb-head { grid-column: 1 / -1; padding-left: 8px; }
+  .ch-wb-main { grid-column: 1 / -1; }
   .ch-wb-where { display: none; }
-  .ch-wb-nav { position: absolute; z-index: 3; top: 0; left: 0; bottom: 0; width: min(var(--nav-width), 88%); box-shadow: var(--shadow-dialog); translate: -100% 0; visibility: hidden; transition: translate calc(var(--dur-slow) * .67) var(--ease-exit), visibility calc(var(--dur-slow) * .67) step-end; }
+  .ch-wb-nav { grid-area: auto; position: absolute; z-index: 3; top: 0; left: 0; bottom: 0; width: min(var(--nav-width), 88%); box-shadow: var(--shadow-dialog); translate: -100% 0; visibility: hidden; transition: translate calc(var(--dur-slow) * .67) var(--ease-exit), visibility calc(var(--dur-slow) * .67) step-end; }
   .ch-wb.is-nav-open .ch-wb-nav { translate: 0 0; visibility: visible; transition: translate var(--dur-slow) var(--ease-glide), visibility var(--dur-slow) step-start; }
   .ch-wb-convo { padding: 12px 16px 16px; }
   .ch-wb-compose { padding: 0 12px 8px; }

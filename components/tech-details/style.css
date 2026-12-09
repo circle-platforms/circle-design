@@ -35,3 +35,11 @@
 .ch-tech-all:hover { color: var(--text-primary); background: var(--surface-hover); }
 .ch-tech-all > .ch-i { width: 13px; height: 13px; }
 .ch-tech-all.is-done { color: var(--status-pass-text); }
+
+/* A block of raw text: the workbench's 参数 and 输出, the console's JSON. Title and copy above, the text as it is below. */
+.ch-tech-block + .ch-tech-block, .ch-tech-list + .ch-tech-block { margin-top: 8px; }
+.ch-tech-block-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 22px; }
+.ch-tech-block-name { font: var(--t-caption); font-weight: 500; color: var(--text-tertiary); }
+.ch-tech-pre { margin: 4px 0 0; padding: 8px 10px; max-height: 240px; overflow: auto; border-radius: var(--radius-sm); background: var(--surface-1); box-shadow: inset 0 0 0 1px var(--line-hairline); color: var(--text-secondary); font: var(--t-code-small); white-space: pre-wrap; overflow-wrap: anywhere; }
+.ch-tech-body > .ch-tech-pre:first-child { margin-top: 0; }
+.ch-tech-block-head > .ch-tech-copy:only-child { margin-left: auto; }

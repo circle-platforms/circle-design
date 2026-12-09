@@ -1,6 +1,7 @@
 /* icons: plug */
 /* CH.clientMark(name): an SVG pixel mark derived from the client's own name. 5 × 5 cells, mirrored left to right,
-   two greys. The same name always draws the same mark; Circle draws its ring; no name draws a plug. */
+   two greys. The same name always draws the same mark, whatever its case; Circle (also its OAuth name, "Circle on <host>")
+   draws its ring; 客户端, the name of a client that reported none, draws a plug. */
 (() => {
   const hash = (s) => {
     let h = 0x811c9dc5;
@@ -10,7 +11,7 @@
   CH.clientMark = (name) => {
     const n = String(name || '').trim();
     if (!n || n === '客户端') return CH.icon('plug', 14);
-    if (/^circle$/i.test(n)) return '<span class="ch-logo" aria-hidden="true"></span>';
+    if (/^circle(?: on .+)?$/i.test(n)) return '<span class="ch-logo" aria-hidden="true"></span>';
     const h = hash(n.toLowerCase());
     const h2 = hash(`${n.toLowerCase()}·mark`);
     const bit = (v, i) => (v >>> (i % 32)) & 1;

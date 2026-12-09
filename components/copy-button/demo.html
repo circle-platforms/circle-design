@@ -9,12 +9,12 @@
   </dl>
 </demo>
 
-<demo title="带文字" note="点一下：图标画成对勾，文字变成“已复制”，1.5 秒后复原；宽度不跳">
+<demo title="带文字" note="点一下：图标画成对勾，文字变成“已复制”，1.2 秒后复原；宽度不跳">
   <button type="button" class="ch-copy ch-copy--md ch-copy--label" data-copy="https://hub.example.com/s/k7Qa8" data-copy-what="链接"><span class="ch-copy-marks">{{i copy 14 ch-copy-idle}}{{i check 14 ch-copy-done}}</span><span class="ch-copy-label"><span>复制链接</span><span class="is-copied">已复制</span></span></button>
   <button type="button" class="ch-copy ch-copy--md ch-copy--label" data-copy="npm test -- auth" data-copy-what="命令"><span class="ch-copy-marks">{{i copy 14 ch-copy-idle}}{{i check 14 ch-copy-done}}</span><span class="ch-copy-label"><span>复制命令</span><span class="is-copied">已复制</span></span></button>
 </demo>
 
-<demo title="代码块角落" note="悬停或聚焦到代码块时出现在右上角；触屏上一直显示" layout="stack">
+<demo title="代码块角落" note="固定在右上角，一直显示；文字给它让出位置" layout="stack">
   <div class="g-copy-code">
 <pre id="g-copy-code-1">curl -H "Authorization: Bearer $HUB_TOKEN" \
   https://hub.example.com/api/knowledge/接口规范/认证</pre>

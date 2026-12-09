@@ -1,3 +1,6 @@
-.g-run-pair { gap: 28px; }
-.g-run-card { width: 100%; max-width: 260px; }
-.g-run-card .g-run-card-title { font: 600 14px/20px var(--font-sans); color: var(--text-primary); }
+.g-run-out { animation: ch-out var(--dur-base) var(--ease-exit) forwards; }
+.g-run-labels { --g-min: 190px; width: 100%; }
+.g-run-card { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; width: 100%; max-width: 250px; }
+.g-run-card-title { margin: 0; font: 600 15px/20px var(--font-sans); color: var(--text-primary); }
+.g-run-card-facts { margin: -6px 0 0; font: var(--t-caption); color: var(--text-tertiary); }
+.g-run-card-line { font: var(--t-caption); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }

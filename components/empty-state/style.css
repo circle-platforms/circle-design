@@ -35,3 +35,6 @@
    a faint light in the brand colours rising under the main action. */
 .ch-empty--hero { padding-block: var(--space-10) calc(var(--space-10) + var(--space-8)); border-radius: var(--radius-lg); }
 .ch-empty--hero .ch-empty-title { font: var(--t-panel-title); }
+
+/* A drawer mode with nothing yet: its line icon above its name, in the quiet text colour. */
+.ch-empty > .ch-i { width: 22px; height: 22px; color: var(--text-tertiary); }

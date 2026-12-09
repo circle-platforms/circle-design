@@ -11,7 +11,7 @@
   <button type="button" class="ch-btn ch-btn--primary">{{i plus 14}}新建</button>
   <button type="button" class="ch-btn ch-btn--secondary">{{i share-2 14}}分享到公共空间…</button>
   <button type="button" class="ch-btn ch-btn--secondary">{{i download 14}}导出</button>
-  <a class="ch-btn ch-btn--ghost" href="#">打开原文{{i external-link 14}}</a>
+  <a class="ch-btn ch-btn--ghost" href="#">在浏览器中打开{{i external-link 14}}</a>
   <button type="button" class="ch-btn ch-btn--danger">{{i trash-2 14}}删除…</button>
 </demo>
 
@@ -27,15 +27,18 @@
 <demo title="提交与不可用" note="点“保存”看提交过程；悬停或用 Tab 聚焦到不可用的按钮看原因">
   <button type="button" class="ch-btn ch-btn--primary" data-ch-demo-submit="已保存">{{i check 14}}保存</button>
   <button type="button" class="ch-btn ch-btn--secondary" aria-busy="true">{{i share-2 14}}正在分享</button>
-  <button type="button" class="ch-btn ch-btn--primary" aria-disabled="true" interestfor="btn-why">确认分享到公共空间</button>
-  <div popover="hint" id="btn-why" class="ch-tooltip">2 条来源待验证，验证后才能分享到公共空间</div>
+  <button type="button" class="ch-btn ch-btn--secondary" aria-disabled="true" interestfor="btn-why">{{i upload 14}}发布到团队</button>
+  <div popover="hint" id="btn-why" class="ch-tooltip">没有发布权。可以先把我的工作流分享给指定成员使用；发布权由管理员在团队页设置</div>
 </demo>
 
-<demo title="在页头里" note="次要操作在左，唯一的主操作在最右" layout="stack" surface="1">
+<demo title="在页头里" note="控制台工作流页的页头：次要操作在左，唯一的主操作在最右；页头按钮用标准尺寸" layout="stack" surface="1">
   <div class="g-button-head">
-    <div class="g-col g-button-head-title"><strong>接口规范</strong><span class="g-note">12 条 · 张三 · 今天 10:24 更新</span></div>
-    <button type="button" class="ch-btn ch-btn--ghost ch-btn--sm">{{i download 14}}导出</button>
-    <button type="button" class="ch-btn ch-btn--secondary ch-btn--sm">分享…</button>
-    <button type="button" class="ch-btn ch-btn--primary ch-btn--sm">{{i plus 14}}新建</button>
+    <div class="g-col g-button-head-title"><strong>工作流</strong></div>
+    <button type="button" class="ch-btn ch-btn--secondary">{{i upload 14}}发布我的工作流</button>
+    <button type="button" class="ch-btn ch-btn--primary">{{i upload 14}}发布到团队</button>
   </div>
+</demo>
+
+<demo title="控制台现在的写法" note="由 markup.ts 生成，控制台的 button()、actionLink()、submitButton() 输出的就是这些">
+  {{case button/console}}
 </demo>

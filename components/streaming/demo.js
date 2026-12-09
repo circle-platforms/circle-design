@@ -33,11 +33,31 @@ CH.init('[data-g-streaming-live]', (el) => {
         c = 1;
         s.block(script[b][0]);
         timer = setTimeout(tick, 220);
-      } else s.end();
+      } else { s.end(); el.dispatchEvent(new CustomEvent('ch-stream-end')); }
     };
     timer = setTimeout(tick, 300);
   };
-  el.addEventListener('ch-stop', () => { clearTimeout(timer); if (el.dataset.state === 'streaming') { s.stop(); el.querySelector('.ch-stream-status').textContent = '已停止生成'; } });
-  el.addEventListener('ch:replay', () => { el.querySelector('.ch-stream-status').textContent = '正在回复'; run(); });
-  seen(el, run);
+  const bar = el.querySelector('.ch-stream-bar');
+  const clock = el.querySelector('[data-g-streaming-clock]');
+  let started = 0, clockTimer;
+  const time = () => { clock.textContent = `思考 · ${((Date.now() - started) / 1000).toFixed(1)} 秒`; };
+  const begin = () => {
+    el.querySelector('.ch-stream-note')?.remove();
+    bar.hidden = false;
+    started = Date.now();
+    clearInterval(clockTimer);
+    time();
+    clockTimer = setInterval(time, 160);
+    run();
+  };
+  const finish = (note) => {
+    clearInterval(clockTimer);
+    bar.hidden = true;
+    if (note) { const p = document.createElement('p'); p.className = 'ch-stream-note ch-m-fade'; p.textContent = note; el.append(p); }
+  };
+  el.addEventListener('ch-stream-end', () => finish(''));
+  el.addEventListener('ch-stop', () => { clearTimeout(timer); if (el.dataset.state === 'streaming') { s.stop(); finish('✖ 已中断'); } });
+  el.closest('.g-streaming-live')?.querySelector('[data-g-streaming-stop]')?.addEventListener('click', () => el.dispatchEvent(new CustomEvent('ch-stop', { bubbles: true })));
+  el.addEventListener('ch:replay', begin);
+  seen(el, begin);
 });

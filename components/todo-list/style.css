@@ -1,7 +1,7 @@
 /* Circle's own checklist: a progress head and a list of boxes that tick themselves. */
 .ch-todo { display: flex; flex-direction: column; gap: 8px; min-width: 0; padding: 10px 12px 12px; border-radius: var(--radius-lg); background: var(--surface-2); font: var(--t-small); color: var(--text-secondary); }
 .ch-todo-head { display: flex; align-items: center; gap: 10px; min-height: 22px; }
-.ch-todo-title { font: 500 12px/18px var(--font-sans); color: var(--text-tertiary); white-space: nowrap; }
+.ch-todo-title { font: 500 calc(12px + var(--type-shift))/calc(18px + var(--type-shift)) var(--font-sans); color: var(--text-tertiary); white-space: nowrap; }
 .ch-todo-count { font: var(--t-num-small); font-variant-numeric: tabular-nums; color: var(--text-secondary); white-space: nowrap; }
 .ch-todo-count.is-new { animation: ch-swap-in var(--dur-slow) var(--ease-enter) both; }
 .ch-todo-done { font: var(--t-caption); color: var(--status-pass-text); white-space: nowrap; }

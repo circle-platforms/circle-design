@@ -1,0 +1,4 @@
+{
+  "$comment": "Circle 工作台用到的组件：先是要替换的基础组件（2026-12-09），换一组加一组。",
+  "components": ["badge", "button", "icon-button", "switch", "segmented", "dialog", "tooltip", "empty-state", "description-list", "section"]
+}

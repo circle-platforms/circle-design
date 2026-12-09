@@ -7,8 +7,8 @@ CH.init('[data-g-reload]', (box) => {
   const fig = box.querySelector('.ch-figure');
   const btn = box.querySelector('[data-g-reload-btn]');
   const week = fig.dataset.chart;
-  const days = ['11-25', '11-26', '11-27', '11-28', '11-29', '11-30', '12-01', '12-02', '12-03', '12-04', '12-05', '12-06', '12-07', '12-08'];
-  const fortnight = JSON.stringify({ type: 'bar', title: '每天的会话', note: '近 14 天 · 共 118 个', unit: '个', table: false, height: 160, x: days, series: [{ name: '会话', values: [7, 10, 6, 3, 1, 9, 10, 9, 11, 8, 6, 2, 12, 13] }] });
+  const days = ['11/25', '11/26', '11/27', '11/28', '11/29', '11/30', '12/1', '12/2', '12/3', '12/4', '12/5', '12/6', '12/7', '12/8'];
+  const fortnight = JSON.stringify({ type: 'bar', title: '每日运行次数', note: '最近 14 天 · 共 107 次运行', unit: '次运行', table: false, height: 160, x: days, series: [{ name: '运行', values: [7, 10, 6, 3, 1, 9, 10, 9, 11, 8, 6, 2, 12, 13] }] });
   let long = false;
   btn.addEventListener('click', () => {
     if (fig.classList.contains('is-loading')) return;

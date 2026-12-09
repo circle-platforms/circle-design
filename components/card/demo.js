@@ -22,3 +22,27 @@
     });
   });
 })();
+
+/* Demo (proposal): the four filter tiles. Choosing one moves the box to it and says which sessions the list below now
+   holds and the address it would have; in the product the tile is a plain link to that address. */
+(() => {
+  const STATES = { all: ['会话', '', 24], running: ['进行中', '进行中的', 3], done: ['已完成', '已完成的', 19], error: ['错误', '出错的', 2] };
+  CH.init('[data-g-card-filter]', (box) => {
+    const caption = box.querySelector('[data-g-card-caption]');
+    const url = box.querySelector('[data-g-card-url]');
+    box.addEventListener('click', (e) => {
+      const tile = e.target.closest('[data-g-card-state]');
+      if (!tile) return;
+      e.preventDefault();
+      for (const t of box.querySelectorAll('[data-g-card-state]')) t.toggleAttribute('aria-current', t === tile);
+      tile.setAttribute('aria-current', 'true');
+      const key = tile.dataset.gCardState;
+      const [, word, n] = STATES[key];
+      const text = `近 7 天 · ${n} 个${word}会话`;
+      caption.textContent = text;
+      caption.classList.remove('ch-m-swap'); void caption.offsetWidth; caption.classList.add('ch-m-swap');
+      url.textContent = key === 'all' ? '/console/sessions' : `/console/sessions?state=${key}`;
+      CH.announce(text);
+    });
+  });
+})();

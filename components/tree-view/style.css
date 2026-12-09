@@ -1,48 +1,50 @@
-/* A tree of folders and files. Each item knows its level (aria-level); indentation and guides follow it. */
-.ch-tree { --tree-indent: 16px; --tree-pad: 6px; display: flex; flex-direction: column; gap: 1px; min-width: 0; font: var(--t-small); color: var(--text-secondary); user-select: none; }
-.ch-tree-item { --lvl: 1; outline: none; }
+/* A tree of folders and files. Each item knows its level (aria-level); indentation follows it. No guide lines. */
+.ch-tree { --tree-indent: 14px; --tree-pad: 8px; display: flex; flex-direction: column; min-width: 0; font: var(--t-small); color: var(--text-secondary); user-select: none; }
+.ch-tree[role="tree"] { outline: none; }
+.ch-tree-item { --lvl: 1; }
 .ch-tree-item[aria-level="2"] { --lvl: 2; }
 .ch-tree-item[aria-level="3"] { --lvl: 3; }
 .ch-tree-item[aria-level="4"] { --lvl: 4; }
 .ch-tree-item[aria-level="5"] { --lvl: 5; }
 .ch-tree-item[aria-level="6"] { --lvl: 6; }
+.ch-tree-item[aria-level="7"] { --lvl: 7; }
+.ch-tree-item[aria-level="8"] { --lvl: 8; }
 
+/* One row, 30 high: a folder has only its arrow, a file its type icon; both start at the same place on a level. */
 .ch-tree-row {
   position: relative;
   display: flex;
   align-items: center;
   gap: 6px;
-  min-height: 28px;
+  height: var(--control-height-sm);
   padding: 0 8px 0 calc(var(--tree-pad) + (var(--lvl) - 1) * var(--tree-indent));
   border-radius: var(--radius-sm);
+  white-space: nowrap;
   cursor: pointer;
   transition: background-color var(--dur-fast) var(--ease-standard), color var(--dur-fast) var(--ease-standard), opacity var(--dur-slow) var(--ease-enter), translate var(--dur-slow) var(--ease-enter);
 }
 /* Children of a closed folder wait just above their place, so opening lets them settle in. */
 .ch-tree-item[aria-expanded="false"] > .ch-tree-group .ch-tree-row { opacity: 0; translate: 0 -6px; }
 .ch-tree-row:hover { background: var(--surface-hover); color: var(--text-primary); }
-.ch-tree-item[aria-selected="true"] > .ch-tree-row { background: color-mix(in srgb, var(--area) 12%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--area) 28%, transparent); color: var(--text-primary); }
-.ch-tree-item:focus-visible > .ch-tree-row { outline: 2px solid var(--focus-ring); outline-offset: -2px; }
+/* The open file: the whole row pressed. */
+.ch-tree-item[aria-selected="true"] > .ch-tree-row { background: var(--surface-pressed); color: var(--text-primary); }
+/* The current item, while the tree has keyboard focus (aria-activedescendant). */
+.ch-tree:focus-visible .ch-tree-item.is-active > .ch-tree-row { outline: 2px solid var(--focus-ring); outline-offset: -2px; }
 
-.ch-tree-chev { flex: none; width: 14px; height: 14px; color: var(--text-tertiary); transition: rotate var(--dur-base) var(--ease-standard), color var(--dur-fast); }
+.ch-tree-chev { flex: none; width: 13px; height: 13px; color: var(--text-tertiary); transition: rotate var(--dur-base) var(--ease-standard), color var(--dur-fast); }
 .ch-tree-row:hover > .ch-tree-chev { color: var(--text-primary); }
 .ch-tree-item[aria-expanded="true"] > .ch-tree-row > .ch-tree-chev { rotate: 90deg; }
-.ch-tree-spacer { flex: none; width: 14px; }
 .ch-tree-icon { flex: none; width: 14px; height: 14px; color: var(--text-tertiary); }
-.ch-tree-item[aria-expanded="true"] > .ch-tree-row > .ch-tree-icon.is-closed,
-.ch-tree-item[aria-expanded="false"] > .ch-tree-row > .ch-tree-icon.is-open { display: none; }
-.ch-tree-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.ch-tree-item[aria-selected="true"] > .ch-tree-row > .ch-tree-name { font-weight: 500; }
-.ch-tree-count { margin-left: auto; padding-left: 8px; font: var(--t-num-small); font-variant-numeric: tabular-nums; color: var(--text-tertiary); }
-.ch-tree-change { margin-left: auto; padding-left: 8px; font: 500 11px/16px var(--font-sans); }
-.ch-tree-change--m { color: var(--status-warn-text); }
-.ch-tree-change--a { color: var(--status-pass-text); }
-.ch-tree-change--d { color: var(--status-fail-text); }
-.ch-tree-item.is-deleted > .ch-tree-row > .ch-tree-name { color: var(--text-tertiary); text-decoration: line-through; }
-/* A folder with changes inside carries a quiet dot. */
-.ch-tree-dirty { margin-left: auto; width: 6px; height: 6px; border-radius: 50%; background: var(--status-warn); }
+.ch-tree-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 
-/* Children: a grid row that closes to nothing; hidden from tab order and readers once closed. */
+/* A changed file: its name takes the colour of the change, its letter stands at the end. Deleted files are not in the tree. */
+.ch-tree-change { flex: none; width: 12px; text-align: center; font: 600 calc(11px + var(--type-shift))/calc(16px + var(--type-shift)) var(--font-sans); }
+.ch-tree-item[data-change="M"] > .ch-tree-row > :is(.ch-tree-name, .ch-tree-change) { color: var(--status-warn-text); }
+.ch-tree-item[data-change="A"] > .ch-tree-row > :is(.ch-tree-name, .ch-tree-change) { color: var(--status-pass-text); }
+/* A folder with a change somewhere beneath it carries a small dot. */
+.ch-tree-dirty { flex: none; width: 5px; height: 5px; margin-inline: 4px; border-radius: 50%; background: var(--status-warn); }
+
+/* Children: a grid row that closes to nothing; hidden from readers once closed. */
 .ch-tree-group {
   display: grid;
   grid-template-rows: 1fr;
@@ -53,8 +55,31 @@
   visibility: hidden;
   transition: grid-template-rows var(--dur-slow) var(--ease-glide), visibility var(--dur-slow) step-end;
 }
-.ch-tree-clip { position: relative; display: flex; flex-direction: column; gap: 1px; min-height: 0; overflow: hidden; }
-.ch-tree-clip::before { content: ""; position: absolute; top: 2px; bottom: 2px; left: calc(var(--tree-pad) + (var(--lvl) - 1) * var(--tree-indent) + 6.5px); width: 1px; background: var(--line-hairline); pointer-events: none; }
+.ch-tree-clip { display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
 
-/* Compact: drawers and pickers. */
-.ch-tree--sm .ch-tree-row { min-height: 26px; }
+/* The line under the tree: loading, cut short, or could not be read. */
+.ch-tree-status { display: flex; flex-wrap: wrap; gap: 4px 10px; margin: 0; padding: 6px; font: var(--t-caption); color: var(--text-tertiary); }
+.ch-tree-status[role="alert"] { color: var(--status-fail-text); }
+.ch-tree-status[hidden] { display: none; }
+
+/* Console: the scopes of the knowledge column, and under the chosen one its folders as nested links, all open. */
+.ch-tree--links { gap: 1px; user-select: auto; }
+.ch-tree--links section { display: flex; flex-direction: column; min-width: 0; margin: 0; }
+.ch-tree--links a { display: block; min-width: 0; padding: 0 10px; border-radius: var(--radius-sm); color: var(--text-tertiary); text-decoration: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; transition: background-color var(--dur-fast) var(--ease-standard), color var(--dur-fast) var(--ease-standard); }
+.ch-tree--links a:hover { background: var(--surface-hover); color: var(--text-primary); text-decoration: none; }
+.ch-tree--links a:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -2px; }
+.ch-tree--links section > a { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: var(--control-height-sm); }
+.ch-tree--links section > a[aria-current] { color: var(--text-primary); font-weight: 600; }
+.ch-tree-nest { display: flex; flex-direction: column; margin-top: 2px; padding-left: 12px; box-shadow: inset 1px 0 0 var(--line-hairline); }
+.ch-tree-nest ul { display: flex; flex-direction: column; gap: 1px; min-width: 0; margin: 0; padding: 0; list-style: none; }
+.ch-tree-nest ul ul { padding-left: var(--space-3); }
+.ch-tree-nest li { min-width: 0; }
+.ch-tree-nest a { line-height: 28px; padding-left: 23px; }
+/* The current folder: the area's colour, a dot before it that pops into place. */
+.ch-tree-nest a[aria-current] { padding-left: 10px; color: var(--area); font-weight: 500; }
+.ch-tree-nest a[aria-current]::before { content: ""; display: inline-block; width: 5px; height: 5px; margin-right: 8px; border-radius: 50%; background: var(--area); vertical-align: middle; animation: ch-pop var(--dur-slow) var(--ease-pop) both; }
+
+@media (forced-colors: active) {
+  .ch-tree-item[aria-selected="true"] > .ch-tree-row { outline: 1px solid Highlight; }
+  .ch-tree-dirty, .ch-tree-nest a[aria-current]::before { forced-color-adjust: none; background: Highlight; }
+}

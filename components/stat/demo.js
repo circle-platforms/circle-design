@@ -1,22 +1,24 @@
-/* icons: arrow-up-right */
-/* Demo: a session arrives; the count rolls on to the new value. */
+/* Demo: the task moves on; its figures roll from the old values to the new ones, as the page refreshes in place. */
 CH.init('[data-g-stat-live]', (box) => {
-  const value = box.querySelector('[data-g-stat-value]');
-  const delta = box.querySelector('[data-g-stat-delta]');
-  const running = box.querySelector('[data-g-stat-running]');
-  let n = 13;
-  let r = 2;
-  const swap = (el, text) => {
-    el.classList.remove('ch-m-swap');
-    void el.offsetWidth;
-    el.textContent = text;
-    el.classList.add('ch-m-swap');
+  const el = (k) => box.querySelector(`[data-g-stat-${k}]`);
+  const steps = [
+    { calls: 6, items: 17, pending: 1, waiting: 1, span: 12.4 },
+    { calls: 7, items: 17, pending: 1, waiting: 0, span: 18.9 },
+    { calls: 9, items: 18, pending: 0, waiting: 0, span: 31.2 },
+  ];
+  let at = 0;
+  const show = (prev, next) => {
+    for (const k of ['calls', 'items', 'pending', 'waiting']) {
+      if (prev[k] === next[k]) continue;
+      if (CH.roll) CH.roll(el(k), next[k], { format: 'raw' }); else CH.countUp(el(k), next[k], { from: prev[k], format: 'raw' });
+    }
+    CH.countUp(el('span'), next.span, { from: prev.span, format: 'dec' });
   };
-  const show = (prevN, prevR) => {
-    if (CH.roll) CH.roll(value, n); else CH.countUp(value, n, { from: prevN });
-    if (prevR !== r) swap(running, String(r));
-    delta.innerHTML = `${CH.icon('arrow-up-right', 12)}比昨天多 ${n - 12}`;
-  };
-  box.querySelector('[data-g-stat-add]').addEventListener('click', () => { const pn = n; const pr = r; n += 1; r = Math.min(r + 1, 4); show(pn, pr); CH.announce(`会话 · 今天 ${n}`); });
-  document.addEventListener('ch:replay', (e) => { if (e.target.contains?.(box)) { const pn = n; n = 13; r = 2; show(0, -1); } });
+  box.querySelector('[data-g-stat-next]').addEventListener('click', () => {
+    const prev = steps[at];
+    at = (at + 1) % steps.length;
+    show(prev, steps[at]);
+    CH.announce(`工具调用 ${steps[at].calls}，等待回应中 ${steps[at].waiting}`);
+  });
+  box.closest('.g-stage-inner')?.addEventListener('ch:replay', () => { const prev = steps[at]; at = 0; show(prev, steps[0]); });
 });

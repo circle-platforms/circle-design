@@ -1,1 +1,2 @@
-.g-delivery-card { width: 100%; max-width: 240px; padding: 12px; gap: 10px; }
+.g-delivery-card { width: 100%; max-width: 250px; padding: 12px; gap: 8px; }
+.g-delivery-card .g-delivery-card-title { font: 600 14px/20px var(--font-sans); color: var(--text-primary); }

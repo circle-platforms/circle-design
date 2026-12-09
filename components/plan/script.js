@@ -45,13 +45,52 @@ CH.planStep = (plan, index) => {
   placeCursor(plan, false);
   const count = plan.querySelector('.ch-plan-count');
   if (count) {
-    count.textContent = `${Math.min(index, steps.length)} / ${steps.length}`;
+    count.textContent = `${Math.min(index, steps.length)}/${steps.length}`;
     count.classList.remove('is-new');
     void count.offsetWidth;
     count.classList.add('is-new');
   }
   const now = plan.querySelector('.ch-plan-now');
   const cur = steps[index];
-  if (now) now.textContent = cur ? cur.querySelector('.ch-plan-text').textContent : '已全部完成';
-  CH.announce(cur ? `第 ${index + 1} 步：${cur.querySelector('.ch-plan-text').textContent}` : '计划已全部完成');
+  if (now) now.textContent = cur ? cur.querySelector('.ch-plan-text').textContent : '';
+  CH.announce(cur ? `第 ${index + 1} 步：${cur.querySelector('.ch-plan-text').textContent}` : `计划已完成 · ${steps.length} 个步骤`);
 };
+
+/* "再显示 3 个" shows the steps the folded plan leaves out (.is-extra); "收起" folds them again. */
+CH.init('.ch-plan-more', (btn) => {
+  const plan = btn.closest('.ch-plan');
+  const label = btn.lastChild;
+  const folded = label?.textContent || '';
+  btn.addEventListener('click', () => {
+    const open = btn.getAttribute('aria-expanded') !== 'true';
+    btn.setAttribute('aria-expanded', String(open));
+    plan?.classList.toggle('is-more', open);
+    if (label) label.textContent = open ? '收起' : folded;
+  });
+});
+
+/* The plan card: one choice; "需要修改" opens the box for what should change, and is sent only with words. */
+CH.init('.ch-plan-card', (card) => {
+  const send = card.querySelector('[data-ch-plan-send]');
+  const words = card.querySelector('.ch-plan-words');
+  const area = words?.querySelector('textarea');
+  const sync = () => {
+    const choice = card.querySelector('.ch-ask-opt > input:checked');
+    const change = !!choice?.matches('[data-ch-plan-change]');
+    if (words && words.hidden === change) {
+      words.hidden = !change;
+      if (change) { words.classList.remove('ch-m-rise'); void words.offsetWidth; words.classList.add('ch-m-rise'); area?.focus(); }
+    }
+    const ready = !!choice && (!change || !!area?.value.trim());
+    send?.setAttribute('aria-disabled', String(!ready));
+  };
+  card.addEventListener('change', sync);
+  card.addEventListener('input', sync);
+  send?.addEventListener('click', () => {
+    if (send.getAttribute('aria-disabled') === 'true') return;
+    const choice = card.querySelector('.ch-ask-opt > input:checked');
+    card.dispatchEvent(new CustomEvent('ch-answer', { bubbles: true, detail: { choice: choice?.value, words: area?.value.trim() || '' } }));
+    CH.announce('已发送回答');
+  });
+  sync();
+});

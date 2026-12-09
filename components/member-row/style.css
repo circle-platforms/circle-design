@@ -1,48 +1,34 @@
-/* The team page: one member per row, columns aligned across rows through subgrid. */
-.ch-member-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: auto minmax(160px, 1fr) auto minmax(0, max-content) auto auto;
-  container-type: inline-size;
-}
-.ch-member {
-  position: relative;
-  display: grid;
-  grid-column: 1 / -1;
-  grid-template-columns: subgrid;
-  align-items: center;
-  column-gap: 16px;
-  min-height: 56px;
-  padding: 8px 12px;
-  border-radius: var(--radius-md);
-  transition: background-color var(--dur-fast) var(--ease-standard);
-}
-.ch-member + .ch-member::before { content: ""; position: absolute; top: 0; left: 12px; right: 12px; height: 1px; background: var(--line-hairline); }
-.ch-member:hover { background: var(--surface-hover); }
-.ch-member:hover::before, .ch-member:hover + .ch-member::before { opacity: 0; }
+/* 团队 › 成员: one account a row; in the inspector, the administrator's operations one short section each. */
+.ch-member-facts { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin: 0 0 10px; font: var(--t-small); color: var(--text-secondary); font-variant-numeric: tabular-nums; }
 
-.ch-member-main { display: flex; flex-direction: column; min-width: 0; }
-.ch-member-name { display: inline-flex; align-items: center; gap: 6px; min-width: 0; font: 500 14px/22px var(--font-sans); color: var(--text-primary); }
-a.ch-member-name:hover { color: var(--text-link); text-decoration: none; }
-.ch-member-me { font: var(--t-caption); color: var(--text-tertiary); font-weight: 400; }
-.ch-member-sub { font: var(--t-caption); color: var(--text-tertiary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.ch-member-role { justify-self: start; }
-.ch-member-clients { display: inline-flex; align-items: center; gap: 4px 12px; flex-wrap: wrap; min-width: 0; font: var(--t-caption); color: var(--text-secondary); }
-.ch-member-stat { font: var(--t-num-small); font-variant-numeric: tabular-nums; color: var(--text-tertiary); white-space: nowrap; text-align: right; }
-.ch-member-actions { display: inline-flex; gap: 2px; justify-self: end; }
-.ch-member:hover .ch-member-sub { color: var(--text-secondary); }
+.ch-member { cursor: pointer; }
+.ch-member > td { white-space: nowrap; }
+.ch-member[data-state="deleted"] .ch-member-name { color: var(--text-tertiary); font-weight: 400; }
+.ch-member-none { color: var(--text-tertiary); }
 
-.ch-member.is-off > :not(.ch-member-actions) { opacity: .55; }
-.ch-member.is-off .ch-member-sub { color: var(--text-tertiary); }
+/* A count with the names behind it: the dotted line says there is more to read. */
+.ch-member-tip { border-radius: 2px; text-decoration: underline dotted var(--text-tertiary); text-underline-offset: 4px; font-variant-numeric: tabular-nums; cursor: help; }
+.ch-member-tip:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 
-/* Narrow: each row leaves the shared columns and stacks the role under the name. */
-@container (width < 640px) {
-  .ch-member { grid-template-columns: auto minmax(0, 1fr) auto; }
-  .ch-member-clients, .ch-member-stat { display: none; }
-  .ch-member > :first-child { grid-column: 1; grid-row: 1 / span 2; }
-  .ch-member-main { grid-column: 2; grid-row: 1; }
-  .ch-member-role { grid-column: 2; grid-row: 2; margin-top: 4px; }
-  .ch-member-actions { grid-column: 3; grid-row: 1 / span 2; }
+/* Inspector: the two links under 权限, the workflow assignments, the administrator's operations. */
+.ch-member-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.ch-member-grants { display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; font: var(--t-small); }
+.ch-member-grants > li { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 6px 0; }
+.ch-member-grants > li + li { box-shadow: inset 0 1px 0 var(--line-hairline); }
+.ch-member-grants > li > a { min-width: 0; color: var(--text-primary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ch-member-grants > li > a:hover { color: var(--text-link); text-decoration: none; }
+.ch-member-grants > li > span { flex: none; color: var(--text-secondary); }
+
+.ch-member-ops { display: flex; flex-direction: column; }
+.ch-member-op { display: flex; flex-direction: column; gap: 6px; padding: 14px 0; }
+.ch-member-op:first-child { padding-top: 0; }
+.ch-member-op + .ch-member-op { box-shadow: inset 0 1px 0 var(--line-hairline); }
+.ch-member-op-title { margin: 0; font: var(--t-body-strong); color: var(--text-primary); }
+.ch-member-op-text { margin: 0; font: var(--t-caption); color: var(--text-secondary); text-wrap: pretty; }
+.ch-member-op-form { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 4px; }
+.ch-member-op-form > :not(button) { flex: 1 1 140px; min-width: 0; }
+
+/* A row folded into a card on a narrow table may wrap. */
+@container (width < 560px) {
+  .ch-member > td { white-space: normal; }
 }

@@ -1,4 +1,4 @@
-<demo title="操作菜单" note="点击打开，指针停在按钮上；用键盘 Enter 或 ↓ 打开会直接进到第一项。↑↓ 移动，Esc 关闭并回到按钮" height="220">
+<demo title="操作菜单" note="右边的 … 是工作台会话行的菜单。点击打开，指针停在按钮上；用键盘 Enter 或 ↓ 打开会直接进到第一项。↑↓ 移动，Esc 关闭并回到按钮" height="220">
   <div class="g-col g-menu-demo">
     <div class="g-row">
       <button type="button" id="dm-t1" class="ch-btn ch-btn--secondary ch-btn--sm ch-menu-trigger" commandfor="dm-m1" command="toggle-popover">操作{{i chevron-down 14 ch-menu-chev}}</button>
@@ -14,14 +14,14 @@
           <button type="button" class="ch-menu-item ch-menu-item--danger">{{i trash-2 14}}<span class="ch-menu-label">删除…</span></button>
         </div>
       </div>
-      <button type="button" id="dm-t2" class="ch-icon-btn" aria-label="更多操作" commandfor="dm-m2" command="toggle-popover">{{i ellipsis}}</button>
+      <button type="button" id="dm-t2" class="ch-icon-btn" aria-label="修复刷新令牌过期后的 500 的会话操作" commandfor="dm-m2" command="toggle-popover">{{i ellipsis}}</button>
       <div id="dm-m2" popover="auto" class="ch-float ch-menu" data-ch-menu>
         <div class="ch-menu-list" focusgroup="menu nomemory">
-          <button type="button" class="ch-menu-item">{{i file-text 14}}<span class="ch-menu-label">打开</span><kbd class="ch-menu-kbd">Enter</kbd></button>
-          <button type="button" class="ch-menu-item">{{i link 14}}<span class="ch-menu-label">复制链接</span></button>
-          <button type="button" class="ch-menu-item">{{i archive 14}}<span class="ch-menu-label">归档</span></button>
+          <button type="button" class="ch-menu-item">{{i pin 14}}<span class="ch-menu-label">置顶会话</span></button>
+          <button type="button" class="ch-menu-item">{{i pencil 14}}<span class="ch-menu-label">重命名会话</span><kbd class="ch-menu-kbd">F2</kbd></button>
+          <button type="button" class="ch-menu-item">{{i archive 14}}<span class="ch-menu-label">归档会话</span></button>
           <hr class="ch-menu-sep">
-          <button type="button" class="ch-menu-item ch-menu-item--danger">{{i trash-2 14}}<span class="ch-menu-label">删除…</span></button>
+          <button type="button" class="ch-menu-item ch-menu-item--danger">{{i trash-2 14}}<span class="ch-menu-label">删除会话…</span></button>
         </div>
       </div>
     </div>

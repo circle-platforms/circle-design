@@ -6,3 +6,11 @@
   .ch-lines-line { stroke: CanvasText; }
   .ch-lines-area { fill: none; }
 }
+
+/* No reading: a grey band and the word 未知, never a line drawn at 0. */
+.ch-lines-gap { fill: var(--surface-hover); }
+.ch-lines-unknown { fill: var(--text-tertiary); }
+/* A moment that went wrong (异常退出, 请求开始) and a value from a report: the failure colour. */
+.ch-lines-mark { stroke: var(--status-fail); stroke-width: 1; shape-rendering: crispEdges; }
+.ch-lines-mark-label { fill: var(--status-fail-text); }
+.ch-lines-pin { fill: var(--status-fail); stroke: var(--chart-ground); stroke-width: 2; }

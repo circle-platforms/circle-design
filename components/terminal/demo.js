@@ -11,7 +11,6 @@ const seen = (el, fn) => {
 CH.init('[data-g-terminal-live]', (term) => {
   const out = term.querySelector('[data-g-terminal-out]');
   const state = term.querySelector('[data-g-terminal-state]');
-  const time = term.querySelector('[data-g-terminal-time]');
   const lines = [
     ['ch-term-dim', '> circle-auth@2.4.0 test'],
     ['ch-term-dim', '> node --test tests/auth'],
@@ -43,14 +42,14 @@ CH.init('[data-g-terminal-live]', (term) => {
     out.append(caret);
     term.dataset.state = 'running';
     state.innerHTML = '<span class="ch-term-spin" aria-hidden="true"></span>运行中';
-    time.textContent = '';
     lines.forEach((l, i) => timers.push(setTimeout(() => caret.before(line(l)), 300 + i * 380)));
     timers.push(setTimeout(() => {
       term.dataset.state = 'done';
-      state.textContent = '退出码 0';
+      state.textContent = '已退出（代码 0）';
+      state.classList.remove('ch-m-fade');
+      void state.offsetWidth;
       state.classList.add('ch-m-fade');
-      time.textContent = '4.2 秒';
-      CH.announce('退出码 0');
+      CH.announce('已退出（代码 0）');
     }, 300 + lines.length * 380 + 300));
   };
   term.addEventListener('ch:replay', run);

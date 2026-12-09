@@ -1,17 +1,31 @@
-/* Text in the brand colours. Light theme uses the area colours, which are dark enough to read as text. */
+/* Text printed in pearl ink. One spectrum – blue, violet, rose, amber, blended in oklch – lies three times as wide as
+   the text, so the letters show a short stretch of it (--ink-x says which). The colours are the brand's own, a shade
+   deeper on a light ground, for display text; small text (the “made by the model” label) uses the darker area colours
+   so it still reads at 12 px. --flow lets the stretch drift slowly and a sheen cross now and then, like foil catching
+   the light; .is-sweep (base) wipes the colour in from the left the first time the text is seen. The text stays real
+   text: selectable, read by screen readers, copied as plain words. */
 .ch-gtext {
-  --gtext: repeating-linear-gradient(90deg, var(--area-knowledge) 0%, var(--area-workflow) 8.33%, var(--area-alert) 16.67%, var(--area-task) 25%, var(--area-knowledge) 33.33%);
+  --ink-1: light-dark(color-mix(in oklch, var(--brand-blue) 90%, black), var(--brand-blue));
+  --ink-2: light-dark(color-mix(in oklch, var(--brand-violet) 90%, black), color-mix(in oklch, var(--brand-violet) 88%, white));
+  --ink-3: light-dark(color-mix(in oklch, var(--brand-red) 92%, black), color-mix(in oklch, var(--brand-red) 84%, white));
+  --ink-4: light-dark(var(--brand-orange), color-mix(in oklch, var(--brand-orange) 90%, white));
+  --ink-shine: light-dark(color-mix(in oklab, white 70%, var(--brand-violet)), white);
   color: transparent;
-  background: var(--gtext) 0 0 / 300% 100%;
+  background:
+    linear-gradient(105deg, transparent calc(var(--ink-glint) - 11%), color-mix(in srgb, var(--ink-shine) 72%, transparent) var(--ink-glint), transparent calc(var(--ink-glint) + 11%)),
+    linear-gradient(90deg in oklch, var(--ink-1), var(--ink-2) 45%, var(--ink-3) 80%, var(--ink-4)) var(--ink-x) 0 / 300% 100%;
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
 }
-/* Flowing: the colours travel through the letters, one lap in about eleven seconds. */
-.ch-gtext--flow { animation: ch-gtext-flow calc(var(--dur-drape) * .5) linear infinite; }
-@keyframes ch-gtext-flow { to { background-position: 100% 0; } }
-/* A small "made by the model" label: a sparkle and the words in the gradient. */
-.ch-gtext-label { display: inline-flex; align-items: center; gap: 4px; font: 500 12px/18px var(--font-sans); }
+/* Flowing: the stretch of spectrum drifts, and a sheen crosses every nine seconds or so. */
+.ch-gtext--flow { animation: ch-ink-drift var(--dur-drape) ease-in-out infinite alternate, ch-ink-glint calc(var(--dur-drape) * .42) var(--ease-standard) infinite; }
+/* The cool end of the spectrum for a knowledge result, the warm end for a task. */
+.ch-gtext--knowledge { --ink-x: 2%; animation-name: none; }
+.ch-gtext--task { --ink-x: 96%; animation-name: none; }
+/* A small “made by the model” label: a sparkle and the words in the gradient, in the darker area colours. */
+.ch-gtext-label { display: inline-flex; align-items: center; gap: 4px; font: 500 calc(12px + var(--type-shift))/calc(18px + var(--type-shift)) var(--font-sans); }
 .ch-gtext-label > .ch-i { width: 13px; height: 13px; color: var(--area-workflow); }
+.ch-gtext-label .ch-gtext, .ch-gtext-label.ch-gtext, .ch-gtext--small { --ink-1: var(--area-knowledge); --ink-2: var(--area-workflow); --ink-3: var(--area-alert); --ink-4: var(--area-task); }
 @media (forced-colors: active) { .ch-gtext { color: CanvasText; background: none; } }

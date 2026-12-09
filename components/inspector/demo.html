@@ -1,16 +1,18 @@
-<demo title="选中一个条目" note="点下面的两个条目切换：内容淡入替换，栏本身不动" layout="fill" surface="1" grid="none" pad="none">
+<demo title="选中一个条目" note="知识库里点左边的两个条目切换：内容淡入替换，栏本身不动" layout="fill" surface="1" grid="none" pad="none">
   <div class="g-insp-wrap"><div class="g-insp-frame">
     <ul class="g-insp-list" aria-label="知识条目" data-g-insp-list>
       <li><button type="button" class="g-insp-row" aria-pressed="true" data-g-insp="a">登录接口在会话过期时返回 401<span>接口规范 › 认证</span></button></li>
       <li><button type="button" class="g-insp-row" aria-pressed="false" data-g-insp="b">刷新令牌过期后要求重新登录<span>接口规范 › 认证</span></button></li>
     </ul>
     <aside class="ch-inspector" aria-label="详情">
+      <a class="ch-inspector-back" href="#">{{i chevron-left 14}}返回列表</a>
       <div class="ch-inspector-body" data-g-insp-body>
         <div class="ch-inspector-head">
-          <div class="ch-inspector-top"><p class="ch-inspector-kind">知识条目</p><div class="ch-inspector-tools"><button type="button" class="ch-icon-btn ch-icon-btn--sm" aria-label="在新页打开" interestfor="in-t1">{{i external-link 14}}</button><div popover="hint" id="in-t1" class="ch-tooltip">在新页打开</div><button type="button" class="ch-icon-btn ch-icon-btn--sm" aria-label="关闭详情" interestfor="in-t2">{{i x 14}}</button><div popover="hint" id="in-t2" class="ch-tooltip">关闭详情<kbd>Esc</kbd></div></div></div>
+          <div class="ch-inspector-top"><p class="ch-inspector-facts" data-g-insp-kind><span class="ch-tag">定义</span><span class="ch-badge ch-badge--pass"><span class="ch-dot ch-dot--pass"></span>已验证</span></p><div class="ch-inspector-tools"><button type="button" class="ch-icon-btn ch-icon-btn--sm" aria-label="关闭详情" interestfor="in-t2">{{i x 14}}</button><div popover="hint" id="in-t2" class="ch-tooltip">关闭详情<kbd>Esc</kbd></div></div></div>
           <h2 class="ch-inspector-title" data-g-insp-title>登录接口在会话过期时返回 401</h2>
-          <p class="ch-inspector-facts" data-g-insp-facts><span class="ch-badge ch-badge--pass">{{i check 12}}已验证</span><span>张三 · Cursor · 11-03 14:20 更新</span></p>
+          <p class="ch-inspector-facts" data-g-insp-facts><span>接口规范 › 认证 · 11-03 14:20</span></p>
         </div>
+        <p class="ch-inspector-text" data-g-insp-scope>已逐字核对来源引文与路径，不代表陈述已获事实确认。</p>
         <section class="ch-section" aria-labelledby="in-s1">
           <div class="ch-section-head"><h3 class="ch-section-label" id="in-s1">来源<span class="ch-section-count">2</span></h3></div>
           <figure class="ch-source">
@@ -24,52 +26,28 @@
         </section>
         <section class="ch-section" aria-labelledby="in-s2">
           <div class="ch-section-head"><h3 class="ch-section-label" id="in-s2">分享</h3><div class="ch-section-actions"><button type="button" class="ch-btn ch-btn--ghost ch-btn--xs">分享…</button></div></div>
-          <div class="g-insp-share"><span class="ch-avatars" role="img" aria-label="李四、王五"><span class="ch-avatar ch-avatar--sm" data-name="李四"></span><span class="ch-avatar ch-avatar--sm" data-name="王五"></span></span><span>已分享给李四、王五</span></div>
+          <div class="g-insp-share"><span class="ch-avatars" role="img" aria-label="李四、王五"><span class="ch-avatar ch-avatar--sm" data-name="李四"></span><span class="ch-avatar ch-avatar--sm" data-name="王五"></span></span><span>分享范围：已分享给 2 名成员（李四、王五）</span></div>
         </section>
         <section class="ch-section" aria-labelledby="in-s3">
-          <div class="ch-section-head"><h3 class="ch-section-label" id="in-s3">活动</h3></div>
-          <section class="ch-feed ch-feed--compact" aria-label="活动">
+          <div class="ch-section-head"><h3 class="ch-section-label" id="in-s3">版本记录<span class="ch-section-count">2</span></h3></div>
+          <section class="ch-feed ch-feed--compact" aria-label="版本记录">
             <ol class="ch-feed-list">
-              <li class="ch-feed-item"><span class="ch-feed-lead"><span class="ch-avatar ch-avatar--xs" data-name="张三" aria-hidden="true"></span></span><div class="ch-feed-body"><p class="ch-feed-text"><b>张三</b> · Cursor 更新了来源</p></div><span class="ch-feed-time">11-03</span></li>
-              <li class="ch-feed-item"><span class="ch-feed-lead"><span class="ch-avatar ch-avatar--xs" data-name="李四" aria-hidden="true"></span></span><div class="ch-feed-body"><p class="ch-feed-text"><b>李四</b> 验证了 2 条来源</p></div><span class="ch-feed-time">10-29</span></li>
+              <li class="ch-feed-item"><span class="ch-feed-lead"><span class="ch-avatar ch-avatar--xs" data-name="张三" aria-hidden="true"></span></span><div class="ch-feed-body"><p class="ch-feed-text"><b>张三</b> 修订了来源</p></div><span class="ch-feed-time">11-03</span></li>
+              <li class="ch-feed-item"><span class="ch-feed-lead"><span class="ch-avatar ch-avatar--xs" data-name="张三" aria-hidden="true"></span></span><div class="ch-feed-body"><p class="ch-feed-text"><b>张三</b> 新建</p></div><span class="ch-feed-time">10-29</span></li>
             </ol>
           </section>
         </section>
         <details class="ch-tech">
-          <summary>{{i chevron-right 12 ch-tech-chev}}技术详情</summary>
-          <div class="ch-tech-body"><dl class="ch-tech-list"><div><dt>条目编号</dt><dd>kn_8f2c41</dd><button type="button" class="ch-tech-copy" aria-label="复制 条目编号">{{i copy 13}}</button></div></dl></div>
+          <summary>{{i chevron-right 12 ch-tech-chev}}查看技术信息</summary>
+          <div class="ch-tech-body"><dl class="ch-tech-list"><div><dt>引用</dt><dd>tree:8f2c41…/接口规范/认证@3a90d7…</dd><button type="button" class="ch-tech-copy" aria-label="复制 引用">{{i copy 13}}</button></div><div><dt>作者</dt><dd>张三</dd></div></dl></div>
         </details>
       </div>
       <div class="ch-inspector-foot">
-        <button type="button" class="ch-btn ch-btn--secondary ch-btn--sm">编辑</button>
-        <button type="button" class="ch-icon-btn ch-icon-btn--sm" aria-label="更多操作" interestfor="in-t3">{{i ellipsis 14}}</button>
-        <div popover="hint" id="in-t3" class="ch-tooltip">更多操作</div>
-        <button type="button" class="ch-btn ch-btn--primary ch-btn--sm">{{i share-2 14}}分享到公共空间…</button>
+        <button type="button" class="ch-btn ch-btn--ghost ch-btn--sm">知识版本记录</button>
+        <button type="button" class="ch-btn ch-btn--danger ch-btn--sm">撤回…</button>
+        <button type="button" class="ch-btn ch-btn--secondary ch-btn--sm">{{i share-2 14}}分享到公共空间…</button>
+        <button type="button" class="ch-btn ch-btn--primary ch-btn--sm">编辑</button>
       </div>
     </aside>
   </div></div>
-</demo>
-
-<demo title="没有选中时" note="不留空白：显示这个区域的概况；数字第一次出现时滚到当前值，可以点进去" layout="row" surface="1" grid="none">
-  <aside class="ch-inspector g-insp-solo" aria-label="知识库概况">
-    <div class="ch-inspector-head">
-      <p class="ch-inspector-kind">知识库</p>
-      <h2 class="ch-inspector-title">概况</h2>
-    </div>
-    <dl class="ch-inspector-figures">
-      <div><dt>条目</dt><dd><a href="#" data-count-to="1296">1,296</a></dd></div>
-      <div><dt>待验证</dt><dd><a href="#" data-count-to="182">182</a></dd></div>
-      <div><dt>有冲突</dt><dd><a href="#" data-count-to="12">12</a></dd></div>
-      <div><dt>近 30 天被引用</dt><dd><a href="#" data-count-to="4218">4,218</a></dd></div>
-    </dl>
-    <section class="ch-section" aria-labelledby="in-s4">
-      <div class="ch-section-head"><h3 class="ch-section-label" id="in-s4">最近的变化</h3></div>
-      <section class="ch-feed ch-feed--compact" aria-label="最近的变化">
-        <ol class="ch-feed-list">
-          <li class="ch-feed-item"><span class="ch-feed-lead"><span class="ch-avatar ch-avatar--xs" data-name="张三" aria-hidden="true"></span></span><div class="ch-feed-body"><p class="ch-feed-text"><b>张三</b> · Cursor 更新了 接口规范 › 认证</p></div><span class="ch-feed-time">10:24</span></li>
-          <li class="ch-feed-item"><span class="ch-feed-lead"><span class="ch-avatar ch-avatar--xs" data-name="王五" aria-hidden="true"></span></span><div class="ch-feed-body"><p class="ch-feed-text"><b>王五</b> 新建了 分页与限流</p></div><span class="ch-feed-time">09:31</span></li>
-        </ol>
-      </section>
-    </section>
-  </aside>
 </demo>

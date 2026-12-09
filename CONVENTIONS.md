@@ -15,6 +15,8 @@
 | `card.html` | 建议 | 目录卡片里的小预览，约 260×130 内放得下 |
 | `demo.css` | 否 | 只为摆放示例用的样式，类名一律 `g-<id>-…` |
 | `demo.js` | 否 | 只为演示用的行为（定时模拟、假数据、重播） |
+| `markup.ts` | 否 | 产品调用的标记函数：参数进、`h()` 搭出的标记树出，可擦除的 TypeScript（Node 24 直接运行）。文字一律由调用方传入，文件里不写中文；不写 `style`、事件属性和 `<script>`（`h()` 会拒绝）。类名另给一个函数（如 `badgeClass()`），给自己写元素的产品用 |
+| `demos.ts` | 否 | 用 `markup.ts` 写的示例：`export const cases = { 名: () => 标记 }`，在 `demo.html` 里用 `{{case 组件/名}}` 放进舞台，测试也用它们 |
 
 `<demo>` 的属性：`title` 标题；`note` 一句说明；`layout` 取 `row`（默认，居中横排）、`stack`（竖排，最宽 640）、`center`（居中）、`fill`（铺满）；`surface` 取 `0` `1`（默认）`2` `3`，选组件平时所在的底色；`height` 最小高度（像素）；`pad="none"` 去内边距；`grid="none"` 去点阵；`replay` 显示重播按钮（`meta.motion` 非空时自动显示）。`<demo>` 不能嵌套。
 
@@ -82,7 +84,7 @@
 
 - 设定：所有颜色 `--surface-*` `--text-*` `--line-*` `--status-*` `--area-*` `--chart-*` `--brand-*` `--focus-ring` `--scrim`；间距 `--space-1…10`；圆角 `--radius-xs/sm/md/lg/xl/pill`；阴影 `--shadow-popover` `--shadow-dialog`；尺寸 `--control-height`(34) `--control-height-sm`(30) `--control-height-xs`(26) `--row-height`(44) `--nav-width` `--inspector-width` `--pane-padding`。
 - 字体（所有者 2026-12-08：中英文统一用无衬线字体）：`font: var(--t-body)`，可用 `--t-page-title` `--t-panel-title` `--t-section-title` `--t-body` `--t-body-strong` `--t-small` `--t-caption` `--t-label`（配 `letter-spacing: var(--t-label-ls)`）`--t-stat-value` `--t-num`（表格数字列、刻度）`--t-num-small`（计数、时间、快捷键）——都是无衬线字体，数字全局等宽对齐。`--t-code` `--t-code-small` 与 `--font-mono` 只用于代码块、终端输出、差异和结构化数据。
-- 动效（2026-12-08 起按新标准，目标不比 affectUI 差）：`--dur-fast` 120、`--dur-base` 200、`--dur-slow` 320、`--dur-emph` 420、`--dur-count` 900、`--dur-grow` 640、`--dur-flash` 1200、`--dur-sheen` `--dur-pulse` `--dur-caret` `--dur-spin` `--dur-progress` `--dur-twinkle` `--dur-orbit` `--dur-beam` `--dur-ring` `--dur-drape`；`--ease-standard` `--ease-enter` `--ease-exit` `--ease-pop`（弹性越过再回）`--ease-glide`（滑移）；`--rise` 8px（带 `--rise-blur` 2px 的由虚到实）、`--pop-scale` .96、`--swap-blur` 6px、`--stagger` 40ms。关键帧：`ch-rise` `ch-pop` `ch-swap-in` `ch-swap-out` `ch-grow-y` `ch-grow-x` `ch-drawline` `ch-twinkle` `ch-sweep` `ch-beam` `ch-fade` `ch-out` `ch-flash` `ch-sheen` `ch-pulse` `ch-blip` `ch-draw` `ch-caret` `ch-spin` `ch-ring` `ch-indeterminate`。现成的类：`.ch-m-rise`（配 `--i` 错开）`.ch-m-pop` `.ch-m-swap`（模糊交叉切换）`.ch-m-emph`（画面主角出场）`.ch-m-grow-y` / `.ch-m-grow-x`（柱子、条第一次出现时生长，配 `--i` 错开）`.ch-m-drawline`（SVG 线条从头画出，路径加 `pathLength="1"`）`.ch-m-fade` `.ch-m-flash` `.ch-m-stagger`（最多 10 个）`.ch-m-sheen` `.ch-m-pulse` `.ch-m-blip` `.ch-m-draw` `.ch-spinning`；品牌渐变 `--brand-gradient`、渐变字 `.ch-gradtext`（加 `.is-sweep` 第一次看到时色彩扫过一次）；数字滚动 `CH.countUp(元素, 目标值, {from, format})` 或直接写 `data-count-to="1284"`（第一次看到时滚到目标值）；`CH.inView(元素, fn)`；`CH.dur('dur-slow')`。
+- 动效（2026-12-08 起按新标准，目标不比 affectUI 差）：`--dur-fast` 120、`--dur-base` 200、`--dur-slow` 320、`--dur-emph` 420、`--dur-count` 900、`--dur-grow` 640、`--dur-flash` 1200、`--dur-sheen` `--dur-pulse` `--dur-caret` `--dur-spin` `--dur-progress` `--dur-orbit` `--dur-beam` `--dur-ring` `--dur-drape`；`--ease-standard` `--ease-enter` `--ease-exit` `--ease-pop`（弹性越过再回）`--ease-glide`（滑移）；`--rise` 8px（带 `--rise-blur` 2px 的由虚到实）、`--pop-scale` .96、`--swap-blur` 6px、`--stagger` 40ms。关键帧：`ch-rise` `ch-pop` `ch-swap-in` `ch-swap-out` `ch-grow-y` `ch-grow-x` `ch-drawline` `ch-beam` `ch-fade` `ch-out` `ch-flash` `ch-sheen` `ch-pulse` `ch-blip` `ch-draw` `ch-caret` `ch-spin` `ch-ring` `ch-indeterminate`。现成的类：`.ch-m-rise`（配 `--i` 错开）`.ch-m-pop` `.ch-m-swap`（模糊交叉切换）`.ch-m-emph`（画面主角出场）`.ch-m-grow-y` / `.ch-m-grow-x`（柱子、条第一次出现时生长，配 `--i` 错开）`.ch-m-drawline`（SVG 线条从头画出，路径加 `pathLength="1"`）`.ch-m-fade` `.ch-m-flash` `.ch-m-stagger`（最多 10 个）`.ch-m-sheen` `.ch-m-pulse` `.ch-m-blip` `.ch-m-draw` `.ch-spinning`；品牌渐变 `--brand-gradient`、渐变字 `.ch-gradtext`（珠光油墨：一小段光谱在字里缓缓漂移，偶尔一道高光；加 `.is-sweep` 第一次看到时颜色从左往右扫进来）；数字滚动 `CH.countUp(元素, 目标值, {from, format})` 或直接写 `data-count-to="1284"`（第一次看到时滚到目标值）；`CH.inView(元素, fn)`；`CH.dur('dur-slow')`。
 - 减少动态效果（无障碍，仍然保留）：时长变量自动归零，组件里**不要**再写 `prefers-reduced-motion` 判断；只有“高亮”保留颜色淡出。脚本里的动效先问 `CH.motionOK()`；`CH.countUp` 已自带判断。
 - 小部件：`.ch-i`（图标）`.ch-dot` 与 `--pass/--fail/--warn/--info/--pending`、`.ch-float`（所有浮层的底：surface-3、浮层阴影、10px 圆角，带 popover 时自带弹出/收起动画）、`.ch-time`（等宽小字时间）、`.ch-mono`、`.ch-num`、`.ch-visually-hidden`、`.ch-logo`（`data-size` 16/20/22/28/40/64，`.is-working` 转动）、`.ch-hubmark`（`.is-working` 卫星绕行）、区域类 `area-knowledge/workflow/task/alert`（提供 `--area` 与 `--area-chart`）。
 - 运行时 `CH`：`CH.init(选择器, fn)` 每个元素只初始化一次（动态插入后调 `CH.scan(容器)`）；`CH.icon()`；`CH.announce(文字)` 读屏播报；`CH.vars()` 把 `data-vars="--v:40%;--n:3"` 写进样式（HTML 里不许有 style 属性）；`CH.replay(元素)` 与 `ch:replay` 事件（从舞台向上冒泡一次，并逐个发给舞台里的每个元素，所以演示脚本在自己的元素上监听即可）；演示用的 data- 属性带上组件名前缀，例如 `data-g-<id>-…`；`CH.place(锚点或{x,y}, 浮层, {placement})` 在不支持锚点定位或要在指针处打开时定位；`CH.showPopover(浮层, 触发元素)`；`CH.fmt.num/bytes/time/full/dur`；`CH.setStatus(标签, tone, 文字)`；分段选择发 `ch-change`（`detail.value`）。
@@ -90,10 +92,10 @@
 
 ## 必须遵守
 
-1. 只用设定名，不写死颜色、时长、字号；字重只用 400 / 500 / 600。
+1. 只用设定名，不写死颜色、时长、字号；字重只用 400 / 500 / 600。确实要写像素字号时写成 `calc(13px + var(--type-shift))`，让它跟着基准字号走（lint 会查）。
 2. HTML 里不写 `style` 属性。每个元素各自的数值用 `data-vars`，或 SVG 的几何属性。
 3. 层次靠灰度不靠边框；页面里的块不加阴影，只有浮层有阴影。卡片套卡片是头号问题。
-4. 状态色只表示状态，并且永远配文字（和图标）。品牌色与品牌渐变可以用在“正在工作”“模型生成的内容”“画面的主角”上（色环、流光边框、渐变字、色绸背景），用得准而不滥。
+4. 状态色只表示状态，并且永远配文字（和图标）。品牌色与品牌渐变可以用在“正在工作”“模型生成的内容”“画面的主角”上（色环、渐变字、色绸背景、光底），用得准而不滥。
 5. 动效要让界面活起来，效果不比 affectUI 差：出现由虚到实地浮上来，浮层弹性弹出，选中滑移，数字滚到新值，图表第一次出现时生长、画线，内容替换走模糊交叉，进行中有扫光、脉冲、流光。每个组件挑一个最能说明它的动效做到精致，其余克制。旧规范里“位移不超过 4–6 像素、缩放不超过 1.5%、数字不滚动、图表不生长、只有一个装饰性动效、不用渐变”这些限制已取消。
 6. 文字照 `docs/design/circle-design-system/README.md` 的“文字”一节：主流说法、不用“你/他”、“等待××中 / 正在××”、中英文与数字之间留空格、数字与单位之间留空格、路径用“ › ”、时间“今天 10:24 / 昨天 / 10-30”、千位分隔、不出现哈希与内部编号（放进技术详情）。空状态不写“暂无数据”。出错写明怎么处理，不道歉。
 7. 示例数据用中性的：张三、李四、王五、赵六；“接口规范 › 认证”“错误码对照表.xlsx · 第 12–14 行”；客户端 Circle 1.22.0、Claude Code、Cursor、Google Antigravity、“客户端”；产品手册 apv 10.5。不用真实成员名、真实用例编号和地址。

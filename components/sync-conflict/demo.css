@@ -1,2 +1,8 @@
-.g-conflict-narrow { width: 100%; max-width: 360px; margin-inline: auto; }
-.g-conflict-card { width: 100%; max-width: 260px; }
+.g-conflict-frame { width: 100%; max-width: 560px; margin-inline: auto; }
+.g-conflict-card { width: 100%; max-width: 250px; }
+.g-conflict-card-select { width: 100%; }
+.g-conflict-where { --g-min: 240px; }
+.g-conflict-detail { display: flex; flex-direction: column; gap: 8px; }
+.g-conflict-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font: var(--t-caption); color: var(--text-secondary); }
+.g-conflict-name { font: var(--t-body-strong); color: var(--text-primary); }
+.g-conflict-console { width: 100%; max-width: 560px; margin-inline: auto; }

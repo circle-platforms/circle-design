@@ -1,2 +1,3 @@
 .g-changes-demo { max-width: 356px; margin: 0 auto; }
 .g-changes-card { width: 100%; max-width: 250px; }
+.g-changes-repos { display: flex; flex-direction: column; gap: 4px; width: 100%; max-width: 356px; margin: 0 auto; }

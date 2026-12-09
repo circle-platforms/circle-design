@@ -1,32 +1,84 @@
-<demo title="收起" note="连续的调用合成一行，按动作写数量和总用时；有失败时末尾写明" layout="stack">
+<demo title="收起" note="按动作写数量，中文逗号隔开；失败的动作排最前、用失败色；改过文件写增删行数" layout="stack">
   <div class="g-col g-tool-group-col">
-    <details class="ch-toolgroup" data-state="done"><summary>{{i layers 14 ch-toolgroup-icon}}<span class="ch-toolgroup-sum">读取了 <b>12</b> 个文件<span class="ch-toolgroup-sep">·</span>运行了 <b>2</b> 条命令</span><span class="ch-toolgroup-end"><span class="ch-toolgroup-time">8.2 秒</span>{{i chevron-right 14 ch-toolgroup-chev}}</span></summary>
-      <div class="ch-toolgroup-list"><div class="ch-toolgroup-item"><div class="ch-toolcall" data-state="done"><div class="ch-toolcall-row">{{i file-text 14 ch-toolcall-icon}}<span class="ch-toolcall-verb">读取</span><code class="ch-toolcall-obj">src/auth/refresh.ts</code><span class="ch-toolcall-end"><span class="ch-toolcall-time">0.4 秒</span></span></div></div></div></div>
+    <details class="ch-toolgroup" data-state="done"><summary><span class="ch-toolgroup-sum">运行了 2 条命令，读取了 12 个文件</span>{{i chevron-right 14 ch-toolgroup-chev}}</summary>
+      <div class="ch-toolgroup-list"><div class="ch-toolcalls ch-toolcalls--stack">
+        <div class="ch-toolcall" data-state="done"><div class="ch-toolcall-row">{{i terminal 14 ch-toolcall-icon}}<span class="ch-toolcall-verb">execute</span><span class="ch-toolcall-obj">列出认证相关的文件</span><span class="ch-toolcall-end"><span class="ch-toolcall-time">0.3 秒</span>{{i check 13 ch-toolcall-done}}</span></div></div>
+        <div class="ch-toolcall" data-state="done"><div class="ch-toolcall-row">{{i file-text 14 ch-toolcall-icon}}<span class="ch-toolcall-verb">read_file</span><span class="ch-toolcall-obj">src/auth/refresh.ts</span><span class="ch-toolcall-end"><span class="ch-toolcall-time">0.4 秒</span>{{i check 13 ch-toolcall-done}}</span></div></div>
+      </div></div>
     </details>
-    <details class="ch-toolgroup" data-state="done"><summary>{{i layers 14 ch-toolgroup-icon}}<span class="ch-toolgroup-sum">搜索了 <b>3</b> 次<span class="ch-toolgroup-sep">·</span>打开了 <b>2</b> 个网页</span><span class="ch-toolgroup-end"><span class="ch-toolgroup-time">4.6 秒</span>{{i chevron-right 14 ch-toolgroup-chev}}</span></summary>
-      <div class="ch-toolgroup-list"><div class="ch-toolgroup-item"><div class="ch-toolcall" data-state="done"><div class="ch-toolcall-row">{{i search 14 ch-toolcall-icon}}<span class="ch-toolcall-verb">搜索</span><code class="ch-toolcall-obj">"refresh token"</code><span class="ch-toolcall-meta">找到 6 处</span><span class="ch-toolcall-end"><span class="ch-toolcall-time">0.2 秒</span></span></div></div></div></div>
+    <details class="ch-toolgroup" data-state="done"><summary><span class="ch-toolgroup-sum">编辑了 refresh.ts、errors.ts，运行了 1 条命令</span><span class="ch-toolgroup-diff"><span class="is-add">+14</span><span class="is-del">−3</span></span>{{i chevron-right 14 ch-toolgroup-chev}}</summary>
+      <div class="ch-toolgroup-list"><div class="ch-toolcalls ch-toolcalls--stack">
+        <div class="ch-toolcall" data-state="done"><div class="ch-toolcall-row">{{i file-diff 14 ch-toolcall-icon}}<span class="ch-toolcall-verb">edit_file</span><span class="ch-toolcall-obj">src/auth/refresh.ts</span><span class="ch-toolcall-end"><span class="ch-toolcall-diff"><span class="is-add">+12</span> <span class="is-del">−3</span></span><span class="ch-toolcall-time">0.2 秒</span>{{i check 13 ch-toolcall-done}}</span></div></div>
+      </div></div>
     </details>
-    <details class="ch-toolgroup" data-state="done"><summary>{{i layers 14 ch-toolgroup-icon}}<span class="ch-toolgroup-sum">编辑了 <b>4</b> 个文件<span class="ch-toolgroup-sep">·</span>运行了 <b>1</b> 条命令</span><span class="ch-toolgroup-end"><span class="ch-toolgroup-fail">1 项失败</span><span class="ch-toolgroup-time">21 秒</span>{{i chevron-right 14 ch-toolgroup-chev}}</span></summary>
-      <div class="ch-toolgroup-list"><div class="ch-toolgroup-item"><div class="ch-toolcall" data-state="failed"><div class="ch-toolcall-row">{{i circle-x 14 ch-toolcall-icon}}<span class="ch-toolcall-verb">运行</span><code class="ch-toolcall-obj">npm test -- auth</code><span class="ch-toolcall-end"><span class="ch-toolcall-state">失败</span></span></div></div></div></div>
+    <details class="ch-toolgroup" data-state="failed"><summary><span class="ch-toolgroup-sum"><span class="ch-toolgroup-fail">未能运行 1 条命令</span>，读取了 3 个文件，搜索了 1 次</span>{{i chevron-right 14 ch-toolgroup-chev}}</summary>
+      <div class="ch-toolgroup-list"><div class="ch-toolcalls ch-toolcalls--stack">
+        <div class="ch-toolcall" data-state="failed"><div class="ch-toolcall-row">{{i terminal 14 ch-toolcall-icon}}<span class="ch-toolcall-verb">execute</span><span class="ch-toolcall-obj">运行认证相关的测试</span><span class="ch-toolcall-end"><span class="ch-toolcall-time">12.8 秒</span><span class="ch-toolcall-state">错误</span></span></div></div>
+      </div></div>
+    </details>
+    <details class="ch-toolgroup" data-state="done"><summary><span class="ch-toolgroup-sum">使用了 lookup_ticket</span><span class="ch-toolgroup-fail">1 个失败</span><span class="ch-toolgroup-note">1 个已拒绝</span>{{i chevron-right 14 ch-toolgroup-chev}}</summary>
+      <div class="ch-toolgroup-list"><div class="ch-toolcalls ch-toolcalls--stack">
+        <div class="ch-toolcall" data-state="done"><div class="ch-toolcall-row">{{i file-text 14 ch-toolcall-icon}}<span class="ch-toolcall-verb">lookup_ticket</span><span class="ch-toolcall-obj">AUTH-12</span><span class="ch-toolcall-end"><span class="ch-toolcall-time">0.8 秒</span>{{i check 13 ch-toolcall-done}}</span></div></div>
+        <div class="ch-toolcall" data-state="failed"><div class="ch-toolcall-row">{{i file-text 14 ch-toolcall-icon}}<span class="ch-toolcall-verb">post_comment</span><span class="ch-toolcall-end"><span class="ch-toolcall-time">0.5 秒</span><span class="ch-toolcall-state">错误</span></span></div></div>
+        <div class="ch-toolcall" data-state="rejected"><div class="ch-toolcall-row">{{i file-text 14 ch-toolcall-icon}}<span class="ch-toolcall-verb">close_ticket</span><span class="ch-toolcall-end"><span class="ch-toolcall-state">已拒绝</span></span></div></div>
+      </div></div>
+    </details>
+    <details class="ch-toolgroup" data-state="done"><summary><span class="ch-toolgroup-sum">$ npm run build</span>{{i chevron-right 14 ch-toolgroup-chev}}</summary>
+      <div class="ch-toolgroup-list"><div class="ch-toolcalls ch-toolcalls--stack">
+        <div class="ch-toolcall" data-state="done"><div class="ch-toolcall-row">{{i terminal 14 ch-toolcall-icon}}<span class="ch-toolcall-verb">execute</span><span class="ch-toolcall-obj">npm run build</span><span class="ch-toolcall-end"><span class="ch-toolcall-time">8.4 秒</span>{{i check 13 ch-toolcall-done}}</span></div></div>
+      </div></div>
     </details>
   </div>
 </demo>
 
-<demo title="展开明细" note="明细往里缩一级，竖线把每一项连到这一组" layout="stack">
-  <details class="ch-toolgroup" data-state="done" open><summary>{{i layers 14 ch-toolgroup-icon}}<span class="ch-toolgroup-sum">读取了 <b>3</b> 个文件<span class="ch-toolgroup-sep">·</span>搜索了 <b>1</b> 次<span class="ch-toolgroup-sep">·</span>运行了 <b>1</b> 条命令</span><span class="ch-toolgroup-end"><span class="ch-toolgroup-fail">1 项失败</span><span class="ch-toolgroup-time">14.1 秒</span>{{i chevron-right 14 ch-toolgroup-chev}}</span></summary>
+<demo title="进行中与等待批准" note="进行中最前面转圈，收起时写出正在运行的命令，末尾是这一轮的用时；等待批准时是注意色圆点，批准卡就在行下方" layout="stack">
+  <div class="g-col g-tool-group-col">
+    <details class="ch-toolgroup" data-state="running"><summary><span class="ch-toolgroup-spin" aria-hidden="true"></span><span class="ch-toolgroup-sum"><span class="ch-toolgroup-doing">正在运行 1 条命令</span>，读取了 3 个文件</span><code class="ch-toolgroup-run">npm test -- auth</code><span class="ch-toolgroup-clock">思考 · 12.4 秒 · ↓ 1.9k token</span>{{i chevron-right 14 ch-toolgroup-chev}}</summary>
+      <div class="ch-toolgroup-list"><div class="ch-toolcalls ch-toolcalls--stack">
+        <div class="ch-toolcall" data-state="running"><div class="ch-toolcall-row">{{i terminal 14 ch-toolcall-icon}}<span class="ch-toolcall-verb">execute</span><span class="ch-toolcall-obj">npm test -- auth</span><span class="ch-toolcall-end"><span class="ch-toolcall-spin" aria-hidden="true"></span><span class="ch-toolcall-state">运行中</span></span></div></div>
+      </div></div>
+    </details>
+    <div class="g-tool-group-wait">
+      <details class="ch-toolgroup" data-state="waiting"><summary><span class="ch-toolgroup-wait" role="img" aria-label="等待回应中"></span><span class="ch-toolgroup-sum">等待运行中 · 1 条命令，读取了 2 个文件</span><span class="ch-toolgroup-clock">思考 · 31.0 秒</span>{{i chevron-right 14 ch-toolgroup-chev}}</summary>
+        <div class="ch-toolgroup-list"><div class="ch-toolcalls ch-toolcalls--stack">
+          <div class="ch-toolcall" data-state="waiting"><div class="ch-toolcall-row">{{i terminal 14 ch-toolcall-icon}}<span class="ch-toolcall-verb">execute</span><span class="ch-toolcall-obj">git push origin feature/login</span><span class="ch-toolcall-end"><span class="ch-toolcall-state">等待中</span></span></div></div>
+        </div></div>
+      </details>
+      <section class="ch-request" aria-labelledby="tg-req">
+        <header class="ch-request-head">{{i shield-alert 14}}<strong id="tg-req">execute</strong><span class="ch-request-why">运行 shell 命令</span></header>
+        <pre class="ch-request-what">git push origin feature/login</pre>
+        <div class="ch-request-acts">
+          <button type="button" class="ch-btn ch-btn--primary ch-btn--sm" data-ch-request="allowed">允许本次</button>
+          <button type="button" class="ch-btn ch-btn--secondary ch-btn--sm" data-ch-request="always">本会话内允许</button>
+          <button type="button" class="ch-btn ch-btn--secondary ch-btn--sm" data-ch-request="denied">拒绝</button>
+          <button type="button" class="ch-btn ch-btn--ghost ch-btn--sm" data-ch-request-explain>拒绝并说明</button>
+        </div>
+      </section>
+    </div>
+  </div>
+</demo>
+
+<demo title="展开" note="先是这一步的思考，再是叠在一块里的调用，调用之间一条细线，不缩进" layout="stack">
+  <details class="ch-toolgroup" data-state="done" open><summary><span class="ch-toolgroup-sum">运行了 1 条命令，读取了 3 个文件，搜索了 1 次</span>{{i chevron-right 14 ch-toolgroup-chev}}</summary>
     <div class="ch-toolgroup-list">
-      <div class="ch-toolgroup-item"><div class="ch-toolcall" data-state="done"><div class="ch-toolcall-row">{{i file-text 14 ch-toolcall-icon}}<span class="ch-toolcall-verb">读取</span><code class="ch-toolcall-obj">src/auth/refresh.ts</code><span class="ch-toolcall-meta">第 1–120 行</span><span class="ch-toolcall-end"><span class="ch-toolcall-time">0.4 秒</span></span></div></div></div>
-      <div class="ch-toolgroup-item"><div class="ch-toolcall" data-state="done"><div class="ch-toolcall-row">{{i file-text 14 ch-toolcall-icon}}<span class="ch-toolcall-verb">读取</span><code class="ch-toolcall-obj">src/auth/errors.ts</code><span class="ch-toolcall-end"><span class="ch-toolcall-time">0.2 秒</span></span></div></div></div>
-      <div class="ch-toolgroup-item"><div class="ch-toolcall" data-state="done"><div class="ch-toolcall-row">{{i search 14 ch-toolcall-icon}}<span class="ch-toolcall-verb">搜索</span><code class="ch-toolcall-obj">"AUTH_REFRESH_EXPIRED"</code><span class="ch-toolcall-meta">没有找到</span><span class="ch-toolcall-end"><span class="ch-toolcall-time">0.3 秒</span></span></div></div></div>
-      <div class="ch-toolgroup-item"><div class="ch-toolcall" data-state="done"><div class="ch-toolcall-row">{{i file-text 14 ch-toolcall-icon}}<span class="ch-toolcall-verb">读取</span><code class="ch-toolcall-obj">tests/auth/login.test.ts</code><span class="ch-toolcall-end"><span class="ch-toolcall-time">0.3 秒</span></span></div></div></div>
-      <div class="ch-toolgroup-item"><details class="ch-toolcall" data-state="failed"><summary>{{i circle-x 14 ch-toolcall-icon}}<span class="ch-toolcall-verb">运行</span><code class="ch-toolcall-obj">npm test -- auth</code><span class="ch-toolcall-end"><span class="ch-toolcall-state">失败</span>{{i chevron-right 14 ch-toolcall-chev}}</span></summary><div class="ch-toolcall-body"><p class="ch-toolcall-note">5 项里 1 项未通过：刷新令牌过期后要求重新登录，预期 401，实际 500。</p></div></details></div>
+      <details class="ch-think" data-state="done"><summary>{{i chevron-right 12 ch-think-chev}}{{i brain 13 ch-think-icon}}<span class="ch-think-label">思考</span><span class="ch-think-line">先找出抛异常的地方</span></summary><div class="ch-think-body"><p>刷新令牌过期时 refreshSession() 抛的是普通 Error，先看它在哪里被接住。</p></div></details>
+      <div class="ch-toolcalls ch-toolcalls--stack">
+        <div class="ch-toolcall" data-state="done"><div class="ch-toolcall-row">{{i file-text 14 ch-toolcall-icon}}<span class="ch-toolcall-verb">read_file</span><span class="ch-toolcall-obj">src/auth/refresh.ts</span><span class="ch-toolcall-end"><span class="ch-toolcall-time">0.4 秒</span>{{i check 13 ch-toolcall-done}}</span></div></div>
+        <div class="ch-toolcall" data-state="done"><div class="ch-toolcall-row">{{i file-text 14 ch-toolcall-icon}}<span class="ch-toolcall-verb">read_file</span><span class="ch-toolcall-obj">src/auth/errors.ts</span><span class="ch-toolcall-end"><span class="ch-toolcall-time">0.2 秒</span>{{i check 13 ch-toolcall-done}}</span></div></div>
+        <div class="ch-toolcall" data-state="done"><div class="ch-toolcall-row">{{i file-text 14 ch-toolcall-icon}}<span class="ch-toolcall-verb">grep</span><span class="ch-toolcall-obj">AUTH_REFRESH_EXPIRED</span><span class="ch-toolcall-end"><span class="ch-toolcall-time">0.3 秒</span>{{i check 13 ch-toolcall-done}}</span></div></div>
+      </div>
+      <details class="ch-think" data-state="done"><summary>{{i chevron-right 12 ch-think-chev}}{{i brain 13 ch-think-icon}}<span class="ch-think-label">思考</span><span class="ch-think-line">跑一遍测试确认能复现</span></summary><div class="ch-think-body"><p>先确认 500 能稳定复现，再动实现。</p></div></details>
+      <div class="ch-toolcalls ch-toolcalls--stack">
+        <div class="ch-toolcall" data-state="done"><div class="ch-toolcall-row">{{i file-text 14 ch-toolcall-icon}}<span class="ch-toolcall-verb">read_file</span><span class="ch-toolcall-obj">tests/auth/login.test.ts</span><span class="ch-toolcall-end"><span class="ch-toolcall-time">0.3 秒</span>{{i check 13 ch-toolcall-done}}</span></div></div>
+        <div class="ch-toolcall" data-state="done"><div class="ch-toolcall-row">{{i terminal 14 ch-toolcall-icon}}<span class="ch-toolcall-verb">execute</span><span class="ch-toolcall-obj">运行认证相关的测试</span><span class="ch-toolcall-end"><span class="ch-toolcall-time">12.8 秒</span>{{i check 13 ch-toolcall-done}}</span></div></div>
+      </div>
     </div>
   </details>
 </demo>
 
-<demo title="实时" note="正在读取时计数淡入替换，新的一项浮现进来，做完自动收起；点右上角重播" layout="stack" height="200" replay>
-  <details class="ch-toolgroup" data-state="running" data-g-tool-group-live>
-    <summary>{{i layers 14 ch-toolgroup-icon}}<span class="ch-toolgroup-sum" data-g-tool-group-sum><span class="ch-toolgroup-doing">正在读取</span> <span class="ch-toolgroup-count">0</span> / 6 个文件</span><span class="ch-toolgroup-end" data-g-tool-group-end><span class="ch-toolgroup-spin" aria-hidden="true"></span>{{i chevron-right 14 ch-toolgroup-chev}}</span></summary>
-    <div class="ch-toolgroup-list" data-g-tool-group-list></div>
+<demo title="实时" note="调用一条条进来，“正在读取”的数量淡入替换，末尾这一轮的用时在走；做完换成“读取了 6 个文件”；点右上角重播" layout="stack" height="200" replay>
+  <details class="ch-toolgroup" data-state="running" open data-g-tool-group-live>
+    <summary><span class="ch-toolgroup-spin" aria-hidden="true" data-g-tool-group-lead></span><span class="ch-toolgroup-sum" data-g-tool-group-sum><span class="ch-toolgroup-doing">正在读取 <span class="ch-toolgroup-count">1</span> 个文件</span></span><span class="ch-toolgroup-clock" data-g-tool-group-clock>思考 · 0.0 秒</span>{{i chevron-right 14 ch-toolgroup-chev}}</summary>
+    <div class="ch-toolgroup-list"><div class="ch-toolcalls ch-toolcalls--stack" data-g-tool-group-list></div></div>
   </details>
 </demo>

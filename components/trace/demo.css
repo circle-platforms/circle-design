@@ -1,2 +1,10 @@
 .g-trace-card { width: 100%; }
 .g-trace-card table { min-width: 0; }
+.g-trace-card .ch-trace-name { height: 26px; padding-block: 0; }
+.g-trace-panel { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.g-trace-head { display: flex; align-items: center; gap: 8px; }
+.g-trace-title { margin: 0; font: var(--t-section-title); color: var(--text-primary); }
+.g-trace-hint { text-decoration: underline dotted var(--text-tertiary); text-underline-offset: 4px; cursor: help; border-radius: var(--radius-xs); }
+.g-trace-hint:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.g-trace-card .ch-trace .ch-trace-lane { min-width: 0; width: 56%; }
+.g-trace-card .ch-trace .ch-trace-name { padding-inline: 8px; }

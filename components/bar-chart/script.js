@@ -1,5 +1,6 @@
 /* Bar chart: counts by day or category. One series wears the page's area colour; two or three stand side by side
-   with 2 px between them. Only the key values are written: the highest and the latest. */
+   with 2 px between them. Only the key values are written: the highest and the latest. A series may name its
+   table column (column: '运行次数'), as the console's tables do. */
 const TYPES = (CH.chartTypes = CH.chartTypes || {});
 TYPES.bar = {
   height: 180,
@@ -12,7 +13,7 @@ TYPES.bar = {
   table(spec) {
     return {
       caption: spec.title,
-      head: [spec.xLabel || '日期', ...spec.series.map((s) => (spec.unit ? `${s.name}（${spec.unit}）` : s.name))],
+      head: [spec.xLabel || '日期', ...spec.series.map((s) => s.column || (spec.unit ? `${s.name}（${spec.unit}）` : s.name))],
       rows: spec.x.map((x, i) => [spec.xFull?.[i] || x, ...spec.series.map((s) => CH.chart.num(s.values[i] ?? 0))]),
       numeric: spec.series.map((_, i) => i + 1),
     };

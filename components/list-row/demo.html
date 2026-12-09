@@ -13,14 +13,14 @@
           <a class="ch-row-title" href="#entry-refresh">刷新令牌过期后要求重新登录</a>
           <div class="ch-row-meta"><span>接口规范 › 认证</span><span>李四 · Circle</span></div>
         </div>
-        <div class="ch-row-side"><span class="ch-status ch-status--pending"><span class="ch-dot"></span>待验证</span><span class="ch-row-swap"><span class="ch-row-time">昨天 18:02</span></span></div>
+        <div class="ch-row-side"><span class="ch-status ch-status--pending"><span class="ch-dot"></span>待验证</span><span class="ch-row-swap"><span class="ch-row-time">昨天</span></span></div>
       </li>
       <li class="ch-row">
         <div class="ch-row-body">
           <a class="ch-row-title" href="#entry-4012">错误码 4012 表示令牌已被收回</a>
           <div class="ch-row-meta"><span>错误码对照表.xlsx · 第 12–14 行</span><span>王五 · Claude Code</span></div>
         </div>
-        <div class="ch-row-side"><span class="ch-status ch-status--warn"><span class="ch-dot"></span>有冲突</span><span class="ch-row-swap"><span class="ch-row-time">11-30</span></span></div>
+        <div class="ch-row-side"><span class="ch-status ch-status--fail"><span class="ch-dot"></span>已撤回</span><span class="ch-row-swap"><span class="ch-row-time">11-30</span></span></div>
       </li>
       <li class="ch-row">
         <div class="ch-row-body">
@@ -36,7 +36,7 @@
 <demo title="勾选与行内操作" note="能批量操作的列表才有勾选框；悬停或聚焦到行里时，时间换成操作" layout="stack">
   <div class="g-list-batch" data-g-list-batch>
     <p class="g-list-batch-count" aria-live="polite">已选 1 条</p>
-    <ul class="ch-list ch-list--lined" aria-label="会话">
+    <ul class="ch-list ch-list--lined" aria-label="任务">
       <li class="ch-row">
         <span class="ch-row-lead"><input type="checkbox" class="ch-row-check" checked aria-label="选择 根据需求生成用例"></span>
         <div class="ch-row-body">
@@ -51,7 +51,7 @@
           <a class="ch-row-title" href="#s2">检查测试环境 · 预发布 2 号机</a>
           <div class="ch-row-meta"><span>李四</span><span>Claude Code</span><span>4 个事件</span></div>
         </div>
-        <div class="ch-row-side"><span class="ch-status ch-status--info"><span class="ch-dot ch-m-pulse"></span>正在运行</span><span class="ch-row-swap"><span class="ch-row-time">今天 10:41</span><span class="ch-row-actions"><button type="button" class="ch-icon-btn ch-icon-btn--sm" aria-label="分享">{{i share-2 14}}</button><button type="button" class="ch-icon-btn ch-icon-btn--sm" aria-label="更多操作">{{i ellipsis 14}}</button></span></span></div>
+        <div class="ch-row-side"><span class="ch-status ch-status--info"><span class="ch-dot ch-m-pulse"></span>等待提交中</span><span class="ch-row-swap"><span class="ch-row-time">今天 10:41</span><span class="ch-row-actions"><button type="button" class="ch-icon-btn ch-icon-btn--sm" aria-label="分享">{{i share-2 14}}</button><button type="button" class="ch-icon-btn ch-icon-btn--sm" aria-label="更多操作">{{i ellipsis 14}}</button></span></span></div>
       </li>
       <li class="ch-row">
         <span class="ch-row-lead"><input type="checkbox" class="ch-row-check" aria-label="选择 查阅产品手册"></span>
@@ -59,12 +59,38 @@
           <a class="ch-row-title" href="#s3">查阅产品手册 · apv 10.5 负载均衡</a>
           <div class="ch-row-meta"><span>王五</span><span>Cursor</span><span>2 个事件 · 1 次被拒绝</span></div>
         </div>
-        <div class="ch-row-side"><span class="ch-status ch-status--fail"><span class="ch-dot"></span>未完成</span><span class="ch-row-swap"><span class="ch-row-time">昨天 16:20</span><span class="ch-row-actions"><button type="button" class="ch-icon-btn ch-icon-btn--sm" aria-label="分享">{{i share-2 14}}</button><button type="button" class="ch-icon-btn ch-icon-btn--sm" aria-label="更多操作">{{i ellipsis 14}}</button></span></span></div>
+        <div class="ch-row-side"><span class="ch-status ch-status--pending"><span class="ch-dot"></span>未完成</span><span class="ch-row-swap"><span class="ch-row-time">昨天</span><span class="ch-row-actions"><button type="button" class="ch-icon-btn ch-icon-btn--sm" aria-label="分享">{{i share-2 14}}</button><button type="button" class="ch-icon-btn ch-icon-btn--sm" aria-label="更多操作">{{i ellipsis 14}}</button></span></span></div>
       </li>
     </ul>
     <div popover="hint" id="lr-t1" class="ch-tooltip">分享</div>
     <div popover="hint" id="lr-t2" class="ch-tooltip">更多操作</div>
   </div>
+</demo>
+
+<demo title="控制台：需要处理" note="总览的“需要处理”：每个任务一行，先列有等待回应中的请求、未决项或还没完成的，最多 8 个；行尾是结果和欠着的事" layout="stack" surface="1">
+  <ul class="ch-list ch-list--lined" aria-label="需要处理">
+    <li class="ch-row">
+      <div class="ch-row-body">
+        <a class="ch-row-title" href="#t1">登录与会话的用例</a>
+        <div class="ch-row-meta"><span>张三 · 今天 09:02 · 运行 2 次</span></div>
+      </div>
+      <div class="ch-row-side"><span class="ch-status ch-status--info"><span class="ch-dot ch-m-pulse"></span>等待提交中</span><span class="ch-row-meta">3 条请求等待回应中</span></div>
+    </li>
+    <li class="ch-row">
+      <div class="ch-row-body">
+        <a class="ch-row-title" href="#t2">上传超时的用例</a>
+        <div class="ch-row-meta"><span>李四 · 今天 08:15</span></div>
+      </div>
+      <div class="ch-row-side"><span class="ch-status ch-status--warn"><span class="ch-dot"></span>已交付</span><span class="ch-row-meta">9 / 12 个条目已交付 · 2 项未决</span></div>
+    </li>
+    <li class="ch-row">
+      <div class="ch-row-body">
+        <a class="ch-row-title" href="#t3">回归范围分析</a>
+        <div class="ch-row-meta"><span>王五 · 昨天</span></div>
+      </div>
+      <div class="ch-row-side"><span class="ch-status ch-status--pass"><span class="ch-dot"></span>已交付</span></div>
+    </li>
+  </ul>
 </demo>
 
 <demo title="紧凑" note="一行写完的短条目：文件、文件夹、引用" layout="stack">

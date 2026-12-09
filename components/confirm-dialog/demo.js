@@ -8,8 +8,8 @@ CH.init('#cf-share', (dlg) => {
     const row = fix.closest('.ch-confirm-check');
     row.dataset.state = 'running';
     row.querySelector('.ch-confirm-mark').innerHTML = '';
-    row.querySelector('small').textContent = '正在验证 2 条来源';
-    setTimeout(() => { row.querySelector('small').textContent = '9 个来源都已验证'; CH.preflightSettle(row, true); }, CH.motionOK() ? 900 : 0);
+    row.querySelector('small').textContent = '正在确认 2 个来源';
+    setTimeout(() => { row.querySelector('small').textContent = '9 个来源都可共享'; CH.preflightSettle(row, true); }, CH.motionOK() ? 900 : 0);
   });
-  dlg.addEventListener('close', () => { const row = list.children[1]; row.querySelector('small').textContent = '2 条来源待验证'; });
+  dlg.addEventListener('close', () => { const row = list.children[1]; row.querySelector('small').textContent = '2 个来源只在我的空间里，公共空间读不到'; });
 });

@@ -2,7 +2,7 @@
 
 .ch-versions-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; font: var(--t-caption); color: var(--text-tertiary); }
 .ch-versions-count { color: var(--text-secondary); font-weight: 500; }
-.ch-versions-bar > :last-child { margin-left: auto; }
+.ch-versions-bar > :last-child:not(:first-child) { margin-left: auto; }
 
 .ch-versions-list { display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; }
 
@@ -33,8 +33,8 @@
 
 .ch-versions-body { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .ch-versions-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; }
-.ch-versions-what { color: var(--text-primary); font: 500 13px/20px var(--font-sans); }
-.ch-versions-now { padding: 0 6px; border-radius: var(--radius-pill); background: color-mix(in srgb, var(--area-knowledge) 16%, transparent); color: var(--text-primary); font: 500 11px/18px var(--font-sans); }
+.ch-versions-what { color: var(--text-primary); font: 500 calc(13px + var(--type-shift))/calc(20px + var(--type-shift)) var(--font-sans); }
+.ch-versions-now { padding: 0 6px; border-radius: var(--radius-pill); background: color-mix(in srgb, var(--area-knowledge) 16%, transparent); color: var(--text-primary); font: 500 calc(11px + var(--type-shift))/calc(18px + var(--type-shift)) var(--font-sans); }
 .ch-versions-who { font: var(--t-caption); color: var(--text-tertiary); }
 .ch-versions-item:hover .ch-versions-who { color: var(--text-secondary); }
 .ch-versions-note { margin: 4px 0 0; font: var(--t-small); color: var(--text-secondary); text-wrap: pretty; }
@@ -42,30 +42,33 @@
 .ch-versions-actions { display: flex; gap: 2px; opacity: 0; transition: opacity var(--dur-fast) var(--ease-standard); }
 .ch-versions-item:hover .ch-versions-actions, .ch-versions-item:focus-within .ch-versions-actions { opacity: 1; }
 
-.ch-versions-older { align-self: flex-start; margin-left: 52px; padding: 0; border: 0; background: none; color: var(--text-link); font: 500 12px/18px var(--font-sans); cursor: pointer; }
-.ch-versions-older:hover { text-decoration: underline; text-underline-offset: 2px; }
+/* Without pick boxes: an entry's own version lines, or the workbench's list of changes. */
+.ch-versions--plain .ch-versions-item { grid-template-columns: 14px minmax(0, 1fr) auto; padding-left: 4px; }
+/* In the workbench each change opens its content: the words are the button. */
+button.ch-versions-body { appearance: none; margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+button.ch-versions-body::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+button.ch-versions-body:focus-visible { outline: none; }
+.ch-versions-item:has(> button.ch-versions-body:focus-visible) { outline: 2px solid var(--focus-ring); outline-offset: -2px; }
 
-/* Comparing two changes, side by side. */
+.ch-versions-older { align-self: flex-start; margin-left: 44px; }
+.ch-versions-omitted { margin: 0 0 0 28px; font: var(--t-caption); color: var(--text-tertiary); }
+
+/* Comparing two knowledge versions: which entries and paths changed between them. */
 .ch-versions-compare { display: flex; flex-direction: column; gap: 10px; padding: 12px; border-radius: var(--radius-lg); background: var(--surface-2); }
 .ch-versions-compare[hidden] { display: none; }
 .ch-versions-compare-head { display: flex; align-items: center; gap: 8px; }
 .ch-versions-compare-title { margin: 0; flex: 1; min-width: 0; font: var(--t-small); font-weight: 600; color: var(--text-primary); }
 .ch-versions-compare-title:focus { outline: none; }
-.ch-versions-sides { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-@container (width < 520px) { .ch-versions-sides { grid-template-columns: minmax(0, 1fr); } }
-.ch-versions-side { display: flex; flex-direction: column; gap: 6px; min-width: 0; padding: 10px 12px; border-radius: var(--radius-md); background: var(--surface-1); box-shadow: inset 0 0 0 1px var(--line-hairline); }
-.ch-versions-side-label { font: var(--t-caption); color: var(--text-tertiary); }
-.ch-versions-side p { margin: 0; font: 400 13px/21px var(--font-sans); color: var(--text-primary); text-wrap: pretty; }
-.ch-versions-side del, .ch-versions-side ins { --mark-bg: var(--status-fail-bg); padding: 0 2px; border-radius: 3px; background: linear-gradient(var(--mark-bg), var(--mark-bg)) 0 0 / 100% 100% no-repeat; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
-.ch-versions-side del { color: var(--status-fail-text); text-decoration-color: color-mix(in srgb, var(--status-fail-text) 70%, transparent); }
-.ch-versions-side ins { --mark-bg: var(--status-pass-bg); color: var(--status-pass-text); text-decoration: none; }
-/* A comparison arriving: the two texts come through a soft blur, then the changes are marked one after another. */
-.ch-versions-sides.is-swapping .ch-versions-side { animation: ch-swap-in var(--dur-slow) var(--ease-enter) both; }
-.ch-versions-sides.is-swapping .ch-versions-side + .ch-versions-side { animation-delay: var(--stagger); }
-.ch-versions-sides.is-swapping :is(del, ins) { animation: ch-versions-mark var(--dur-emph) var(--ease-enter) both; animation-delay: calc(var(--stagger) * 5); }
-.ch-versions-sides.is-swapping :is(del, ins) ~ :is(del, ins) { animation-delay: calc(var(--stagger) * 8); }
-@keyframes ch-versions-mark { from { background-size: 0% 100%; } }
-.ch-versions-legend { display: flex; flex-wrap: wrap; gap: 4px 14px; font: var(--t-caption); color: var(--text-tertiary); }
-.ch-versions-legend del, .ch-versions-legend ins { padding: 0 4px; border-radius: 3px; }
-.ch-versions-legend del { background: var(--status-fail-bg); color: var(--status-fail-text); }
-.ch-versions-legend ins { background: var(--status-pass-bg); color: var(--status-pass-text); text-decoration: none; }
+.ch-versions-compare-sub { margin: 0; font: var(--t-caption); color: var(--text-tertiary); }
+.ch-versions-changes { display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; border-radius: var(--radius-md); background: var(--surface-1); box-shadow: inset 0 0 0 1px var(--line-hairline); }
+.ch-versions-change { display: flex; align-items: center; gap: 12px; min-height: 36px; padding: 6px 12px; font: var(--t-small); color: var(--text-primary); }
+.ch-versions-change + .ch-versions-change { box-shadow: inset 0 1px 0 var(--line-hairline); }
+.ch-versions-kind { flex: none; display: inline-flex; align-items: center; gap: 4px; min-width: 52px; font: 500 calc(12px + var(--type-shift))/calc(18px + var(--type-shift)) var(--font-sans); color: var(--text-secondary); }
+.ch-versions-kind > .ch-i { width: 13px; height: 13px; }
+.ch-versions-kind[data-kind="added"] { color: var(--status-pass-text); }
+.ch-versions-kind[data-kind="removed"] { color: var(--status-fail-text); }
+/* A comparison arriving: the rows come through a soft blur, one after another. */
+.ch-versions-changes.is-swapping > li { animation: ch-swap-in var(--dur-slow) var(--ease-enter) both; }
+.ch-versions-changes.is-swapping > li:nth-child(2) { animation-delay: var(--stagger); }
+.ch-versions-changes.is-swapping > li:nth-child(3) { animation-delay: calc(var(--stagger) * 2); }
+.ch-versions-changes.is-swapping > li:nth-child(n+4) { animation-delay: calc(var(--stagger) * 3); }

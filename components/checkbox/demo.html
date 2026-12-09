@@ -5,7 +5,7 @@
     <div class="g-ex"><label class="ch-check"><span class="ch-check-box"><input type="checkbox" data-indeterminate><svg viewBox="0 0 16 16" aria-hidden="true"><path class="ch-check-tick" d="M4 8.5 7 11.5 12 5"/><path class="ch-check-dash" d="M4.5 8h7"/></svg></span><span class="ch-check-text">部分选中</span></label><span class="g-ex-label">部分选中</span></div>
     <div class="g-ex"><label class="ch-check" interestfor="cb-why"><span class="ch-check-box"><input type="checkbox" aria-disabled="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="ch-check-tick" d="M4 8.5 7 11.5 12 5"/><path class="ch-check-dash" d="M4.5 8h7"/></svg></span><span class="ch-check-text">分享到公共空间</span></label><span class="g-ex-label">不可用</span></div>
   </div>
-  <div popover="hint" id="cb-why" class="ch-tooltip">还没有加入团队，不能分享到公共空间</div>
+  <div popover="hint" id="cb-why" class="ch-tooltip">只有本人的已验证条目可以分享到公共空间</div>
 </demo>
 
 <demo title="带说明" note="文字写选中后会怎样，说明写影响到谁" layout="stack">
@@ -29,10 +29,12 @@
   </fieldset>
 </demo>
 
-<demo title="在区域页面的列表里" note="批量选择时选中的框用区域色；这里是知识库（蓝）" layout="stack">
+<demo title="在区域页面的列表里" note="控制台知识库的文件夹里勾选条目，再分享到公共空间：选中的框用区域色（知识库蓝）；未验证的条目不能勾，悬停看原因" layout="stack">
   <div class="area-knowledge g-check-rows">
     <div class="g-check-row g-check-on"><label class="ch-check ch-check--area"><span class="ch-check-box"><input type="checkbox" checked><svg viewBox="0 0 16 16" aria-hidden="true"><path class="ch-check-tick" d="M4 8.5 7 11.5 12 5"/><path class="ch-check-dash" d="M4.5 8h7"/></svg></span><span class="ch-check-text">接口规范 › 认证 › 刷新令牌</span></label><span class="ch-time">今天 10:24</span></div>
     <div class="g-check-row g-check-on"><label class="ch-check ch-check--area"><span class="ch-check-box"><input type="checkbox" checked><svg viewBox="0 0 16 16" aria-hidden="true"><path class="ch-check-tick" d="M4 8.5 7 11.5 12 5"/><path class="ch-check-dash" d="M4.5 8h7"/></svg></span><span class="ch-check-text">错误码对照表.xlsx</span></label><span class="ch-time">昨天 18:02</span></div>
     <div class="g-check-row"><label class="ch-check ch-check--area"><span class="ch-check-box"><input type="checkbox"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="ch-check-tick" d="M4 8.5 7 11.5 12 5"/><path class="ch-check-dash" d="M4.5 8h7"/></svg></span><span class="ch-check-text">团队约定 › 原始用例的写法</span></label><span class="ch-time">12-01</span></div>
+    <div class="g-check-row"><label class="ch-check ch-check--area" interestfor="cb-why-2"><span class="ch-check-box"><input type="checkbox" aria-disabled="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="ch-check-tick" d="M4 8.5 7 11.5 12 5"/><path class="ch-check-dash" d="M4.5 8h7"/></svg></span><span class="ch-check-text">接口规范 › 认证 › 令牌吊销</span></label><span class="ch-time">11-28</span></div>
   </div>
+  <div popover="hint" id="cb-why-2" class="ch-tooltip">只有本人的已验证条目可以分享到公共空间</div>
 </demo>

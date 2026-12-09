@@ -1,1 +1,4 @@
-.g-env-card { width: 100%; max-width: 250px; padding: 12px; gap: 10px; }
+.g-env-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 14px; }
+.g-env-insp { max-width: 380px; }
+.g-env-empties { --g-min: 240px; }
+.g-env-card { width: 100%; max-width: 250px; padding: 12px; gap: 8px; }

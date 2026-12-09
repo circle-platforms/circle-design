@@ -40,14 +40,14 @@
         CH.countUp(line.querySelector('b'), count, { from: box._chCount ?? 0, duration: CH.dur('dur-slow') * 1.6 });
         box._chCount = count;
       } else if (kind === 'empty') {
-        line.innerHTML = '没有找到“<mark></mark>”。换个说法，或在全部知识里找。';
+        line.innerHTML = '没有匹配“<mark></mark>”的知识。换个说法，或在全部知识里找。';
         line.querySelector('mark').append(query);
         line.classList.remove('ch-m-swap'); void line.offsetWidth; line.classList.add('ch-m-swap');
         box._chCount = 0;
       } else box._chCount = 0;
       line.dataset.kind = kind;
     }
-    if (query) CH.announce(count ? `找到 ${count} 条` : `没有找到 ${query}`);
+    if (query) CH.announce(count ? `找到 ${count} 条` : `没有匹配“${query}”的知识`);
   };
 
   /* Shortcut hints follow the system; a field marked data-shortcut gets focused by that key. */

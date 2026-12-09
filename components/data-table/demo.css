@@ -1,5 +1,10 @@
 .g-table-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 12px; }
-.g-table-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; align-items: start; }
+.g-table-select { display: flex; flex-direction: column; gap: 10px; width: 100%; }
+.g-table-facts { margin: 0; font: var(--t-small); color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+.g-table-tip { border-radius: 2px; text-decoration: underline dotted; text-underline-offset: 4px; cursor: help; }
+.g-table-tip:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.g-table-empties { --g-min: 240px; }
+.g-table-pair { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; align-items: start; width: 100%; }
 .g-table-pair .g-col { align-items: flex-start; }
 .g-table-pair .g-col > :first-child { width: 100%; }
 .g-table-narrow { max-width: 360px !important; }

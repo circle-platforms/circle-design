@@ -1,3 +1,22 @@
+<demo title="工作台：压缩会话与下载更新" note="压缩时写阶段和进度，后面是百分比与已用时间；下载更新时写版本和百分比，下完写“已下载，重启后更新”" layout="stack">
+  <div class="ch-progress" data-state="running">
+    <div class="ch-progress-head"><span class="ch-progress-label">正在压缩 3/8</span><span class="ch-progress-pct">37% · 12.4s</span></div>
+    <div class="ch-progress-track" role="progressbar" aria-label="压缩进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="37"><span class="ch-progress-fill" data-vars="--v:37%"></span></div>
+  </div>
+  <div class="ch-progress" data-state="running">
+    <div class="ch-progress-head"><span class="ch-progress-label">正在下载 Circle 1.23.0 · 42%</span></div>
+    <div class="ch-progress-track" aria-hidden="true"><span class="ch-progress-fill" data-vars="--v:42%"></span></div>
+  </div>
+  <div class="ch-progress" data-state="done">
+    <div class="ch-progress-head"><span class="ch-progress-label">{{i circle-check 14}}Circle 1.23.0 已下载，重启后更新</span></div>
+    <div class="ch-progress-track" aria-hidden="true"><span class="ch-progress-fill" data-vars="--v:100%"></span></div>
+  </div>
+  <div class="ch-progress" data-state="failed">
+    <div class="ch-progress-head"><span class="ch-progress-label">{{i circle-x 14}}更新失败：网络错误</span><button type="button" class="ch-btn ch-btn--secondary ch-btn--xs">重试</button></div>
+    <div class="ch-progress-track" aria-hidden="true"><span class="ch-progress-fill" data-vars="--v:64%"></span></div>
+  </div>
+</demo>
+
 <demo title="四种状态" note="正在进行 · 等待中 · 已完成 · 失败；颜色都配文字" layout="stack">
   <div class="ch-progress" data-state="running">
     <div class="ch-progress-head"><span class="ch-progress-label">正在读取原始用例 12 / 40</span><span class="ch-progress-pct">30%</span></div>

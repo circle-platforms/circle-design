@@ -23,7 +23,7 @@ a.ch-file:hover .ch-file-name { color: var(--text-link); }
 .ch-file-name { display: flex; min-width: 0; white-space: nowrap; transition: color var(--dur-fast); }
 .ch-file-base { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .ch-file-ext { flex: none; }
-.ch-file-done { display: inline-flex; align-items: center; gap: 3px; color: var(--status-pass-text); font: 500 12px/18px var(--font-sans); }
+.ch-file-done { display: inline-flex; align-items: center; gap: 3px; color: var(--status-pass-text); font: 500 calc(12px + var(--type-shift))/calc(18px + var(--type-shift)) var(--font-sans); }
 .ch-file-done > .ch-i { width: 13px; height: 13px; }
 .ch-file-meta { flex: none; font: var(--t-num-small); font-variant-numeric: tabular-nums; color: var(--text-tertiary); white-space: nowrap; }
 .ch-file:has(.ch-file-remove, .ch-file-retry) { padding-right: 4px; }
@@ -38,7 +38,7 @@ a.ch-file:hover .ch-file-name { color: var(--text-link); }
 
 /* Failed: the words say so; the reason is in the tooltip. */
 .ch-file.is-failed { background: var(--status-fail-bg); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--status-fail) 35%, transparent); }
-.ch-file.is-failed .ch-file-meta { color: var(--status-fail-text); font: 500 12px/18px var(--font-sans); }
+.ch-file.is-failed .ch-file-meta { color: var(--status-fail-text); font: 500 calc(12px + var(--type-shift))/calc(18px + var(--type-shift)) var(--font-sans); }
 
 /* A row of files. */
 .ch-files { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }

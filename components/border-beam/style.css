@@ -1,23 +1,29 @@
-/* A light in the brand colours travelling round the frame of something live. */
-.ch-beam { --beam-w: 1.5px; --beam-glow: .4; position: relative; isolation: isolate; }
-.ch-beam::before, .ch-beam::after {
+/* 流光: a broad, faint band of light glides across something live, corner to corner, then rests a moment and comes
+   again. It lies on the box's own ground, under its content, so nothing is ever covered. One pass and its rest are
+   paced by --dur-beam (a 2.3 s glide, a 1.5 s rest); .is-done fades the light out. With motion reduced the band stands
+   still across the middle (that is where --beam-sheen rests when nothing animates it). */
+@property --beam-sheen { syntax: '<percentage>'; inherits: false; initial-value: 50%; }
+.ch-beam {
+  /* On a light ground the light is a cool tint; on a dark one it is plain light. */
+  --beam-tint: color-mix(in oklab, var(--brand-violet) 50%, var(--brand-blue));
+  --beam-wash: light-dark(color-mix(in srgb, var(--beam-tint) 9%, transparent), color-mix(in srgb, white 6%, transparent));
+  --beam-core: light-dark(color-mix(in srgb, var(--beam-tint) 19%, transparent), color-mix(in srgb, white 13%, transparent));
+  position: relative;
+  isolation: isolate;
+}
+.ch-beam::before {
   content: "";
   position: absolute;
   inset: 0;
+  z-index: -1;
   border-radius: inherit;
   pointer-events: none;
-  background: conic-gradient(from var(--beam-angle), transparent 0deg 232deg, color-mix(in srgb, var(--brand-blue) 0%, transparent) 240deg, var(--brand-blue) 284deg, var(--brand-violet) 312deg, var(--brand-red) 336deg, var(--brand-orange) 352deg, transparent 360deg);
-  animation: ch-beam var(--dur-beam) linear infinite;
+  background: linear-gradient(112deg, transparent calc(var(--beam-sheen) - 28%), var(--beam-wash) calc(var(--beam-sheen) - 9%), var(--beam-core) var(--beam-sheen), var(--beam-wash) calc(var(--beam-sheen) + 9%), transparent calc(var(--beam-sheen) + 28%));
+  animation: ch-beam-glide calc(var(--dur-beam) * 1.2) cubic-bezier(.45, 0, .55, 1) infinite;
+  transition: opacity var(--dur-emph) var(--ease-standard);
 }
-/* The line itself: the gradient shown only in the frame. */
-.ch-beam::after {
-  padding: var(--beam-w);
-  -webkit-mask: linear-gradient(white 0 0) content-box, linear-gradient(white 0 0);
-  -webkit-mask-composite: xor;
-  mask: linear-gradient(white 0 0) content-box exclude, linear-gradient(white 0 0);
-}
-/* Its glow, behind the box. */
-.ch-beam::before { z-index: -1; inset: -1px; filter: blur(10px); opacity: var(--beam-glow); }
-.ch-beam--quiet { --beam-w: 1px; --beam-glow: 0; }
-.ch-beam.is-done::before, .ch-beam.is-done::after { opacity: 0; transition: opacity var(--dur-emph) var(--ease-standard); }
-@media (forced-colors: active) { .ch-beam::before, .ch-beam::after { display: none; } }
+@keyframes ch-beam-glide { 0% { --beam-sheen: -30%; } 60%, 100% { --beam-sheen: 130%; } }
+/* Quiet: half as strong, for dense lists where several rows are live at once. */
+.ch-beam--quiet::before { opacity: .5; }
+.ch-beam.is-done::before { opacity: 0; }
+@media (forced-colors: active) { .ch-beam::before { display: none; } }

@@ -1,1 +1,3 @@
 .g-audit-card { width: 100%; max-width: 260px; }
+.g-audit-tables { display: flex; flex-direction: column; gap: 12px; width: 100%; }
+.g-audit-none { margin: 0; font: var(--t-small); color: var(--text-tertiary); }

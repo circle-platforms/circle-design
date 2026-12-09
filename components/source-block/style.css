@@ -30,28 +30,30 @@
   padding-left: 10px;
   box-shadow: inset 2px 0 0 color-mix(in srgb, var(--line-control) 45%, transparent);
   color: var(--text-secondary);
-  font: 400 13px/21px var(--font-sans);
+  font: 400 calc(13px + var(--type-shift))/calc(21px + var(--type-shift)) var(--font-sans);
   text-wrap: pretty;
   overflow-wrap: break-word;
 }
-.ch-source-quote.is-clamped { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; line-clamp: 4; overflow: hidden; }
+.ch-source-quote.is-clamped { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }
 /* The value the source is quoted for. */
 .ch-source-quote mark, .ch-source-mark { --mark-bg: color-mix(in srgb, var(--area-knowledge) 20%, transparent); padding: 0 2px; border-radius: 3px; background: linear-gradient(var(--mark-bg), var(--mark-bg)) 0 0 / 100% 100% no-repeat; color: var(--text-primary); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 /* Jumped to: the quoted value is marked again, like a highlighter drawn across it. */
 .ch-source.ch-m-flash mark { animation: ch-source-mark var(--dur-emph) var(--ease-enter) both; animation-delay: calc(var(--stagger) * 4); }
 @keyframes ch-source-mark { from { background-size: 0% 100%; } }
 
-.ch-source-more { align-self: flex-start; margin-top: -2px; padding: 0; border: 0; background: none; color: var(--text-link); font: 500 12px/18px var(--font-sans); cursor: pointer; }
+.ch-source-more { align-self: flex-start; margin-top: -2px; padding: 0; border: 0; background: none; color: var(--text-link); font: 500 calc(12px + var(--type-shift))/calc(18px + var(--type-shift)) var(--font-sans); cursor: pointer; }
 .ch-source-more:hover { text-decoration: underline; text-underline-offset: 2px; }
 .ch-source-more[hidden] { display: none; }
 
-/* The original changed after it was checked. */
+/* A source withdrawn or unreadable: said above the list, in the warning colour. */
 .ch-source-note { display: flex; align-items: flex-start; gap: 6px; margin: 0; font: var(--t-caption); color: var(--status-warn-text); }
 .ch-source-note > .ch-i { width: 13px; height: 13px; margin-top: 2px; }
 
 .ch-source-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font: var(--t-caption); color: var(--text-tertiary); }
-.ch-source-open { display: inline-flex; align-items: center; gap: 3px; margin-left: auto; color: var(--text-link); font: 500 12px/18px var(--font-sans); white-space: nowrap; }
+.ch-source-open { display: inline-flex; align-items: center; gap: 3px; margin-left: auto; color: var(--text-link); font: 500 calc(12px + var(--type-shift))/calc(18px + var(--type-shift)) var(--font-sans); white-space: nowrap; }
 .ch-source-open > .ch-i { width: 12px; height: 12px; }
+.ch-source-state + .ch-source-open { margin-left: 0; }
+.ch-source-head > .ch-source-at:last-child { margin-left: auto; }
 
 /* Compact: one line per source, for long lists. */
 .ch-source--compact { flex-direction: row; align-items: center; gap: 8px; padding: 0 10px; min-height: 36px; border-radius: var(--radius-md); }

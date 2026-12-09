@@ -36,7 +36,7 @@
     btn.dataset.state = result;
     const what = btn.dataset.copyWhat || '';
     CH.announce(result === 'copied' ? `已复制${what}` : `已选中，按 ${copyKey} 复制`);
-    timers.set(btn, setTimeout(() => { delete btn.dataset.state; }, result === 'copied' ? 1500 : 4000));
+    timers.set(btn, setTimeout(() => { delete btn.dataset.state; }, result === 'copied' ? 1200 : 4000));
   };
 
   /* What a button copies: data-copy="…", the element named by data-copy-target, or the value it sits next to. */

@@ -1,26 +1,19 @@
-/* Demo: an entry is verified by someone else while the list is open. */
+/* Demo: a conflicted entry is resolved in the workbench; the row changes in place. */
 CH.init('[data-g-entry-live]', (box) => {
   const row = box.querySelector('[data-g-entry-target]');
-  const state = box.querySelector('[data-g-entry-state]');
-  const who = box.querySelector('[data-g-entry-who]');
-  const time = row.querySelector('.ch-entry-time');
-  const before = [state.outerHTML, who.textContent, time.textContent];
+  const before = [row.querySelector('[data-g-entry-state]').outerHTML, row.querySelector('[data-g-entry-mark]').innerHTML];
   const reset = () => {
-    const s = row.querySelector('[data-g-entry-state]');
-    s.outerHTML = before[0];
-    row.querySelector('[data-g-entry-who]').textContent = before[1];
-    time.textContent = before[2];
+    row.querySelector('[data-g-entry-state]').outerHTML = before[0];
+    row.querySelector('[data-g-entry-mark]').innerHTML = before[1];
     row.classList.remove('ch-m-flash');
   };
   box.querySelector('[data-g-entry-go]').addEventListener('click', () => {
     const s = row.querySelector('[data-g-entry-state]');
     s.className = 'ch-entry-state ch-entry-state--pass';
     s.innerHTML = '<span class="ch-dot ch-m-blip"></span><span class="ch-entry-swap ch-m-swap">已验证</span>';
-    const w = row.querySelector('[data-g-entry-who]');
-    w.innerHTML = '<span class="ch-entry-swap ch-m-swap">张三 · Circle · 刚刚验证</span>';
-    time.textContent = '10:26';
+    row.querySelector('[data-g-entry-mark]').innerHTML = '<span class="ch-dot ch-dot--pass ch-m-blip"></span>';
     CH.flashEntry(row);
-    CH.announce('1 条已验证');
+    CH.announce('已处理冲突');
   });
   document.addEventListener('ch:replay', (e) => { if (e.target.contains(box)) reset(); });
 });

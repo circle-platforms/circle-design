@@ -1,4 +1,5 @@
-/* A request waiting for a person: a thin frame in the attention colour, the exact thing to approve, three choices.
+/* A request waiting for a person: a thin frame in the attention colour, the tool and why it asks, the exact thing
+   to approve, and the choices.
    It arrives with a spring — up from below, out of a blur, a little past full size and back. */
 @keyframes ch-request-in { from { opacity: 0; transform: translateY(calc(var(--rise) * 1.5)) scale(var(--pop-scale)); filter: blur(var(--rise-blur)); } }
 .ch-request {
@@ -16,9 +17,19 @@
   font: var(--t-small);
   color: var(--text-secondary);
 }
-.ch-request-head { display: flex; align-items: center; gap: 8px; color: var(--text-primary); font-weight: 500; }
-.ch-request-head > .ch-i { width: 16px; height: 16px; color: var(--status-warn); }
-.ch-request-what { margin: 0; padding: 8px 10px; border-radius: var(--radius-sm); background: var(--surface-sunken); color: var(--text-primary); font: 400 12px/18px var(--font-sans); white-space: pre-wrap; overflow-wrap: anywhere; }
+.ch-request-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; color: var(--text-primary); font-weight: 500; }
+.ch-request-head > .ch-i { flex: none; align-self: center; width: 14px; height: 14px; color: var(--status-warn); }
+.ch-request-head > strong { font-weight: 500; overflow-wrap: anywhere; }
+.ch-request-why { font-weight: 400; color: var(--text-secondary); }
+.ch-request-from { font: var(--t-caption); font-weight: 400; color: var(--text-tertiary); overflow-wrap: anywhere; }
+.ch-request-path { align-self: flex-start; max-width: 100%; color: var(--text-secondary); overflow-wrap: anywhere; text-decoration: none; }
+.ch-request-path:hover { color: var(--text-primary); text-decoration: underline; text-underline-offset: 2px; }
+.ch-request-fields { display: flex; flex-direction: column; gap: 4px; margin: 0; }
+.ch-request-fields > div { display: flex; gap: 10px; min-width: 0; }
+.ch-request-fields dt { flex: none; min-width: 48px; color: var(--text-tertiary); }
+.ch-request-fields dd { min-width: 0; margin: 0; overflow-wrap: anywhere; }
+.ch-request-fields code { font: 400 calc(12px + var(--type-shift))/calc(18px + var(--type-shift)) var(--font-sans); color: var(--text-primary); }
+.ch-request-what { margin: 0; padding: 8px 10px; border-radius: var(--radius-sm); background: var(--surface-sunken); color: var(--text-primary); font: 400 calc(12px + var(--type-shift))/calc(18px + var(--type-shift)) var(--font-sans); white-space: pre-wrap; overflow-wrap: anywhere; }
 .ch-request-what .ch-request-pr { color: var(--text-tertiary); user-select: none; }
 .ch-request-diff { font: var(--t-num-small); }
 .ch-request-diff .is-add { color: var(--status-pass-text); }
@@ -27,6 +38,24 @@
 .ch-request-impact span { display: inline-flex; align-items: center; gap: 5px; }
 .ch-request-impact .ch-i { width: 12px; height: 12px; }
 .ch-request-acts { display: flex; flex-wrap: wrap; gap: 8px; }
+.ch-request-acts [hidden] { display: none; }
+/* "拒绝并说明": the box for what to do instead, with its own send. */
+.ch-request-explain { display: flex; flex-wrap: wrap; gap: 8px; }
+.ch-request-explain[hidden] { display: none; }
+.ch-request-explain > :first-child { flex: 1 1 220px; min-width: 0; }
+/* "工具参数": the raw input behind a designed row. */
+.ch-request-more { display: inline-flex; align-items: center; gap: 4px; align-self: flex-start; height: var(--control-height-xs); padding: 0 8px 0 4px; border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--text-tertiary); font: var(--t-small); cursor: pointer; transition: background-color var(--dur-fast) var(--ease-standard), color var(--dur-fast) var(--ease-standard); }
+.ch-request-more:hover { background: var(--surface-hover); color: var(--text-secondary); }
+.ch-request-more:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 1px; }
+.ch-request-more > .ch-i { width: 12px; height: 12px; transition: rotate var(--dur-base) var(--ease-standard); }
+.ch-request-more[aria-expanded="true"] > .ch-i { rotate: 90deg; }
+.ch-request-input { margin: 0; max-height: 220px; overflow: auto; padding: 8px 10px; border-radius: var(--radius-sm); background: var(--surface-sunken); color: var(--text-secondary); font: var(--t-code-small); white-space: pre-wrap; overflow-wrap: anywhere; }
+.ch-request-input[hidden] { display: none; }
+/* Sent: nothing more can be pressed; once Circle has the answer the card fades away. */
+.ch-request[aria-busy="true"] { cursor: progress; }
+.ch-request.is-leaving { animation: ch-out var(--dur-slow) var(--ease-exit) both; }
+.ch-request.is-leaving::before { display: none; }
+.ch-request[hidden] { display: none; }
 .ch-request-key { display: inline-grid; place-items: center; min-width: 16px; height: 16px; margin-left: 2px; padding: 0 4px; border-radius: var(--radius-xs); box-shadow: inset 0 0 0 1px currentColor; font: var(--t-num-small); opacity: .55; }
 
 /* While it waits, a warm light travels round its frame. */
@@ -44,10 +73,10 @@
   pointer-events: none;
 }
 
-/* Answered: folds into one line. */
+/* Older pages fold an answered request into one line (data-state); the product removes the card instead. */
 .ch-request-done { display: none; align-items: center; gap: 8px; min-height: 22px; font: var(--t-small); color: var(--text-tertiary); }
 .ch-request-done > .ch-i { width: 14px; height: 14px; }
-.ch-request-done code { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 400 12px/18px var(--font-sans); color: var(--text-secondary); }
+.ch-request-done code { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 400 calc(12px + var(--type-shift))/calc(18px + var(--type-shift)) var(--font-sans); color: var(--text-secondary); }
 .ch-request[data-state] { padding-block: 8px; background: transparent; box-shadow: inset 0 0 0 1px var(--line-hairline); animation: none; }
 .ch-request[data-state] > :not(.ch-request-done) { display: none; }
 .ch-request[data-state] > .ch-request-done { display: flex; animation: ch-swap-in var(--dur-slow) var(--ease-enter) both; }
@@ -56,8 +85,3 @@
 .ch-request[data-state="denied"] .ch-request-yes { display: none; }
 .ch-request[data-state="denied"] .ch-request-no { display: inline-block; }
 .ch-request-done b { font-weight: 500; color: var(--text-primary); }
-
-/* The one-line prompt above the composer when a request is out of view. */
-.ch-request-bar { animation: ch-request-in var(--dur-slow) var(--ease-pop) both; display: flex; align-items: center; gap: 8px; min-height: 34px; padding: 0 6px 0 12px; border-radius: var(--radius-md); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--status-warn) 50%, transparent); background: color-mix(in srgb, var(--status-warn-bg) 55%, transparent); font: var(--t-small); color: var(--text-primary); }
-.ch-request-bar > .ch-dot { background: var(--status-warn); }
-.ch-request-bar > button { margin-left: auto; }

@@ -1,90 +1,102 @@
 /* Split pane: drag the separator (pointer capture), or focus it and use the arrow keys.
-   Double-click restores the default; Enter collapses the first pane and restores it. */
+   The separator sizes one pane in pixels: the first, or the second with ch-split--end. Its value, minimum and
+   maximum are that pane's pixel widths (aria-valuenow / min / max). ← (↑ in rows) moves the line toward the start.
+   data-min / data-max: the sized pane's bounds; data-rest-min: what the other pane keeps; data-default: the
+   opening size (px or %); data-step / data-step-shift: arrow steps (16 / 64); data-ch-split-key: remember it here. */
 CH.init('.ch-split', (split) => {
   const handle = split.querySelector(':scope > .ch-split-handle');
-  const first = split.querySelector(':scope > .ch-split-pane');
-  if (!handle || !first) return;
+  const panes = [...split.querySelectorAll(':scope > .ch-split-pane')];
+  const end = split.classList.contains('ch-split--end');
+  const sized = end ? panes[1] : panes[0];
+  if (!handle || !sized || panes.length < 2) return;
   const rows = split.classList.contains('ch-split--rows');
-  const key = split.dataset.chSplitKey ? `ch-split:${split.dataset.chSplitKey}` : null;
-  const handleSize = () => (rows ? handle.offsetHeight : handle.offsetWidth);
-  const total = () => (rows ? split.clientHeight : split.clientWidth) - handleSize();
-  const minOf = () => parseFloat(getComputedStyle(split).getPropertyValue('--split-min')) || 160;
-  const sizeNow = () => (rows ? first.offsetHeight : first.offsetWidth);
-  const defaultSize = () => {
-    const d = split.dataset.default || '50%';
-    return d.endsWith('%') ? (total() * parseFloat(d)) / 100 : parseFloat(d);
+  const d = split.dataset;
+  const num = (v, fallback) => { const n = parseFloat(v); return Number.isFinite(n) ? n : fallback; };
+  const key = d.chSplitKey ? `ch-split:${d.chSplitKey}` : null;
+  const extent = (el) => (rows ? el.offsetHeight : el.offsetWidth);
+  const total = () => extent(panes[0]) + extent(panes[1]);
+  const limits = () => {
+    const min = num(d.min, 160);
+    const max = Math.max(min, Math.min(num(d.max, Infinity), total() - num(d.restMin, 160)));
+    return { min, max };
   };
-  let restoreTo = null;
+  const defaultSize = () => { const v = d.default || '50%'; return v.endsWith('%') ? (total() * parseFloat(v)) / 100 : parseFloat(v); };
 
   handle.setAttribute('role', 'separator');
   handle.setAttribute('aria-orientation', rows ? 'horizontal' : 'vertical');
   handle.tabIndex = 0;
-  if (first.id) handle.setAttribute('aria-controls', first.id);
-  handle.setAttribute('aria-valuemin', '0');
-  handle.setAttribute('aria-valuemax', '100');
+  if (sized.id) handle.setAttribute('aria-controls', sized.id);
 
+  /* want: the size the person chose. The pane shows it clamped to the room there is, and returns to it when the room comes back. */
+  let want = null;
+  let now = 0;
   let snapTimer;
-  const set = (px, { announce = false, emit = false, glide = false } = {}) => {
+  const show = (px, { glide = false } = {}) => {
+    const { min, max } = limits();
+    now = Math.round(Math.max(min, Math.min(max, px)));
     if (glide && CH.motionOK()) {
       split.classList.add('is-snapping');
       clearTimeout(snapTimer);
-      snapTimer = setTimeout(() => split.classList.remove('is-snapping'), CH.dur ? CH.dur('dur-slow', split) + 40 : 360);
+      snapTimer = setTimeout(() => split.classList.remove('is-snapping'), CH.dur('dur-slow', split) + 40);
     }
-    const min = minOf(), max = Math.max(min, total() - min);
-    const v = Math.round(Math.max(min, Math.min(max, px)));
-    split.style.setProperty('--split', `${v}px`);
-    const pct = Math.round((v / total()) * 100);
-    handle.setAttribute('aria-valuenow', String(pct));
-    handle.setAttribute('aria-valuetext', `${pct}%`);
-    if (announce) CH.announce(`${pct}%`);
-    if (emit) {
-      split.dispatchEvent(new CustomEvent('ch-change', { bubbles: true, detail: { value: v } }));
-      if (key) { try { localStorage.setItem(key, String(v)); } catch {} }
-    }
+    split.style.setProperty('--split', `${now}px`);
+    handle.setAttribute('aria-valuenow', String(now));
+    handle.setAttribute('aria-valuemin', String(Math.round(min)));
+    handle.setAttribute('aria-valuemax', String(Math.round(max)));
+  };
+  const choose = (px, opts) => {
+    show(px, opts);
+    want = now;
+    split.dispatchEvent(new CustomEvent('ch-change', { bubbles: true, detail: { value: now } }));
+    if (key) { try { localStorage.setItem(key, String(now)); } catch {} }
   };
 
-  let start = null;
+  let drag = null;
   handle.addEventListener('pointerdown', (e) => {
-    if (e.button !== 0) return;
+    if (e.button !== 0 || !e.isPrimary || drag) return;
     e.preventDefault();
+    handle.focus({ preventScroll: true, focusVisible: false });
     handle.setPointerCapture(e.pointerId);
-    start = { pos: rows ? e.clientY : e.clientX, size: sizeNow() };
+    drag = { id: e.pointerId, pos: rows ? e.clientY : e.clientX, size: now };
     handle.classList.add('is-dragging');
     split.classList.add('is-dragging');
   });
   handle.addEventListener('pointermove', (e) => {
-    if (!start) return;
-    set(start.size + (rows ? e.clientY : e.clientX) - start.pos);
+    if (drag?.id !== e.pointerId) return;
+    const delta = (rows ? e.clientY : e.clientX) - drag.pos;
+    show(drag.size + (end ? -delta : delta));
   });
-  const end = (e) => {
-    if (!start) return;
-    start = null;
+  const finish = (commit) => (e) => {
+    if (drag?.id !== e.pointerId) return;
+    const from = drag.size;
+    drag = null;
     if (handle.hasPointerCapture?.(e.pointerId)) handle.releasePointerCapture(e.pointerId);
     handle.classList.remove('is-dragging');
     split.classList.remove('is-dragging');
-    set(sizeNow(), { emit: true });
+    if (commit) choose(now); else show(from);
   };
-  handle.addEventListener('pointerup', end);
-  handle.addEventListener('pointercancel', end);
-  handle.addEventListener('dblclick', () => { restoreTo = null; set(defaultSize(), { announce: true, emit: true, glide: true }); });
+  handle.addEventListener('pointerup', finish(true));
+  handle.addEventListener('pointercancel', finish(false));
+  handle.addEventListener('lostpointercapture', finish(true));
 
   handle.addEventListener('keydown', (e) => {
-    const step = e.shiftKey ? 64 : 16;
-    const back = rows ? 'ArrowUp' : 'ArrowLeft', fwd = rows ? 'ArrowDown' : 'ArrowRight';
+    const step = e.shiftKey ? num(d.stepShift, 64) : num(d.step, 16);
+    const toStart = rows ? 'ArrowUp' : 'ArrowLeft';
+    const toEnd = rows ? 'ArrowDown' : 'ArrowRight';
+    const { min, max } = limits();
     let next;
-    if (e.key === back) next = sizeNow() - step;
-    else if (e.key === fwd) next = sizeNow() + step;
-    else if (e.key === 'Home') next = 0;
-    else if (e.key === 'End') next = total();
-    else if (e.key === 'Enter') {
-      if (restoreTo == null) { restoreTo = sizeNow(); next = 0; } else { next = restoreTo; restoreTo = null; }
-    } else return;
+    if (e.key === toStart) next = now + (end ? step : -step);
+    else if (e.key === toEnd) next = now + (end ? -step : step);
+    else if (e.key === 'Home') next = min;
+    else if (e.key === 'End') next = max;
+    else return;
     e.preventDefault();
-    set(next, { announce: true, emit: true, glide: true });
+    e.stopPropagation();
+    choose(next, { glide: true });
   });
 
-  let saved = null;
-  if (key) { try { saved = Number(localStorage.getItem(key)); } catch {} }
-  new ResizeObserver(() => set(sizeNow())).observe(split);
-  set(saved || defaultSize());
+  if (key) { try { want = num(localStorage.getItem(key), null); } catch {} }
+  const showWanted = () => { if (!drag) show(want ?? defaultSize()); };
+  new ResizeObserver(showWanted).observe(split);
+  showWanted();
 });

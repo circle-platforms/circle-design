@@ -1,39 +1,55 @@
-/* Light rising from the bottom edge: two blurred layers of the brand colours drifting and changing shape. */
+/* Light on the horizon. The rim of a very large circle rises just above the bottom edge: a hairline of light, the
+   spectrum of the brand spread along it, and a soft atmosphere above it that thins out with height. The colours drift
+   slowly along the rim, the atmosphere breathes, and now and then a point of light travels the line. All CSS: two
+   layers drawn with gradients and cut to the rim with masks, so it is sharp at any size and costs nothing to run. */
+@property --floor-x { syntax: '<percentage>'; inherits: false; initial-value: 50%; }
+@property --floor-glint { syntax: '<percentage>'; inherits: false; initial-value: -20%; }
 .ch-floor {
-  --floor-a: light-dark(color-mix(in srgb, var(--brand-blue) 34%, transparent), color-mix(in srgb, var(--brand-blue) 62%, transparent));
-  --floor-b: light-dark(color-mix(in srgb, var(--brand-violet) 30%, transparent), color-mix(in srgb, var(--brand-violet) 58%, transparent));
-  --floor-c: light-dark(color-mix(in srgb, var(--brand-red) 22%, transparent), color-mix(in srgb, var(--brand-red) 46%, transparent));
-  --floor-d: light-dark(color-mix(in srgb, var(--brand-orange) 26%, transparent), color-mix(in srgb, var(--brand-orange) 48%, transparent));
-  --floor-h: 70%;
+  /* Along the rim, left to right. */
+  --floor-a: var(--brand-blue);
+  --floor-b: var(--brand-violet);
+  --floor-c: var(--brand-red);
+  --floor-d: var(--brand-orange);
+  /* How far above the rim the atmosphere reaches, as a multiple of the rim's own radius. */
+  --floor-reach: 172%;
+  --floor-air: light-dark(.42, .62);
+  /* The rim: an ellipse wider than the box, its centre below the bottom edge, its top a sixth of the way up. */
+  --floor-rim: ellipse 112% 62% at 50% 146%;
+  /* Masks (only their alpha counts): the air is full at the rim and thins with height; the rim is a hairline with a
+     little light spilling just above it. */
+  --floor-air-mask: radial-gradient(var(--floor-rim), transparent 99.7%, color-mix(in srgb, black 88%, transparent) 100%, color-mix(in srgb, black 52%, transparent) 107%, color-mix(in srgb, black 24%, transparent) 120%, color-mix(in srgb, black 9%, transparent) 138%, color-mix(in srgb, black 3%, transparent) 155%, transparent var(--floor-reach));
+  --floor-rim-mask: radial-gradient(var(--floor-rim), transparent calc(100% - 1.6px), black calc(100% - .8px), black 100%, color-mix(in srgb, black 30%, transparent) calc(100% + 1.5px), transparent calc(100% + 7px));
   position: relative;
   isolation: isolate;
   overflow: hidden;
 }
-.ch-floor::before, .ch-floor::after {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  left: -15%;
-  right: -15%;
-  bottom: calc(var(--floor-h) * -.55);
-  height: var(--floor-h);
-  border-radius: 50%;
-  filter: blur(46px);
-  pointer-events: none;
-}
+.ch-floor::before, .ch-floor::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; transition: opacity var(--dur-emph) var(--ease-standard); }
+/* The atmosphere: the colours side by side, shown only above the rim and fading with height. */
 .ch-floor::before {
-  background: radial-gradient(42% 62% at 28% 58%, var(--floor-a), transparent 72%), radial-gradient(38% 56% at 66% 52%, var(--floor-b), transparent 72%);
-  animation: ch-floor-a var(--dur-drape) ease-in-out infinite alternate;
+  background: linear-gradient(90deg in oklch, transparent 2%, var(--floor-a) 22%, var(--floor-b) 42%, var(--floor-c) 60%, var(--floor-d) 78%, transparent 98%) var(--floor-x) 0 / 150% 100% no-repeat;
+  -webkit-mask-image: var(--floor-air-mask);
+  mask-image: var(--floor-air-mask);
+  opacity: var(--floor-air);
+  animation: ch-floor-drift calc(var(--dur-drape) * .8) ease-in-out infinite alternate, ch-floor-breathe calc(var(--dur-drape) * .3) ease-in-out infinite alternate;
 }
+/* The rim itself: a hairline, brightest in the middle, and the point of light that travels it. */
 .ch-floor::after {
-  background: radial-gradient(36% 52% at 52% 70%, var(--floor-c), transparent 72%), radial-gradient(32% 48% at 84% 62%, var(--floor-d), transparent 72%);
-  animation: ch-floor-b calc(var(--dur-drape) * .76) ease-in-out infinite alternate;
+  background:
+    radial-gradient(circle 72px at var(--floor-glint) 88%, light-dark(color-mix(in oklab, var(--floor-b) 70%, white), white), transparent 70%),
+    linear-gradient(90deg in oklch, transparent 4%, var(--floor-a) 24%, var(--floor-b) 40%, light-dark(color-mix(in oklab, var(--floor-c) 55%, var(--floor-b)), color-mix(in oklab, var(--floor-c) 30%, white)) 50%, var(--floor-c) 60%, var(--floor-d) 76%, transparent 96%) var(--floor-x) 0 / 150% 100% no-repeat;
+  -webkit-mask-image: var(--floor-rim-mask);
+  mask-image: var(--floor-rim-mask);
+  opacity: light-dark(.9, 1);
+  animation: ch-floor-drift calc(var(--dur-drape) * .8) ease-in-out infinite alternate, ch-floor-glint calc(var(--dur-drape) * .55) var(--ease-standard) infinite;
 }
-.ch-floor--knowledge { --floor-c: light-dark(color-mix(in srgb, var(--chart-3) 24%, transparent), color-mix(in srgb, var(--chart-3) 46%, transparent)); --floor-d: var(--floor-a); }
-.ch-floor--task { --floor-a: light-dark(color-mix(in srgb, var(--brand-orange) 30%, transparent), color-mix(in srgb, var(--brand-orange) 56%, transparent)); --floor-b: light-dark(color-mix(in srgb, var(--brand-red) 24%, transparent), color-mix(in srgb, var(--brand-red) 48%, transparent)); }
-.ch-floor--low { --floor-h: 46%; }
-/* The glow breathes in when the work starts and settles when it ends. */
-.ch-floor.is-quiet::before, .ch-floor.is-quiet::after { opacity: .35; transition: opacity var(--dur-emph) var(--ease-standard); }
-.ch-floor::before, .ch-floor::after { transition: opacity var(--dur-emph) var(--ease-standard); }
-@keyframes ch-floor-a { 0% { transform: translateX(-4%) scale(1, 1); } 100% { transform: translateX(6%) scale(1.12, .9); } }
-@keyframes ch-floor-b { 0% { transform: translateX(5%) scale(1.05, .95); } 100% { transform: translateX(-6%) scale(.92, 1.1); } }
+@keyframes ch-floor-drift { from { --floor-x: 12%; } to { --floor-x: 88%; } }
+@keyframes ch-floor-breathe { from { opacity: calc(var(--floor-air) * .78); } to { opacity: var(--floor-air); } }
+@keyframes ch-floor-glint { 0%, 55% { --floor-glint: -20%; } 100% { --floor-glint: 120%; } }
+/* Cooler for the knowledge area, warmer for tasks. */
+.ch-floor--knowledge { --floor-a: var(--brand-violet); --floor-b: var(--brand-blue); --floor-c: var(--chart-3); --floor-d: var(--brand-blue); }
+.ch-floor--task { --floor-a: var(--brand-violet); --floor-b: var(--brand-red); --floor-c: var(--brand-orange); --floor-d: var(--brand-red); }
+/* Low: the rim sits nearer the bottom edge and the atmosphere stays close to it, under the content. */
+.ch-floor--low { --floor-rim: ellipse 112% 62% at 50% 153%; --floor-reach: 132%; --floor-air: light-dark(.34, .5); }
+/* The light comes up when the work starts and settles when it ends. */
+.ch-floor.is-quiet::before, .ch-floor.is-quiet::after { opacity: .28; animation-play-state: paused; }
+@media (forced-colors: active) { .ch-floor::before, .ch-floor::after { display: none; } }

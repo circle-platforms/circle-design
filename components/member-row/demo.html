@@ -1,67 +1,178 @@
-<demo title="团队成员" note="各列在所有行里对齐；“我”、邀请中、已停用三种情况" layout="fill">
-  <ul class="ch-member-list" aria-label="团队成员">
-    <li class="ch-member">
-      <span class="ch-avatar ch-avatar--lg ch-avatar--me" data-name="李四" aria-hidden="true"></span>
-      <div class="ch-member-main"><a class="ch-member-name" href="#">李四<span class="ch-member-me">我</span></a><span class="ch-member-sub">今天 10:41 · 开始了 检查测试环境</span></div>
-      <span class="ch-tag ch-tag--soft ch-member-role">管理员</span>
-      <span class="ch-member-clients"><span class="ch-client ch-client--sm"><span class="ch-client-mark ch-client-mark--16" data-client-mark="Claude Code"></span><span class="ch-client-name">Claude Code</span></span><span class="ch-client ch-client--sm"><span class="ch-client-mark ch-client-mark--16" data-client-mark="Circle"></span><span class="ch-client-name">Circle</span></span></span>
-      <span class="ch-member-stat">31 次会话</span>
-      <span class="ch-member-actions"><button type="button" class="ch-icon-btn ch-icon-btn--sm" aria-label="李四 的更多操作">{{i ellipsis 14}}</button></span>
-    </li>
-    <li class="ch-member">
-      <span class="ch-avatar ch-avatar--lg" data-name="张三" aria-hidden="true"></span>
-      <div class="ch-member-main"><a class="ch-member-name" href="#">张三</a><span class="ch-member-sub">今天 10:24 · 更新了 接口规范 › 认证</span></div>
-      <span class="ch-tag ch-tag--soft ch-member-role">管理员</span>
-      <span class="ch-member-clients"><span class="ch-client ch-client--sm"><span class="ch-client-mark ch-client-mark--16" data-client-mark="Circle"></span><span class="ch-client-name">Circle</span></span><span class="ch-client ch-client--sm"><span class="ch-client-mark ch-client-mark--16" data-client-mark="Cursor"></span><span class="ch-client-name">Cursor</span></span></span>
-      <span class="ch-member-stat">24 次会话</span>
-      <span class="ch-member-actions"><button type="button" class="ch-icon-btn ch-icon-btn--sm" aria-label="张三 的更多操作">{{i ellipsis 14}}</button></span>
-    </li>
-    <li class="ch-member">
-      <span class="ch-avatar ch-avatar--lg" data-name="王五" aria-hidden="true"></span>
-      <div class="ch-member-main"><a class="ch-member-name" href="#">王五</a><span class="ch-member-sub">昨天 16:20 · 查阅了产品手册 apv 10.5</span></div>
-      <span class="ch-tag ch-tag--soft ch-member-role">成员</span>
-      <span class="ch-member-clients"><span class="ch-client ch-client--sm"><span class="ch-client-mark ch-client-mark--16" data-client-mark="Cursor"></span><span class="ch-client-name">Cursor</span></span></span>
-      <span class="ch-member-stat">12 次会话</span>
-      <span class="ch-member-actions"><button type="button" class="ch-icon-btn ch-icon-btn--sm" aria-label="王五 的更多操作">{{i ellipsis 14}}</button></span>
-    </li>
-    <li class="ch-member">
-      <span class="ch-avatar ch-avatar--lg" data-name="赵六" aria-hidden="true"></span>
-      <div class="ch-member-main"><span class="ch-member-name">赵六</span><span class="ch-member-sub">12-06 发出邀请</span></div>
-      <span class="ch-tag ch-tag--soft ch-member-role">成员</span>
-      <span class="ch-member-clients"><span class="ch-status ch-status--info"><span class="ch-dot"></span>等待接受邀请中</span></span>
-      <span class="ch-member-stat">—</span>
-      <span class="ch-member-actions"><button type="button" class="ch-btn ch-btn--ghost ch-btn--xs">重新发送邀请</button></span>
-    </li>
-    <li class="ch-member is-off">
-      <span class="ch-avatar ch-avatar--lg" data-name="吴九" aria-hidden="true"></span>
-      <div class="ch-member-main"><a class="ch-member-name" href="#">吴九</a><span class="ch-member-sub">已停用 · 11-02 由 张三 停用</span></div>
-      <span class="ch-tag ch-tag--soft ch-member-role">成员</span>
-      <span class="ch-member-clients"><span class="ch-client ch-client--sm"><span class="ch-client-mark ch-client-mark--16" data-client-mark="Zed"></span><span class="ch-client-name">Zed</span></span></span>
-      <span class="ch-member-stat">0 次会话</span>
-      <span class="ch-member-actions"><button type="button" class="ch-btn ch-btn--ghost ch-btn--xs">重新启用</button></span>
-    </li>
-  </ul>
+<demo title="成员列表" note="团队 › 成员 页签。账户只由管理员添加，页头是“修改密码”和“添加成员”；悬停“3 个”看工作流名字；点一行选中，第一次出现时各行依次浮现" layout="fill" replay>
+  <div class="g-member-bar">
+    <div class="ch-seg ch-seg--sm" role="radiogroup" aria-label="成员与团队"><button type="button" role="radio" aria-checked="true" data-value="members">成员 <span class="ch-count">5</span></button><button type="button" role="radio" aria-checked="false" data-value="teams">团队</button><button type="button" role="radio" aria-checked="false" data-value="clients">已连接的客户端 <span class="ch-count">3</span></button></div>
+    <span class="g-member-actions"><button type="button" class="ch-btn ch-btn--secondary ch-btn--sm">修改密码</button><button type="button" class="ch-btn ch-btn--primary ch-btn--sm">{{i plus 14}}添加成员</button></span>
+  </div>
+  <p class="ch-member-facts">公共空间容量 已用 1.2 GB / 上限 10.0 GB · 剩余 8.8 GB<button type="button" class="ch-btn ch-btn--ghost ch-btn--xs">调整容量…</button></p>
+  <div class="ch-table-wrap area-knowledge" data-g-member-list>
+    <div class="ch-table-scroll" tabindex="0" role="region" aria-label="成员">
+      <table class="ch-table">
+        <caption class="ch-visually-hidden">成员</caption>
+        <thead><tr><th scope="col">用户名</th><th scope="col">姓名</th><th scope="col">角色</th><th scope="col">状态</th><th scope="col">所属团队</th><th scope="col">可用的工作流</th><th scope="col">客户端</th></tr></thead>
+        <tbody class="ch-m-stagger">
+          <tr class="ch-member">
+            <td class="is-primary" data-label="用户名"><a class="ch-table-title" href="#">zhangsan</a></td>
+            <td data-label="姓名">张三</td>
+            <td data-label="角色">管理员</td>
+            <td data-label="状态"><span class="ch-status ch-status--pass"><span class="ch-dot"></span>已启用</span></td>
+            <td data-label="所属团队">平台组</td>
+            <td data-label="可用的工作流">全部工作流</td>
+            <td data-label="客户端">2 个</td>
+          </tr>
+          <tr class="ch-member is-selected" aria-selected="true">
+            <td class="is-primary" data-label="用户名"><a class="ch-table-title" href="#">lisi</a></td>
+            <td data-label="姓名">李四</td>
+            <td data-label="角色">成员</td>
+            <td data-label="状态"><span class="ch-status ch-status--pass"><span class="ch-dot"></span>已启用</span></td>
+            <td data-label="所属团队">接口组、平台组</td>
+            <td data-label="可用的工作流"><span class="ch-member-tip" tabindex="0" interestfor="g-member-wf-1">3 个</span><div popover="hint" id="g-member-wf-1" class="ch-tooltip">接口回归测试、登录功能验证、配置下发验证</div></td>
+            <td data-label="客户端">1 个</td>
+          </tr>
+          <tr class="ch-member">
+            <td class="is-primary" data-label="用户名"><a class="ch-table-title" href="#">wangwu</a></td>
+            <td data-label="姓名"><span class="ch-member-none">未填写</span></td>
+            <td data-label="角色">成员</td>
+            <td data-label="状态"><span class="ch-status ch-status--pass"><span class="ch-dot"></span>已启用</span></td>
+            <td data-label="所属团队">接口组</td>
+            <td data-label="可用的工作流"><span class="ch-member-tip" tabindex="0" interestfor="g-member-wf-2">1 个</span><div popover="hint" id="g-member-wf-2" class="ch-tooltip">接口回归测试</div></td>
+            <td data-label="客户端"><span class="ch-member-none">无</span></td>
+          </tr>
+          <tr class="ch-member" data-state="disabled">
+            <td class="is-primary" data-label="用户名"><a class="ch-table-title" href="#">zhaoliu</a></td>
+            <td data-label="姓名">赵六</td>
+            <td data-label="角色">成员</td>
+            <td data-label="状态"><span class="ch-status ch-status--pending"><span class="ch-dot"></span>已停用</span></td>
+            <td data-label="所属团队"><span class="ch-member-none">无</span></td>
+            <td data-label="可用的工作流"><span class="ch-member-none">无</span></td>
+            <td data-label="客户端"><span class="ch-member-none">无</span></td>
+          </tr>
+          <tr class="ch-member" data-state="deleted">
+            <td class="is-primary" data-label="用户名"><a class="ch-table-title ch-member-name" href="#">已删除的成员</a></td>
+            <td data-label="姓名"><span class="ch-member-none">不适用</span></td>
+            <td data-label="角色">成员</td>
+            <td data-label="状态"><span class="ch-status ch-status--pending"><span class="ch-dot"></span>已删除</span></td>
+            <td data-label="所属团队"><span class="ch-member-none">无</span></td>
+            <td data-label="可用的工作流"><span class="ch-member-none">不适用</span></td>
+            <td data-label="客户端"><span class="ch-member-none">无</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
 </demo>
 
-<demo title="窄宽度" note="窄于 640 像素时收起客户端与会话数，角色移到名字下方" layout="stack">
-  <div class="g-member-narrow">
-    <ul class="ch-member-list" aria-label="团队成员">
-      <li class="ch-member">
-        <span class="ch-avatar ch-avatar--lg" data-name="张三" aria-hidden="true"></span>
-        <div class="ch-member-main"><a class="ch-member-name" href="#">张三</a><span class="ch-member-sub">今天 10:24 · 更新了 接口规范 › 认证</span></div>
-        <span class="ch-tag ch-tag--soft ch-tag--sm ch-member-role">管理员</span>
-        <span class="ch-member-clients"></span>
-        <span class="ch-member-stat">24 次会话</span>
-        <span class="ch-member-actions"><button type="button" class="ch-icon-btn ch-icon-btn--sm" aria-label="张三 的更多操作">{{i ellipsis 14}}</button></span>
-      </li>
-      <li class="ch-member">
-        <span class="ch-avatar ch-avatar--lg" data-name="王五" aria-hidden="true"></span>
-        <div class="ch-member-main"><a class="ch-member-name" href="#">王五</a><span class="ch-member-sub">昨天 16:20 · 查阅了产品手册</span></div>
-        <span class="ch-tag ch-tag--soft ch-tag--sm ch-member-role">成员</span>
-        <span class="ch-member-clients"></span>
-        <span class="ch-member-stat">12 次会话</span>
-        <span class="ch-member-actions"><button type="button" class="ch-icon-btn ch-icon-btn--sm" aria-label="王五 的更多操作">{{i ellipsis 14}}</button></span>
-      </li>
-    </ul>
-  </div>
+<demo title="选中一个成员" note="右侧详情：权限、视角与发布权、工作流分配、管理员的操作、已连接的客户端；“调整发布权…”打开要在服务器上执行的命令" layout="row" surface="1" grid="none">
+  <aside class="ch-inspector g-member-insp" aria-label="成员详情">
+    <div class="ch-inspector-body">
+      <div class="ch-inspector-head">
+        <div class="ch-inspector-top"><p class="ch-inspector-kind">成员</p></div>
+        <h2 class="ch-inspector-title">lisi</h2>
+        <p class="ch-inspector-facts"><span class="ch-badge ch-badge--pass">{{i check 12}}已启用</span><span>姓名：李四</span></p>
+      </div>
+      <section class="ch-section" aria-labelledby="g-member-perm">
+        <div class="ch-section-head"><h3 class="ch-section-label" id="g-member-perm">权限</h3></div>
+        <dl class="ch-kv">
+          <div><dt>角色</dt><dd>成员</dd></div>
+          <div><dt>所属团队</dt><dd>接口组、平台组</dd></div>
+          <div><dt>具有发布权</dt><dd>否</dd></div>
+          <div><dt>私人空间容量</dt><dd>已用 320.0 MB / 上限 2.0 GB · 剩余 1.7 GB</dd></div>
+          <div><dt>分享给全体管理员的文件夹与工作流</dt><dd>知识 0 · 记忆 0 · 工作流与通用技能 1</dd></div>
+          <div><dt>容量管理</dt><dd><button type="button" class="ch-btn ch-btn--ghost ch-btn--xs">调整容量…</button></dd></div>
+        </dl>
+        <div class="ch-member-links"><a class="ch-btn ch-btn--ghost ch-btn--sm" href="#">{{i eye 14}}按这个成员的视角看</a><button type="button" class="ch-btn ch-btn--secondary ch-btn--sm" command="show-modal" commandfor="g-member-publish">调整发布权…</button></div>
+      </section>
+      <section class="ch-section" aria-labelledby="g-member-wf">
+        <div class="ch-section-head"><h3 class="ch-section-label" id="g-member-wf">工作流分配</h3></div>
+        <ul class="ch-member-grants">
+          <li><a href="#">接口回归测试</a><span>是 · 团队 接口组</span></li>
+          <li><a href="#">登录功能验证</a><span>是 · 直接</span></li>
+          <li><a href="#">配置下发验证</a><span>是 · 团队 平台组</span></li>
+          <li><a href="#">版本发布检查</a><span class="ch-member-none">否 · 无</span></li>
+        </ul>
+      </section>
+      <div class="ch-member-ops">
+        <section class="ch-member-op" aria-labelledby="g-member-op-role">
+          <h3 class="ch-member-op-title" id="g-member-op-role">修改角色</h3>
+          <p class="ch-member-op-text">改后从下一次请求生效；不吊销现有会话和客户端令牌。</p>
+          <div class="ch-member-op-form"><select class="ch-select" aria-label="角色"><option selected>成员</option><option>管理员</option></select><button type="button" class="ch-btn ch-btn--secondary ch-btn--sm">保存角色</button></div>
+        </section>
+        <section class="ch-member-op" aria-labelledby="g-member-op-off">
+          <h3 class="ch-member-op-title" id="g-member-op-off">停用账户</h3>
+          <p class="ch-member-op-text">停用后，该成员无法访问 Hub，私人空间冻结，已分享的私人内容暂停访问。团队已取得的内容保留。重新启用后恢复仍有效的分享；不会清除内容或停止远程客户端。</p>
+          <div class="ch-member-op-form"><button type="button" class="ch-btn ch-btn--secondary ch-btn--sm">停用</button></div>
+        </section>
+        <section class="ch-member-op" aria-labelledby="g-member-op-token">
+          <h3 class="ch-member-op-title" id="g-member-op-token">签发客户端访问令牌</h3>
+          <p class="ch-member-op-text">新令牌仅在结果页显示一次，只用于连接客户端。</p>
+          <div class="ch-member-op-form"><div class="ch-input"><input type="text" value="客户端" aria-label="标签" autocomplete="off"></div><button type="button" class="ch-btn ch-btn--primary ch-btn--sm">签发令牌</button></div>
+        </section>
+        <section class="ch-member-op" aria-labelledby="g-member-op-pw">
+          <h3 class="ch-member-op-title" id="g-member-op-pw">重置密码</h3>
+          <p class="ch-member-op-text">生成仅显示一次的初始密码；下次登录必须修改。</p>
+          <div class="ch-member-op-form"><button type="button" class="ch-btn ch-btn--secondary ch-btn--sm">重置密码</button></div>
+        </section>
+      </div>
+      <section class="ch-section" aria-labelledby="g-member-clients">
+        <div class="ch-section-head"><h3 class="ch-section-label" id="g-member-clients">已连接的客户端</h3></div>
+        <div class="ch-table-wrap ch-table-wrap--on2">
+          <table class="ch-table">
+            <caption class="ch-visually-hidden">lisi 已连接的客户端</caption>
+            <thead><tr><th scope="col">客户端</th><th scope="col">成员</th><th scope="col">连接方式</th><th scope="col">最近凭据使用</th></tr></thead>
+            <tbody><tr><td class="is-primary" data-label="客户端"><a class="ch-table-title" href="#">circle 1.22.0</a></td><td data-label="成员">lisi</td><td data-label="连接方式">标准连接确认 · Circle on lab-02</td><td data-label="最近凭据使用"><time class="ch-when ch-when--mono" datetime="2026-12-09T10:24:00+08:00">今天 10:24</time></td></tr></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+    <div class="ch-inspector-foot">
+      <button type="button" class="ch-btn ch-btn--danger ch-btn--sm">删除成员…</button>
+    </div>
+  </aside>
+  <dialog id="g-member-publish" class="ch-dialog" aria-labelledby="g-member-publish-t" closedby="any">
+    <div class="ch-dialog-head">
+      <div class="ch-dialog-titles"><h1 class="ch-dialog-title" id="g-member-publish-t">调整发布权</h1><p class="ch-dialog-sub">请在运行 Hub 的服务器上执行下面的命令。</p></div>
+      <button type="button" class="ch-icon-btn" commandfor="g-member-publish" command="close" aria-label="关闭">{{i x}}</button>
+    </div>
+    <div class="ch-dialog-body">
+      <p>在职成员持发布权可发布和更新自己的包，管理员持发布权可覆盖更新任何团队包。</p>
+      <figure class="ch-code ch-code--plain is-wrap">
+        <figcaption class="ch-code-head"><span class="ch-code-lang">命令</span><span class="ch-code-tools"><button type="button" class="ch-icon-btn ch-icon-btn--sm ch-code-copy" aria-label="复制代码">{{i copy 14 is-idle}}{{i check 14 is-done}}</button></span></figcaption>
+        <pre class="ch-code-body" tabindex="0"><code><span class="ch-code-line"><span class="ch-code-pr">$ </span>circle-hub pack grant-publish usr_01jdk8m2p4r6t8v0x2z4b6d8f0</span></code></pre>
+      </figure>
+    </div>
+    <div class="ch-dialog-foot"><button type="button" class="ch-btn ch-btn--secondary" commandfor="g-member-publish" command="close" autofocus>关闭</button></div>
+  </dialog>
+</demo>
+
+<demo title="已停用、已删除" note="停用的成员详情里是“启用账户”，没有签发令牌；删除的成员只写删除时间，编号收在技术信息里" layout="row" surface="1" grid="none">
+  <aside class="ch-inspector g-member-insp g-member-insp--short" aria-label="成员详情：zhaoliu">
+    <div class="ch-inspector-body">
+      <div class="ch-inspector-head">
+        <div class="ch-inspector-top"><p class="ch-inspector-kind">成员</p></div>
+        <h2 class="ch-inspector-title">zhaoliu</h2>
+        <p class="ch-inspector-facts"><span class="ch-badge ch-badge--pending">{{i circle-dashed 12}}已停用</span><span>姓名：赵六</span></p>
+      </div>
+      <div class="ch-member-ops">
+        <section class="ch-member-op" aria-labelledby="g-member-op-on">
+          <h3 class="ch-member-op-title" id="g-member-op-on">启用账户</h3>
+          <p class="ch-member-op-text">启用后，私人空间和仍有效的分享恢复可用，已收回的分享不会恢复。未吊销且未过期的客户端访问令牌恢复可用；已关闭的控制台会话需要重新登录。</p>
+          <div class="ch-member-op-form"><button type="button" class="ch-btn ch-btn--primary ch-btn--sm">启用</button></div>
+        </section>
+      </div>
+    </div>
+    <div class="ch-inspector-foot"><button type="button" class="ch-btn ch-btn--danger ch-btn--sm">删除成员…</button></div>
+  </aside>
+  <aside class="ch-inspector g-member-insp g-member-insp--short" aria-label="成员详情：已删除的成员">
+    <div class="ch-inspector-body">
+      <div class="ch-inspector-head">
+        <div class="ch-inspector-top"><p class="ch-inspector-kind">成员</p></div>
+        <h2 class="ch-inspector-title">已删除的成员</h2>
+        <p class="ch-inspector-facts"><span class="ch-badge ch-badge--pending">{{i circle-dashed 12}}已删除</span></p>
+      </div>
+      <dl class="ch-kv"><div><dt>删除时间</dt><dd><time class="ch-when ch-when--mono" datetime="2026-12-01T16:30:00+08:00">12-01</time></dd></div></dl>
+      <details class="ch-tech">
+        <summary>{{i chevron-right 12 ch-tech-chev}}查看技术信息</summary>
+        <div class="ch-tech-body"><dl class="ch-tech-list"><div><dt>成员编号</dt><dd>usr_01jdc4f6h8k0m2p4r6t8v0x2z4</dd><button type="button" class="ch-tech-copy" aria-label="复制 成员编号">{{i copy 13}}</button></div></dl></div>
+      </details>
+    </div>
+  </aside>
 </demo>

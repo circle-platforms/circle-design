@@ -1,2 +1,3 @@
-.g-tool-group-col { gap: 6px; }
+.g-tool-group-col { gap: 10px; }
+.g-tool-group-wait { display: flex; flex-direction: column; gap: 6px; }
 .g-tool-group-card { width: 100%; max-width: 252px; }

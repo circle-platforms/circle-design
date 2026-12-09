@@ -1,38 +1,65 @@
-<demo title="在输入区下方" note="点模型按钮；菜单向上打开。选完模型或强度，按钮上的字淡入替换" layout="stack" height="200">
-  <div class="g-model-bar">
-    <button type="button" class="ch-icon-btn ch-icon-btn--sm" aria-label="添加附件">{{i plus 14}}</button>
-    <span class="g-model-mode">{{i message-square 13}}对话</span>
-    <span class="g-model-spacer"></span>
-    <button type="button" id="mp-t1" class="ch-model ch-menu-trigger" commandfor="mp-m1" command="toggle-popover" aria-label="模型：Opus 5.5，推理强度：高">{{i zap 12 ch-model-fast}}<span data-ch-model-name>Opus 5.5</span><span class="ch-model-effort" data-ch-model-effort>高</span>{{i chevron-down 12 ch-menu-chev}}</button>
-    <div id="mp-m1" popover="auto" class="ch-float ch-menu ch-model-menu" data-ch-menu data-ch-model>
-      <div class="ch-menu-list" focusgroup="menu nomemory" aria-label="模型与推理强度">
-        <div class="ch-menu-heading" aria-hidden="true">模型</div>
-        <div class="ch-menu-group" role="group" aria-label="模型" data-ch-model-group="name">
-          <button type="button" class="ch-menu-item ch-menu-item--tall" role="menuitemradio" aria-checked="true" data-value="Opus 5.5"><span class="ch-menu-text"><span class="ch-menu-label">Opus 5.5</span><span class="ch-menu-desc">最强的推理，适合长任务和难题</span></span></button>
-          <button type="button" class="ch-menu-item ch-menu-item--tall" role="menuitemradio" aria-checked="false" data-value="Sonnet 5.5"><span class="ch-menu-text"><span class="ch-menu-label">Sonnet 5.5</span><span class="ch-menu-desc">速度与能力兼顾，适合日常开发</span></span></button>
-          <button type="button" class="ch-menu-item ch-menu-item--tall" role="menuitemradio" aria-checked="false" data-value="Haiku 5.5"><span class="ch-menu-text"><span class="ch-menu-label">Haiku 5.5</span><span class="ch-menu-desc">最快，适合小改动和简单问答</span></span></button>
-        </div>
-        <hr class="ch-menu-sep">
-        <div class="ch-menu-heading" aria-hidden="true">推理强度</div>
-        <div class="ch-menu-group" role="group" aria-label="推理强度" data-ch-model-group="effort">
-          <button type="button" class="ch-menu-item" role="menuitemradio" aria-checked="false" data-value="低"><span class="ch-menu-label">低</span><span class="ch-menu-meta">回答最快</span></button>
-          <button type="button" class="ch-menu-item" role="menuitemradio" aria-checked="false" data-value="中"><span class="ch-menu-label">中</span></button>
-          <button type="button" class="ch-menu-item" role="menuitemradio" aria-checked="true" data-value="高"><span class="ch-menu-label">高</span><span class="ch-menu-meta">默认</span></button>
-          <button type="button" class="ch-menu-item" role="menuitemradio" aria-checked="false" data-value="最高"><span class="ch-menu-label">最高</span><span class="ch-menu-meta">想得最久</span></button>
-        </div>
-        <hr class="ch-menu-sep">
-        <button type="button" class="ch-menu-item" role="menuitemcheckbox" aria-checked="false" data-ch-model-fast>{{i zap 14}}<span class="ch-menu-label">快速模式</span><span class="ch-menu-meta">输出更快，用量更高</span></button>
+<demo title="在输入区下面" note="右侧两个按钮：模型、思考深度。菜单向上打开、与按钮右对齐；选完菜单关闭，按钮上的字换成新值" layout="stack" height="320">
+  <div class="g-model-composer">
+    <div class="g-model-box" aria-hidden="true"><span class="g-model-placeholder">问任何问题，或描述一个改动…</span><span class="g-model-send">{{i arrow-up 14}}</span></div>
+    <div class="g-model-foot">
+      <div class="g-model-side" aria-hidden="true">
+        <span class="g-model-ghost g-model-ghost--icon">{{i plus 16}}</span>
+        <span class="g-model-ghost">{{i hand 13}}手动{{i chevron-down 11}}</span>
       </div>
-      <p class="ch-model-note">会话进行中切换，从下一条消息开始生效</p>
+      <div class="g-model-side">
+        <button type="button" id="mp-t1" class="ch-model ch-menu-trigger" commandfor="mp-m1" command="toggle-popover" aria-label="模型"><i class="ch-model-dot" data-state="ready" aria-hidden="true"></i><span class="ch-model-name" data-ch-model-value title="gpt-6.1-terra">gpt-6.1-terra</span>{{i chevron-down 12 ch-menu-chev}}</button>
+        <div id="mp-m1" popover="auto" class="ch-float ch-menu ch-model-menu" data-ch-menu data-ch-model>
+          <div class="ch-menu-list" focusgroup="menu nomemory">
+            <button type="button" class="ch-menu-item" role="menuitemradio" aria-checked="true" data-value="gpt-6.1-terra"><span class="ch-menu-label" title="gpt-6.1-terra">gpt-6.1-terra</span></button>
+            <button type="button" class="ch-menu-item" role="menuitemradio" aria-checked="false" data-value="gpt-6.1-terra-mini"><span class="ch-menu-label" title="gpt-6.1-terra-mini">gpt-6.1-terra-mini</span></button>
+            <button type="button" class="ch-menu-item" role="menuitemradio" aria-checked="false" data-value="claude-opus-5-5"><span class="ch-menu-label" title="claude-opus-5-5">claude-opus-5-5</span></button>
+            <button type="button" class="ch-menu-item" role="menuitemradio" aria-checked="false" data-value="claude-sonnet-5-5"><span class="ch-menu-label" title="claude-sonnet-5-5">claude-sonnet-5-5</span></button>
+            <button type="button" class="ch-menu-item" role="menuitemradio" aria-checked="false" data-value="claude-sonnet-5-5-20261120-long-context"><span class="ch-menu-label" title="claude-sonnet-5-5-20261120-long-context">claude-sonnet-5-5-20261120-long-context</span></button>
+            <hr class="ch-menu-sep">
+            <button type="button" class="ch-menu-item"><span class="ch-menu-label">管理模型…</span></button>
+          </div>
+        </div>
+        <button type="button" id="mp-t2" class="ch-model ch-menu-trigger" commandfor="mp-m2" command="toggle-popover" aria-label="思考深度"><span data-ch-model-value>中</span>{{i chevron-down 12 ch-menu-chev}}</button>
+        <div id="mp-m2" popover="auto" class="ch-float ch-menu ch-model-menu ch-model-menu--effort" data-ch-menu data-ch-model>
+          <div class="ch-menu-list" focusgroup="menu nomemory">
+            <button type="button" class="ch-menu-item ch-menu-item--tall" role="menuitemradio" aria-checked="false" data-value="default" aria-label="默认" aria-description="端点平时的深度"><span class="ch-menu-text"><span class="ch-menu-label ch-model-level">默认</span><span class="ch-menu-desc">端点平时的深度</span></span></button>
+            <button type="button" class="ch-menu-item ch-menu-item--tall" role="menuitemradio" aria-checked="false" data-value="minimal" aria-label="最低" aria-description="最短的推理"><span class="ch-menu-text"><span class="ch-menu-label ch-model-level">最低</span><span class="ch-menu-desc">最短的推理</span></span></button>
+            <button type="button" class="ch-menu-item ch-menu-item--tall" role="menuitemradio" aria-checked="false" data-value="low" aria-label="低" aria-description="少量推理"><span class="ch-menu-text"><span class="ch-menu-label ch-model-level">低</span><span class="ch-menu-desc">少量推理</span></span></button>
+            <button type="button" class="ch-menu-item ch-menu-item--tall" role="menuitemradio" aria-checked="true" data-value="medium" aria-label="中" aria-description="均衡，平时就用这个"><span class="ch-menu-text"><span class="ch-menu-label ch-model-level">中</span><span class="ch-menu-desc">均衡，平时就用这个</span></span></button>
+            <button type="button" class="ch-menu-item ch-menu-item--tall" role="menuitemradio" aria-checked="false" data-value="high" aria-label="高" aria-description="更深的推理，适合更难的问题"><span class="ch-menu-text"><span class="ch-menu-label ch-model-level">高</span><span class="ch-menu-desc">更深的推理，适合更难的问题</span></span></button>
+            <button type="button" class="ch-menu-item ch-menu-item--tall" role="menuitemradio" aria-checked="false" data-value="xhigh" aria-label="很高" aria-description="很长的推理，更慢，也更费 token"><span class="ch-menu-text"><span class="ch-menu-label ch-model-level">很高</span><span class="ch-menu-desc">很长的推理，更慢，也更费 token</span></span></button>
+            <button type="button" class="ch-menu-item ch-menu-item--tall" role="menuitemradio" aria-checked="false" data-value="max" aria-label="最大" aria-description="端点允许的最长推理"><span class="ch-menu-text"><span class="ch-menu-label ch-model-level">最大</span><span class="ch-menu-desc">端点允许的最长推理</span></span></button>
+          </div>
+        </div>
+      </div>
     </div>
-    <button type="button" class="ch-icon-btn ch-icon-btn--sm g-model-send" aria-label="发送">{{i arrow-up 14}}</button>
   </div>
 </demo>
 
-<demo title="按钮的几种样子" note="名字 · 强度；快速模式加闪电" layout="row">
-  <div class="g-grid">
-    <div class="g-ex"><span class="ch-model">Opus 5.5<span class="ch-model-effort">高</span>{{i chevron-down 12 ch-menu-chev}}</span><span class="g-ex-label">默认</span></div>
-    <div class="g-ex"><span class="ch-model" data-fast>{{i zap 12 ch-model-fast}}Sonnet 5.5<span class="ch-model-effort">中</span>{{i chevron-down 12 ch-menu-chev}}</span><span class="g-ex-label">快速模式</span></div>
-    <div class="g-ex"><span class="ch-model ch-menu-trigger" aria-expanded="true">Haiku 5.5<span class="ch-model-effort">低</span>{{i chevron-down 12 ch-menu-chev}}</span><span class="g-ex-label">打开时</span></div>
+<demo title="运行时停了" note="点“运行时已停止 · 重启”：按钮变成“等待运行时重启中…”，不能点；运行时回来后又是模型按钮。点重播再看一遍" layout="row" height="120">
+  <div class="g-model-restart" data-g-model-restart>
+    <button type="button" class="ch-model ch-model--attention" data-g-model-stopped><i class="ch-model-dot" data-state="stopped" aria-hidden="true"></i><span>运行时已停止 · 重启</span></button>
+    <button type="button" id="mp-t3" class="ch-model ch-menu-trigger" commandfor="mp-m3" command="toggle-popover" aria-label="模型" hidden data-g-model-ready><i class="ch-model-dot" data-state="ready" aria-hidden="true"></i><span class="ch-model-name" data-ch-model-value title="gpt-6.1-terra">gpt-6.1-terra</span>{{i chevron-down 12 ch-menu-chev}}</button>
+    <div id="mp-m3" popover="auto" class="ch-float ch-menu ch-model-menu" data-ch-menu data-ch-model>
+      <div class="ch-menu-list" focusgroup="menu nomemory">
+        <button type="button" class="ch-menu-item" role="menuitemradio" aria-checked="true" data-value="gpt-6.1-terra"><span class="ch-menu-label" title="gpt-6.1-terra">gpt-6.1-terra</span></button>
+        <button type="button" class="ch-menu-item" role="menuitemradio" aria-checked="false" data-value="claude-opus-5-5"><span class="ch-menu-label" title="claude-opus-5-5">claude-opus-5-5</span></button>
+        <hr class="ch-menu-sep">
+        <button type="button" class="ch-menu-item"><span class="ch-menu-label">管理模型…</span></button>
+      </div>
+    </div>
+  </div>
+</demo>
+
+<demo title="按钮的几种样子" note="状态点说运行时能不能接这一轮；模型 ID 太长时省略，悬停看完整 ID" layout="row">
+  <div class="g-grid g-model-grid" aria-hidden="true">
+    <div class="g-ex"><span class="ch-model"><i class="ch-model-dot" data-state="ready"></i><span class="ch-model-name">gpt-6.1-terra</span>{{i chevron-down 12 ch-menu-chev}}</span><span class="g-ex-label">就绪</span></div>
+    <div class="g-ex"><span class="ch-model"><i class="ch-model-dot" data-state="ready"></i><span class="ch-model-name" title="claude-sonnet-5-5-20261120-long-context">claude-sonnet-5-5-20261120-long-context</span>{{i chevron-down 12 ch-menu-chev}}</span><span class="g-ex-label">ID 太长 · 最宽 190</span></div>
+    <div class="g-ex"><span class="ch-model ch-menu-trigger" aria-expanded="true"><i class="ch-model-dot" data-state="ready"></i><span class="ch-model-name">gpt-6.1-terra</span>{{i chevron-down 12 ch-menu-chev}}</span><span class="g-ex-label">菜单打开</span></div>
+    <div class="g-ex"><span class="ch-model"><i class="ch-model-dot" data-state="preview"></i><span class="ch-model-name">gpt-6.1-terra</span>{{i chevron-down 12 ch-menu-chev}}</span><span class="g-ex-label">预览 · 没有运行时</span></div>
+    <div class="g-ex"><span class="ch-model">中{{i chevron-down 12 ch-menu-chev}}</span><span class="g-ex-label">思考深度</span></div>
+    <div class="g-ex"><span class="ch-model ch-model--attention"><i class="ch-model-dot" data-state="stopped"></i>运行时已停止 · 重启</span><span class="g-ex-label">运行时已停止</span></div>
+    <div class="g-ex"><span class="ch-model ch-model--attention" aria-disabled="true"><i class="ch-model-dot ch-m-pulse" data-state="restarting"></i>等待运行时重启中…</span><span class="g-ex-label">重启中 · 不能点</span></div>
+    <div class="g-ex"><span class="ch-model ch-model--attention">连接模型…</span><span class="g-ex-label">没有配置模型</span></div>
   </div>
 </demo>

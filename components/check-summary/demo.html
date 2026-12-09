@@ -1,51 +1,67 @@
-<demo title="有未通过" note="结论在前；悬停某一段看数量与占比" layout="stack">
-  <div class="ch-checks">
-    <div class="ch-checks-head"><span class="ch-checks-title">检查结果</span><span class="ch-checks-sum">共 189 项 · <span class="is-bad">3 项未通过</span></span></div>
-    <div class="ch-parts" role="img" aria-label="检查结果：通过 102 项，由模型判断通过 17 项，未通过 3 项，无结论 67 项">
-      <span class="ch-parts-seg" data-s="pass" data-vars="--v:102" data-tip="通过\n102 项 · 54%"></span>
-      <span class="ch-parts-seg is-hatched" data-s="pass" data-vars="--v:17" data-tip="由模型判断通过\n17 项 · 9%"></span>
-      <span class="ch-parts-seg" data-s="fail" data-vars="--v:3" data-tip="未通过\n3 项 · 2%"></span>
-      <span class="ch-parts-seg is-hollow" data-s="muted" data-vars="--v:67" data-tip="无结论\n67 项 · 35%"></span>
+<demo title="检查项结果" note="总览右栏的卡片：标题悬停看口径；分段条三类固定顺序，悬停某一段看数量与占比；标题行最右侧切换图表和表格" layout="stack">
+  <section class="ch-checks" aria-labelledby="g-cs-1" data-views>
+    <div class="ch-checks-head">
+      <h3 class="ch-checks-title" id="g-cs-1"><span class="ch-checks-hint" tabindex="0" interestfor="g-cs-tip-1">检查项结果</span></h3>
+      <span class="ch-checks-sum">共 1,322 项</span>
+      <div class="ch-seg ch-seg--sm ch-figure-switch" role="radiogroup" aria-label="显示方式">
+        <button type="button" role="radio" aria-checked="true" data-value="chart" aria-label="图表" interestfor="g-cs-v1">{{i chart-column 14}}</button>
+        <div popover="hint" id="g-cs-v1" class="ch-tooltip">图表</div>
+        <button type="button" role="radio" aria-checked="false" data-value="table" aria-label="表格" interestfor="g-cs-v2">{{i table-2 14}}</button>
+        <div popover="hint" id="g-cs-v2" class="ch-tooltip">表格</div>
+      </div>
     </div>
-    <ul class="ch-legend"><li class="ch-legend-item" data-s="pass">通过 <b>102</b></li><li class="ch-legend-item is-hatched" data-s="pass">由模型判断通过 <b>17</b></li><li class="ch-legend-item" data-s="fail">未通过 <b>3</b></li><li class="ch-legend-item is-hollow" data-s="muted">无结论 <b>67</b></li></ul>
-  </div>
+    <div popover="hint" id="g-cs-tip-1" class="ch-tooltip">最近 7 天各任务当前结果中的检查项；等待判定中不计入正确，未知与检查未完成单独统计，不计入错误。</div>
+    <div class="ch-figure-body">
+      <figure class="ch-checks-figure" data-view="chart">
+        <figcaption class="ch-checks-caption">检查项结果分布</figcaption>
+        <div class="ch-parts" role="img" aria-label="检查项结果分布：通过 1,186 项，未通过 41 项，未知 95 项">
+          <span class="ch-parts-seg" data-s="pass" data-vars="--v:1186" data-tip="通过\n1,186 项 · 90%"></span>
+          <span class="ch-parts-seg" data-s="fail" data-vars="--v:41" data-tip="未通过\n41 项 · 3%"></span>
+          <span class="ch-parts-seg is-hollow" data-s="muted" data-vars="--v:95" data-tip="未知\n95 项 · 7%"></span>
+        </div>
+        <ul class="ch-legend"><li class="ch-legend-item" data-s="pass">通过 <b>1,186</b></li><li class="ch-legend-item" data-s="fail">未通过 <b>41</b></li><li class="ch-legend-item is-hollow" data-s="muted">未知 <b>95</b></li></ul>
+      </figure>
+      <div class="ch-table-wrap" data-view="table" hidden>
+        <div class="ch-table-scroll" tabindex="0" role="region" aria-label="检查项结果分布的数据">
+          <table class="ch-table">
+            <caption class="ch-visually-hidden">检查项结果分布</caption>
+            <thead><tr><th scope="col">状态</th><th scope="col" class="is-num">数量</th></tr></thead>
+            <tbody><tr><td>通过</td><td class="is-num">1,186</td></tr><tr><td>未通过</td><td class="is-num">41</td></tr><tr><td>未知</td><td class="is-num">95</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
 </demo>
 
-<demo title="全部通过与都没有结论" note="都没有结论时整条空心，写明原因和下一步" layout="stack">
-  <div class="ch-checks">
-    <div class="ch-checks-head"><span class="ch-checks-title">检查结果</span><span class="ch-checks-sum">共 119 项 · <span class="is-good">全部通过</span></span></div>
-    <div class="ch-parts" role="img" aria-label="检查结果：通过 102 项，由模型判断通过 17 项">
-      <span class="ch-parts-seg" data-s="pass" data-vars="--v:102" data-tip="通过\n102 项 · 86%"></span>
-      <span class="ch-parts-seg is-hatched" data-s="pass" data-vars="--v:17" data-tip="由模型判断通过\n17 项 · 14%"></span>
+<demo title="没有未通过与未知" note="三类都写在图例里，数量是 0 也写；分段条只画有数量的段" layout="stack">
+  <section class="ch-checks" aria-labelledby="g-cs-2">
+    <div class="ch-checks-head">
+      <h3 class="ch-checks-title" id="g-cs-2"><span class="ch-checks-hint" tabindex="0" interestfor="g-cs-tip-2">检查项结果</span></h3>
+      <span class="ch-checks-sum">共 238 项</span>
     </div>
-    <ul class="ch-legend"><li class="ch-legend-item" data-s="pass">通过 <b>102</b></li><li class="ch-legend-item is-hatched" data-s="pass">由模型判断通过 <b>17</b></li></ul>
-  </div>
-  <div class="ch-checks">
-    <div class="ch-checks-head"><span class="ch-checks-title">检查结果</span><span class="ch-checks-sum">189 项都没有结论</span></div>
-    <div class="ch-parts" role="img" aria-label="检查结果：无结论 189 项">
-      <span class="ch-parts-seg is-hollow" data-s="muted" data-vars="--v:189" data-tip="无结论\n189 项 · 100%"></span>
-    </div>
-    <p class="ch-checks-note">原文没能读到，检查无法判定。重新读取原文后再运行一次检查。</p>
-  </div>
+    <div popover="hint" id="g-cs-tip-2" class="ch-tooltip">最近 14 天各任务当前结果中的检查项；等待判定中不计入正确，未知与检查未完成单独统计，不计入错误。</div>
+    <figure class="ch-checks-figure">
+      <figcaption class="ch-checks-caption">检查项结果分布</figcaption>
+      <div class="ch-parts" role="img" aria-label="检查项结果分布：通过 238 项，未通过 0 项，未知 0 项">
+        <span class="ch-parts-seg" data-s="pass" data-vars="--v:238" data-tip="通过\n238 项 · 100%"></span>
+      </div>
+      <ul class="ch-legend"><li class="ch-legend-item" data-s="pass">通过 <b>238</b></li><li class="ch-legend-item" data-s="fail">未通过 <b>0</b></li><li class="ch-legend-item is-hollow" data-s="muted">未知 <b>0</b></li></ul>
+    </figure>
+  </section>
 </demo>
 
-<demo title="判定中" note="灰色是还没判定的部分" layout="stack">
-  <div class="ch-checks">
-    <div class="ch-checks-head"><span class="ch-checks-title">检查结果</span><span class="ch-checks-sum">正在判定 · 已判定 64 / 189</span></div>
-    <div class="ch-parts" role="img" aria-label="检查结果：已判定 64 项，其中通过 58 项，由模型判断通过 5 项，未通过 1 项；还有 125 项未判定">
-      <span class="ch-parts-seg" data-s="pass" data-vars="--v:58" data-tip="通过\n58 项"></span>
-      <span class="ch-parts-seg is-hatched" data-s="pass" data-vars="--v:5" data-tip="由模型判断通过\n5 项"></span>
-      <span class="ch-parts-seg" data-s="fail" data-vars="--v:1" data-tip="未通过\n1 项"></span>
-      <span class="ch-parts-seg is-rest" data-vars="--v:125" data-tip="还没判定\n125 项"></span>
+<demo title="所选时段没有检查项" note="写“共 0 项”，分段条只留底色" layout="stack">
+  <section class="ch-checks" aria-labelledby="g-cs-3">
+    <div class="ch-checks-head">
+      <h3 class="ch-checks-title" id="g-cs-3"><span class="ch-checks-hint" tabindex="0" interestfor="g-cs-tip-3">检查项结果</span></h3>
+      <span class="ch-checks-sum">共 0 项</span>
     </div>
-    <ul class="ch-legend"><li class="ch-legend-item" data-s="pass">通过 <b>58</b></li><li class="ch-legend-item is-hatched" data-s="pass">由模型判断通过 <b>5</b></li><li class="ch-legend-item" data-s="fail">未通过 <b>1</b></li></ul>
-  </div>
-</demo>
-
-<demo title="紧凑版" note="表格和列表行里：4 像素细条加一行数字" layout="stack">
-  <div class="g-check-summary-rows">
-    <div class="g-check-summary-row"><span>刷新令牌过期后重新登录</span><div class="ch-checks ch-checks--compact"><div class="ch-parts ch-parts--thin" role="img" aria-label="通过 7 项，未通过 1 项"><span class="ch-parts-seg" data-s="pass" data-vars="--v:7"></span><span class="ch-parts-seg" data-s="fail" data-vars="--v:1"></span></div><span class="ch-checks-line"><span><b>7</b> 通过</span><span class="is-bad"><b>1</b> 未通过</span></span></div></div>
-    <div class="g-check-summary-row"><span>登录接口在会话过期时返回 401</span><div class="ch-checks ch-checks--compact"><div class="ch-parts ch-parts--thin" role="img" aria-label="通过 6 项，由模型判断通过 2 项"><span class="ch-parts-seg" data-s="pass" data-vars="--v:6"></span><span class="ch-parts-seg is-hatched" data-s="pass" data-vars="--v:2"></span></div><span class="ch-checks-line"><span><b>8</b> 通过</span><span>其中 <b>2</b> 由模型判断</span></span></div></div>
-    <div class="g-check-summary-row"><span>账号锁定后的提示文案</span><div class="ch-checks ch-checks--compact"><div class="ch-parts ch-parts--thin" role="img" aria-label="无结论 8 项"><span class="ch-parts-seg is-hollow" data-s="muted" data-vars="--v:8"></span></div><span class="ch-checks-line"><span><b>8</b> 无结论</span></span></div></div>
-  </div>
+    <div popover="hint" id="g-cs-tip-3" class="ch-tooltip">最近 7 天各任务当前结果中的检查项；等待判定中不计入正确，未知与检查未完成单独统计，不计入错误。</div>
+    <figure class="ch-checks-figure">
+      <figcaption class="ch-checks-caption">检查项结果分布</figcaption>
+      <div class="ch-parts" role="img" aria-label="检查项结果分布：没有检查项"><span class="ch-parts-seg is-rest"></span></div>
+      <ul class="ch-legend"><li class="ch-legend-item" data-s="pass">通过 <b>0</b></li><li class="ch-legend-item" data-s="fail">未通过 <b>0</b></li><li class="ch-legend-item is-hollow" data-s="muted">未知 <b>0</b></li></ul>
+    </figure>
+  </section>
 </demo>

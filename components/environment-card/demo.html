@@ -1,31 +1,226 @@
-<demo replay title="三种状态" note="24 小格从左到右逐个长出（最右是现在），能用的比例滚到实际值；点“检查连接”看检查过程，结果模糊交叉切换" layout="fill">
-  <ul class="ch-envs" aria-label="测试环境">
-    <li><article class="ch-env" data-state="idle" aria-labelledby="g-env-a">
-      <header class="ch-env-head"><span class="ch-env-icon">{{i server 16}}</span><div class="ch-env-names"><h3 class="ch-env-name" id="g-env-a">测试环境 A</h3><span class="ch-env-product">apv 10.5 · 2 台设备</span></div><span class="ch-env-state"><span class="ch-dot"></span>空闲</span></header>
-      <dl class="ch-env-facts"><div><dt>上次使用</dt><dd>王五 · 今天 09:10</dd></div><div><dt>最近检查</dt><dd data-g-env-check>今天 10:24 · 正常</dd></div></dl>
-      <div class="ch-env-day">
-        <div class="ch-env-hours" role="img" aria-label="最近 24 小时：空闲 19 小时，使用中 5 小时" data-ch-env-hours="iiiiiibbiiiiibbbiiiiiiii"></div>
-        <div class="ch-env-day-foot"><span class="ch-env-legend"><span><i class="ch-env-key" data-h="idle"></i>空闲</span><span><i class="ch-env-key" data-h="busy"></i>使用中</span><span><i class="ch-env-key" data-h="down"></i>离线</span></span><span class="ch-env-ratio">能用 <span data-count-to="100" data-count-format="pct">100%</span></span></div>
+<demo title="运行环境列表" note="连接 › 运行环境 页签，仅管理员。每个执行器一行，同一运行环境的排在一起；状态下面写原因。第一次出现时各行依次浮现；点“模拟一次执行”看状态实时变化" layout="fill" replay>
+  <div class="ch-envs" data-g-env-board>
+    <p class="ch-envs-summary" data-g-env-summary>可用 2 个，共 6 个执行器，分属 5 个运行环境；使用中 1，已冻结 1，已停用 1，未知 1</p>
+    <div class="ch-table-wrap">
+      <div class="ch-table-scroll" tabindex="0" role="region" aria-label="运行环境">
+        <table class="ch-table ch-env-table">
+          <caption class="ch-visually-hidden">运行环境</caption>
+          <thead><tr><th scope="col">运行环境</th><th scope="col">执行器</th><th scope="col">执行器版本</th><th scope="col">网关</th><th scope="col" class="is-num">资源</th><th scope="col">最近核对</th><th scope="col">最近执行</th><th scope="col">响应时间</th><th scope="col">状态</th></tr></thead>
+          <tbody class="ch-m-stagger">
+            <tr data-g-env-live>
+              <td class="is-primary" data-label="运行环境"><a class="ch-table-title" href="#">测试环境 A</a><span class="ch-table-sub">用途：接口回归测试</span></td>
+              <td data-label="执行器"><details class="ch-tech"><summary>{{i chevron-right 12 ch-tech-chev}}查看编号</summary><div class="ch-tech-body"><dl class="ch-tech-list"><div><dt>执行器</dt><dd>exe_01jdq3m8w2k5r7t9v4x6z8b0c2</dd></div></dl></div></details></td>
+              <td data-label="执行器版本" class="is-nowrap">1.4.2</td>
+              <td data-label="网关" class="is-nowrap">https://gw-a.example.com:8443</td>
+              <td data-label="资源" class="is-num">2</td>
+              <td data-label="最近核对"><div class="ch-env-cell"><time class="ch-when ch-when--mono" datetime="2026-12-09T09:12:00+08:00">今天 09:12</time><span class="ch-table-sub"><span class="ch-env-mark"><span class="ch-dot ch-dot--pass"></span>已确认</span> · 各项正确</span></div></td>
+              <td data-label="最近执行"><div class="ch-env-cell" data-g-env-latest><a href="#"><time class="ch-when ch-when--mono" datetime="2026-12-09T08:40:00+08:00">今天 08:40</time></a><span class="ch-table-sub">已回读一致</span></div></td>
+              <td data-label="响应时间"><div class="ch-env-cell"><span>12 次</span><span class="ch-table-sub">中位 820 毫秒 · 最慢 2.4 秒</span></div></td>
+              <td data-label="状态"><div class="ch-env-cell ch-env-state" data-g-env-state><span class="ch-status ch-status--pass"><span class="ch-dot"></span>可用</span></div></td>
+            </tr>
+            <tr>
+              <td class="is-primary" data-label="运行环境"><a class="ch-table-title" href="#">测试环境 A</a><span class="ch-table-sub">用途：配置下发验证</span></td>
+              <td data-label="执行器"><details class="ch-tech"><summary>{{i chevron-right 12 ch-tech-chev}}查看编号</summary><div class="ch-tech-body"><dl class="ch-tech-list"><div><dt>执行器</dt><dd>exe_01jdq3n4p6r8t0v2x4z6b8d0f2</dd></div></dl></div></details></td>
+              <td data-label="执行器版本" class="is-nowrap">1.4.2</td>
+              <td data-label="网关" class="is-nowrap">https://gw-a.example.com:8443</td>
+              <td data-label="资源" class="is-num">2</td>
+              <td data-label="最近核对"><span class="ch-env-none">尚无核对</span></td>
+              <td data-label="最近执行">尚无执行</td>
+              <td data-label="响应时间">近 24 小时无调用</td>
+              <td data-label="状态"><div class="ch-env-cell ch-env-state"><span class="ch-status ch-status--pass"><span class="ch-dot"></span>可用</span></div></td>
+            </tr>
+            <tr>
+              <td class="is-primary" data-label="运行环境"><a class="ch-table-title" href="#">测试环境 B</a><span class="ch-table-sub">用途：登录功能验证</span></td>
+              <td data-label="执行器"><details class="ch-tech"><summary>{{i chevron-right 12 ch-tech-chev}}查看编号</summary><div class="ch-tech-body"><dl class="ch-tech-list"><div><dt>执行器</dt><dd>exe_01jdr7c2e4g6j8m0p2r4t6v8x0</dd></div></dl></div></details></td>
+              <td data-label="执行器版本" class="is-nowrap">1.4.1</td>
+              <td data-label="网关" class="is-nowrap">https://gw-b.example.com:8443</td>
+              <td data-label="资源" class="is-num">3</td>
+              <td data-label="最近核对"><div class="ch-env-cell"><time class="ch-when ch-when--mono" datetime="2026-12-08T17:30:00+08:00">昨天</time><span class="ch-table-sub"><span class="ch-env-mark"><span class="ch-dot ch-dot--pending"></span>未知</span> · 含未知项</span></div></td>
+              <td data-label="最近执行"><div class="ch-env-cell"><a href="#"><time class="ch-when ch-when--mono" datetime="2026-12-09T10:02:00+08:00">今天 10:02</time></a><span class="ch-table-sub">已发出</span></div></td>
+              <td data-label="响应时间"><div class="ch-env-cell"><span>至少 40 次</span><span class="ch-table-sub">中位 1.2 秒 · 最慢 6.8 秒</span></div></td>
+              <td data-label="状态"><div class="ch-env-cell ch-env-state"><span class="ch-status ch-status--info"><span class="ch-dot ch-m-pulse"></span>使用中</span><ul class="ch-env-why"><li>执行（效果结局：已发出）</li></ul></div></td>
+            </tr>
+            <tr>
+              <td class="is-primary" data-label="运行环境"><a class="ch-table-title" href="#">测试环境 C</a></td>
+              <td data-label="执行器"><details class="ch-tech"><summary>{{i chevron-right 12 ch-tech-chev}}查看编号</summary><div class="ch-tech-body"><dl class="ch-tech-list"><div><dt>执行器</dt><dd>exe_01jds5f7h9k1n3q5s7v9x1z3b5</dd></div></dl></div></details></td>
+              <td data-label="执行器版本" class="is-nowrap">1.3.9</td>
+              <td data-label="网关" class="is-nowrap">https://gw-c.example.com:8443</td>
+              <td data-label="资源" class="is-num">2</td>
+              <td data-label="最近核对"><div class="ch-env-cell"><time class="ch-when ch-when--mono" datetime="2026-12-09T08:31:00+08:00">今天 08:31</time><span class="ch-table-sub"><span class="ch-env-mark"><span class="ch-dot ch-dot--fail"></span>错误</span> · 1 项错误</span></div></td>
+              <td data-label="最近执行"><div class="ch-env-cell"><a href="#"><time class="ch-when ch-when--mono" datetime="2026-12-09T07:55:00+08:00">今天 07:55</time></a><span class="ch-table-sub">未知 · 执行结果未确认</span></div></td>
+              <td data-label="响应时间"><div class="ch-env-cell"><span>3 次</span><span class="ch-table-sub">中位 2.1 秒 · 最慢 30.0 秒</span></div></td>
+              <td data-label="状态"><div class="ch-env-cell ch-env-state"><span class="ch-status ch-status--fail"><span class="ch-dot"></span>已冻结</span><ul class="ch-env-why"><li>执行的结果未确认，等待处置中</li><li>执行结束后运行环境未恢复（2 号机），等待管理员确认中</li></ul></div></td>
+            </tr>
+            <tr>
+              <td class="is-primary" data-label="运行环境"><a class="ch-table-title" href="#">测试环境 D</a><span class="ch-table-sub">用途：接口回归测试</span></td>
+              <td data-label="执行器"><details class="ch-tech"><summary>{{i chevron-right 12 ch-tech-chev}}查看编号</summary><div class="ch-tech-body"><dl class="ch-tech-list"><div><dt>执行器</dt><dd>exe_01jdt9g1j3m5p7r9t1w3y5a7c9</dd></div></dl></div></details></td>
+              <td data-label="执行器版本" class="is-nowrap">未上报</td>
+              <td data-label="网关" class="is-nowrap">https://gw-d.example.com:8443</td>
+              <td data-label="资源" class="is-num">1</td>
+              <td data-label="最近核对"><span class="ch-env-none">尚无核对</span></td>
+              <td data-label="最近执行"><div class="ch-env-cell"><a href="#"><time class="ch-when ch-when--mono" datetime="2026-11-28T15:20:00+08:00">11-28</time></a><span class="ch-table-sub">已生效</span></div></td>
+              <td data-label="响应时间">近 24 小时无调用</td>
+              <td data-label="状态"><div class="ch-env-cell ch-env-state"><span class="ch-status ch-status--pending"><span class="ch-dot"></span>已停用</span></div></td>
+            </tr>
+            <tr>
+              <td class="is-primary" data-label="运行环境"><a class="ch-table-title" href="#">测试环境 E</a></td>
+              <td data-label="执行器"><details class="ch-tech"><summary>{{i chevron-right 12 ch-tech-chev}}查看编号</summary><div class="ch-tech-body"><dl class="ch-tech-list"><div><dt>执行器</dt><dd>exe_01jdv2k4n6q8s0u2w4y6a8c0e2</dd></div></dl></div></details></td>
+              <td data-label="执行器版本" class="is-nowrap">未知</td>
+              <td data-label="网关" class="is-nowrap">https://gw-e.example.com:8443</td>
+              <td data-label="资源" class="is-num">1</td>
+              <td data-label="最近核对"><span class="ch-env-none">未知</span></td>
+              <td data-label="最近执行"><span class="ch-env-none">未知</span></td>
+              <td data-label="响应时间"><span class="ch-env-none">暂不可用</span></td>
+              <td data-label="状态"><div class="ch-env-cell ch-env-state"><span class="ch-status ch-status--pending"><span class="ch-dot"></span>未知</span><ul class="ch-env-why"><li>占用与冻结状态暂不可读</li></ul></div></td>
+            </tr>
+          </tbody>
+        </table>
       </div>
-      <footer class="ch-env-foot"><button type="button" class="ch-btn ch-btn--ghost ch-btn--xs" data-g-env-checker>{{i refresh-cw 13}}检查连接</button><a href="#">使用记录</a></footer>
-    </article></li>
-    <li><article class="ch-env" data-state="busy" aria-labelledby="g-env-b">
-      <header class="ch-env-head"><span class="ch-env-icon">{{i server 16}}</span><div class="ch-env-names"><h3 class="ch-env-name" id="g-env-b">测试环境 B</h3><span class="ch-env-product">apv 10.5.1 · 2 台设备</span></div><span class="ch-env-state"><span class="ch-dot ch-m-pulse"></span>使用中</span></header>
-      <dl class="ch-env-facts"><div><dt>正在使用</dt><dd>李四 · 已用 42 分钟</dd></div><div><dt>最近检查</dt><dd>今天 10:20 · 正常</dd></div></dl>
-      <div class="ch-env-day">
-        <div class="ch-env-hours" role="img" aria-label="最近 24 小时：空闲 16 小时，使用中 7 小时，离线 1 小时" data-ch-env-hours="iiiidiiiibbbbiiiiiiibbbb"></div>
-        <div class="ch-env-day-foot"><span class="ch-env-legend"><span><i class="ch-env-key" data-h="idle"></i>空闲</span><span><i class="ch-env-key" data-h="busy"></i>使用中</span><span><i class="ch-env-key" data-h="down"></i>离线</span></span><span class="ch-env-ratio">能用 <span data-count-to="96" data-count-format="pct">96%</span></span></div>
+    </div>
+  </div>
+  <div class="g-env-tools"><button type="button" class="ch-btn ch-btn--secondary ch-btn--sm" data-g-env-run aria-pressed="false">{{i play 14}}模拟一次执行</button><span class="g-note">第一行开始或结束一次执行：状态格模糊交叉切换，整行高亮一次，上面的数量跟着变</span></div>
+</demo>
+
+<demo title="选中一个运行环境" note="右侧详情：状态与原因、最近核对的各项、资源、网关、输入槽文档、核验函数；“确认已恢复…”“处置执行结果…”只在需要时出现，点开是要在服务器上执行的命令" layout="row" surface="1" grid="none">
+  <aside class="ch-inspector g-env-insp" aria-label="运行环境详情">
+    <div class="ch-inspector-body">
+      <div class="ch-inspector-head">
+        <div class="ch-inspector-top"><p class="ch-inspector-kind">运行环境</p></div>
+        <h2 class="ch-inspector-title">测试环境 C</h2>
+        <p class="ch-inspector-facts"><span class="ch-badge ch-badge--fail">{{i x 12}}已冻结</span></p>
+        <ul class="ch-env-why ch-env-why--lead"><li>执行的结果未确认，等待处置中</li><li>执行结束后运行环境未恢复（2 号机），等待管理员确认中</li></ul>
       </div>
-      <footer class="ch-env-foot"><button type="button" class="ch-btn ch-btn--ghost ch-btn--xs" data-g-env-checker>{{i refresh-cw 13}}检查连接</button><a href="#">使用记录</a></footer>
-    </article></li>
-    <li><article class="ch-env" data-state="offline" aria-labelledby="g-env-c">
-      <header class="ch-env-head"><span class="ch-env-icon">{{i server-off 16}}</span><div class="ch-env-names"><h3 class="ch-env-name" id="g-env-c">测试环境 C</h3><span class="ch-env-product">apv 10.4.6 · 1 台设备</span></div><span class="ch-env-state"><span class="ch-dot"></span>离线</span></header>
-      <dl class="ch-env-facts"><div><dt>上次使用</dt><dd>赵六 · 昨天 17:40</dd></div><div><dt>最近检查</dt><dd class="is-fail" data-g-env-check>今天 08:31 · 未响应</dd></div></dl>
-      <div class="ch-env-day">
-        <div class="ch-env-hours" role="img" aria-label="最近 24 小时：空闲 14 小时，使用中 3 小时，离线 7 小时" data-ch-env-hours="iiiiiiibbbiiiiiiiddddddd"></div>
-        <div class="ch-env-day-foot"><span class="ch-env-legend"><span><i class="ch-env-key" data-h="idle"></i>空闲</span><span><i class="ch-env-key" data-h="busy"></i>使用中</span><span><i class="ch-env-key" data-h="down"></i>离线</span></span><span class="ch-env-ratio">能用 <span data-count-to="71" data-count-format="pct">71%</span></span></div>
+      <dl class="ch-kv">
+        <div><dt>最近核对</dt><dd><span class="ch-env-mark"><time class="ch-when ch-when--mono" datetime="2026-12-09T08:31:00+08:00">今天 08:31</time><span class="ch-dot ch-dot--fail"></span>错误</span></dd></div>
+        <div><dt>清单</dt><dd>已确认</dd></div>
+        <div><dt>基线</dt><dd><div class="ch-env-cell"><span>错误</span><span class="ch-table-sub">基线没有登记；登记基线后重新核对</span></div></dd></div>
+        <div><dt>网关版本</dt><dd>已确认</dd></div>
+        <div><dt>资源</dt><dd>2</dd></div>
+        <div><dt>网关</dt><dd>https://gw-c.example.com:8443/executor</dd></div>
+        <div><dt>输入槽文档</dt><dd>没有登记</dd></div>
+        <div><dt>指定的核验函数</dt><dd>没有指定</dd></div>
+      </dl>
+      <section class="ch-section" aria-label="更新输入槽文档">
+        <div class="ch-env-form">
+          <div class="ch-field"><label class="ch-field-label" for="g-env-docs-set">输入槽文档</label><div class="ch-input ch-textarea ch-textarea--short"><textarea id="g-env-docs-set" rows="2" aria-describedby="g-env-docs-set-h"></textarea></div><div class="ch-field-foot"><p class="ch-field-hint" id="g-env-docs-set-h">每行写成 槽位=文档名。只改写在这里的输入槽，别的输入槽和定义的其余部分都不动。</p></div></div>
+          <div class="ch-field"><label class="ch-field-label" for="g-env-docs-rm">去掉的输入槽</label><div class="ch-input ch-textarea ch-textarea--short"><textarea id="g-env-docs-rm" rows="2" aria-describedby="g-env-docs-rm-h"></textarea></div><div class="ch-field-foot"><p class="ch-field-hint" id="g-env-docs-rm-h">每行一个槽位。没有写在这里的输入槽不会被去掉。</p></div></div>
+          <div><button type="button" class="ch-btn ch-btn--secondary ch-btn--sm">更新输入槽文档</button></div>
+        </div>
+      </section>
+      <section class="ch-section" aria-labelledby="g-env-def">
+        <div class="ch-section-head"><h3 class="ch-section-label" id="g-env-def">定义</h3></div>
+        <div class="ch-env-form">
+          <div class="ch-drop ch-drop--compact" data-accept=".json">
+            <label class="ch-drop-zone"><input type="file" class="ch-visually-hidden" accept=".json,application/json"><span class="ch-drop-icon">{{i file-json 14}}</span><span class="ch-drop-title">定义文件：拖入或<span class="ch-drop-pick">选择文件</span></span><span class="ch-drop-hint">.json</span><span class="ch-drop-over">松开即可添加</span></label>
+            <ul class="ch-drop-list"></ul>
+          </div>
+          <div class="ch-env-actions"><button type="button" class="ch-btn ch-btn--secondary ch-btn--sm">{{i upload 14}}更新</button><button type="button" class="ch-btn ch-btn--ghost ch-btn--sm" interestfor="g-env-dl">{{i download 14}}下载定义</button><div popover="hint" id="g-env-dl" class="ch-tooltip">定义里的凭据只是密钥的名字，没有密钥的值；改好以后用上面的“更新”上传整份定义</div></div>
+        </div>
+      </section>
+      <details class="ch-tech">
+        <summary>{{i chevron-right 12 ch-tech-chev}}查看编号</summary>
+        <div class="ch-tech-body"><dl class="ch-tech-list"><div><dt>执行器</dt><dd>exe_01jds5f7h9k1n3q5s7v9x1z3b5</dd><button type="button" class="ch-tech-copy" aria-label="复制 执行器">{{i copy 13}}</button></div></dl></div>
+      </details>
+    </div>
+    <div class="ch-inspector-foot">
+      <button type="button" class="ch-btn ch-btn--danger ch-btn--sm">停用</button>
+      <button type="button" class="ch-btn ch-btn--secondary ch-btn--sm" command="show-modal" commandfor="g-env-restore">确认已恢复…</button>
+      <a class="ch-btn ch-btn--ghost ch-btn--sm" href="#">查看任务{{i arrow-right 14}}</a>
+      <button type="button" class="ch-btn ch-btn--danger ch-btn--sm" command="show-modal" commandfor="g-env-dispose">处置执行结果…</button>
+    </div>
+  </aside>
+  <dialog id="g-env-dispose" class="ch-dialog" aria-labelledby="g-env-dispose-t" closedby="any">
+    <div class="ch-dialog-head">
+      <div class="ch-dialog-titles"><h1 class="ch-dialog-title" id="g-env-dispose-t">处置执行结果</h1><p class="ch-dialog-sub">请在运行 Hub 的服务器上执行下面的命令。</p></div>
+      <button type="button" class="ch-icon-btn" commandfor="g-env-dispose" command="close" aria-label="关闭">{{i x}}</button>
+    </div>
+    <div class="ch-dialog-body">
+      <p>先查看执行状态与处置请求，再按核对结论执行 circle-hub job dispose（核对、保持未知、标记失败三选一）；处置前该运行环境不接受新的执行。</p>
+      <figure class="ch-code ch-code--plain is-wrap">
+        <figcaption class="ch-code-head"><span class="ch-code-lang">命令</span><span class="ch-code-tools"><button type="button" class="ch-icon-btn ch-icon-btn--sm ch-code-copy" aria-label="复制代码">{{i copy 14 is-idle}}{{i check 14 is-done}}</button></span></figcaption>
+        <pre class="ch-code-body" tabindex="0"><code><span class="ch-code-line"><span class="ch-code-pr">$ </span>circle-hub job status job_01jdw4m6p8r0t2v4x6z8b0d2f4</span></code></pre>
+      </figure>
+    </div>
+    <div class="ch-dialog-foot"><button type="button" class="ch-btn ch-btn--secondary" commandfor="g-env-dispose" command="close">关闭</button></div>
+  </dialog>
+  <dialog id="g-env-restore" class="ch-dialog" aria-labelledby="g-env-restore-t" closedby="any">
+    <div class="ch-dialog-head">
+      <div class="ch-dialog-titles"><h1 class="ch-dialog-title" id="g-env-restore-t">确认运行环境 测试环境 C 已恢复</h1><p class="ch-dialog-sub">请在运行 Hub 的服务器上执行下面的命令。</p></div>
+      <button type="button" class="ch-icon-btn" commandfor="g-env-restore" command="close" aria-label="关闭">{{i x}}</button>
+    </div>
+    <div class="ch-dialog-body">
+      <p>核实运行环境已恢复原状（例如设备已重启、执行留下的配置已清除）后再执行；执行后该运行环境恢复接受执行，原记录保留。</p>
+      <figure class="ch-code ch-code--plain is-wrap">
+        <figcaption class="ch-code-head"><span class="ch-code-lang">命令</span><span class="ch-code-tools"><button type="button" class="ch-icon-btn ch-icon-btn--sm ch-code-copy" aria-label="复制代码">{{i copy 14 is-idle}}{{i check 14 is-done}}</button></span></figcaption>
+        <pre class="ch-code-body" tabindex="0"><code><span class="ch-code-line"><span class="ch-code-pr">$ </span>circle-hub bed hold clear exe_01jds5f7h9k1n3q5s7v9x1z3b5 '--reason=请填写理由'</span></code></pre>
+      </figure>
+    </div>
+    <div class="ch-dialog-foot"><button type="button" class="ch-btn ch-btn--secondary" commandfor="g-env-restore" command="close">关闭</button></div>
+  </dialog>
+</demo>
+
+<demo title="只读就绪报告" note="在运行环境表上面，每个运行环境一张；管理员和分到这个环境的成员都能看到。逐项写检查结果，不是已确认的写缺什么和下一步；它不是预订或上机许可" layout="stack">
+  <article class="ch-env" aria-labelledby="g-env-r1">
+    <header class="ch-env-head">
+      <h3 class="ch-env-title" id="g-env-r1"><span class="ch-env-tip" tabindex="0" interestfor="g-env-r1-tip">测试环境 B</span></h3>
+      <div popover="hint" id="g-env-r1-tip" class="ch-tooltip">只读观察，不作上机或预订许可</div>
+      <span class="ch-env-observed">观察 <time class="ch-when ch-when--mono" datetime="2026-12-09T10:26:00+08:00">今天 10:26</time></span>
+    </header>
+    <section class="ch-env-exec" aria-label="第 1 个执行器">
+      <ul class="ch-env-checks ch-m-stagger">
+        <li class="ch-env-check"><span class="ch-status ch-status--pass"><span class="ch-dot"></span>已确认</span><span class="ch-env-check-name">执行器启用</span><time class="ch-when ch-when--mono" datetime="2026-12-09T10:26:00+08:00">今天 10:26</time></li>
+        <li class="ch-env-check"><span class="ch-status ch-status--pass"><span class="ch-dot"></span>已确认</span><span class="ch-env-check-name">清单原件可读且摘要一致</span><time class="ch-when ch-when--mono" datetime="2026-12-09T10:26:00+08:00">今天 10:26</time></li>
+        <li class="ch-env-check"><span class="ch-status ch-status--pending"><span class="ch-dot"></span>未知</span><span class="ch-env-check-name">清单时效</span><time class="ch-when ch-when--mono" datetime="2026-12-09T10:26:00+08:00">今天 10:26</time><p class="ch-env-miss">缺什么：没有足以判定过期的版本或期限依据；未连接目标核对当前清单；下一步：核对该项声明与可读依据后重读</p></li>
+        <li class="ch-env-check"><span class="ch-status ch-status--pass"><span class="ch-dot"></span>已确认</span><span class="ch-env-check-name">基线登记（第 1 项）</span><time class="ch-when ch-when--mono" datetime="2026-12-09T10:26:00+08:00">今天 10:26</time></li>
+        <li class="ch-env-check"><span class="ch-status ch-status--fail"><span class="ch-dot"></span>错误</span><span class="ch-env-check-name">本地声明资源没有有效租约</span><time class="ch-when ch-when--mono" datetime="2026-12-09T10:26:00+08:00">今天 10:26</time><p class="ch-env-miss">缺什么：本地声明资源存在有效租约；不据此判断远端作业或物理状态；下一步：核对该项声明与可读依据后重读</p></li>
+      </ul>
+      <p class="ch-env-hold">{{i lock 14}}他人占用 · 自 <time class="ch-when ch-when--mono" datetime="2026-12-09T09:40:00+08:00">今天 09:40</time> · 不限时长</p>
+      <p class="ch-env-line">基线登记元数据：第 1 项 <time class="ch-when ch-when--mono" datetime="2026-12-06T16:00:00+08:00">12-06</time></p>
+      <details class="ch-tech">
+        <summary>{{i chevron-right 12 ch-tech-chev}}查看执行器身份</summary>
+        <div class="ch-tech-body"><dl class="ch-tech-list"><div><dt>执行器</dt><dd>exe_01jdr7c2e4g6j8m0p2r4t6v8x0</dd><button type="button" class="ch-tech-copy" aria-label="复制 执行器">{{i copy 13}}</button></div></dl></div>
+      </details>
+    </section>
+    <ul class="ch-env-limits">
+      <li>仅本地只读观察，未连接网关或设备，未读取秘密值，不是预订或上机许可</li>
+      <li>基线只核登记，未读取基线正文或进行现场比较</li>
+      <li>本地没有租约不表示物理环境空闲；本次观察没有追加核验记录</li>
+      <li>清单时效与认证是否适用当前网关版本未确认，不凭文件时间或变量名称猜测</li>
+    </ul>
+  </article>
+</demo>
+
+<demo title="成员看到的" note="成员的 连接 › 运行环境 只有分给自己的就绪报告，下面这一行代替运行环境表；已分配的测试环境和占用在“我能做的事”" layout="stack">
+  <p class="ch-env-note">{{i lock 14}}<span>运行环境仅管理员可见；已分配的测试环境在“我能做的事”。</span><a class="ch-btn ch-btn--ghost ch-btn--xs" href="#">打开{{i arrow-right 13}}</a></p>
+  <section class="ch-section" aria-labelledby="g-env-mine">
+    <div class="ch-section-head"><h3 class="ch-section-label" id="g-env-mine"><span class="ch-env-tip" tabindex="0" interestfor="g-env-mine-tip">测试环境</span></h3></div>
+    <div popover="hint" id="g-env-mine-tip" class="ch-tooltip">测试环境的分配只决定这里列出哪些测试环境；谁能预订和上机按工作流的分配和预订规则判断。</div>
+    <div class="ch-table-wrap">
+      <div class="ch-table-scroll">
+        <table class="ch-table ch-env-table">
+          <caption class="ch-visually-hidden">我能做的事 · 测试环境</caption>
+          <thead><tr><th scope="col">名称</th><th scope="col">占用</th></tr></thead>
+          <tbody>
+            <tr><td class="is-primary" data-label="名称">测试环境 A</td><td data-label="占用">本地无租约（不代表物理空闲）</td></tr>
+            <tr><td class="is-primary" data-label="名称">测试环境 B</td><td data-label="占用">被李四的运行占用 · 自 <time class="ch-when ch-when--mono" datetime="2026-12-09T09:40:00+08:00">今天 09:40</time> · 不限时长</td></tr>
+            <tr><td class="is-primary" data-label="名称">测试环境 C</td><td data-label="占用">本人占用 · 自 <time class="ch-when ch-when--mono" datetime="2026-12-09T10:02:00+08:00">今天 10:02</time> · <time class="ch-when ch-when--mono" datetime="2026-12-09T12:00:00+08:00">今天 12:00</time></td></tr>
+            <tr><td class="is-primary" data-label="名称">测试环境 D</td><td data-label="占用"><span class="ch-env-none">未知（空租约不代表物理空闲）</span></td></tr>
+          </tbody>
+        </table>
       </div>
-      <footer class="ch-env-foot"><button type="button" class="ch-btn ch-btn--secondary ch-btn--xs" data-g-env-checker data-g-env-fail>{{i refresh-cw 13}}检查连接</button><a href="#">使用记录</a></footer>
-    </article></li>
-  </ul>
+    </div>
+  </section>
+</demo>
+
+<demo title="还没有运行环境" note="管理员的运行环境表没有内容时；成员“我能做的事”里没有可占用的测试环境时" layout="row">
+  <div class="g-grid g-env-empties">
+    <div class="ch-empty ch-empty--center ch-empty--compact ch-empty--framed">
+      <h3 class="ch-empty-title">尚无运行环境</h3>
+      <p class="ch-empty-text">在运行 Hub 的服务器上以 circle-hub executor 登记后列在这里。</p>
+    </div>
+    <div class="ch-empty ch-empty--center ch-empty--compact ch-empty--framed">
+      <h3 class="ch-empty-title">当前没有已核对可占用的测试环境</h3>
+      <p class="ch-empty-text">这只反映已核对的分配与本地租约，不证明物理空闲或无权。</p>
+    </div>
+  </div>
 </demo>

@@ -1,40 +1,57 @@
-/* A run of tool calls folded into one line; open, it lists them on a branch. */
-.ch-toolgroup { display: block; min-width: 0; color: var(--text-secondary); font: var(--t-small); --tg-line: color-mix(in srgb, var(--line-control) 55%, transparent); }
+/* The tool calls between two messages, folded into one quiet line; open, the step's thinking and its calls
+   stacked in one block. The line takes no box of its own: it reads as part of the conversation. */
+.ch-toolgroup { display: block; min-width: 0; color: var(--text-secondary); font: var(--t-small); }
 .ch-toolgroup > summary {
   display: flex;
   align-items: center;
-  gap: 8px;
-  min-height: 34px;
-  padding: 0 10px 0 11px;
-  border-radius: var(--radius-md);
-  background-color: var(--surface-2);
+  gap: 7px;
+  width: fit-content;
+  max-width: 100%;
+  min-height: 28px;
+  padding: 0 6px;
+  margin-left: -6px;
+  border-radius: var(--radius-sm);
+  color: var(--text-tertiary);
   list-style: none;
   cursor: pointer;
   user-select: none;
-  transition: background-color var(--dur-fast) var(--ease-standard);
+  transition: background-color var(--dur-fast) var(--ease-standard), color var(--dur-fast) var(--ease-standard);
 }
 .ch-toolgroup > summary::-webkit-details-marker { display: none; }
-.ch-toolgroup > summary:hover { background-image: linear-gradient(var(--surface-hover), var(--surface-hover)); }
-.ch-toolgroup > summary:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
-.ch-toolgroup-icon { flex: none; width: 14px; height: 14px; color: var(--text-tertiary); }
-.ch-toolgroup-sum { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-secondary); }
+.ch-toolgroup > summary:hover { color: var(--text-primary); background: var(--surface-hover); }
+.ch-toolgroup > summary:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 1px; }
+.ch-toolgroup:is([data-state="running"], [data-state="waiting"]) > summary { color: var(--text-secondary); }
+.ch-toolgroup[data-state="waiting"] > summary { color: var(--text-primary); }
+
+/* The words give way first; the counts keep theirs; the turn's clock is cut short, not wrapped. */
+.ch-toolgroup-sum { flex-shrink: 1000000; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ch-toolgroup-sum b { font-weight: 500; color: var(--text-primary); font-variant-numeric: tabular-nums; }
 .ch-toolgroup-sep { color: var(--text-tertiary); padding: 0 2px; }
-.ch-toolgroup-end { margin-left: auto; display: inline-flex; align-items: center; gap: 8px; flex: none; padding-left: 8px; }
+.ch-toolgroup-fail { flex: none; color: var(--status-fail-text); white-space: nowrap; }
+.ch-toolgroup-note { flex: none; white-space: nowrap; }
+.ch-toolgroup-diff { flex: none; display: inline-flex; gap: 5px; font: var(--t-num-small); white-space: nowrap; }
+.ch-toolgroup-diff .is-add { color: var(--status-pass-text); }
+.ch-toolgroup-diff .is-del { color: var(--status-fail-text); }
+.ch-toolgroup-run { flex-shrink: 1000000; min-width: 0; max-width: 320px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-tertiary); font: var(--t-code-small); }
+.ch-toolgroup[open] .ch-toolgroup-run { display: none; }
+.ch-toolgroup-clock { flex-shrink: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-tertiary); font: var(--t-num-small); font-variant-numeric: tabular-nums; }
 .ch-toolgroup-time { font: var(--t-num-small); font-variant-numeric: tabular-nums; color: var(--text-tertiary); white-space: nowrap; }
-.ch-toolgroup-fail { font: 500 12px/18px var(--font-sans); color: var(--status-fail-text); white-space: nowrap; }
-.ch-toolgroup-chev { width: 14px; height: 14px; color: var(--text-tertiary); transition: rotate var(--dur-base) var(--ease-standard); }
+.ch-toolgroup-end { display: inline-flex; align-items: center; gap: 8px; flex: none; }
+.ch-toolgroup-icon { flex: none; width: 14px; height: 14px; color: var(--text-tertiary); }
+.ch-toolgroup-chev { flex: none; width: 14px; height: 14px; color: var(--text-tertiary); transition: rotate var(--dur-base) var(--ease-standard); }
 .ch-toolgroup[open] .ch-toolgroup-chev { rotate: 90deg; }
-.ch-toolgroup-spin { width: 12px; height: 12px; border-radius: 50%; border: 1.5px solid var(--text-tertiary); border-right-color: transparent; animation: ch-spin var(--dur-spin) linear infinite; }
+
+/* What leads the line: a turning ring while a call runs, the attention dot while one waits for approval. */
+.ch-toolgroup-spin { flex: none; width: 12px; height: 12px; border-radius: 50%; border: 1.5px solid var(--text-tertiary); border-right-color: transparent; animation: ch-spin var(--dur-spin) linear infinite; }
+.ch-toolgroup-wait { position: relative; flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--status-warn); }
+.ch-toolgroup-wait::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: inherit; animation: ch-pulse var(--dur-pulse) var(--ease-exit) infinite; }
 .ch-toolgroup[data-state="running"] .ch-toolgroup-doing { color: transparent; background: linear-gradient(90deg, var(--text-tertiary) 0 38%, var(--text-primary) 50%, var(--text-tertiary) 62% 100%) 0 0 / 250% 100% no-repeat; -webkit-background-clip: text; background-clip: text; animation: ch-sheen var(--dur-sheen) linear infinite; }
-.ch-toolgroup-count { display: inline-block; font-variant-numeric: tabular-nums; color: var(--text-primary); font-weight: 500; }
+.ch-toolgroup-count { display: inline-block; font-variant-numeric: tabular-nums; }
 .ch-toolgroup-count.is-new { animation: ch-swap-in var(--dur-slow) var(--ease-enter) both; }
 
-/* The branch: a spine down the left and a rounded elbow into every item. */
+/* Open: the step's thinking, then its calls in one block, under the line itself — no indent, no rule. */
 .ch-toolgroup::details-content { interpolate-size: allow-keywords; overflow: clip; contain: layout; transition: block-size var(--dur-slow) var(--ease-standard), content-visibility var(--dur-slow); transition-behavior: allow-discrete; }
 .ch-toolgroup:not([open])::details-content { block-size: 0; }
-.ch-toolgroup-list { display: flex; flex-direction: column; gap: 4px; margin: 4px 0 2px 17px; padding-left: 16px; }
-.ch-toolgroup-item { position: relative; min-width: 0; }
-.ch-toolgroup-item::before { content: ""; position: absolute; left: -16px; top: -4px; width: 11px; height: 21px; border-left: 1px solid var(--tg-line); border-bottom: 1px solid var(--tg-line); border-bottom-left-radius: 7px; pointer-events: none; }
-.ch-toolgroup-item:not(:last-child)::after { content: ""; position: absolute; left: -16px; top: 17px; bottom: -4px; border-left: 1px solid var(--tg-line); pointer-events: none; }
-.ch-toolgroup-item.is-new { animation: ch-rise var(--dur-slow) var(--ease-enter) both; }
+.ch-toolgroup-list { display: flex; flex-direction: column; gap: 6px; margin: 4px 0 6px; }
+.ch-toolgroup-item { min-width: 0; }
+.ch-toolgroup-item.is-new, .ch-toolgroup-list .is-new { animation: ch-rise var(--dur-slow) var(--ease-enter) both; }

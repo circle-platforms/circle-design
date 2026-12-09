@@ -1,42 +1,52 @@
-<demo title="四种状态" note="整张卡是一个链接；工作中的那一步在扫光，等待回应的卡有注意色细框" layout="stack">
+<demo title="几种状态" note="整张卡是一个链接；工作中外框有流光，等人的卡有注意色细框" layout="stack">
   <div class="g-col g-linked-session-col">
     <a class="ch-linked" href="#" data-state="working" aria-label="补上刷新令牌过期的测试，工作中">
-      <span class="ch-linked-icon">{{i messages-square 15}}</span>
-      <span class="ch-linked-main"><span class="ch-linked-title">补上刷新令牌过期的测试</span><span class="ch-linked-meta"><span class="ch-status ch-status--info"><span class="ch-dot ch-m-pulse"></span>工作中</span><span class="ch-linked-step">正在运行 npm test -- auth</span><code>wp/refresh-tests</code></span></span>
-      <span class="ch-linked-end"><span class="ch-time">4 分钟</span>{{i arrow-right 14}}</span>
+      <span class="ch-linked-icon">{{i users 15}}</span>
+      <span class="ch-linked-main"><span class="ch-linked-title">补上刷新令牌过期的测试</span><span class="ch-linked-meta"><span class="ch-status ch-status--info"><span class="ch-dot ch-m-pulse"></span>工作中</span></span></span>
+      <span class="ch-linked-end">{{i arrow-right 14}}</span>
     </a>
     <a class="ch-linked" href="#" data-state="waiting" aria-label="核对错误码对照表，等待回应中">
-      <span class="ch-linked-icon">{{i messages-square 15}}</span>
-      <span class="ch-linked-main"><span class="ch-linked-title">核对错误码对照表</span><span class="ch-linked-meta"><span class="ch-status ch-status--warn"><span class="ch-dot"></span>等待回应中</span><span class="ch-linked-step">1 个问题等待回答</span><code>wp/error-codes</code></span></span>
-      <span class="ch-linked-end"><span class="ch-time">12 分钟</span>{{i arrow-right 14}}</span>
+      <span class="ch-linked-icon">{{i users 15}}</span>
+      <span class="ch-linked-main"><span class="ch-linked-title">核对错误码对照表</span><span class="ch-linked-meta"><span class="ch-status ch-status--warn"><span class="ch-dot"></span>等待回应中</span></span></span>
+      <span class="ch-linked-end">{{i arrow-right 14}}</span>
     </a>
-    <a class="ch-linked" href="#" data-state="done" aria-label="把错误信息翻成中文，已完成">
-      <span class="ch-linked-icon">{{i messages-square 15}}</span>
-      <span class="ch-linked-main"><span class="ch-linked-title">把错误信息翻成中文</span><span class="ch-linked-meta"><span class="ch-status ch-status--pass"><span class="ch-dot"></span>已完成</span><span class="ch-linked-step">改动 4 个文件 <span class="ch-linked-diff"><span class="is-add">+120</span> <span class="is-del">−32</span></span></span><code>wp/i18n-errors</code></span></span>
-      <span class="ch-linked-end"><span class="ch-time">昨天 18:02</span>{{i arrow-right 14}}</span>
+    <a class="ch-linked" href="#" data-state="waiting" aria-label="把错误信息翻成中文，需核对">
+      <span class="ch-linked-icon">{{i users 15}}</span>
+      <span class="ch-linked-main"><span class="ch-linked-title">把错误信息翻成中文</span><span class="ch-linked-meta"><span class="ch-status ch-status--warn"><span class="ch-dot"></span>需核对</span></span></span>
+      <span class="ch-linked-end">{{i arrow-right 14}}</span>
     </a>
-    <a class="ch-linked" href="#" data-state="stopped" aria-label="升级登录页依赖，已停止">
-      <span class="ch-linked-icon">{{i messages-square 15}}</span>
-      <span class="ch-linked-main"><span class="ch-linked-title">升级登录页依赖</span><span class="ch-linked-meta"><span class="ch-status ch-status--pending"><span class="ch-dot"></span>已停止</span><span class="ch-linked-step">测试未通过，改动保留在分支上</span><code>wp/deps</code></span></span>
-      <span class="ch-linked-end"><span class="ch-time">10-30</span>{{i arrow-right 14}}</span>
+    <a class="ch-linked" href="#" data-state="failed" aria-label="升级登录页依赖，失败">
+      <span class="ch-linked-icon">{{i users 15}}</span>
+      <span class="ch-linked-main"><span class="ch-linked-title">升级登录页依赖</span><span class="ch-linked-meta"><span class="ch-status ch-status--fail"><span class="ch-dot"></span>失败</span></span></span>
+      <span class="ch-linked-end">{{i arrow-right 14}}</span>
+    </a>
+    <a class="ch-linked" href="#" data-state="done" aria-label="整理接口规范的章节，已完成">
+      <span class="ch-linked-icon">{{i users 15}}</span>
+      <span class="ch-linked-main"><span class="ch-linked-title">整理接口规范的章节</span><span class="ch-linked-meta"><span class="ch-status ch-status--pending"><span class="ch-dot"></span>已完成</span></span></span>
+      <span class="ch-linked-end">{{i arrow-right 14}}</span>
     </a>
   </div>
 </demo>
 
-<demo title="紧凑的一行" note="多个关联会话排成列表时用一行" layout="stack">
+<demo title="会话里和概览里" note="主会话里那组工具调用收起时，行下列出任务的链接；概览“进行中”用一行的紧凑版" layout="stack">
+  <details class="ch-toolgroup" data-state="done"><summary><span class="ch-toolgroup-sum">已调度子 Agent</span>{{i chevron-right 14 ch-toolgroup-chev}}</summary><div class="ch-toolgroup-list"></div></details>
+  <div class="ch-toolcall-agents">
+    <a class="ch-toolcall-agent" href="#">{{i users 12}}<span>补上刷新令牌过期的测试</span><span class="ch-status ch-status--info"><span class="ch-dot ch-m-pulse"></span>运行中</span></a>
+    <a class="ch-toolcall-agent" href="#">{{i users 12}}<span>核对错误码对照表</span><span class="ch-status ch-status--warn"><span class="ch-dot"></span>等待中</span></a>
+  </div>
   <div class="ch-linked-list">
-    <a class="ch-linked ch-linked--row" href="#" data-state="working"><span class="ch-linked-icon">{{i messages-square 13}}</span><span class="ch-linked-main"><span class="ch-linked-title">补上刷新令牌过期的测试</span><span class="ch-status ch-status--info"><span class="ch-dot ch-m-pulse"></span>工作中</span></span><span class="ch-linked-end"><span class="ch-time">4 分钟</span>{{i arrow-right 14}}</span></a>
-    <a class="ch-linked ch-linked--row" href="#" data-state="waiting"><span class="ch-linked-icon">{{i messages-square 13}}</span><span class="ch-linked-main"><span class="ch-linked-title">核对错误码对照表</span><span class="ch-status ch-status--warn"><span class="ch-dot"></span>等待回应中</span></span><span class="ch-linked-end"><span class="ch-time">12 分钟</span>{{i arrow-right 14}}</span></a>
-    <a class="ch-linked ch-linked--row" href="#" data-state="done"><span class="ch-linked-icon">{{i messages-square 13}}</span><span class="ch-linked-main"><span class="ch-linked-title">把错误信息翻成中文</span><span class="ch-status ch-status--pass"><span class="ch-dot"></span>已完成</span></span><span class="ch-linked-end"><span class="ch-time">昨天 18:02</span>{{i arrow-right 14}}</span></a>
+    <a class="ch-linked ch-linked--row" href="#" data-state="working"><span class="ch-linked-icon">{{i users 13}}</span><span class="ch-linked-main"><span class="ch-linked-title">补上刷新令牌过期的测试</span></span><span class="ch-linked-end"><span class="ch-status ch-status--info"><span class="ch-dot ch-m-pulse"></span>工作中</span></span></a>
+    <a class="ch-linked ch-linked--row" href="#" data-state="waiting"><span class="ch-linked-icon">{{i users 13}}</span><span class="ch-linked-main"><span class="ch-linked-title">核对错误码对照表</span></span><span class="ch-linked-end"><span class="ch-status ch-status--warn"><span class="ch-dot"></span>等待回应中</span></span></a>
+    <a class="ch-linked ch-linked--row" href="#" data-state="queued"><span class="ch-linked-icon">{{i users 13}}</span><span class="ch-linked-main"><span class="ch-linked-title">把错误信息翻成中文</span></span><span class="ch-linked-end"><span class="ch-status ch-status--info"><span class="ch-dot"></span>排队中</span></span></a>
   </div>
 </demo>
 
 <demo title="状态变化" note="点“下一步”：圆点跳变一次，状态文字由虚到实地换掉；工作中时外框有流光" layout="stack" replay>
   <div class="g-linked-session-live" data-g-linked-session-live>
     <a class="ch-linked" href="#" data-state="working" aria-label="补上刷新令牌过期的测试，工作中">
-      <span class="ch-linked-icon">{{i messages-square 15}}</span>
-      <span class="ch-linked-main"><span class="ch-linked-title">补上刷新令牌过期的测试</span><span class="ch-linked-meta" data-g-linked-session-meta><span class="ch-status ch-status--info"><span class="ch-dot ch-m-pulse"></span>工作中</span><span class="ch-linked-step">正在运行 npm test -- auth</span><code>wp/refresh-tests</code></span></span>
-      <span class="ch-linked-end"><span class="ch-time">4 分钟</span>{{i arrow-right 14}}</span>
+      <span class="ch-linked-icon">{{i users 15}}</span>
+      <span class="ch-linked-main"><span class="ch-linked-title">补上刷新令牌过期的测试</span><span class="ch-linked-meta" data-g-linked-session-meta><span class="ch-status ch-status--info"><span class="ch-dot ch-m-pulse"></span>工作中</span></span></span>
+      <span class="ch-linked-end">{{i arrow-right 14}}</span>
     </a>
     <div class="g-row"><button type="button" class="ch-btn ch-btn--secondary ch-btn--sm" data-g-linked-session-next>下一步</button></div>
   </div>

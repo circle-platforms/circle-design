@@ -2,8 +2,8 @@
   "name": "弹出层",
   "en": "Popover",
   "group": "overlays",
-  "products": "wc",
-  "summary": "从按钮弹出的小面板：放几个筛选控件、一段带链接的说明、一个可复制的链接。点外面就关。",
+  "products": "w",
+  "summary": "从按钮弹出的小面板：放几个筛选控件、一段带链接的说明、一个可复制的链接，或一张小表单（工作台终端标签栏“+”旁连接设备的表单）。点外面就关。",
   "motion": ["pop"],
   "classes": ["ch-popover"],
   "rules": [

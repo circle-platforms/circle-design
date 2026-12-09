@@ -1,14 +1,14 @@
-/* ── 验证一次运行 ── */
+/* ── 一次运行的页面 ── */
 .g-vr-app { --app-h: 100%; }
 /* One row the height of the window: a tall page or a long detail column scrolls inside, it never stretches the frame. */
 .g-vr-app .ch-app-layout { grid-template-rows: minmax(0, 1fr); }
 .g-vr-app .ch-app-pane > * { flex: none; }
-.g-vr-badges { display: flex; flex-wrap: wrap; gap: 6px; }
-.g-vr-headline { margin: 0; font: var(--t-small); color: var(--text-primary); }
-/* What still waits for someone: a count, then what is missing. */
-.g-vr-owe { display: flex; flex-direction: column; gap: 8px; margin: 0 0 10px; padding: 0; list-style: none; font: var(--t-small); color: var(--text-secondary); }
-.g-vr-owe li { display: flex; align-items: center; gap: 8px; min-width: 0; }
-.g-vr-owe b { font-weight: 500; color: var(--text-primary); }
-.g-vr-owe-n { display: inline-grid; place-items: center; min-width: 20px; height: 20px; flex: none; padding: 0 6px; border-radius: var(--radius-pill); background: var(--status-warn-bg); color: var(--status-warn-text); font: 500 11px/1 var(--font-sans); }
+.g-vr-run { gap: 14px; }
 .g-vr-none { color: var(--text-tertiary); }
 .g-vr-out { animation: ch-out var(--dur-base) var(--ease-exit) forwards; }
+/* Two column heads say what they mean on hover, as the console's do. */
+.g-vr-tip { border-radius: var(--radius-xs); text-decoration: underline dotted var(--line-control); text-underline-offset: 4px; cursor: help; }
+.g-vr-tip:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.g-vr-reqs td.is-muted { min-width: 150px; }
+.g-vr-items { display: flex; flex-direction: column; gap: 10px; }
+.g-vr-items .ch-run-headline { font: var(--t-small); }

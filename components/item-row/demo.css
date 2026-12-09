@@ -1,2 +1,4 @@
+.g-item-out { animation: ch-out var(--dur-base) var(--ease-exit) forwards; }
 .g-item-card { width: 100%; max-width: 260px; }
-.g-item-card-checks { margin-top: 5px; }
+.g-item-card .ch-item { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 10px; padding: 6px 4px; }
+.g-item-card .ch-item-cells { grid-column: 1 / -1; }

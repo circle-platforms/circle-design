@@ -1,34 +1,40 @@
-<demo title="进行中到结束" note="进行中只露最新一行；结束后收成“思考了 12 秒”，点开看全文；点右上角重播" layout="stack" height="200" replay>
+<demo title="进行中到结束" note="进行中露出最新的一条小标题；结束后写“思考 12.4 秒”，小标题仍在；点开看全文；点右上角重播" layout="stack" height="200" replay>
   <details class="ch-think" data-state="active" data-g-thinking-live>
-    <summary><span class="ch-think-label">正在思考</span><span class="ch-think-line">先读出登录接口现有的错误码</span>{{i chevron-right 14 ch-think-chev}}</summary>
+    <summary>{{i chevron-right 12 ch-think-chev}}{{i brain 13 ch-think-icon}}<span class="ch-think-label">思考</span><span class="ch-think-line">读出登录接口现有的错误码</span></summary>
     <div class="ch-think-body">
-      <p>先读出登录接口现有的错误码，确认 401 已经在别处用过，格式是什么。</p>
+      <p><strong>读出登录接口现有的错误码</strong></p>
+      <p>确认 401 已经在别处用过，格式是什么。</p>
+      <p><strong>找出 500 的来源</strong></p>
       <p>刷新令牌过期时，<code>refreshSession()</code> 抛出的是普通 Error，全局处理把它归成未知错误，所以返回 500。</p>
-      <p>规范要求 401 加 <code>AUTH_REFRESH_EXPIRED</code>，那么改动应该集中在 refresh.ts，不需要动全局处理。</p>
-      <p>先补测试，复现 500，再改实现。</p>
+      <p><strong>确定改动范围</strong></p>
+      <p>规范要求 401 加 <code>AUTH_REFRESH_EXPIRED</code>，改动集中在 refresh.ts，先补测试复现 500，再改实现。</p>
     </div>
   </details>
 </demo>
 
-<demo title="收起与展开" note="结束后默认收起；展开后正文用辅助文字色，左侧一条细线" layout="stack">
+<demo title="收起与展开" note="收起时露出最新的小标题；展开后小标题隐藏，正文用次要文字色" layout="stack">
   <details class="ch-think" data-state="done">
-    <summary><span class="ch-think-label">思考了 12 秒</span>{{i chevron-right 14 ch-think-chev}}</summary>
-    <div class="ch-think-body"><p>先读出登录接口现有的错误码，确认 401 已经在别处用过。</p><p>刷新令牌过期时抛出的是普通 Error，所以返回 500。</p></div>
+    <summary>{{i chevron-right 12 ch-think-chev}}{{i brain 13 ch-think-icon}}<span class="ch-think-label">思考 12.4 秒</span><span class="ch-think-line">确定改动范围</span></summary>
+    <div class="ch-think-body"><p><strong>找出 500 的来源</strong></p><p>刷新令牌过期时抛出的是普通 Error，所以返回 500。</p><p><strong>确定改动范围</strong></p><p>只改 refresh.ts，不动全局处理。</p></div>
   </details>
   <details class="ch-think" data-state="done" open>
-    <summary><span class="ch-think-label">思考了 1 分 5 秒</span>{{i chevron-right 14 ch-think-chev}}</summary>
+    <summary>{{i chevron-right 12 ch-think-chev}}{{i brain 13 ch-think-icon}}<span class="ch-think-label">思考 1 分 5 秒</span><span class="ch-think-line">格式错误保持 400</span></summary>
     <div class="ch-think-body">
       <p>两份文件对“会话过期”的说法不一样：错误码对照表把它算作 401，接口规范里写的是“刷新失败时返回 401，令牌格式错误返回 400”。</p>
       <p>现在的实现把三种情况都当成异常抛出。需要先分清过期、吊销、格式错误，再分别返回。</p>
-      <p>格式错误保持 400 不变，避免影响已经在用的客户端。</p>
+      <p><strong>格式错误保持 400</strong></p>
+      <p>避免影响已经在用的客户端。</p>
     </div>
+  </details>
+  <details class="ch-think" data-state="done" data-heading-only>
+    <summary tabindex="-1">{{i chevron-right 12 ch-think-chev}}{{i brain 13 ch-think-icon}}<span class="ch-think-label">思考 3.1 秒</span><span class="ch-think-line">核对错误码对照表</span></summary>
   </details>
 </demo>
 
-<demo title="在会话里" note="思考在工具调用和回复之前，比它们都轻" layout="stack">
+<demo title="在会话里" note="思考在回复之前，比它轻；工具调用组展开后，每一步的思考排在它的调用前面" layout="stack">
   <div class="g-col g-thinking-flow">
-    <details class="ch-think" data-state="done"><summary><span class="ch-think-label">思考了 8 秒</span>{{i chevron-right 14 ch-think-chev}}</summary><div class="ch-think-body"><p>先看 refresh.ts 里抛异常的地方。</p></div></details>
-    <div class="ch-toolcall" data-state="done"><div class="ch-toolcall-row">{{i file-text 14 ch-toolcall-icon}}<span class="ch-toolcall-verb">读取</span><code class="ch-toolcall-obj">src/auth/refresh.ts</code><span class="ch-toolcall-meta">第 1–120 行</span><span class="ch-toolcall-end"><span class="ch-toolcall-time">0.4 秒</span></span></div></div>
+    <details class="ch-think" data-state="done"><summary>{{i chevron-right 12 ch-think-chev}}{{i brain 13 ch-think-icon}}<span class="ch-think-label">思考 8.0 秒</span><span class="ch-think-line">先看抛异常的地方</span></summary><div class="ch-think-body"><p>先看 refresh.ts 里抛异常的地方。</p></div></details>
+    <details class="ch-toolgroup" data-state="done"><summary><span class="ch-toolgroup-sum">读取了 refresh.ts</span>{{i chevron-right 14 ch-toolgroup-chev}}</summary><div class="ch-toolgroup-list"><div class="ch-toolcalls ch-toolcalls--stack"><div class="ch-toolcall" data-state="done"><div class="ch-toolcall-row">{{i file-text 14 ch-toolcall-icon}}<span class="ch-toolcall-verb">read_file</span><span class="ch-toolcall-obj">src/auth/refresh.ts</span><span class="ch-toolcall-end"><span class="ch-toolcall-time">0.4 秒</span>{{i check 13 ch-toolcall-done}}</span></div></div></div></div></details>
     <p class="g-thinking-reply">原因找到了：刷新令牌过期时直接抛出异常，被当成未知错误返回了 500。</p>
   </div>
 </demo>

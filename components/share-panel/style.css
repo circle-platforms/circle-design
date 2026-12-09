@@ -13,7 +13,7 @@
 .ch-share-mode-icon { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: var(--radius-md); background: var(--surface-hover); color: var(--text-tertiary); transition: color var(--dur-fast) var(--ease-standard); }
 .ch-share-mode:has(input:checked) .ch-share-mode-icon { color: var(--text-primary); }
 .ch-share-mode-text { display: flex; flex-direction: column; flex: 1; min-width: 0; }
-.ch-share-mode-name { font: 500 13px/20px var(--font-sans); color: var(--text-primary); }
+.ch-share-mode-name { font: 500 calc(13px + var(--type-shift))/calc(20px + var(--type-shift)) var(--font-sans); color: var(--text-primary); }
 .ch-share-mode-desc { font: var(--t-caption); color: var(--text-tertiary); }
 .ch-share-mode:hover .ch-share-mode-desc, .ch-share-mode:has(input:checked) .ch-share-mode-desc { color: var(--text-secondary); }
 /* The radio mark on the right: a ring that fills when chosen. */
@@ -32,11 +32,11 @@
 .ch-share-name { display: flex; flex-direction: column; flex: 1; min-width: 0; font: var(--t-small); color: var(--text-primary); }
 .ch-share-name small { font: var(--t-caption); color: var(--text-tertiary); }
 .ch-share-role { position: relative; display: inline-flex; align-items: center; flex: none; }
-.ch-share-role select { appearance: none; height: 26px; padding: 0 24px 0 8px; border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--text-secondary); font: 500 12px/1 var(--font-sans); cursor: pointer; transition: background-color var(--dur-fast), color var(--dur-fast); }
+.ch-share-role select { appearance: none; height: 26px; padding: 0 24px 0 8px; border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--text-secondary); font: 500 calc(12px + var(--type-shift))/1 var(--font-sans); cursor: pointer; transition: background-color var(--dur-fast), color var(--dur-fast); }
 .ch-share-role select:hover { background: var(--surface-hover); color: var(--text-primary); }
 .ch-share-role select:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 1px; }
 .ch-share-role > .ch-i { position: absolute; right: 7px; width: 12px; height: 12px; color: var(--text-tertiary); pointer-events: none; }
-.ch-share-role-fixed { flex: none; padding: 0 36px 0 8px; font: 500 12px/26px var(--font-sans); color: var(--text-tertiary); }
+.ch-share-role-fixed { flex: none; padding: 0 36px 0 8px; font: 500 calc(12px + var(--type-shift))/calc(26px + var(--type-shift)) var(--font-sans); color: var(--text-tertiary); }
 
 .ch-share-add { display: flex; align-items: center; gap: 8px; height: var(--control-height); padding: 0 4px 0 10px; border-radius: var(--radius-md); background: var(--surface-sunken); box-shadow: inset 0 0 0 1px var(--line-control); color: var(--text-tertiary); transition: box-shadow var(--dur-fast) var(--ease-standard); }
 .ch-share-add:focus-within { box-shadow: inset 0 0 0 1px var(--focus-ring), 0 0 0 3px color-mix(in srgb, var(--focus-ring) 22%, transparent); }
@@ -71,7 +71,14 @@
 .ch-share-check-mark.is-in::after { content: ""; position: absolute; inset: 0; border-radius: 50%; box-shadow: 0 0 0 1.5px currentColor; opacity: 0; animation: ch-blip calc(var(--dur-slow) * 2.5) var(--ease-exit) both; }
 .ch-share-check[data-state="pending"] { color: var(--text-tertiary); }
 .ch-share-check-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.ch-share-check-text { flex: 1; }
 .ch-share-check-text small { font: var(--t-caption); color: var(--text-secondary); }
+.ch-share-check-text a { align-self: flex-start; font: 500 calc(12px + var(--type-shift))/calc(18px + var(--type-shift)) var(--font-sans); }
+/* The state in words, as the console's check table writes it: 通过, 未通过, 检查出错, 无结论, 未运行. */
+.ch-share-check-state { flex: none; margin-left: auto; font: var(--t-caption); color: var(--text-tertiary); white-space: nowrap; }
+.ch-share-check[data-state="pass"] .ch-share-check-state { color: var(--status-pass-text); }
+.ch-share-check[data-state="fail"] .ch-share-check-state { color: var(--status-fail-text); }
+.ch-share-check[data-state="running"] .ch-share-check-state { color: var(--text-secondary); }
 .ch-share-check[data-state="fail"] .ch-share-check-text small { color: var(--status-fail-text); }
 .ch-share-spin { width: 14px; height: 14px; border-radius: 50%; background: conic-gradient(from 0deg, transparent 0 18%, var(--brand-blue) 40%, var(--brand-violet) 62%, var(--brand-red) 82%, var(--brand-orange)); -webkit-mask: radial-gradient(circle closest-side, transparent calc(64% - .5px), black 64%); mask: radial-gradient(circle closest-side, transparent calc(64% - .5px), black 64%); animation: ch-spin var(--dur-spin) linear infinite; }
 .ch-share-check-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; }
@@ -80,3 +87,14 @@
 .ch-share-done[hidden] { display: none; }
 .ch-share-done > .ch-i { --len: 10; flex: none; }
 .ch-share-done:not([hidden]) { animation: ch-swap-in var(--dur-slow) var(--ease-enter) both; }
+
+/* Where the shared copy goes: the folder field and its re-check, side by side. */
+.ch-share-dest { display: flex; align-items: flex-end; gap: 8px; }
+.ch-share-dest > :first-child { flex: 1; min-width: 0; }
+
+/* The server said no: its own words, then its fix. */
+.ch-share-refusal { display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px; border-radius: var(--radius-md); background: var(--status-fail-bg); color: var(--status-fail-text); }
+.ch-share-refusal > .ch-i { flex: none; margin-top: 2px; }
+.ch-share-refusal > div { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.ch-share-refusal p { margin: 0; font: var(--t-small); color: var(--text-primary); }
+.ch-share-refusal .ch-share-refusal-title { font-weight: 600; color: var(--status-fail-text); }

@@ -1,3 +1,24 @@
+<demo title="工作台：回复里的代码" note="顶上一行是代码图标和语言名（没写语言时写“文本”），右侧复制；回复里的代码块没有文件名" layout="stack">
+  <figure class="ch-code">
+    <figcaption class="ch-code-head">{{i code 14 ch-code-icon}}<span class="ch-code-lang">TypeScript</span>
+      <span class="ch-code-tools"><button type="button" class="ch-icon-btn ch-icon-btn--sm ch-code-copy" aria-label="复制代码" interestfor="cb-t0">{{i copy 14 is-idle}}{{i check 14 is-done}}</button><div popover="hint" id="cb-t0" class="ch-tooltip">复制代码</div></span>
+    </figcaption>
+    <pre class="ch-code-body" tabindex="0"><code>
+<span class="ch-code-line"><span class="ch-code-com">// 会话过期时返回 401</span></span>
+<span class="ch-code-line"><span class="ch-code-kw">if</span> <span class="ch-code-pun">(</span><span class="ch-code-fn">isExpired</span><span class="ch-code-pun">(</span>session<span class="ch-code-pun">))</span> <span class="ch-code-kw">return</span> <span class="ch-code-fn">unauthorized</span><span class="ch-code-pun">(</span><span class="ch-code-str">'AUTH_SESSION_EXPIRED'</span><span class="ch-code-pun">,</span> <span class="ch-code-num">401</span><span class="ch-code-pun">);</span></span>
+</code></pre>
+  </figure>
+</demo>
+
+<demo title="控制台：在服务器上执行的命令" note="控制台不运行这类操作，只给出命令：一块等宽原文，没有标题行；对话框标题悬停写“请在运行 Hub 的服务器上执行下面的命令。”" layout="stack">
+  <figure class="ch-code ch-code--plain">
+    <pre class="ch-code-body" tabindex="0"><code>
+<span class="ch-code-line">circle-hub pack publish &lt;文件夹&gt; --dry-run</span>
+<span class="ch-code-line">circle-hub db top</span>
+</code></pre>
+  </figure>
+</demo>
+
 <demo title="带文件名" note="行号不会被复制；强调的行用区域色淡底和左侧细线；试试折行与复制" layout="stack">
   <figure class="ch-code">
     <figcaption class="ch-code-head">{{i file-code 14 ch-code-icon}}<span class="ch-code-name">src/auth/refresh.ts</span><span class="ch-code-lang">TypeScript</span>

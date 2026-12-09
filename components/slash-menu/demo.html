@@ -1,32 +1,73 @@
-<demo title="在输入区里" note="在行首输入 / 打开；继续输入筛选（拼音也行），↑↓ 选择，Enter 或 Tab 填入，Esc 关闭。不在行首的 / 不会打开" layout="stack" height="300">
-  <div class="g-slash-composer">
-    <textarea class="g-slash-ta" rows="3" aria-label="给 Circle 发消息" placeholder="输入 / 使用命令，@ 提及文件或助手" data-ch-slash="sm-list"></textarea>
-    <div class="g-slash-foot"><span>{{i corner-down-left 12}} 发送</span><span>⇧ {{i corner-down-left 12}} 换行</span></div>
+<demo title="在输入区里" note="整条消息以 / 开头、还没有空格时，输入框正上方列出命令：内建命令、技能、自定义命令依次排，按输入的整段（含 /）筛选，不分大小写，最多 7 项。↑↓ 选择，Tab 填入“/命令 ”，Enter 填入并直接执行，Esc 收起" layout="stack" height="360">
+  <div class="g-slash-wrap">
+    <div class="g-slash-composer">
+      <textarea class="g-slash-ta" rows="2" aria-label="消息" placeholder="问任何问题，或描述一个改动…" data-ch-slash="sm-list"></textarea>
+    </div>
+    <p class="g-note g-slash-out" data-g-slash-out>试试输入 /co 或 /sk</p>
   </div>
-  <div id="sm-list" popover="manual" class="ch-float ch-menu ch-slash" aria-label="命令">
-    <div class="ch-menu-group" role="group" aria-labelledby="sm-g1">
-      <div class="ch-menu-heading" id="sm-g1">命令</div>
-      <div class="ch-menu-item" role="option" data-value="plan" data-search="jihua">{{i list-checks 14}}<span class="ch-menu-label ch-slash-cmd">/plan</span><span class="ch-slash-desc">进入计划模式，先定计划再动手</span></div>
-      <div class="ch-menu-item" role="option" data-value="review" data-search="shencha">{{i file-diff 14}}<span class="ch-menu-label ch-slash-cmd">/review</span><span class="ch-slash-desc">审查这次会话改过的文件</span></div>
-      <div class="ch-menu-item" role="option" data-value="compact" data-search="yasuo zhengli">{{i brain 14}}<span class="ch-menu-label ch-slash-cmd">/compact</span><span class="ch-slash-desc">把前面的对话整理成摘要，腾出上下文</span></div>
-      <div class="ch-menu-item" role="option" data-value="model" data-search="moxing">{{i sparkles 14}}<span class="ch-menu-label ch-slash-cmd">/model</span><span class="ch-slash-desc">切换模型与推理强度</span></div>
-      <div class="ch-menu-item" role="option" data-value="clear" data-search="xinhuihua qingkong">{{i plus 14}}<span class="ch-menu-label ch-slash-cmd">/clear</span><span class="ch-slash-desc">开始新会话</span></div>
-    </div>
-    <div class="ch-menu-group" role="group" aria-labelledby="sm-g2">
-      <div class="ch-menu-heading" id="sm-g2">技能</div>
-      <div class="ch-menu-item" role="option" data-value="release-notes" data-search="fabu shuoming">{{i file-text 14}}<span class="ch-menu-label ch-slash-cmd">/release-notes</span><span class="ch-slash-desc">按提交记录写发布说明</span></div>
-      <div class="ch-menu-item" role="option" data-value="deploy-test" data-search="bushu ceshi">{{i square-terminal 14}}<span class="ch-menu-label ch-slash-cmd">/deploy-test</span><span class="ch-slash-desc">部署到测试环境并跑冒烟测试</span></div>
-    </div>
-    <div class="ch-menu-empty" hidden><strong>没有“<span data-ch-q></span>”这个命令</strong>删掉 / 就是普通文字</div>
-    <div class="ch-menu-foot"><span><kbd>↑↓</kbd> 选择</span><span><kbd>Enter</kbd> 填入</span><span><kbd>Esc</kbd> 关闭</span></div>
+  <div id="sm-list" popover="manual" class="ch-float ch-menu ch-slash" aria-label="输入补全">
+    <div class="ch-menu-item" role="option" data-value="/help"><span class="ch-menu-label ch-slash-cmd">/help</span><span class="ch-slash-desc">列出斜杠命令</span></div>
+    <div class="ch-menu-item" role="option" data-value="/hotkeys"><span class="ch-menu-label ch-slash-cmd">/hotkeys</span><span class="ch-slash-desc">显示快捷键</span></div>
+    <div class="ch-menu-item" role="option" data-value="/login"><span class="ch-menu-label ch-slash-cmd">/login</span><span class="ch-slash-desc">登录，或更换端点、密钥和模型</span></div>
+    <div class="ch-menu-item" role="option" data-value="/logout"><span class="ch-menu-label ch-slash-cmd">/logout</span><span class="ch-slash-desc">清除保存的凭据</span></div>
+    <div class="ch-menu-item" role="option" data-value="/init"><span class="ch-menu-label ch-slash-cmd">/init</span><span class="ch-slash-desc">分析仓库并写出 AGENTS.md</span></div>
+    <div class="ch-menu-item" role="option" data-value="/trust"><span class="ch-menu-label ch-slash-cmd">/trust</span><span class="ch-slash-desc">信任这个工作区</span></div>
+    <div class="ch-menu-item" role="option" data-value="/settings"><span class="ch-menu-label ch-slash-cmd">/settings</span><span class="ch-slash-desc">显示当前设置</span></div>
+    <div class="ch-menu-item" role="option" data-value="/variables"><span class="ch-menu-label ch-slash-cmd">/variables</span><span class="ch-slash-desc">Circle 会填入的命名值：/variables [NAME=value]</span></div>
+    <div class="ch-menu-item" role="option" data-value="/secrets"><span class="ch-menu-label ch-slash-cmd">/secrets</span><span class="ch-slash-desc">Circle 会填入、但模型看不到的命名值：/secrets [NAME]</span></div>
+    <div class="ch-menu-item" role="option" data-value="/themes"><span class="ch-menu-label ch-slash-cmd">/themes</span><span class="ch-slash-desc">显示或设置主题：/themes [auto|dark|light]</span></div>
+    <div class="ch-menu-item" role="option" data-value="/mcp"><span class="ch-menu-label ch-slash-cmd">/mcp</span><span class="ch-slash-desc">列出或重新加载 MCP 服务器和工具</span></div>
+    <div class="ch-menu-item" role="option" data-value="/bot"><span class="ch-menu-label ch-slash-cmd">/bot</span><span class="ch-slash-desc">打开个人 Hub 机器人</span></div>
+    <div class="ch-menu-item" role="option" data-value="/knowledge"><span class="ch-menu-label ch-slash-cmd">/knowledge</span><span class="ch-slash-desc">本机知识与同步</span></div>
+    <div class="ch-menu-item" role="option" data-value="/extensions"><span class="ch-menu-label ch-slash-cmd">/extensions</span><span class="ch-slash-desc">列出扩展：/extensions [reload]</span></div>
+    <div class="ch-menu-item" role="option" data-value="/approvals"><span class="ch-menu-label ch-slash-cmd">/approvals</span><span class="ch-slash-desc">会话审批规则：/approvals [revoke N]</span></div>
+    <div class="ch-menu-item" role="option" data-value="/jobs"><span class="ch-menu-label ch-slash-cmd">/jobs</span><span class="ch-slash-desc">后台任务：打开或停止</span></div>
+    <div class="ch-menu-item" role="option" data-value="/workflows"><span class="ch-menu-label ch-slash-cmd">/workflows</span><span class="ch-slash-desc">工作流运行：查看阶段和代理，或停止一个</span></div>
+    <div class="ch-menu-item" role="option" data-value="/new"><span class="ch-menu-label ch-slash-cmd">/new</span><span class="ch-slash-desc">开始新会话</span></div>
+    <div class="ch-menu-item" role="option" data-value="/resume"><span class="ch-menu-label ch-slash-cmd">/resume</span><span class="ch-slash-desc">选择要打开的会话：/resume [n|id]</span></div>
+    <div class="ch-menu-item" role="option" data-value="/continue"><span class="ch-menu-label ch-slash-cmd">/continue</span><span class="ch-slash-desc">回到上一个会话</span></div>
+    <div class="ch-menu-item" role="option" data-value="/name"><span class="ch-menu-label ch-slash-cmd">/name</span><span class="ch-slash-desc">设置会话名称：/name &lt;标题&gt;</span></div>
+    <div class="ch-menu-item" role="option" data-value="/session"><span class="ch-menu-label ch-slash-cmd">/session</span><span class="ch-slash-desc">显示会话：ID、标题、消息、token</span></div>
+    <div class="ch-menu-item" role="option" data-value="/models"><span class="ch-menu-label ch-slash-cmd">/models</span><span class="ch-slash-desc">选择模型：/models [名称]</span></div>
+    <div class="ch-menu-item" role="option" data-value="/compact"><span class="ch-menu-label ch-slash-cmd">/compact</span><span class="ch-slash-desc">总结上下文，腾出窗口空间</span></div>
+    <div class="ch-menu-item" role="option" data-value="/plan"><span class="ch-menu-label ch-slash-cmd">/plan</span><span class="ch-slash-desc">切换只读（计划）模式：/plan [on|off]</span></div>
+    <div class="ch-menu-item" role="option" data-value="/bridge"><span class="ch-menu-label ch-slash-cmd">/bridge</span><span class="ch-slash-desc">本机编辑器桥：/bridge [start|stop|token]</span></div>
+    <div class="ch-menu-item" role="option" data-value="/memory"><span class="ch-menu-label ch-slash-cmd">/memory</span><span class="ch-slash-desc">Circle 记住的内容：/memory [add &lt;备注&gt;|remove N]</span></div>
+    <div class="ch-menu-item" role="option" data-value="/skill"><span class="ch-menu-label ch-slash-cmd">/skill</span><span class="ch-slash-desc">列出或载入技能：/skill [名称] [参数] 或 /skill:名称 [参数]</span></div>
+    <div class="ch-menu-item" role="option" data-value="/agents"><span class="ch-menu-label ch-slash-cmd">/agents</span><span class="ch-slash-desc">列出 task 可用的子代理：/agents [名称]</span></div>
+    <div class="ch-menu-item" role="option" data-value="/tree"><span class="ch-menu-label ch-slash-cmd">/tree</span><span class="ch-slash-desc">回到会话中更早的位置：/tree [关键词]</span></div>
+    <div class="ch-menu-item" role="option" data-value="/fork"><span class="ch-menu-label ch-slash-cmd">/fork</span><span class="ch-slash-desc">从某条用户消息之前分出新会话：/fork [关键词]</span></div>
+    <div class="ch-menu-item" role="option" data-value="/clone"><span class="ch-menu-label ch-slash-cmd">/clone</span><span class="ch-slash-desc">把当前分支克隆为新会话</span></div>
+    <div class="ch-menu-item" role="option" data-value="/undo"><span class="ch-menu-label ch-slash-cmd">/undo</span><span class="ch-slash-desc">在界面上撤销上一轮</span></div>
+    <div class="ch-menu-item" role="option" data-value="/redo"><span class="ch-menu-label ch-slash-cmd">/redo</span><span class="ch-slash-desc">恢复 /undo 撤销的内容</span></div>
+    <div class="ch-menu-item" role="option" data-value="/rewind"><span class="ch-menu-label ch-slash-cmd">/rewind</span><span class="ch-slash-desc">回退某一轮改动的文件：/rewind</span></div>
+    <div class="ch-menu-item" role="option" data-value="/thinking"><span class="ch-menu-label ch-slash-cmd">/thinking</span><span class="ch-slash-desc">隐藏或显示思考；/thinking &lt;级别&gt; 设置思考深度</span></div>
+    <div class="ch-menu-item" role="option" data-value="/effort"><span class="ch-menu-label ch-slash-cmd">/effort</span><span class="ch-slash-desc">选择思考深度：/effort [minimal|low|medium|high|xhigh|max]</span></div>
+    <div class="ch-menu-item" role="option" data-value="/details"><span class="ch-menu-label ch-slash-cmd">/details</span><span class="ch-slash-desc">展开或收起工具详情</span></div>
+    <div class="ch-menu-item" role="option" data-value="/copy"><span class="ch-menu-label ch-slash-cmd">/copy</span><span class="ch-slash-desc">把上一条回答复制到剪贴板</span></div>
+    <div class="ch-menu-item" role="option" data-value="/export"><span class="ch-menu-label ch-slash-cmd">/export</span><span class="ch-slash-desc">把对话写入文件：/export [html|jsonl|路径]</span></div>
+    <div class="ch-menu-item" role="option" data-value="/import"><span class="ch-menu-label ch-slash-cmd">/import</span><span class="ch-slash-desc">从导出文件开始会话：/import &lt;文件.jsonl|文件.md&gt;</span></div>
+    <div class="ch-menu-item" role="option" data-value="/share"><span class="ch-menu-label ch-slash-cmd">/share</span><span class="ch-slash-desc">在 ~/.circle/shares/ 下写一份可分享的 Markdown 副本</span></div>
+    <div class="ch-menu-item" role="option" data-value="/unshare"><span class="ch-menu-label ch-slash-cmd">/unshare</span><span class="ch-slash-desc">删除当前的本地分享文件</span></div>
+    <div class="ch-menu-item" role="option" data-value="/editor"><span class="ch-menu-label ch-slash-cmd">/editor</span><span class="ch-slash-desc">用 $EDITOR / $VISUAL 编写下一条消息</span></div>
+    <div class="ch-menu-item" role="option" data-value="/reload"><span class="ch-menu-label ch-slash-cmd">/reload</span><span class="ch-slash-desc">重新加载 settings.json 并重建模型</span></div>
+    <div class="ch-menu-item" role="option" data-value="/yolo"><span class="ch-menu-label ch-slash-cmd">/yolo</span><span class="ch-slash-desc">切换自动模式：所有工具调用都不再询问</span></div>
+    <div class="ch-menu-item" role="option" data-value="/mode"><span class="ch-menu-label ch-slash-cmd">/mode</span><span class="ch-slash-desc">切换到下一个审批模式，或 /mode manual|accept-edits|plan|auto</span></div>
+    <div class="ch-menu-item" role="option" data-value="/exit"><span class="ch-menu-label ch-slash-cmd">/exit</span><span class="ch-slash-desc">退出 Circle</span></div>
+    <div class="ch-menu-item" role="option" data-value="/skill:release-notes"><span class="ch-menu-label ch-slash-cmd">/skill:release-notes</span><span class="ch-slash-desc">按提交记录写发布说明</span></div>
+    <div class="ch-menu-item" role="option" data-value="/skill:weekly-report"><span class="ch-menu-label ch-slash-cmd">/skill:weekly-report</span><span class="ch-slash-desc">把本周的会话和改动整理成周报</span></div>
+    <div class="ch-menu-item" role="option" data-value="/deploy-test"><span class="ch-menu-label ch-slash-cmd">/deploy-test</span><span class="ch-slash-desc">部署到测试环境并跑冒烟测试</span></div>
+    <div class="ch-menu-item" role="option" data-value="/check-api"><span class="ch-menu-label ch-slash-cmd">/check-api</span><span class="ch-slash-desc">对照接口规范检查这次的改动</span></div>
   </div>
 </demo>
 
-<demo title="样子" note="命令名用等宽字，后面一句用途；正在输入的部分高亮" layout="row">
-  <div class="ch-float ch-menu ch-slash" aria-hidden="true">
-    <div class="ch-menu-heading">命令</div>
-    <div class="ch-menu-item is-active">{{i list-checks 14}}<span class="ch-menu-label ch-slash-cmd">/<mark>pl</mark>an</span><span class="ch-slash-desc">进入计划模式，先定计划再动手</span></div>
-    <div class="ch-menu-item">{{i file-text 14}}<span class="ch-menu-label ch-slash-cmd">/release-notes</span><span class="ch-slash-desc">按提交记录写发布说明</span></div>
-    <div class="ch-menu-foot"><span><kbd>↑↓</kbd> 选择</span><span><kbd>Enter</kbd> 填入</span><span><kbd>Esc</kbd> 关闭</span></div>
+<demo title="样子" note="列表在输入框正上方、和输入框一样宽；每项是命令名和一行灰色说明，第一项高亮，输入的部分标出来" layout="stack">
+  <div class="g-slash-static" aria-hidden="true">
+    <div class="ch-float ch-menu ch-slash g-slash-static-list">
+      <div class="ch-menu-item is-active"><span class="ch-menu-label ch-slash-cmd"><mark>/co</mark>ntinue</span><span class="ch-slash-desc">回到上一个会话</span></div>
+      <div class="ch-menu-item"><span class="ch-menu-label ch-slash-cmd"><mark>/co</mark>mpact</span><span class="ch-slash-desc">总结上下文，腾出窗口空间</span></div>
+      <div class="ch-menu-item"><span class="ch-menu-label ch-slash-cmd"><mark>/co</mark>py</span><span class="ch-slash-desc">把上一条回答复制到剪贴板</span></div>
+    </div>
+    <div class="g-slash-box">/co<i></i></div>
   </div>
 </demo>

@@ -1,6 +1,6 @@
 /* Attributes of one thing: a name, a value, one pair per row. Rows share one label column through subgrid. */
 .ch-kv {
-  --kv-label: 84px;
+  --kv-label: 76px;
   display: grid;
   grid-template-columns: var(--kv-label) minmax(0, 1fr) auto;
   margin: 0;
@@ -10,6 +10,7 @@
 .ch-kv dt { grid-column: 1; color: var(--text-tertiary); }
 .ch-kv dd { grid-column: 2; margin: 0; min-width: 0; color: var(--text-primary); overflow-wrap: break-word; }
 .ch-kv dd > .ch-i { width: 14px; height: 14px; color: var(--text-tertiary); margin-right: 4px; }
+.ch-kv--wide { --kv-label: max-content; }
 .ch-kv-mono { font: var(--t-num); font-weight: 400; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
 .ch-kv-muted { color: var(--text-tertiary); }
 .ch-kv-inline { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; vertical-align: top; }

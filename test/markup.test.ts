@@ -1,0 +1,77 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { h, raw, toHtml, cx } from '../lib/markup.ts';
+import { badge, badgeClass, statusClass } from '../components/badge/markup.ts';
+import { button, linkButton, btnClass } from '../components/button/markup.ts';
+import { fragmentDialog, dialogLink } from '../components/dialog/markup.ts';
+import { table, nameTables } from '../components/data-table/markup.ts';
+
+test('text and attribute values are escaped with the five entities', () => {
+  assert.equal(toHtml(h('a', { href: `?a=1&b="x"'` }, '<b> & \'q\'')), '<a href="?a=1&amp;b=&quot;x&quot;&#39;">&lt;b&gt; &amp; &#39;q&#39;</a>');
+});
+
+test('attributes keep their order; true is a bare name; false, null and undefined are left out; empty strings stay', () => {
+  assert.equal(toHtml(h('input', { type: 'radio', name: 'k', checked: true, disabled: false, title: undefined, value: '' })), '<input type="radio" name="k" checked value="">');
+});
+
+test('void elements take no children and no closing tag', () => {
+  assert.throws(() => h('input', null, 'x'));
+  assert.equal(toHtml(h('br')), '<br>');
+});
+
+test('style, event handlers and script are refused', () => {
+  assert.throws(() => h('div', { style: 'color:red' }));
+  assert.throws(() => h('div', { onclick: 'x()' }));
+  assert.throws(() => h('script'));
+  assert.throws(() => h('div', { 'a b': '1' }));
+});
+
+test('raw markup passes through; nested arrays, null and false vanish; numbers print', () => {
+  assert.equal(toHtml([raw('<i>ok</i>'), null, false, [1, ['2']]]), '<i>ok</i>12');
+  assert.equal(cx('a', false, null, 'b'), 'a b');
+});
+
+test('badge leads with a dot of its tone unless an icon is given', () => {
+  assert.equal(toHtml(badge({ tone: 'warn', children: '未完成' })), '<span class="ch-badge ch-badge--warn"><span class="ch-dot ch-dot--warn" aria-hidden="true"></span>未完成</span>');
+  assert.equal(badgeClass({ tone: 'pass', size: 'sm' }), 'ch-badge ch-badge--pass ch-badge--sm');
+  assert.equal(statusClass({ tone: 'info' }), 'ch-status ch-status--info');
+  assert.equal(badgeClass(), 'ch-badge');
+  assert.equal(statusClass(), 'ch-status');
+});
+
+test('buttons and link buttons', () => {
+  assert.equal(btnClass(), 'ch-btn ch-btn--secondary');
+  assert.equal(toHtml(button({ type: 'submit', variant: 'danger', name: 'op', value: '', formnovalidate: true, disabled: true, children: '删除' })),
+    '<button type="submit" class="ch-btn ch-btn--danger" name="op" value="" formnovalidate disabled>删除</button>');
+  assert.equal(toHtml(linkButton({ href: '/x', variant: 'primary', title: '', download: true, children: '导出' })), '<a class="ch-btn ch-btn--primary" href="/x" title="" download>导出</a>');
+  assert.equal(toHtml(dialogLink({ target: 'cmd-1', className: 'ch-link', children: '查看命令…' })), '<a class="ch-link" href="#cmd-1">查看命令…</a>');
+});
+
+test('fragment dialog, with and without a form', () => {
+  const plain = toHtml(fragmentDialog({ id: 'd', label: '确认', title: '确认', body: 'x', close: '关闭' }));
+  assert.equal(plain, '<div class="ch-dialog" id="d" role="dialog" aria-modal="true" aria-label="确认"><div class="ch-dialog-panel"><div class="ch-dialog-head"><h2 class="ch-dialog-title">确认</h2></div><div class="ch-dialog-body">x</div><div class="ch-dialog-foot"><a class="ch-btn ch-btn--secondary" href="#_">关闭</a></div></div></div>');
+  const form = toHtml(fragmentDialog({ id: 'd', label: 'T', title: 'T', level: 3, body: '', close: 'Close', form: { action: '/a', multipart: true } }));
+  assert.match(form, /^<div class="ch-dialog" id="d" role="dialog" aria-modal="true" aria-label="T"><form class="ch-dialog-panel" method="post" action="\/a" enctype="multipart\/form-data"><div class="ch-dialog-head"><h3 class="ch-dialog-title">T<\/h3>/);
+});
+
+test('table and naming the tables that still carry the placeholder', () => {
+  const t = toHtml(table({ label: '表格', view: 'runs', columns: [{ head: '名称' }, { head: '次数', num: true }], rows: [{ cells: [{ value: 'a' }, { value: '1,200', num: true }], selected: true, href: '/r/1' }] }));
+  assert.equal(t, '<div class="ch-table-wrap" tabindex="0" role="region" aria-label="表格"><table class="ch-table" data-view="runs"><thead><tr><th scope="col">名称</th><th scope="col" class="num">次数</th></tr></thead><tbody><tr class="is-selected" aria-selected="true" data-row-href="/r/1"><td>a</td><td class="num">1,200</td></tr></tbody></table></div>');
+  const named = nameTables(t + t.replace('aria-label="表格"', 'aria-label="已命名"'), '任务 <近期>', '表格');
+  assert.equal(named.split('<caption class="ch-visually-hidden">任务 &lt;近期&gt;</caption>').length, 2);
+  assert.ok(named.includes('aria-label="已命名"'));
+});
+
+test('every gallery case renders', async () => {
+  const { readdirSync, existsSync } = await import('node:fs');
+  let count = 0;
+  for (const id of readdirSync(new URL('../components/', import.meta.url))) {
+    if (!existsSync(new URL(`../components/${id}/demos.ts`, import.meta.url))) continue;
+    const { cases } = await import(`../components/${id}/demos.ts`);
+    for (const [name, make] of Object.entries(cases as Record<string, () => Parameters<typeof toHtml>[0]>)) {
+      assert.ok(toHtml(make()).startsWith('<'), `${id}/${name}`);
+      count++;
+    }
+  }
+  assert.ok(count >= 5);
+});

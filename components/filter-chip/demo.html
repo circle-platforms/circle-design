@@ -32,6 +32,15 @@
   </div>
 </demo>
 
+<demo title="一次只看一种结果" note="控制台任务页“全部运行”的筛选：一排链接，第一枚是“全部”，当前那枚 aria-current；数量为 0 的结果不出现">
+  <nav class="ch-chip-row" aria-label="按任务结果筛选">
+    <a class="ch-chip" href="#" aria-current="true">全部<span class="ch-chip-count">120</span></a>
+    <a class="ch-chip" href="#">等待提交中<span class="ch-chip-count">3</span></a>
+    <a class="ch-chip" href="#">已完成<span class="ch-chip-count">112</span></a>
+    <a class="ch-chip" href="#">已放弃<span class="ch-chip-count">5</span></a>
+  </nav>
+</demo>
+
 <demo title="外观" note="默认 · 按下 · 带数量 · 带选项 · 选了值">
   <button type="button" class="ch-chip" aria-pressed="false">全部</button>
   <button type="button" class="ch-chip" aria-pressed="true">未通过<span class="ch-chip-count">3</span></button>

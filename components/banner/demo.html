@@ -1,4 +1,4 @@
-<demo title="四种语气" note="粗体写事实，后面接说明；图标用状态色，文字一律用文字色" layout="stack" replay>
+<demo title="五种语气" note="粗体写事实，后面接说明；图标用状态色，文字一律用文字色。最后一条是控制台“未知”的写法" layout="stack" replay>
   <div class="ch-banner ch-banner--info ch-banner--working">
     <div class="ch-banner-in">
       {{i loader-circle 16 ch-banner-icon ch-spinning}}
@@ -28,16 +28,21 @@
       <button type="button" class="ch-icon-btn ch-icon-btn--sm ch-banner-close" aria-label="关闭提示">{{i x 14}}</button>
     </div>
   </div>
+  <div class="ch-banner">
+    <div class="ch-banner-in">
+      {{i circle-help 16 ch-banner-icon}}
+      <p class="ch-banner-body"><strong class="ch-banner-title">只读报告未知。</strong><span class="ch-banner-text">缺什么：报告尚未接线；下一步：请管理员在 Hub 装配中接入只读就绪报告后重读。</span></p>
+    </div>
+  </div>
 </demo>
 
-<demo title="贴边：整页顶部" note="影响整页的情况放在页头下面，去掉圆角，左右与主区对齐；情况恢复后自动消失" layout="fill" pad="none" grid="none">
+<demo title="贴边：整页顶部" note="影响整页的情况放在页头下面，去掉圆角，左右与主区对齐；情况恢复后自动消失。这里是控制台实时更新断开时的写法" layout="fill" pad="none" grid="none">
   <div class="g-banner-pane">
-    <div class="g-banner-head"><strong>知识库</strong><span class="g-note">128 条 · 今天 10:24 更新</span></div>
+    <div class="g-banner-head"><strong>总览</strong><span class="g-note">最近 7 天内最近的 120 次运行 · 截至 今天 10:26</span></div>
     <div class="ch-banner ch-banner--warn ch-banner--page">
       <div class="ch-banner-in">
         {{i triangle-alert 16 ch-banner-icon}}
-        <p class="ch-banner-body"><strong class="ch-banner-title">连接已断开 · 正在重连</strong><span class="ch-banner-text">本机的修改都已保存，连上后自动同步。</span></p>
-        <div class="ch-banner-actions"><button type="button" class="ch-btn ch-btn--ghost ch-btn--xs">仅保存在本机</button></div>
+        <p class="ch-banner-body"><strong class="ch-banner-title">连接中断</strong><span class="ch-banner-text">数据截至 10:26:03，正在重新连接。</span></p>
       </div>
     </div>
     <div class="g-banner-rows" aria-hidden="true"><span></span><span></span><span></span></div>

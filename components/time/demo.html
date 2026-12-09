@@ -1,37 +1,48 @@
-<demo title="逐级简化" note="越远写得越简单；悬停或用 Tab 聚焦看完整时间" layout="stack">
+<demo title="控制台：逐级简化" note="越远写得越简单，“昨天”不带时间；悬停或用 Tab 聚焦看完整时间和时区" layout="stack">
   <dl class="g-when-list" data-g-when-relative>
     <div><dt>今天</dt><dd><time class="ch-when ch-when--mono" data-auto data-g-ago="0" data-g-at="10:24">今天 10:24</time></dd></div>
-    <div><dt>昨天</dt><dd><time class="ch-when ch-when--mono" data-auto data-g-ago="1" data-g-at="18:02">昨天 18:02</time></dd></div>
+    <div><dt>昨天</dt><dd><time class="ch-when ch-when--mono" data-auto data-g-ago="1" data-g-at="18:02">昨天</time></dd></div>
     <div><dt>今年更早</dt><dd><time class="ch-when ch-when--mono" data-auto data-g-ago="8" data-g-at="09:15">11-30</time></dd></div>
     <div><dt>往年</dt><dd><time class="ch-when ch-when--mono" data-auto data-g-ago="372" data-g-at="16:40">2025-12-01</time></dd></div>
+    <div><dt>没有记录</dt><dd><span class="ch-when ch-when--mono">未记录</span></dd></div>
+  </dl>
+</demo>
+
+<demo title="工作台：消息与计划的时间" note="今天只写时刻，更早的写几月几日加时刻，不是今年时带上年份；悬停看完整的本地时间" layout="stack">
+  <dl class="g-when-list" data-g-when-relative>
+    <div><dt>今天</dt><dd><time class="ch-when ch-when--mono" data-product="w" data-auto data-g-ago="0" data-g-at="14:05">14:05</time></dd></div>
+    <div><dt>更早</dt><dd><time class="ch-when ch-when--mono" data-product="w" data-auto data-g-ago="3" data-g-at="09:12"></time></dd></div>
+    <div><dt>往年</dt><dd><time class="ch-when ch-when--mono" data-product="w" data-auto data-g-ago="372" data-g-at="16:40"></time></dd></div>
   </dl>
 </demo>
 
 <demo title="在事实行里" note="跟随所在文字的字号与颜色" layout="stack">
-  <p class="g-when-fact">张三 · Cursor · <time class="ch-when" datetime="2026-12-08T10:24:37+08:00">今天 10:24</time> 更新</p>
-  <p class="g-when-fact">共 12 条 · 最近一次读取 <time class="ch-when" datetime="2026-11-30T09:15:02+08:00">11-30</time></p>
+  <p class="g-when-fact">张三 · Cursor · <time class="ch-when" datetime="2026-12-08T10:24:37+08:00">今天 10:24</time></p>
+  <p class="g-when-fact">最新样本 <time class="ch-when" data-auto data-g-when-now datetime="2026-12-08T10:26:00+08:00">今天 10:26</time> · 每 10 秒一个 · 本次启动已运行 <span class="ch-when" data-ms="124380000">34 小时 33 分</span></p>
 </demo>
 
-<demo title="用时" note="10 秒以内保留一位小数，一分钟以内取整，更长的写分和秒">
+<demo title="用时" note="一秒以内写毫秒，一分钟以内保留一位小数，再长写分秒、小时分、天小时">
   <div class="g-grid">
-    <div class="g-ex"><span class="ch-when ch-when--mono" data-ms="400">0.4 秒</span><span class="g-ex-label">读取一个文件</span></div>
-    <div class="g-ex"><span class="ch-when ch-when--mono" data-ms="12800">12.8 秒</span><span class="g-ex-label">运行测试</span></div>
-    <div class="g-ex"><span class="ch-when ch-when--mono" data-ms="133000">2 分 13 秒</span><span class="g-ex-label">一次检查</span></div>
-    <div class="g-ex"><span class="ch-when ch-when--mono" data-ms="3900000">1 小时 5 分</span><span class="g-ex-label">一次会话</span></div>
+    <div class="g-ex"><span class="ch-when ch-when--mono" data-ms="400">400 毫秒</span><span class="g-ex-label">一次调用</span></div>
+    <div class="g-ex"><span class="ch-when ch-when--mono" data-ms="12800">12.8 秒</span><span class="g-ex-label">尝试连接</span></div>
+    <div class="g-ex"><span class="ch-when ch-when--mono" data-ms="133000">2 分 13 秒</span><span class="g-ex-label">从第一次调用到最后一次</span></div>
+    <div class="g-ex"><span class="ch-when ch-when--mono" data-ms="3900000">1 小时 5 分</span><span class="g-ex-label">运行时长</span></div>
+    <div class="g-ex"><span class="ch-when ch-when--mono" data-ms="183600000">2 天 3 小时</span><span class="g-ex-label">更长</span></div>
   </div>
 </demo>
 
-<demo title="正在计时" note="进行中的事写已用时间，每秒直接更新，不做滚动" layout="stack">
-  <div class="g-when-live"><span class="ch-status ch-status--info"><span class="ch-dot ch-m-pulse"></span>正在运行</span><span class="ch-when ch-when--elapsed" data-g-when-since="72" data-prefix="已用 ">已用 1 分 12 秒</span></div>
+<demo title="正在计时" note="工作台回合行：在做什么 · 已用时间 · 收到的 token；等人回应的时间不算，数字直接换，不做滚动" layout="stack">
+  <div class="g-when-live"><span class="ch-when ch-when--elapsed" data-clock="busy" data-g-when-since="12.4" data-prefix="思考 · " data-suffix=" · ↓ 1.9k token">思考 · 12.4s · ↓ 1.9k token</span></div>
+  <div class="g-when-live"><span class="ch-when ch-when--elapsed" data-clock="busy" data-g-when-since="185" data-prefix="等待重试中（超时）3/10 · ">等待重试中（超时）3/10 · 3m 5s</span></div>
 </demo>
 
 <demo title="表格里的时间列" note="等宽数字上下对齐，不折行" layout="stack">
   <table class="g-when-table">
-    <thead><tr><th>会话</th><th>开始</th><th>用时</th></tr></thead>
+    <thead><tr><th>调用</th><th>时间</th><th>耗时</th></tr></thead>
     <tbody>
-      <tr><td>根据需求生成用例</td><td><time class="ch-when ch-when--mono" datetime="2026-12-08T09:02:11+08:00">今天 09:02</time></td><td><span class="ch-when ch-when--mono" data-ms="8040000">2 小时 14 分</span></td></tr>
-      <tr><td>检查测试环境</td><td><time class="ch-when ch-when--mono" datetime="2026-12-07T18:40:00+08:00">昨天 18:40</time></td><td><span class="ch-when ch-when--mono" data-ms="46000">46 秒</span></td></tr>
-      <tr><td>查阅产品手册</td><td><time class="ch-when ch-when--mono" datetime="2026-11-30T14:05:00+08:00">11-30</time></td><td><span class="ch-when ch-when--mono" data-ms="8600">8.6 秒</span></td></tr>
+      <tr><td>查询工作流</td><td><time class="ch-when ch-when--mono" datetime="2026-12-08T09:02:11+08:00">今天 09:02</time></td><td><span class="ch-when ch-when--mono" data-ms="840">840 毫秒</span></td></tr>
+      <tr><td>上传文件</td><td><time class="ch-when ch-when--mono" datetime="2026-12-07T18:40:00+08:00">昨天</time></td><td><span class="ch-when ch-when--mono" data-ms="46000">46.0 秒</span></td></tr>
+      <tr><td>启动任务</td><td><time class="ch-when ch-when--mono" datetime="2026-11-30T14:05:00+08:00">11-30</time></td><td><span class="ch-when ch-when--mono" data-ms="8600">8.6 秒</span></td></tr>
     </tbody>
   </table>
 </demo>

@@ -1,1 +1,6 @@
-.g-memory-card { width: 100%; max-width: 250px; }
+.g-memory-card { width: 100%; max-width: 330px; }
+.g-memory-page { display: flex; flex-direction: column; gap: 10px; width: 100%; max-width: 640px; margin-inline: auto; }
+.g-memory-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; }
+.g-memory-search { flex: 1 1 180px; max-width: 280px; }
+.g-memory-detail { width: 100%; max-width: 560px; margin-inline: auto; }
+.g-memory-empty { --g-min: 220px; }

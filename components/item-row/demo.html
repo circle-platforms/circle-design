@@ -1,22 +1,79 @@
-<demo title="五种结果" note="悬停细条看各段数量；由模型判断通过的一段带斜纹" layout="fill">
-  <ol class="ch-items" aria-label="这次运行处理的条目">
-    <li class="ch-item" data-state="delivered"><span class="ch-item-no">01</span><div class="ch-item-main"><span class="ch-item-name">登录接口在会话过期时返回 401</span><span class="ch-item-kind">原始用例 · 需求 › 认证 › 会话</span></div><span class="ch-item-checks" role="img" aria-label="7 项检查：通过 6，由模型判断通过 1" title="通过 6 · 由模型判断通过 1"><span class="is-pass" data-vars="--n:6"></span><span class="is-model" data-vars="--n:1"></span></span><span class="ch-item-score">7 / 7</span><span class="ch-item-state"><span class="ch-dot"></span>已交付</span><span class="ch-item-time">9 分钟</span></li>
-    <li class="ch-item" data-state="failed"><span class="ch-item-no">02</span><div class="ch-item-main"><span class="ch-item-name">刷新令牌过期后要求重新登录</span><span class="ch-item-kind">原始用例 · 需求 › 认证 › 会话</span><span class="ch-item-why">未通过 1 项：预期 401，实际 500</span></div><span class="ch-item-checks" role="img" aria-label="7 项检查：通过 5，由模型判断通过 1，未通过 1" title="通过 5 · 由模型判断通过 1 · 未通过 1"><span class="is-pass" data-vars="--n:5"></span><span class="is-model" data-vars="--n:1"></span><span class="is-fail" data-vars="--n:1"></span></span><span class="ch-item-score">6 / 7</span><span class="ch-item-state"><span class="ch-dot"></span>未通过</span><span class="ch-item-time">12 分钟</span></li>
-    <li class="ch-item" data-state="running"><span class="ch-item-no">03</span><div class="ch-item-main"><span class="ch-item-name">退出登录后旧令牌立即失效</span><span class="ch-item-kind">原始用例 · 需求 › 认证 › 会话</span></div><span class="ch-item-checks" role="img" aria-label="7 项检查：通过 3，还有 4 项在判定" title="通过 3 · 判定中 4"><span class="is-pass" data-vars="--n:3"></span><span class="is-none" data-vars="--n:4"></span></span><span class="ch-item-score">3 / 7</span><span class="ch-item-state"><span class="ch-dot ch-m-pulse"></span>正在处理</span><span class="ch-item-time">4 分钟</span></li>
-    <li class="ch-item" data-state="skipped"><span class="ch-item-no">04</span><div class="ch-item-main"><span class="ch-item-name">多端同时登录时只保留最新的会话</span><span class="ch-item-kind">原始用例 · 需求 › 认证 › 会话</span><span class="ch-item-why">已跳过：需求 14189 已取消</span></div><span class="ch-item-checks" role="img" aria-label="没有检查"><span class="is-none"></span></span><span class="ch-item-score">—</span><span class="ch-item-state"><span class="ch-dot"></span>已跳过</span><span class="ch-item-time">—</span></li>
-    <li class="ch-item" data-state="queued"><span class="ch-item-no">05</span><div class="ch-item-main"><span class="ch-item-name">令牌有效期内重复登录不签发新令牌</span><span class="ch-item-kind">原始用例 · 需求 › 认证 › 会话</span></div><span class="ch-item-checks" role="img" aria-label="还没有开始"><span class="is-none"></span></span><span class="ch-item-score">—</span><span class="ch-item-state"><span class="ch-dot"></span>未开始</span><span class="ch-item-time">—</span></li>
-  </ol>
+<demo title="四种结果分类" note="每种检查方式一格，写法照 Hub；格前的细条按各要求项的结果分段，第一次出现时从左长出" layout="fill">
+  <ul class="ch-items" aria-label="条目">
+    <li class="ch-items-head" aria-hidden="true"><span>条目</span><span>结果分类 · 原因</span><span>条目结果（每种检查方式一格）</span></li>
+    <li class="ch-item" data-state="accepted">
+      <div class="ch-item-main"><span class="ch-item-name">登录接口在会话过期时返回 401</span><details class="ch-item-ids"><summary>查看编号{{i chevron-right 12}}</summary><dl><div><dt>编号</dt><dd><code>item-001</code></dd></div><div><dt>位置</dt><dd><code>src:9c41e7d2#/rows/1</code></dd></div></dl></details></div>
+      <div class="ch-item-class"><span class="ch-item-state"><span class="ch-dot" aria-hidden="true"></span>已交付</span></div>
+      <div class="ch-item-cells">
+        <div class="ch-item-cell" data-kind="pass"><span class="ch-item-bar" aria-hidden="true"><span class="is-pass" data-vars="--n:4"></span></span><span class="ch-item-text">✓ 引用校验：通过</span></div>
+        <div class="ch-item-cell" data-kind="pass"><span class="ch-item-bar" aria-hidden="true"><span class="is-pass" data-vars="--n:2"></span></span><span class="ch-item-text">✓ 沙箱复验：通过</span></div>
+      </div>
+    </li>
+    <li class="ch-item" data-state="accepted">
+      <div class="ch-item-main"><span class="ch-item-name">密码错误时提示并保留用户名</span><details class="ch-item-ids"><summary>查看编号{{i chevron-right 12}}</summary><dl><div><dt>编号</dt><dd><code>item-002</code></dd></div><div><dt>位置</dt><dd><code>src:9c41e7d2#/rows/2</code></dd></div></dl></details></div>
+      <div class="ch-item-class"><span class="ch-item-state"><span class="ch-dot" aria-hidden="true"></span>已交付</span></div>
+      <div class="ch-item-cells">
+        <div class="ch-item-cell" data-kind="unknown"><span class="ch-item-bar" aria-hidden="true"><span class="is-pass" data-vars="--n:3"></span><span class="is-other" data-vars="--n:1"></span></span><span class="ch-item-text">？ 引用校验：无结论（无结论 1）</span></div>
+        <div class="ch-item-cell" data-kind="na"><span class="ch-item-bar" aria-hidden="true"></span><span class="ch-item-text">沙箱复验：本层不适用</span></div>
+      </div>
+    </li>
+    <li class="ch-item" data-state="rejected">
+      <div class="ch-item-main"><span class="ch-item-name">刷新令牌过期后要求重新登录</span><details class="ch-item-ids"><summary>查看编号{{i chevron-right 12}}</summary><dl><div><dt>编号</dt><dd><code>item-004</code></dd></div><div><dt>位置</dt><dd><code>src:9c41e7d2#/rows/4</code></dd></div></dl></details></div>
+      <div class="ch-item-class"><span class="ch-item-state"><span class="ch-dot" aria-hidden="true"></span>已拒收</span><code class="ch-item-why">gen-cases.expected_mismatch</code></div>
+      <div class="ch-item-cells">
+        <div class="ch-item-cell" data-kind="failure"><span class="ch-item-bar" aria-hidden="true"><span class="is-pass" data-vars="--n:1"></span><span class="is-fail" data-vars="--n:1"></span><span class="is-other" data-vars="--n:2"></span></span><span class="ch-item-text">✗ 引用校验：未通过（未通过 1，无结论 2）</span></div>
+        <div class="ch-item-cell" data-kind="unknown"><span class="ch-item-bar" aria-hidden="true"><span class="is-other" data-vars="--n:2"></span></span><span class="ch-item-text">○ 沙箱复验：未运行（未运行 2）</span></div>
+      </div>
+    </li>
+    <li class="ch-item" data-state="quarantined">
+      <div class="ch-item-main"><span class="ch-item-name">多端同时登录时只保留最新的会话</span><details class="ch-item-ids"><summary>查看编号{{i chevron-right 12}}</summary><dl><div><dt>编号</dt><dd><code>item-009</code></dd></div><div><dt>位置</dt><dd><code>src:9c41e7d2#/rows/9</code></dd></div></dl></details></div>
+      <div class="ch-item-class"><span class="ch-item-state"><span class="ch-dot" aria-hidden="true"></span>派发结果未确认</span><span class="ch-item-why">完整性未证明</span></div>
+      <div class="ch-item-cells">
+        <div class="ch-item-cell" data-kind="pass"><span class="ch-item-bar" aria-hidden="true"><span class="is-pass" data-vars="--n:4"></span></span><span class="ch-item-text">✓ 引用校验：通过</span></div>
+        <div class="ch-item-cell" data-kind="unknown"><span class="ch-item-bar" aria-hidden="true"><span class="is-pass" data-vars="--n:1"></span><span class="is-other" data-vars="--n:1"></span></span><span class="ch-item-text">？ 沙箱复验：检查出错（检查出错 1）</span></div>
+      </div>
+    </li>
+    <li class="ch-item" data-state="pending">
+      <div class="ch-item-main"><span class="ch-item-name">修改密码后其他会话全部下线</span><details class="ch-item-ids"><summary>查看编号{{i chevron-right 12}}</summary><dl><div><dt>编号</dt><dd><code>item-015</code></dd></div><div><dt>位置</dt><dd><code>src:9c41e7d2#/rows/15</code></dd></div></dl></details></div>
+      <div class="ch-item-class"><span class="ch-item-state"><span class="ch-dot" aria-hidden="true"></span>未完成</span><span class="ch-item-why">模型声明跳过</span></div>
+      <div class="ch-item-cells">
+        <div class="ch-item-cell" data-kind="unknown"><span class="ch-item-bar" aria-hidden="true"><span class="is-other" data-vars="--n:4"></span></span><span class="ch-item-text">？ 引用校验：无结论（无结论 4）</span></div>
+        <div class="ch-item-cell" data-kind="unknown"><span class="ch-item-bar" aria-hidden="true"><span class="is-other" data-vars="--n:2"></span></span><span class="ch-item-text">○ 沙箱复验：未运行（未运行 2）</span></div>
+      </div>
+    </li>
+  </ul>
 </demo>
 
-<demo title="测试环境当条目" note="工作流把测试环境当作条目时，类型写“测试环境”" layout="fill">
-  <ol class="ch-items" aria-label="巡检的测试环境">
-    <li class="ch-item" data-state="delivered"><span class="ch-item-no">01</span><div class="ch-item-main"><span class="ch-item-name">测试环境 A</span><span class="ch-item-kind">测试环境 · apv 10.5</span></div><span class="ch-item-checks" role="img" aria-label="3 项检查：通过 3"><span class="is-pass" data-vars="--n:3"></span></span><span class="ch-item-score">3 / 3</span><span class="ch-item-state"><span class="ch-dot"></span>已交付</span><span class="ch-item-time">1 分钟</span></li>
-    <li class="ch-item" data-state="failed"><span class="ch-item-no">02</span><div class="ch-item-main"><span class="ch-item-name">测试环境 B</span><span class="ch-item-kind">测试环境 · apv 10.5.1</span><span class="ch-item-why">连不上：最近一次检查 08:31 未响应</span></div><span class="ch-item-checks" role="img" aria-label="3 项检查：未通过 1，无结论 2"><span class="is-fail" data-vars="--n:1"></span><span class="is-none" data-vars="--n:2"></span></span><span class="ch-item-score">0 / 3</span><span class="ch-item-state"><span class="ch-dot"></span>未通过</span><span class="ch-item-time">4 分钟</span></li>
-  </ol>
+<demo title="查看编号与沿用" note="编号和位置收在“查看编号”里，点开看；沿用上一次运行结果的条目，名称下写“沿用”" layout="fill">
+  <ul class="ch-items" aria-label="已交付（2）">
+    <li class="ch-item" data-state="accepted">
+      <div class="ch-item-main"><span class="ch-item-name">退出登录后旧令牌立即失效</span><details class="ch-item-ids" open><summary>查看编号{{i chevron-right 12}}</summary><dl><div><dt>编号</dt><dd><code>item-005</code></dd></div><div><dt>位置</dt><dd><code>src:9c41e7d2#/rows/5</code></dd></div></dl></details></div>
+      <div class="ch-item-class"><span class="ch-item-state"><span class="ch-dot" aria-hidden="true"></span>已交付</span></div>
+      <div class="ch-item-cells">
+        <div class="ch-item-cell" data-kind="pass"><span class="ch-item-bar" aria-hidden="true"><span class="is-pass" data-vars="--n:4"></span></span><span class="ch-item-text">✓ 引用校验：通过</span></div>
+        <div class="ch-item-cell" data-kind="na"><span class="ch-item-bar" aria-hidden="true"></span><span class="ch-item-text">沙箱复验：本层不适用</span></div>
+      </div>
+    </li>
+    <li class="ch-item" data-state="accepted">
+      <div class="ch-item-main"><span class="ch-item-name">令牌有效期内重复登录不签发新令牌</span><span class="ch-item-carried">沿用</span><details class="ch-item-ids"><summary>查看编号{{i chevron-right 12}}</summary><dl><div><dt>编号</dt><dd><code>item-006</code></dd></div><div><dt>位置</dt><dd><code>src:9c41e7d2#/rows/6</code></dd></div><div><dt>沿用</dt><dd><code>rec:5b2e90a1#/partitions/accepted/5</code></dd></div></dl></details></div>
+      <div class="ch-item-class"><span class="ch-item-state"><span class="ch-dot" aria-hidden="true"></span>已交付</span></div>
+      <div class="ch-item-cells">
+        <div class="ch-item-cell" data-kind="pass"><span class="ch-item-bar" aria-hidden="true"><span class="is-pass" data-vars="--n:4"></span></span><span class="ch-item-text">✓ 引用校验：通过</span></div>
+        <div class="ch-item-cell" data-kind="na"><span class="ch-item-bar" aria-hidden="true"></span><span class="ch-item-text">沙箱复验：本层不适用</span></div>
+      </div>
+    </li>
+  </ul>
 </demo>
 
-<demo title="处理完一条" note="扫光停下，结果淡入替换，圆点跳变一次；点右上角重播" layout="fill" replay>
-  <ol class="ch-items" aria-label="条目" data-g-item-live>
-    <li class="ch-item" data-state="running"><span class="ch-item-no">03</span><div class="ch-item-main"><span class="ch-item-name">退出登录后旧令牌立即失效</span><span class="ch-item-kind">原始用例 · 需求 › 认证 › 会话</span></div><span class="ch-item-checks" role="img" aria-label="7 项检查：通过 3，还有 4 项在判定"><span class="is-pass" data-vars="--n:3"></span><span class="is-model" data-vars="--n:0" hidden></span><span class="is-none" data-vars="--n:4"></span></span><span class="ch-item-score">3 / 7</span><span class="ch-item-state"><span class="ch-dot ch-m-pulse"></span>正在处理</span><span class="ch-item-time">4 分钟</span></li>
-  </ol>
+<demo title="结果更新" note="重新提交后这个条目已交付：结果分类模糊交叉切换、圆点跳变一次，原因淡出，两格换上新结果，细条各段挪到新比例；点右上角重播" layout="fill" replay>
+  <ul class="ch-items" aria-label="条目" data-g-item-live>
+    <li class="ch-item" data-state="pending">
+      <div class="ch-item-main"><span class="ch-item-name">多端登录时旧会话收到下线通知</span><details class="ch-item-ids"><summary>查看编号{{i chevron-right 12}}</summary><dl><div><dt>编号</dt><dd><code>item-011</code></dd></div><div><dt>位置</dt><dd><code>src:9c41e7d2#/rows/11</code></dd></div></dl></details></div>
+      <div class="ch-item-class"><span class="ch-item-state"><span class="ch-dot" aria-hidden="true"></span>未完成</span><span class="ch-item-why">提交未覆盖</span></div>
+      <div class="ch-item-cells">
+        <div class="ch-item-cell" data-kind="unknown"><span class="ch-item-bar" aria-hidden="true"><span class="is-pass" data-vars="--n:0"></span><span class="is-other" data-vars="--n:4"></span></span><span class="ch-item-text">？ 引用校验：无结论（无结论 4）</span></div>
+        <div class="ch-item-cell" data-kind="unknown"><span class="ch-item-bar" aria-hidden="true"><span class="is-pass" data-vars="--n:0"></span><span class="is-other" data-vars="--n:2"></span></span><span class="ch-item-text">○ 沙箱复验：未运行（未运行 2）</span></div>
+      </div>
+    </li>
+  </ul>
 </demo>

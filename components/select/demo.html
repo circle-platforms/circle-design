@@ -43,12 +43,13 @@
       </select>
     </div>
     <div class="ch-field">
-      <label class="ch-field-label" for="sl-save">保存位置</label>
-      <select id="sl-save" class="ch-select">
+      <label class="ch-field-label" for="sl-save">分享给</label>
+      <select id="sl-save" class="ch-select" aria-describedby="sl-save-hint">
         <button><selectedcontent></selectedcontent></button>
-        <option value="server" selected>{{i globe 14}}<span>同步到服务器</span></option>
-        <option value="local">{{i monitor-smartphone 14}}<span>仅保存在本机</span></option>
+        <option value="member" selected>{{i user 14}}<span>指定成员</span></option>
+        <option value="administrators">{{i users 14}}<span>全体管理员（当前 3 人）</span></option>
       </select>
+      <div class="ch-field-foot"><p class="ch-field-hint" id="sl-save-hint">全体管理员包含以后新增的管理员；停用或降为成员后不再可读</p></div>
     </div>
   </div>
 </demo>

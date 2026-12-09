@@ -1,15 +1,10 @@
-/* Results of a run's checks: the conclusion first (how many failed), then the parts bar and the legend with counts.
-   The bar and legend are the shared parts bar and legend; this block only lays them out and words the head. */
+/* 总览的“检查项结果”：标题（悬停看口径）与总数，右侧 [图表 | 表格] 切换；下面是“检查项结果分布”分段条和图例。
+   分段条、图例和切换都是别的组件（parts-bar、chart-parts、segmented），这里只摆放它们、写标题行。 */
 .ch-checks { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
-.ch-checks-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 12px; }
-.ch-checks-title { font: 600 13px/20px var(--font-sans); color: var(--text-primary); }
-.ch-checks-sum { font: var(--t-small); color: var(--text-secondary); }
-.ch-checks-sum .is-bad { color: var(--status-fail-text); font-weight: 500; }
-.ch-checks-sum .is-good { color: var(--status-pass-text); font-weight: 500; }
-.ch-checks-note { margin: 0; font: var(--t-caption); color: var(--text-tertiary); }
-
-/* Compact: a thin bar and one line of counts, for table cells and list rows. */
-.ch-checks--compact { gap: 4px; }
-.ch-checks-line { display: flex; flex-wrap: wrap; gap: 0 10px; font: var(--t-caption); color: var(--text-tertiary); white-space: nowrap; }
-.ch-checks-line b { font: 500 12px/18px var(--font-sans); font-variant-numeric: tabular-nums; color: var(--text-secondary); }
-.ch-checks-line .is-bad b, .ch-checks-line .is-bad { color: var(--status-fail-text); }
+.ch-checks-head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; min-height: 30px; }
+.ch-checks-title { margin: 0; font: 600 calc(13px + var(--type-shift))/calc(20px + var(--type-shift)) var(--font-sans); color: var(--text-primary); }
+.ch-checks-hint { border-radius: var(--radius-xs); text-decoration: underline dotted var(--line-control); text-underline-offset: 4px; cursor: help; }
+.ch-checks-hint:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.ch-checks-sum { font: var(--t-num-small); font-variant-numeric: tabular-nums; color: var(--text-tertiary); }
+.ch-checks-figure { display: flex; flex-direction: column; gap: 10px; margin: 0; min-width: 0; }
+.ch-checks-caption { font: var(--t-caption); color: var(--text-secondary); }

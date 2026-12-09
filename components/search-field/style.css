@@ -28,7 +28,7 @@
 
 /* The line under the field: how many were found, or what was not. */
 .ch-search-result { margin: 0; font: var(--t-caption); color: var(--text-tertiary); }
-.ch-search-result b { font: 500 12px/18px var(--font-sans); font-variant-numeric: tabular-nums; color: var(--text-secondary); }
+.ch-search-result b { font: 500 calc(12px + var(--type-shift))/calc(18px + var(--type-shift)) var(--font-sans); font-variant-numeric: tabular-nums; color: var(--text-secondary); }
 .ch-search-result mark { background: none; color: var(--text-primary); }
 
 /* In a list of results the matched words are marked without colour, by weight and a soft underline. */

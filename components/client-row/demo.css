@@ -1,2 +1,9 @@
-.g-clientrow-narrow { max-width: 380px !important; }
+.g-clientrow-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 320px); gap: 16px; align-items: start; }
+.g-clientrow-insp { max-width: none; border-radius: var(--radius-lg); }
+.g-clientrow-insp [hidden] { display: none; }
+@media (width < 1100px) { .g-clientrow-split { grid-template-columns: minmax(0, 1fr); } }
+.g-clientrow-mine { width: 100%; }
+.g-clientrow-mine .ch-card-body { display: flex; flex-direction: column; gap: 10px; }
+.g-clientrow-who { display: inline-flex; align-items: center; gap: 8px; }
+.g-clientrow-empties { --g-min: 220px; }
 .g-clientrow-card { width: 100%; max-width: 270px; }

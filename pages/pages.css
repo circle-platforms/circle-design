@@ -203,3 +203,40 @@
 .g-change-now { color: var(--text-primary); }
 .g-change-now code { font: var(--t-num-small); }
 @media (max-width: 700px) { .g-change { grid-template-columns: 1fr; gap: 4px; } }
+
+/* ── 字体候选 */
+.g-fspecs { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(340px, 100%), 1fr)); gap: 12px; width: 100%; }
+.g-fspec, .g-fcjk-col { display: flex; flex-direction: column; gap: 10px; min-width: 0; padding: 16px 18px; border-radius: var(--radius-lg); background: var(--surface-1); box-shadow: inset 0 0 0 1px var(--line-hairline); font-family: var(--ff); font-variant-numeric: tabular-nums; }
+.g-fspec-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.g-fspec-name { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.g-fspec-name strong { font-size: 13px; line-height: 20px; font-weight: 600; color: var(--text-primary); }
+.g-fspec-name span { font-size: 12px; line-height: 18px; color: var(--text-tertiary); }
+.g-fspec p, .g-fcjk-col p { margin: 0; }
+.g-fspec-title { font-size: 22px; line-height: 30px; font-weight: 600; letter-spacing: -.01em; color: var(--text-primary); }
+.g-fspec-body { font-size: 14px; line-height: 22px; color: var(--text-secondary); }
+.g-fspec-weights { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 14px; line-height: 22px; color: var(--text-primary); }
+.g-fspec-weights .is-400 { font-weight: 400; } .g-fspec-weights .is-500 { font-weight: 500; } .g-fspec-weights .is-600 { font-weight: 600; }
+.g-fspec-nums { display: flex; flex-wrap: wrap; gap: 2px 14px; font-size: 13px; line-height: 20px; color: var(--text-secondary); }
+.g-fspec-code { margin: 0; padding: 8px 10px; border-radius: var(--radius-md); background: var(--surface-sunken); font-family: var(--fm); font-size: 12.5px; line-height: 20px; color: var(--text-primary); overflow-x: auto; }
+.g-ff-system { --ff: -apple-system, BlinkMacSystemFont, 'Segoe UI Variable', 'Segoe UI', 'Circle CJK', 'PingFang SC', 'Microsoft YaHei', sans-serif; --fm: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Circle CJK', monospace; }
+.g-ff-inter { --ff: 'Inter', var(--g-cjk), sans-serif; --fm: 'JetBrains Mono', var(--g-cjk), monospace; }
+.g-ff-geist { --ff: 'Geist', var(--g-cjk), sans-serif; --fm: 'Geist Mono', var(--g-cjk), monospace; }
+.g-ff-plex { --ff: 'IBM Plex Sans', var(--g-cjk), sans-serif; --fm: 'IBM Plex Mono', var(--g-cjk), monospace; }
+.g-ff-source { --ff: 'Source Sans 3', var(--g-cjk), sans-serif; --fm: 'Source Code Pro', var(--g-cjk), monospace; }
+.g-fcjk { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 12px; width: 100%; }
+.g-fcjk-system { --ff: var(--g-latin, -apple-system), 'Circle CJK', 'PingFang SC', 'Microsoft YaHei', sans-serif; }
+.g-fcjk-noto { --ff: var(--g-latin, -apple-system), 'Noto Sans SC', sans-serif; }
+.g-foundation[data-page="fonts"] > ul { margin: 0; padding-left: 20px; font: var(--t-body); color: var(--text-secondary); }
+.g-foundation[data-page="fonts"] > ul li + li { margin-top: 6px; }
+.g-fcjk-plexsc { --ff: var(--g-latin, -apple-system), 'IBM Plex Sans SC', sans-serif; }
+.g-fspec-btns { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; flex: none; }
+
+/* ── 动效页：模糊切换、数字与图表、光 */
+.g-m-swap { align-items: flex-start; gap: 10px; width: 100%; max-width: 460px; }
+.g-m-swap-box { margin: 0; font: var(--t-body); color: var(--text-primary); }
+.g-m-bars rect { fill: var(--chart-grid, var(--surface-pressed)); }
+.g-m-bars rect.is-now { fill: var(--area-chart, var(--status-info)); }
+.g-m-line path { fill: none; stroke: var(--area-chart, var(--status-info)); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.g-m-light { width: 100%; height: 200px; }
+.g-m-sweep { margin: 0; font: 600 28px/36px var(--font-sans); letter-spacing: -.01em; color: var(--text-primary); }
+.g-m-beam { display: flex; align-items: center; gap: 14px; padding: 14px 18px; border-radius: var(--radius-lg); background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line-hairline); }

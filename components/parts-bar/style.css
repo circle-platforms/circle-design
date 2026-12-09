@@ -13,7 +13,7 @@
 .ch-parts-box { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
 .ch-parts-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; font: var(--t-small); color: var(--text-secondary); }
 .ch-parts-head strong { font-weight: 500; color: var(--text-primary); }
-.ch-parts-head .ch-mono { color: var(--text-tertiary); font-size: 12px; }
+.ch-parts-head .ch-mono { color: var(--text-tertiary); font-size: calc(12px + var(--type-shift)); }
 
 /* First sight: the parts fill in from the left, each a little after the one before. */
 .ch-parts.is-armed > .ch-parts-seg { transform-origin: 0 50%; animation: ch-grow-x var(--dur-grow) var(--ease-enter) both paused; animation-delay: calc(var(--i, 0) * var(--stagger) * 2); }

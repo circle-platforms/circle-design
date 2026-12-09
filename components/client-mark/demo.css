@@ -1,4 +1,6 @@
 .g-client-grid { --g-min: 110px; }
-.g-client-list { display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
-.g-client-sentence { font: var(--t-small); color: var(--text-secondary); }
+.g-client-list { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 10px 24px; align-items: center; margin: 0; }
+.g-client-list > div { display: contents; }
+.g-client-list dd { margin: 0; }
+.g-client-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px 32px; width: 100%; }
 .g-client-card { display: grid; grid-template-columns: repeat(2, max-content); gap: 12px 20px; }

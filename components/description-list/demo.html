@@ -1,13 +1,23 @@
-<demo title="详情栏的概况" note="名称用辅助色；值可以是文字、状态、头像加名字或链接" surface="2" layout="stack">
-  <dl class="ch-kv g-kv-panel">
-    <div><dt>类型</dt><dd>知识条目</dd></div>
-    <div><dt>位置</dt><dd><a href="#">接口规范 › 认证</a></dd></div>
-    <div><dt>状态</dt><dd><span class="ch-badge ch-badge--pass">{{i check 12}}已验证</span></dd></div>
-    <div><dt>更新</dt><dd>张三 · Cursor · 今天 10:24</dd></div>
-    <div><dt>分享</dt><dd><span class="ch-kv-inline"><span class="ch-avatars g-kv-on2" role="img" aria-label="李四、王五"><span class="ch-avatar ch-avatar--xs" data-name="李四"></span><span class="ch-avatar ch-avatar--xs" data-name="王五"></span></span>已分享给李四、王五</span></dd></div>
-    <div><dt>来源</dt><dd>错误码对照表.xlsx · 第 12–14 行</dd></div>
-    <div><dt>被引用</dt><dd><span class="ch-kv-mono">38</span> 次 · 近 30 天</dd></div>
-  </dl>
+<demo title="详情栏的概况" note="名称用辅助色；值可以是文字、状态、链接；这是控制台调用记录和知识原文的详情" surface="2" layout="stack">
+  <div class="g-grid g-kv-pair">
+    <dl class="ch-kv g-kv-panel">
+      <div><dt>时间</dt><dd><time class="ch-when" datetime="2026-12-08T10:24:37+08:00">今天 10:24</time></dd></div>
+      <div><dt>成员</dt><dd>张三</dd></div>
+      <div><dt>调用结果</dt><dd>正常</dd></div>
+      <div><dt>核对结果</dt><dd>已受理</dd></div>
+      <div><dt>错误码</dt><dd>无</dd></div>
+      <div><dt>耗时</dt><dd>840 毫秒</dd></div>
+      <div><dt>任务</dt><dd><a href="#">查看任务</a></dd></div>
+    </dl>
+    <dl class="ch-kv g-kv-panel">
+      <div><dt>来源类型</dt><dd>客户端采集</dd></div>
+      <div><dt>上传人</dt><dd>张三</dd></div>
+      <div><dt>采集时间</dt><dd><time class="ch-when" datetime="2026-11-30T09:15:02+08:00">11-30</time></dd></div>
+      <div><dt>大小</dt><dd>48.0 KB</dd></div>
+      <div><dt>团队来源</dt><dd><span class="ch-badge ch-badge--pass">{{i check 12}}已确认为团队来源</span></dd></div>
+      <div><dt>确认人</dt><dd>张三</dd></div>
+    </dl>
+  </div>
 </demo>
 
 <demo title="可以复制的值" note="悬停一行出现复制按钮；复制后对勾描出来，1.5 秒后复原" layout="stack">

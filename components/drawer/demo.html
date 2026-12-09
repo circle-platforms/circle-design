@@ -1,4 +1,4 @@
-<demo title="窄屏的详情" note="屏宽不到 1180 像素时，详情不再常驻右侧，点行从右边滑出；背后的页面变暗、轻微模糊。Esc 或点外面关闭" height="180">
+<demo title="模态抽屉" note="盖在页面上的详情：从右边滑出，背后的页面变暗、轻微模糊；Esc 或点外面关闭。两个产品现在都还没有用（控制台窄屏时详情改为主视图）" height="180">
   <div class="g-col g-drawer-demo">
     <button type="button" class="ch-btn ch-btn--secondary" command="show-modal" commandfor="dr-sheet">{{i panel-right 14}}查看详情</button>
   </div>
@@ -31,7 +31,7 @@
   </dialog>
 </demo>
 
-<demo title="工作台的抽屉" note="抽屉是布局的一部分：从会话旁边滑出，不遮住会话；顶部图标切换文件、改动、任务、网页（← → 也能切换）" layout="fill" height="340" pad="none">
+<demo title="工作台的抽屉" note="抽屉是布局的一部分：从会话旁边滑出，不遮住会话；图标切换文件、改动、后台任务、网页（← → 也能切换）" layout="fill" height="340" pad="none">
   <div class="g-drawer-wb">
     <div class="g-drawer-convo">
       <div class="g-drawer-convo-head"><span>修复刷新令牌过期后的 500</span><button type="button" class="ch-icon-btn ch-icon-btn--sm" data-ch-drawer="dw-1" aria-controls="dw-1" aria-label="显示抽屉">{{i panel-right 14}}</button></div>
@@ -43,12 +43,12 @@
           <div role="tablist" aria-label="抽屉内容">
             <button type="button" role="tab" id="dwt-1" aria-selected="true" aria-controls="dwp-1" aria-label="文件" interestfor="dw-h1">{{i files 15}}</button>
             <button type="button" role="tab" id="dwt-2" aria-selected="false" aria-controls="dwp-2" aria-label="改动" interestfor="dw-h2">{{i file-diff 15}}</button>
-            <button type="button" role="tab" id="dwt-3" aria-selected="false" aria-controls="dwp-3" aria-label="任务" interestfor="dw-h3">{{i list-checks 15}}</button>
+            <button type="button" role="tab" id="dwt-3" aria-selected="false" aria-controls="dwp-3" aria-label="后台任务" interestfor="dw-h3">{{i activity 15}}</button>
             <button type="button" role="tab" id="dwt-4" aria-selected="false" aria-controls="dwp-4" aria-label="网页" interestfor="dw-h4">{{i globe 15}}</button>
           </div>
           <div popover="hint" id="dw-h1" class="ch-tooltip ch-tooltip--below">文件</div>
           <div popover="hint" id="dw-h2" class="ch-tooltip ch-tooltip--below">改动</div>
-          <div popover="hint" id="dw-h3" class="ch-tooltip ch-tooltip--below">任务</div>
+          <div popover="hint" id="dw-h3" class="ch-tooltip ch-tooltip--below">后台任务</div>
           <div popover="hint" id="dw-h4" class="ch-tooltip ch-tooltip--below">网页</div>
           <button type="button" class="ch-icon-btn ch-icon-btn--sm ch-drawer-close" data-ch-drawer="dw-1" data-ch-drawer-action="close" aria-label="收起抽屉">{{i x 14}}</button>
         </div>
@@ -58,7 +58,7 @@
         <div class="ch-drawer-panel" role="tabpanel" id="dwp-2" aria-labelledby="dwt-2" hidden>
           <ul class="g-drawer-files"><li>{{i file-code 13}}src/auth/refresh.ts<span class="g-drawer-diff"><b>+12</b> <i>−3</i></span></li><li>{{i file-code 13}}tests/auth/refresh.test.ts<span class="g-drawer-diff"><b>+48</b></span></li></ul>
         </div>
-        <div class="ch-drawer-panel" role="tabpanel" id="dwp-3" aria-labelledby="dwt-3" hidden><p>正在运行 1 个任务：npm test -- auth · 已运行 12 秒</p></div>
+        <div class="ch-drawer-panel" role="tabpanel" id="dwp-3" aria-labelledby="dwt-3" hidden><p>正在运行 1 条命令：npm test -- auth · 已运行 12 秒</p></div>
         <div class="ch-drawer-panel" role="tabpanel" id="dwp-4" aria-labelledby="dwt-4" hidden><p>developer.example.com/docs/oauth</p></div>
       </div>
     </aside>

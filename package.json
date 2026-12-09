@@ -1,13 +1,54 @@
 {
   "name": "circle-design",
+  "version": "0.1.0",
   "private": true,
   "type": "module",
   "description": "Circle 工作台与 circle-hub 控制台共用的设计规范、组件库和精选画面",
-  "engines": { "node": ">=22" },
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/circle-platforms/circle-design.git"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "files": [
+    "dist",
+    "tokens.json",
+    "NOTICE"
+  ],
+  "exports": {
+    "./markup": {
+      "types": "./dist/lib/markup.d.ts",
+      "default": "./dist/lib/markup.js"
+    },
+    "./components/*": {
+      "types": "./dist/components/*/markup.d.ts",
+      "default": "./dist/components/*/markup.js"
+    },
+    "./console-css": {
+      "types": "./dist/console-css.d.ts",
+      "default": "./dist/console-css.js"
+    },
+    "./console.css": "./dist/console.css",
+    "./workbench.css": "./dist/workbench.css",
+    "./icons": {
+      "types": "./dist/icons.d.ts",
+      "default": "./dist/icons.js"
+    },
+    "./tokens.json": "./tokens.json"
+  },
   "scripts": {
     "dev": "node serve.mjs 8791",
     "build": "node build.mjs",
     "lint": "node lint.mjs",
-    "check": "node check.mjs"
+    "check": "node check.mjs",
+    "test": "node --test \"test/*.test.ts\"",
+    "typecheck": "tsc -p tsconfig.json",
+    "package": "node pack.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.64.0",
+    "typescript": "5.9.3"
   }
 }

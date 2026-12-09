@@ -1,56 +1,70 @@
-<demo title="一行统计" note="整块可点进详情；第一次看到时数字从 0 滚到当前值，迷你柱随之生长" layout="fill">
-  <div class="ch-stats">
-    <a class="ch-stat" href="#">
-      <span class="ch-stat-label">会话 · 近 7 天</span>
-      <span class="ch-stat-value" data-roll="61">61</span>
-      <span class="ch-stat-foot"><span class="ch-stat-delta">{{i arrow-up-right 12}}比上周多 12</span></span>
-      <span class="ch-stat-trend"><svg class="ch-spark" data-spark='{"kind":"bars","values":[9,11,8,6,2,12,13]}'></svg></span>
-    </a>
-    <a class="ch-stat" href="#">
-      <span class="ch-stat-label">事件 · 近 7 天</span>
-      <span class="ch-stat-value" data-roll="1284">1,284</span>
-      <span class="ch-stat-foot"><span class="ch-stat-delta">{{i arrow-down-right 12}}比上周少 86</span></span>
-      <span class="ch-stat-trend"><svg class="ch-spark" data-spark='{"kind":"bars","values":[87,72,118,108,38,90,102]}'></svg></span>
-    </a>
-    <a class="ch-stat" href="#">
-      <span class="ch-stat-label">被拒绝的调用 · 近 7 天</span>
-      <span class="ch-stat-value" data-roll="19">19</span>
-      <span class="ch-stat-foot"><span class="ch-stat-delta" data-tone="bad">{{i arrow-up-right 12}}比上周多 7</span></span>
-      <span class="ch-stat-trend"><svg class="ch-spark" data-s="fail" data-spark='{"kind":"bars","values":[2,4,1,0,3,5,4]}'></svg></span>
-    </a>
-    <a class="ch-stat" href="#">
-      <span class="ch-stat-label">交付的条目 · 近 7 天</span>
-      <span class="ch-stat-value" data-roll="89">89</span>
-      <span class="ch-stat-foot"><span class="ch-stat-delta" data-tone="good">{{i arrow-up-right 12}}比上周多 23</span></span>
-      <span class="ch-stat-trend"><svg class="ch-spark" data-spark='{"kind":"bars","values":[12,17,9,4,0,15,17]}'></svg></span>
-    </a>
+<demo title="记录页的四个数" note="记录 › 调用记录 与 统计 页签上方：工具调用、核对、调用出错、成员（成员看到的是“本人”）。第一次看到时数字逐位从 0 滚到当前值" layout="fill">
+  <section class="ch-stats" aria-label="所选时段的调用">
+    <div class="ch-stat"><span class="ch-stat-label">工具调用</span><span class="ch-stat-value"><span data-roll="1284">1,284</span></span><span class="ch-stat-note">所选时段</span></div>
+    <div class="ch-stat"><span class="ch-stat-label">核对</span><span class="ch-stat-value"><span data-roll="86">86</span></span><span class="ch-stat-note">其中核对有错误 3 次</span></div>
+    <div class="ch-stat"><span class="ch-stat-label">调用出错</span><span class="ch-stat-value"><span data-roll="12">12</span></span></div>
+    <div class="ch-stat"><span class="ch-stat-label">成员</span><span class="ch-stat-value"><span data-roll="4">4</span></span></div>
+  </section>
+</demo>
+
+<demo title="单位、说明与悬停" note="运行状况 › 观测自身：单位跟在数值后，说明写口径；名称下有虚线的，悬停或聚焦看说明" layout="fill">
+  <div class="g-stat-rows">
+    <section class="ch-stats" aria-label="观测自身">
+      <div class="ch-stat"><span class="ch-stat-label"><span class="ch-stat-tip" tabindex="0" interestfor="g-stat-p95">写入延迟 p95</span></span><div popover="hint" id="g-stat-p95" class="ch-tooltip">一行从进队列到写进数据库等了多久，最新 1,000 行的 p95。</div><span class="ch-stat-value"><span data-count-to="38">38</span><span class="ch-stat-unit">毫秒</span></span><span class="ch-stat-note">每 5 秒或攒够 500 行写一次</span></div>
+      <div class="ch-stat"><span class="ch-stat-label">队列</span><span class="ch-stat-value"><span data-roll="0">0</span><span class="ch-stat-unit">行</span></span><span class="ch-stat-note">上限 10,000 行</span></div>
+      <div class="ch-stat"><span class="ch-stat-label">丢弃</span><span class="ch-stat-value"><span data-roll="0">0</span><span class="ch-stat-unit">行</span></span><span class="ch-stat-note">队列满时丢弃</span></div>
+      <div class="ch-stat"><span class="ch-stat-label">写入失败</span><span class="ch-stat-value"><span data-roll="0">0</span><span class="ch-stat-unit">行</span></span></div>
+    </section>
+    <section class="ch-stats" aria-label="观测自身">
+      <div class="ch-stat"><span class="ch-stat-label">已写入</span><span class="ch-stat-value"><span data-roll="1284310">1,284,310</span><span class="ch-stat-unit">行</span></span></div>
+      <div class="ch-stat"><span class="ch-stat-label">每批写入耗时</span><span class="ch-stat-value"><span data-count-to="12">12</span><span class="ch-stat-unit">毫秒</span></span><span class="ch-stat-note">最近一批</span></div>
+      <div class="ch-stat"><span class="ch-stat-label">没有写入的样本</span><span class="ch-stat-value"><span data-roll="0">0</span><span class="ch-stat-unit">个</span></span><span class="ch-stat-note">近 24 小时</span></div>
+      <div class="ch-stat"><span class="ch-stat-label">读取失败的样本</span><span class="ch-stat-value"><span data-roll="2">2</span><span class="ch-stat-unit">个</span></span><span class="ch-stat-note">近 24 小时</span></div>
+    </section>
   </div>
 </demo>
 
-<demo title="跟随区域与单位" note="区域页面的迷你柱用区域色；单位用小号辅助色，与数字之间留空格" layout="fill">
-  <div class="g-grid g-stat-areas">
-    <div class="area-knowledge"><div class="ch-stats"><a class="ch-stat" href="#"><span class="ch-stat-label">被引用 · 近 30 天</span><span class="ch-stat-value" data-roll="1872">1,872</span><span class="ch-stat-foot"><span class="ch-stat-delta">{{i arrow-up-right 12}}比上月多 214</span></span><span class="ch-stat-trend"><svg class="ch-spark" data-spark='{"kind":"bars","values":[41,52,38,30,9,47,55,61,44,39,58,62,40,49]}'></svg></span></a></div></div>
-    <div class="area-workflow"><div class="ch-stats"><a class="ch-stat" href="#"><span class="ch-stat-label">运行 · 近 30 天</span><span class="ch-stat-value" data-roll="186">186</span><span class="ch-stat-foot"><span class="ch-stat-delta">{{i minus 12}}与上月持平</span></span><span class="ch-stat-trend"><svg class="ch-spark" data-spark='{"kind":"bars","values":[6,8,5,3,1,9,7,8,6,7,5,9,8,6]}'></svg></span></a></div></div>
-    <div><div class="ch-stats"><a class="ch-stat" href="#"><span class="ch-stat-label">数据库</span><span class="ch-stat-value"><span data-count-to="4.1" data-count-format="dec">4.1</span><small>GB</small></span><span class="ch-stat-foot">上限 10 GB</span></a></div></div>
-  </div>
-</demo>
-
-<demo title="实时更新与没有数据" note="点“来一个会话”：数字滚到新值；右边是还没有数据的样子" layout="fill">
+<demo title="实时更新与读不到" note="任务详情的“执行过程”随任务原地刷新：点“下一步”，数字从旧值滚到新值。下面一行是读不到的样子：写“未知”，说明写为什么" layout="fill" replay>
   <div class="g-stat-live" data-g-stat-live>
-    <div class="ch-stats">
-      <a class="ch-stat" href="#"><span class="ch-stat-label">会话 · 今天</span><span class="ch-stat-value" data-g-stat-value>13</span><span class="ch-stat-foot"><span class="ch-stat-delta" data-g-stat-delta>{{i arrow-up-right 12}}比昨天多 1</span></span></a>
-      <a class="ch-stat" href="#"><span class="ch-stat-label">进行中的会话</span><span class="ch-stat-value" data-g-stat-running>2</span><span class="ch-stat-foot">张三、李四</span></a>
-      <div class="ch-stat"><span class="ch-stat-label">同步冲突 · 近 7 天</span><span class="ch-stat-value is-empty">—</span><span class="ch-stat-foot">有冲突时会出现在这里</span></div>
-    </div>
-    <button type="button" class="ch-btn ch-btn--secondary ch-btn--sm" data-g-stat-add>{{i plus 14}}来一个会话</button>
+    <section class="ch-stats" aria-label="执行过程">
+      <div class="ch-stat"><span class="ch-stat-label">工具调用</span><span class="ch-stat-value"><span data-g-stat-calls>6</span></span></div>
+      <div class="ch-stat"><span class="ch-stat-label">条目</span><span class="ch-stat-value"><span data-g-stat-items>17</span></span></div>
+      <div class="ch-stat"><span class="ch-stat-label">未决项</span><span class="ch-stat-value"><span data-g-stat-pending>1</span></span></div>
+      <div class="ch-stat"><span class="ch-stat-label">等待回应中</span><span class="ch-stat-value"><span data-g-stat-waiting>1</span></span></div>
+      <div class="ch-stat"><span class="ch-stat-label">从第一次调用到最后一次</span><span class="ch-stat-value"><span data-g-stat-span>12.4</span><span class="ch-stat-unit">秒</span></span></div>
+    </section>
+    <button type="button" class="ch-btn ch-btn--secondary ch-btn--sm" data-g-stat-next>下一步</button>
+    <section class="ch-stats" aria-label="观测自身">
+      <div class="ch-stat"><span class="ch-stat-label">写入延迟 p95</span><span class="ch-stat-value is-empty">未知</span><span class="ch-stat-note">还没有写入过</span></div>
+      <div class="ch-stat"><span class="ch-stat-label">队列</span><span class="ch-stat-value is-empty">未知</span><span class="ch-stat-note">上限 10,000 行</span></div>
+    </section>
   </div>
 </demo>
 
-<demo title="详情栏里" note="紧凑版：两列、数字小一号、不加框" layout="stack" surface="2">
-  <div class="ch-stats ch-stats--plain ch-stats--compact g-stat-inspector">
-    <a class="ch-stat" href="#"><span class="ch-stat-label">读取 · 近 7 天</span><span class="ch-stat-value" data-roll="1284">1,284</span></a>
-    <a class="ch-stat" href="#"><span class="ch-stat-label">出错 · 近 7 天</span><span class="ch-stat-value" data-roll="12">12</span></a>
-    <div class="ch-stat"><span class="ch-stat-label">用时中位数</span><span class="ch-stat-value"><span data-count-to="0.8" data-count-format="dec">0.8</span><small>秒</small></span></div>
-    <div class="ch-stat"><span class="ch-stat-label">最近一次读取</span><span class="ch-stat-value">今天 10:24</span></div>
+<demo title="只有一行数据时" note="图表只有一行时退化成一个数：名称是那一行的名字，数值带单位，原来的说明放进名称的悬停里" layout="fill">
+  <div class="g-grid g-stat-single">
+    <div class="g-ex">
+      <div class="ch-stats ch-stats--plain"><div class="ch-stat"><span class="ch-stat-label"><span class="ch-stat-tip" tabindex="0" interestfor="g-stat-member">张三</span></span><div popover="hint" id="g-stat-member" class="ch-tooltip">所选时段；最多显示调用次数前 6 名</div><span class="ch-stat-value"><span data-roll="128">128</span><span class="ch-stat-unit">次</span></span></div></div>
+      <span class="g-ex-label">记录 › 统计 · 按成员</span>
+    </div>
+    <div class="g-ex">
+      <div class="ch-stats ch-stats--plain"><div class="ch-stat"><span class="ch-stat-label">提交结果</span><span class="ch-stat-value"><span data-roll="1204">1,204</span><span class="ch-stat-unit">毫秒</span></span></div></div>
+      <span class="g-ex-label">任务详情 · 耗时最长的调用</span>
+    </div>
+  </div>
+</demo>
+
+<demo title="卡片里与详情栏里" note="紧凑版：数字小一号、不加框。左边是总览的“知识库”卡，右边是知识条目详情的“被引用次数”" layout="row" surface="1">
+  <div class="g-stat-pair">
+    <section class="ch-card g-stat-card-demo" aria-labelledby="g-stat-kb">
+      <div class="ch-card-head"><h2 class="ch-card-title" id="g-stat-kb">知识库</h2><span class="ch-card-meta">当前快照</span><span class="ch-card-tail"><a class="ch-btn ch-btn--ghost ch-btn--xs" href="#">打开知识库</a></span></div>
+      <div class="ch-card-body"><div class="ch-stats ch-stats--plain ch-stats--compact"><div class="ch-stat"><span class="ch-stat-label">产品线</span><span class="ch-stat-value"><span data-roll="3">3</span></span></div><div class="ch-stat"><span class="ch-stat-label">已有知识的产品线</span><span class="ch-stat-value"><span data-roll="2">2</span></span></div></div></div>
+    </section>
+    <aside class="ch-inspector g-stat-inspector" aria-label="条目详情">
+      <div class="ch-inspector-body">
+        <div class="ch-inspector-head"><div class="ch-inspector-top"><p class="ch-inspector-kind">行为</p></div><h2 class="ch-inspector-title">登录接口在会话过期时返回 401</h2></div>
+        <div class="ch-stats ch-stats--plain ch-stats--compact"><div class="ch-stat"><span class="ch-stat-label">被引用次数</span><span class="ch-stat-value"><span data-roll="38">38</span></span></div></div>
+      </div>
+    </aside>
   </div>
 </demo>

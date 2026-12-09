@@ -1,52 +1,69 @@
-.ch-envs { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+/* 连接 › 运行环境: the tab's line of counts, the cells of the environments table, and the read-only readiness card. */
+.ch-envs { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.ch-envs-summary { margin: 0; font: var(--t-small); color: var(--text-secondary); font-variant-numeric: tabular-nums; }
 
+/* Cells: a value with a second line under it; the reasons under the state. */
+.ch-env-table td { vertical-align: top; white-space: nowrap; }
+.ch-env-cell { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-width: 0; white-space: nowrap; }
+.ch-env-cell > a { color: var(--text-primary); }
+.ch-env-cell > a:hover { color: var(--text-link); text-decoration: none; }
+.ch-env-none { color: var(--text-tertiary); }
+.ch-env-mark { display: inline-flex; align-items: center; gap: 5px; color: var(--text-secondary); }
+.ch-env-state { gap: 4px; min-width: 14ch; white-space: normal; }
+.ch-env-why { display: flex; flex-direction: column; gap: 2px; margin: 0; padding: 0; list-style: none; max-width: 30ch; font: var(--t-caption); color: var(--text-secondary); text-wrap: pretty; }
+.ch-env-why--lead { max-width: none; font: var(--t-small); }
+.ch-env-why--lead > li { display: flex; gap: 8px; }
+.ch-env-why--lead > li::before { content: ""; flex: none; width: 3px; margin-block: 3px; border-radius: var(--radius-pill); background: color-mix(in srgb, var(--status-fail) 70%, transparent); }
+
+/* A row folded into a card on a narrow table keeps its two lines together on the right. */
+@container (width < 560px) {
+  .ch-env-table td { white-space: normal; }
+  .ch-env-cell { align-items: flex-end; text-align: right; }
+  .ch-env-why { max-width: none; }
+}
+
+/* A tooltip on a heading: the dotted line says there is more to read. */
+.ch-env-tip { border-radius: 2px; text-decoration: underline dotted var(--text-tertiary); text-underline-offset: 4px; cursor: help; }
+.ch-env-tip:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+
+/* Inspector parts: a short form and a row of buttons. */
+.ch-env-form { display: flex; flex-direction: column; gap: 12px; }
+.ch-env-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* The member's line where the environments table would be. */
+.ch-env-note { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin: 0; padding: 10px 12px; border-radius: var(--radius-md); background: var(--surface-sunken); font: var(--t-small); color: var(--text-secondary); }
+.ch-env-note > .ch-i { flex: none; color: var(--text-tertiary); }
+
+/* The read-only readiness report of one environment. */
 .ch-env {
-  --flash: color-mix(in srgb, var(--status-pass) 12%, transparent);
+  container-type: inline-size;
   display: flex;
   flex-direction: column;
   gap: 12px;
   min-width: 0;
-  padding: 14px;
+  padding: 14px 16px;
   border-radius: var(--radius-lg);
   background: var(--surface-1);
   box-shadow: inset 0 0 0 1px var(--line-hairline);
 }
-.ch-env-head { display: flex; align-items: flex-start; gap: 10px; min-width: 0; }
-.ch-env-icon { flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: var(--radius-md); background: var(--surface-hover); color: var(--text-secondary); }
-.ch-env-names { display: flex; flex-direction: column; flex: 1; min-width: 0; }
-.ch-env-name { margin: 0; font: 600 14px/22px var(--font-sans); color: var(--text-primary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.ch-env-product { font: var(--t-caption); color: var(--text-tertiary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.ch-env-state { flex: none; display: inline-flex; align-items: center; gap: 6px; margin-top: 2px; font: 500 12px/18px var(--font-sans); color: var(--text-secondary); white-space: nowrap; }
-.ch-env[data-state="idle"] .ch-env-state > .ch-dot { background: var(--status-pass); }
-.ch-env[data-state="busy"] .ch-env-state { color: var(--status-info-text); }
-.ch-env[data-state="busy"] .ch-env-state > .ch-dot { background: var(--status-info); }
-.ch-env[data-state="offline"] .ch-env-state { color: var(--status-fail-text); }
-.ch-env[data-state="offline"] .ch-env-state > .ch-dot { background: var(--status-fail); }
+.ch-env-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
+.ch-env-title { margin: 0; font: var(--t-section-title); color: var(--text-primary); }
+.ch-env-observed { margin-left: auto; font: var(--t-caption); color: var(--text-tertiary); white-space: nowrap; }
+.ch-env-exec { display: flex; flex-direction: column; gap: 8px; }
+.ch-env-exec + .ch-env-exec { padding-top: 12px; box-shadow: inset 0 1px 0 var(--line-hairline); }
+.ch-env-checks { display: grid; grid-template-columns: max-content minmax(0, 1fr) max-content; margin: 0; padding: 0; list-style: none; }
+.ch-env-check { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: center; column-gap: 12px; padding: 5px 0; }
+.ch-env-check + .ch-env-check { box-shadow: inset 0 1px 0 var(--line-hairline); }
+.ch-env-check-name { min-width: 0; font: var(--t-small); color: var(--text-primary); }
+.ch-env-miss { grid-column: 2 / -1; margin: 2px 0 0; font: var(--t-caption); color: var(--text-secondary); text-wrap: pretty; }
+.ch-env-hold { display: flex; align-items: center; gap: 6px; margin: 0; font: var(--t-small); color: var(--text-secondary); }
+.ch-env-hold > .ch-i { flex: none; color: var(--text-tertiary); }
+.ch-env-line { margin: 0; font: var(--t-caption); color: var(--text-tertiary); }
+.ch-env-limits { display: flex; flex-direction: column; gap: 3px; margin: 0; padding: 10px 0 0; list-style: none; box-shadow: inset 0 1px 0 var(--line-hairline); font: var(--t-caption); color: var(--text-tertiary); }
+.ch-env-limits > li { display: flex; gap: 8px; }
+.ch-env-limits > li::before { content: "·"; flex: none; }
 
-.ch-env-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 12px; margin: 0; }
-.ch-env-facts > div { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
-.ch-env-facts dt { font: var(--t-caption); color: var(--text-tertiary); }
-.ch-env-facts dd { margin: 0; font: var(--t-small); color: var(--text-primary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.ch-env-facts dd.is-fail { color: var(--status-fail-text); }
-
-/* The last 24 hours, one cell per hour. */
-.ch-env-day { display: flex; flex-direction: column; gap: 6px; }
-.ch-env-hours { display: grid; grid-template-columns: repeat(24, minmax(0, 1fr)); gap: 2px; height: 18px; }
-.ch-env-hour { border-radius: 2px; background: var(--chart-grid); transform-origin: 50% 100%; }
-.ch-env-hours.is-armed:not(.is-seen) .ch-env-hour { transform: scaleY(0); }
-.ch-env-hours.is-seen .ch-env-hour { animation: ch-grow-y var(--dur-grow) var(--ease-enter) both; animation-delay: calc(var(--i, 0) * var(--stagger) * .5); }
-.ch-env-hour[data-h="idle"] { background: color-mix(in srgb, var(--status-pass) 70%, transparent); }
-.ch-env-hour[data-h="busy"] { background: var(--status-info); }
-.ch-env-hour[data-h="down"] { background: var(--status-fail); }
-.ch-env-day-foot { display: flex; align-items: center; gap: 10px; font: var(--t-caption); color: var(--text-tertiary); }
-.ch-env-day-foot > :last-child { margin-left: auto; }
-.ch-env-legend { display: flex; flex-wrap: wrap; gap: 4px 12px; }
-.ch-env-legend > span { display: inline-flex; align-items: center; gap: 5px; }
-.ch-env-key { width: 8px; height: 8px; border-radius: 2px; background: var(--chart-grid); }
-.ch-env-key[data-h="idle"] { background: color-mix(in srgb, var(--status-pass) 70%, transparent); }
-.ch-env-key[data-h="busy"] { background: var(--status-info); }
-.ch-env-key[data-h="down"] { background: var(--status-fail); }
-.ch-env-ratio { font: var(--t-num-small); font-variant-numeric: tabular-nums; color: var(--text-secondary); white-space: nowrap; }
-
-.ch-env-foot { display: flex; align-items: center; gap: 8px; padding-top: 10px; box-shadow: inset 0 1px 0 var(--line-hairline); }
-.ch-env-foot > a { margin-left: auto; font: 500 12px/18px var(--font-sans); }
+@container (width < 420px) {
+  .ch-env-checks { grid-template-columns: max-content minmax(0, 1fr); }
+  .ch-env-check > :nth-child(3) { display: none; }
+}

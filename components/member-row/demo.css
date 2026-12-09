@@ -1,2 +1,5 @@
-.g-member-narrow { max-width: 380px !important; }
+.g-member-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; margin-bottom: 14px; }
+.g-member-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.g-member-insp { max-width: 380px; }
+.g-member-insp--short { align-self: stretch; }
 .g-member-card { width: 100%; max-width: 270px; }

@@ -1,4 +1,4 @@
-/* Demo: the latest thought changes every second, then the block folds into its duration. */
+/* Demo: the newest heading changes as the model writes, then the label takes the duration and the heading stays. */
 /* Run fn when el is first seen; if the page is not being drawn at all (a background tab), run it anyway. */
 const seen = (el, fn) => {
   let done = false;
@@ -11,14 +11,14 @@ const seen = (el, fn) => {
 CH.init('[data-g-thinking-live]', (el) => {
   const label = el.querySelector('.ch-think-label');
   const line = el.querySelector('.ch-think-line');
-  const lines = ['先读出登录接口现有的错误码', '刷新令牌过期时抛出的是普通 Error', '全局处理把它归成未知错误，返回 500', '改动集中在 refresh.ts，先补测试'];
+  const lines = ['读出登录接口现有的错误码', '找出 500 的来源', '确定改动范围'];
   let timers = [];
   const run = () => {
     for (const t of timers) clearTimeout(t);
     timers = [];
     el.open = false;
     el.dataset.state = 'active';
-    label.textContent = '正在思考';
+    label.textContent = '思考';
     lines.forEach((text, i) => timers.push(setTimeout(() => {
       line.textContent = text;
       line.classList.remove('is-new');
@@ -27,8 +27,8 @@ CH.init('[data-g-thinking-live]', (el) => {
     }, i * 1100)));
     timers.push(setTimeout(() => {
       el.dataset.state = 'done';
-      label.textContent = '思考了 12 秒';
-      CH.announce('思考了 12 秒');
+      label.textContent = '思考 12.4 秒';
+      CH.announce('思考 12.4 秒');
     }, lines.length * 1100 + 300));
   };
   el.addEventListener('ch:replay', run);

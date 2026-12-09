@@ -1,69 +1,86 @@
-<demo title="正在运行" note="细条一段段长出，正在处理的那段有品牌色流光；做完一条，数字滚到新值、细条平滑挪一格；点右上角重播" layout="fill" replay>
-  <header class="ch-run" data-g-run>
-    <nav class="ch-run-where" aria-label="位置"><a href="#">会话</a><span aria-hidden="true">›</span><a href="#">张三 · Circle · 今天 13:09</a></nav>
-    <div class="ch-run-top">
-      <h1 class="ch-run-title"><span class="ch-run-verb">生成用例</span>登录接口在会话过期时返回 401</h1>
-      <span class="ch-run-state" data-g-run-state><span class="ch-badge ch-badge--info">{{i loader-circle 12 ch-spinning}}正在运行</span></span>
-    </div>
-    <p class="ch-run-facts"><span>张三</span><span>Circle 1.22.0</span><span>今天 13:09 开始</span><span data-g-run-time>已用 47 分钟</span></p>
-    <div class="ch-run-progress">
-      <div class="ch-run-bar" role="progressbar" aria-label="已处理 12 / 17 条" aria-valuemin="0" aria-valuemax="17" aria-valuenow="12" data-g-run-bar>
-        <span class="ch-run-seg is-pass" data-vars="--n:11"></span><span class="ch-run-seg is-fail" data-vars="--n:1"></span><span class="ch-run-seg is-run" data-vars="--n:1"></span><span class="ch-run-seg" data-vars="--n:4"></span>
+<demo title="结果出来了" note="两条请求得到回应：逐条收起，页签上的请求数滚到 0；Hub 给出结果：标签原地换成“已交付”、圆点跳变，未决标签弹出，结论一句浮上来；点右上角重播" layout="fill" surface="0" replay>
+  <div class="ch-run" data-g-run>
+    <header class="ch-page-head">
+      <nav class="ch-crumbs" aria-label="位置"><ol class="ch-crumbs-list"><li class="ch-crumbs-item"><a class="ch-crumbs-link" href="#">任务</a></li><li class="ch-crumbs-item"><span class="ch-crumbs-current" aria-current="page">生成用例</span></li></ol></nav>
+      <div class="ch-page-head-top"><div class="ch-page-head-main"><h1 class="ch-page-head-title">生成用例</h1><p class="ch-page-head-facts"><span>网关 / 10.5 / 2416</span><span>执行人 张三</span><span>开始于 今天 14:02</span></p></div></div>
+    </header>
+    <section class="ch-run-result" aria-label="任务结果">
+      <div class="ch-run-outcome">
+        <h2 class="ch-run-title">任务结果</h2>
+        <div class="ch-run-state" data-g-run-state><span class="ch-badge ch-badge--info"><span class="ch-dot ch-dot--info" aria-hidden="true"></span>等待提交中</span></div>
+        <p class="ch-run-note" data-g-run-headline>还没有校验结果。</p>
       </div>
-      <div class="ch-run-counts" data-g-run-counts><span class="ch-run-total">12 / 17 条</span><span><i class="ch-run-key is-pass"></i>已交付 11</span><span><i class="ch-run-key is-fail"></i>未通过 1</span><span><i class="ch-run-key is-run"></i>正在处理 1</span><span><i class="ch-run-key"></i>未开始 4</span></div>
-    </div>
-    <ol class="ch-run-steps" aria-label="步骤" data-g-run-steps>
-      <li class="ch-run-step" data-step="done"><span class="ch-run-step-mark">{{i check 12}}</span>读取来源</li>
-      <li class="ch-run-step" data-step="done"><span class="ch-run-step-mark">{{i check 12}}</span>生成</li>
-      <li class="ch-run-step" data-step="current" aria-current="step"><span class="ch-run-step-mark"><span class="ch-dot ch-dot--info ch-m-pulse"></span></span>提交</li>
-      <li class="ch-run-step"><span class="ch-run-step-mark"><span class="ch-dot ch-dot--pending"></span></span>验收</li>
-      <li class="ch-run-step"><span class="ch-run-step-mark"><span class="ch-dot ch-dot--pending"></span></span>交付</li>
-    </ol>
-  </header>
+      <div class="ch-run-owe">
+        <h2 class="ch-run-title" data-g-run-owe-title>还需处理 · 2 条请求等待回应中</h2>
+        <div class="ch-run-owe-body" data-g-run-owe>
+          <ul class="ch-run-asks"><li><span class="ch-run-ask-n">1</span><b>确认被测版本是否为 10.5 的 2416 构建</b></li><li><span class="ch-run-ask-n">1</span><b>提供一个可登录的测试账号</b></li></ul>
+          <p class="ch-run-more"><a href="#">查看全部请求{{i chevron-right 14}}</a></p>
+        </div>
+      </div>
+    </section>
+    <nav class="ch-page-tabs" aria-label="任务内容"><a href="#" aria-current="page">验收要求<span class="ch-page-tabs-count">7</span></a><a href="#">条目<span class="ch-page-tabs-count">17</span></a><a href="#">请求<span class="ch-page-tabs-count" data-g-run-asks>2</span></a><a href="#">过程</a><a href="#">来源<span class="ch-page-tabs-count">7</span></a><a href="#">技术信息</a></nav>
+  </div>
 </demo>
 
-<demo title="等待回应中" note="在等谁、在哪里回应、已等多久" layout="fill">
-  <header class="ch-run">
-    <div class="ch-run-top">
-      <h1 class="ch-run-title"><span class="ch-run-verb">回归范围评估</span>订单接口改动 · 12 月第 1 周</h1>
-      <span class="ch-run-state"><span class="ch-badge ch-badge--warn">{{i triangle-alert 12}}等待回应中</span></span>
-    </div>
-    <p class="ch-run-facts"><span>李四</span><span>Cursor</span><span>今天 10:02 开始</span><span>已用 1 小时 6 分</span></p>
-    <p class="ch-run-note ch-run-note--wait">{{i hourglass 14}}<span>等待 李四 在 Cursor 中回应：两个原始用例写的预期结果不一致，要选一个 · 已等 12 分钟</span></p>
-    <ol class="ch-run-steps" aria-label="步骤">
-      <li class="ch-run-step" data-step="done"><span class="ch-run-step-mark">{{i check 12}}</span>读取来源</li>
-      <li class="ch-run-step" data-step="waiting" aria-current="step"><span class="ch-run-step-mark"><span class="ch-dot ch-dot--warn"></span></span>生成</li>
-      <li class="ch-run-step"><span class="ch-run-step-mark"><span class="ch-dot ch-dot--pending"></span></span>提交</li>
-      <li class="ch-run-step"><span class="ch-run-step-mark"><span class="ch-dot ch-dot--pending"></span></span>验收</li>
-    </ol>
-  </header>
+<demo title="已拒收，还有请求等待回应中" note="结论照 Hub 的写法列出各分区的条数；请求按待补充内容归并，最多列 3 类，其余写“另有 1 类”" layout="fill" surface="0">
+  <div class="ch-run">
+    <header class="ch-page-head">
+      <nav class="ch-crumbs" aria-label="位置"><ol class="ch-crumbs-list"><li class="ch-crumbs-item"><a class="ch-crumbs-link" href="#">任务</a></li><li class="ch-crumbs-item"><span class="ch-crumbs-current" aria-current="page">用例评审</span></li></ol></nav>
+      <div class="ch-page-head-top"><div class="ch-page-head-main"><h1 class="ch-page-head-title">用例评审</h1><p class="ch-page-head-facts"><span>执行人 李四</span><span>开始于 12-07</span></p></div></div>
+    </header>
+    <section class="ch-run-result" aria-label="任务结果">
+      <div class="ch-run-outcome">
+        <h2 class="ch-run-title">任务结果</h2>
+        <div class="ch-run-state"><span class="ch-badge ch-badge--fail"><span class="ch-dot ch-dot--fail" aria-hidden="true"></span>已拒收</span></div>
+        <p class="ch-run-headline"><strong>回执：已受理；结果分类：已交付 15，已拒收 2，派发结果未确认 0，未完成 0；无结论 3</strong></p>
+      </div>
+      <div class="ch-run-owe">
+        <h2 class="ch-run-title">还需处理 · 5 条请求等待回应中</h2>
+        <div class="ch-run-owe-body">
+          <ul class="ch-run-asks">
+            <li><span class="ch-run-ask-n">2</span><b>补充第 3 步的期望结果</b></li>
+            <li><span class="ch-run-ask-n">1</span><b>确认会话过期时间是 30 分钟还是 60 分钟</b></li>
+            <li><span class="ch-run-ask-n">1</span><b>提供一个可登录的测试账号</b></li>
+          </ul>
+          <p class="ch-run-more">另有 1 类；<a href="#">查看全部请求{{i chevron-right 14}}</a></p>
+        </div>
+      </div>
+    </section>
+    <nav class="ch-page-tabs" aria-label="任务内容"><a href="#">验收要求<span class="ch-page-tabs-count">4</span></a><a href="#" aria-current="page">条目<span class="ch-page-tabs-count">17</span></a><a href="#">请求<span class="ch-page-tabs-count">5</span></a><a href="#">过程</a><a href="#">来源<span class="ch-page-tabs-count">3</span></a><a href="#">技术信息</a></nav>
+  </div>
 </demo>
 
-<demo title="已交付与失败" note="交付后进度条走满；失败写原因，并说从哪一步继续" layout="fill">
-  <div class="g-col g-run-pair">
-    <header class="ch-run">
-      <div class="ch-run-top">
-        <h1 class="ch-run-title"><span class="ch-run-verb">生成用例</span>刷新令牌过期后要求重新登录</h1>
-        <span class="ch-run-state"><span class="ch-badge ch-badge--pass">{{i check 12}}已交付</span></span>
-      </div>
-      <p class="ch-run-facts"><span>王五</span><span>Claude Code</span><span>12-05 13:09 开始</span><span>用时 2 小时 47 分</span></p>
-      <div class="ch-run-progress">
-        <div class="ch-run-bar" role="progressbar" aria-label="已处理 17 / 17 条" aria-valuemin="0" aria-valuemax="17" aria-valuenow="17"><span class="ch-run-seg is-pass" data-vars="--n:17"></span></div>
-        <div class="ch-run-counts"><span class="ch-run-total">17 / 17 条</span><span><i class="ch-run-key is-pass"></i>已交付 17</span></div>
-      </div>
+<demo title="结果标签" note="一次运行只用一个结果标签；已交付且还有未决项时，旁边另放灰框的“N 项未决”" layout="stack">
+  <div class="g-grid g-run-labels">
+    <div class="g-ex"><span class="ch-badge ch-badge--info"><span class="ch-dot ch-dot--info" aria-hidden="true"></span>等待提交中</span><span class="g-ex-label">还没有受理的提交</span></div>
+    <div class="g-ex"><span class="ch-badge ch-badge--pass"><span class="ch-dot ch-dot--pass" aria-hidden="true"></span>已交付</span><span class="g-ex-label">全部已交付 · 都有结论</span></div>
+    <div class="g-ex"><span class="ch-run-state"><span class="ch-badge ch-badge--warn"><span class="ch-dot ch-dot--warn" aria-hidden="true"></span>已交付</span><span class="ch-badge ch-badge--pending"><span class="ch-dot ch-dot--pending" aria-hidden="true"></span>4 项未决</span></span><span class="g-ex-label">全部已交付 · 还有未决项</span></div>
+    <div class="g-ex"><span class="ch-badge ch-badge--fail"><span class="ch-dot ch-dot--fail" aria-hidden="true"></span>已拒收</span><span class="g-ex-label">有条目已拒收</span></div>
+    <div class="g-ex"><span class="ch-badge ch-badge--pending"><span class="ch-dot ch-dot--pending" aria-hidden="true"></span>未完成</span><span class="g-ex-label">有条目未完成</span></div>
+    <div class="g-ex"><span class="ch-badge ch-badge--pending"><span class="ch-dot ch-dot--pending" aria-hidden="true"></span>派发结果未确认</span><span class="g-ex-label">有条目派发结果未确认</span></div>
+    <div class="g-ex"><span class="ch-badge ch-badge--pending"><span class="ch-dot ch-dot--pending" aria-hidden="true"></span>已放弃</span><span class="g-ex-label">管理员放弃了这次运行</span></div>
+    <div class="g-ex"><span class="ch-badge ch-badge--pending"><span class="ch-dot ch-dot--pending" aria-hidden="true"></span>结果暂不可用</span><span class="g-ex-label">这次读不到结果</span></div>
+  </div>
+</demo>
+
+<demo title="经管理员分享（只读）" note="别人的运行经管理员分享后可以打开，卡片下面写明只读；没有请求时“还需处理”只写一句" layout="fill" surface="0">
+  <div class="ch-run">
+    <header class="ch-page-head">
+      <nav class="ch-crumbs" aria-label="位置"><ol class="ch-crumbs-list"><li class="ch-crumbs-item"><a class="ch-crumbs-link" href="#">任务</a></li><li class="ch-crumbs-item"><span class="ch-crumbs-current" aria-current="page">生成用例</span></li></ol></nav>
+      <div class="ch-page-head-top"><div class="ch-page-head-main"><h1 class="ch-page-head-title">生成用例</h1><p class="ch-page-head-facts"><span>网关 / 10.5 / 2416</span><span>执行人 王五</span><span>开始于 今天 09:40</span></p></div></div>
     </header>
-    <header class="ch-run">
-      <div class="ch-run-top">
-        <h1 class="ch-run-title"><span class="ch-run-verb">测试环境巡检</span>测试环境 B</h1>
-        <span class="ch-run-state"><span class="ch-badge ch-badge--fail">{{i x 12}}失败</span></span>
+    <section class="ch-run-result" aria-label="任务结果">
+      <div class="ch-run-outcome">
+        <h2 class="ch-run-title">任务结果</h2>
+        <div class="ch-run-state"><span class="ch-badge ch-badge--pending"><span class="ch-dot ch-dot--pending" aria-hidden="true"></span>未完成</span></div>
+        <p class="ch-run-headline"><strong>回执：已受理；结果分类：已交付 14，已拒收 0，派发结果未确认 0，未完成 3（提交未覆盖 2，模型声明跳过 1）；无结论 3</strong></p>
       </div>
-      <p class="ch-run-facts"><span>赵六</span><span>客户端</span><span>今天 08:30 开始</span><span>用时 4 分</span></p>
-      <p class="ch-run-note ch-run-note--fail">{{i circle-x 14}}<span>测试环境 B 连不上，验收没法运行。环境恢复后从“验收”继续，前面的结果会保留。</span><a href="#">查看测试环境</a></p>
-      <ol class="ch-run-steps" aria-label="步骤">
-        <li class="ch-run-step" data-step="done"><span class="ch-run-step-mark">{{i check 12}}</span>读取来源</li>
-        <li class="ch-run-step" data-step="failed" aria-current="step"><span class="ch-run-step-mark">{{i x 12}}</span>验收</li>
-        <li class="ch-run-step"><span class="ch-run-step-mark"><span class="ch-dot ch-dot--pending"></span></span>交付</li>
-      </ol>
-    </header>
+      <div class="ch-run-owe">
+        <h2 class="ch-run-title">还需处理</h2>
+        <p class="ch-run-note">没有等待回应中的请求。</p>
+      </div>
+    </section>
+    <p class="ch-run-notice">{{i eye 14}}经管理员分享（只读）</p>
+    <nav class="ch-page-tabs" aria-label="任务内容"><a href="#" aria-current="page">验收要求<span class="ch-page-tabs-count">7</span></a><a href="#">条目<span class="ch-page-tabs-count">17</span></a><a href="#">请求<span class="ch-page-tabs-count">0</span></a><a href="#">过程</a><a href="#">来源<span class="ch-page-tabs-count">7</span></a><a href="#">技术信息</a></nav>
   </div>
 </demo>

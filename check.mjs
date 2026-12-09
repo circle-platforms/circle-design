@@ -21,7 +21,8 @@ let done = 0;
 
 async function run([id, width, theme]) {
   const ctx = await browser.newContext({ viewport: { width, height: 860 }, colorScheme: theme });
-  await ctx.addInitScript((t) => { try { localStorage.setItem('ch-theme', t); } catch {} }, theme);
+  // CH_TYPE_BASE=17px checks the pages at another base text size, as the workbench's text-size setting sets it.
+  await ctx.addInitScript(([t, base]) => { try { localStorage.setItem('ch-theme', t); } catch {} if (!base) return; const set = () => { const el = document.documentElement; if (el) el.style.setProperty('--type-base', base); return el; }; if (!set()) new MutationObserver((_, o) => { if (set()) o.disconnect(); }).observe(document, { childList: true }); }, [theme, process.env.CH_TYPE_BASE || '']);
   const page = await ctx.newPage();
   const errs = [];
   page.on('console', (m) => { if (m.type() === 'error') errs.push(m.text()); });
@@ -67,3 +68,4 @@ await browser.close();
 problems.sort((a, b) => a[0].localeCompare(b[0]));
 for (const [where, what] of problems) console.log(`${where.padEnd(34)} ${what}`);
 console.log(`\n${pages.length} 页 × ${combos.length} 种组合 · ${problems.length} 处问题`);
+process.exitCode = problems.length ? 1 : 0;

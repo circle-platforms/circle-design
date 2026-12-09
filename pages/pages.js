@@ -45,6 +45,24 @@ CH.ready(() => {
     box.addEventListener('ch:replay', () => { n = 1284; show(); });
   }
 
+  /* Swap: a passage replaced in place through a soft blur. */
+  for (const box of document.querySelectorAll('[data-g-swapdemo]')) {
+    const target = box.querySelector('[data-g-swapdemo-box]');
+    const texts = ['刷新令牌过期后应当返回 401，并在响应里说明需要重新登录。', '已改为 401：涉及 refresh.ts 里一处过期判断，测试已补上，17 条用例全部交付。'];
+    let i = 0;
+    const show = () => { if (CH.swap) CH.swap(target, document.createTextNode(texts[i])); else target.textContent = texts[i]; };
+    box.querySelector('[data-g-swapdemo-next]').addEventListener('click', () => { i = (i + 1) % texts.length; show(); });
+    box.addEventListener('ch:replay', () => { i = 0; target.textContent = texts[0]; });
+  }
+
+  /* Count: a figure rolls to its new value. */
+  for (const box of document.querySelectorAll('[data-g-countdemo]')) {
+    const v = box.querySelector('[data-g-countdemo-value]');
+    let n = 1284;
+    box.querySelector('[data-g-countdemo-next]').addEventListener('click', () => { n += Math.round(40 + Math.random() * 400); if (CH.roll) CH.roll(v, n); else v.textContent = CH.fmt.num(n); });
+    box.addEventListener('ch:replay', () => { n = 1284; if (CH.roll) CH.roll(v, n); else v.textContent = CH.fmt.num(n); });
+  }
+
   /* Reorder: sort the list; rows move with a view transition when motion is allowed. */
   for (const box of document.querySelectorAll('[data-g-reorder]')) {
     const list = box.querySelector('[data-g-reorder-list]');

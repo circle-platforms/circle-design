@@ -1,7 +1,9 @@
 // Static build into site/: one flat folder of pages plus assets/, links all relative.
 import { mkdirSync, writeFileSync, readFileSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
-import { ROOT, indexPage, componentPage, foundationPage, showcasePage, circleCss, circleJs, demosCss, demosJs, iconsJs, catalog } from './lib/render.mjs';
+import { ROOT, indexPage, componentPage, foundationPage, showcasePage, circleCss, circleJs, demosCss, demosJs, iconsJs, catalog, loadCases } from './lib/render.mjs';
+
+await loadCases();
 import { existsSync } from 'node:fs';
 
 const out = join(ROOT, 'site');

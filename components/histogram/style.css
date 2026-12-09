@@ -3,7 +3,7 @@
 .ch-histo.is-dim .ch-histo-col:not(.is-hot) { opacity: .45; }
 .ch-histo-mark { stroke: var(--text-secondary); stroke-width: 1; shape-rendering: crispEdges; }
 .ch-histo-mark.is-dashed { stroke: var(--text-tertiary); stroke-dasharray: 3 3; }
-.ch-histo-note { fill: var(--text-secondary); font: 500 11px var(--font-sans); }
+.ch-histo-note { fill: var(--text-secondary); font: 500 calc(11px + var(--type-shift)) var(--font-sans); }
 
 @media (forced-colors: active) {
   .ch-histo-bin { fill: CanvasText; }

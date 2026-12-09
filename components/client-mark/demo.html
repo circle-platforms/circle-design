@@ -1,28 +1,26 @@
-<demo title="按名字生成" note="同一个名字永远是同一个图案；只有灰阶，颜色不代表任何含义">
+<demo title="按名字生成" note="同一个名字永远是同一个图案，不分大小写；只有灰阶，颜色不代表任何含义">
   <div class="g-grid g-client-grid">
+    <div class="g-ex"><span class="ch-client-mark ch-client-mark--40" data-client-mark="circle"></span><span class="g-ex-label">circle</span></div>
     <div class="g-ex"><span class="ch-client-mark ch-client-mark--40" data-client-mark="Claude Code"></span><span class="g-ex-label">Claude Code</span></div>
     <div class="g-ex"><span class="ch-client-mark ch-client-mark--40" data-client-mark="Cursor"></span><span class="g-ex-label">Cursor</span></div>
     <div class="g-ex"><span class="ch-client-mark ch-client-mark--40" data-client-mark="Google Antigravity"></span><span class="g-ex-label">Google Antigravity</span></div>
-    <div class="g-ex"><span class="ch-client-mark ch-client-mark--40" data-client-mark="Codex"></span><span class="g-ex-label">Codex</span></div>
-    <div class="g-ex"><span class="ch-client-mark ch-client-mark--40" data-client-mark="Zed"></span><span class="g-ex-label">Zed</span></div>
-    <div class="g-ex"><span class="ch-client-mark ch-client-mark--40" data-client-mark="夜间巡检脚本"></span><span class="g-ex-label">夜间巡检脚本</span></div>
-    <div class="g-ex"><span class="ch-client-mark ch-client-mark--40" data-client-mark="Circle"></span><span class="g-ex-label">Circle</span></div>
-    <div class="g-ex"><span class="ch-client-mark ch-client-mark--40" data-client-mark=""></span><span class="g-ex-label">客户端（没报名字）</span></div>
+    <div class="g-ex"><span class="ch-client-mark ch-client-mark--40" data-client-mark="测试机"></span><span class="g-ex-label">测试机（令牌标签）</span></div>
+    <div class="g-ex"><span class="ch-client-mark ch-client-mark--40" data-client-mark=""></span><span class="g-ex-label">客户端</span></div>
   </div>
 </demo>
 
-<demo title="名字与版本" note="名字照程序自己报的写；版本用等宽辅助色；没报版本就不写" layout="stack">
-  <div class="g-client-list">
-    <span class="ch-client"><span class="ch-client-mark" data-client-mark="Circle"></span><span class="ch-client-name">Circle</span><span class="ch-client-ver">1.22.0</span></span>
-    <span class="ch-client"><span class="ch-client-mark" data-client-mark="Claude Code"></span><span class="ch-client-name">Claude Code</span><span class="ch-client-ver">2.1</span></span>
-    <span class="ch-client"><span class="ch-client-mark" data-client-mark="Cursor"></span><span class="ch-client-name">Cursor</span><span class="ch-client-ver">2.3</span></span>
-    <span class="ch-client"><span class="ch-client-mark" data-client-mark="Google Antigravity"></span><span class="ch-client-name">Google Antigravity</span></span>
-    <span class="ch-client"><span class="ch-client-mark" data-client-mark=""></span><span class="ch-client-name">客户端</span></span>
-    <span class="ch-client ch-client--off"><span class="ch-client-mark" data-client-mark="夜间巡检脚本"></span><span class="ch-client-name">夜间巡检脚本</span><span class="ch-client-ver">已收回</span></span>
-  </div>
+<demo title="名字与版本" note="名字照记录原样写，版本只来自 MCP initialize；右边的小字只为说明名字从哪来，产品里它只在技术信息的“名称来源”" layout="stack">
+  <dl class="g-client-list">
+    <div><dt><span class="ch-client"><span class="ch-client-mark" data-client-mark="circle"></span><span class="ch-client-name">circle</span><span class="ch-client-ver">1.22.0</span></span></dt><dd class="g-note">MCP initialize 报告的名字和版本</dd></div>
+    <div><dt><span class="ch-client"><span class="ch-client-mark" data-client-mark="Cursor"></span><span class="ch-client-name">Cursor</span><span class="ch-client-ver">2.3</span></span></dt><dd class="g-note">MCP initialize 报告的名字和版本</dd></div>
+    <div><dt><span class="ch-client"><span class="ch-client-mark" data-client-mark="Claude Code"></span><span class="ch-client-name">Claude Code</span></span></dt><dd class="g-note">还没报告：OAuth 登记的名字，没有版本</dd></div>
+    <div><dt><span class="ch-client"><span class="ch-client-mark" data-client-mark="Google Antigravity"></span><span class="ch-client-name">Google Antigravity</span></span></dt><dd class="g-note">还没报告：OAuth 登记的名字，没有版本</dd></div>
+    <div><dt><span class="ch-client"><span class="ch-client-mark" data-client-mark="测试机"></span><span class="ch-client-name">测试机</span></span></dt><dd class="g-note">还没报告：管理员命名的令牌标签</dd></div>
+    <div><dt><span class="ch-client"><span class="ch-client-mark" data-client-mark=""></span><span class="ch-client-name">客户端</span></span></dt><dd class="g-note">都没有</dd></div>
+  </dl>
 </demo>
 
-<demo title="尺寸" note="16 用在句子里，20 默认，24 用在行里，32 与 40 用在客户端详情">
+<demo title="尺寸" note="16 用在字段和句子里，20 默认，24 用在行里，32 与 40 用在客户端详情">
   <div class="g-grid">
     <div class="g-ex"><span class="ch-client-mark ch-client-mark--16" data-client-mark="Cursor"></span><span class="g-ex-label">16</span></div>
     <div class="g-ex"><span class="ch-client-mark" data-client-mark="Cursor"></span><span class="g-ex-label">20</span></div>
@@ -32,7 +30,18 @@
   </div>
 </demo>
 
-<demo title="在句子里" note="活动记录与事实行里，标识缩到 16 像素跟着文字走" layout="stack">
-  <p class="g-client-sentence">张三 在 <span class="ch-client ch-client--sm"><span class="ch-client-mark ch-client-mark--16" data-client-mark="Cursor"></span><span class="ch-client-name">Cursor</span></span> 里更新了 接口规范 › 认证 · 今天 10:24</p>
-  <p class="g-client-sentence">李四 在 <span class="ch-client ch-client--sm"><span class="ch-client-mark ch-client-mark--16" data-client-mark="Circle"></span><span class="ch-client-name">Circle</span></span> 里开始了 3 次会话</p>
+<demo title="在字段里" note="知识条目详情的“写入来源”：客户端写成条目这一版记下的名字，标识缩到 16 像素跟着文字走；同步写入的取同步请求所用令牌的名字" layout="stack">
+  <div class="g-client-fields">
+    <dl class="ch-kv">
+      <div><dt>写入人</dt><dd>张三</dd></div>
+      <div><dt>写入时间</dt><dd><time class="ch-when ch-when--mono" datetime="2026-12-09T10:24:00+08:00">今天 10:24</time></dd></div>
+      <div><dt>客户端</dt><dd><span class="ch-client ch-client--sm"><span class="ch-client-mark ch-client-mark--16" data-client-mark="Cursor"></span><span class="ch-client-name">Cursor</span><span class="ch-client-ver">2.3</span></span></dd></div>
+    </dl>
+    <dl class="ch-kv">
+      <div><dt>写入人</dt><dd>李四</dd></div>
+      <div><dt>写入时间</dt><dd><time class="ch-when ch-when--mono" datetime="2026-12-05T15:40:00+08:00">12-05</time></dd></div>
+      <div><dt>写入方式</dt><dd>同步</dd></div>
+      <div><dt>客户端</dt><dd><span class="ch-client ch-client--sm"><span class="ch-client-mark ch-client-mark--16" data-client-mark="Circle on lab-01"></span><span class="ch-client-name">Circle on lab-01</span></span></dd></div>
+    </dl>
+  </div>
 </demo>

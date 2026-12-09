@@ -1,16 +1,23 @@
-/* The model button shows the current choice: name, effort, and a bolt while fast mode is on. */
+/* The model and thinking-depth buttons under the message box. Each opens its own ch-menu; a choice swaps the
+   button's words in place (blur cross-fade), and a model button keeps the full ID in its title. */
 document.addEventListener('ch-select', (e) => {
   const menu = e.target.closest?.('[data-ch-model]');
-  if (!menu) return;
-  const trigger = document.querySelector(`[commandfor="${CSS.escape(menu.id)}"]`);
-  if (!trigger) return;
-  const picked = (group) => menu.querySelector(`[data-ch-model-group="${group}"] [aria-checked="true"]`);
-  const name = picked('name')?.dataset.value;
-  const effort = picked('effort')?.dataset.value;
-  const fast = menu.querySelector('[data-ch-model-fast]')?.getAttribute('aria-checked') === 'true';
-  const set = (sel, text) => { const el = trigger.querySelector(sel); if (el && text && el.textContent !== text) { el.textContent = text; el.classList.remove('ch-m-swap'); void el.offsetWidth; el.classList.add('ch-m-swap'); } };
-  set('[data-ch-model-name]', name);
-  set('[data-ch-model-effort]', effort);
-  trigger.toggleAttribute('data-fast', fast);
-  trigger.setAttribute('aria-label', `模型：${name}，推理强度：${effort}${fast ? '，快速模式' : ''}`);
+  const item = e.detail?.item;
+  if (!menu || item?.getAttribute('role') !== 'menuitemradio') return;
+  const slot = document.querySelector(`[commandfor="${CSS.escape(menu.id)}"] [data-ch-model-value]`);
+  const text = e.detail.label;
+  if (!slot || !text || slot.textContent === text) return;
+  slot.textContent = text;
+  if (slot.hasAttribute('title')) slot.title = text;
+  slot.classList.remove('ch-m-swap');
+  void slot.offsetWidth;
+  slot.classList.add('ch-m-swap');
 });
+
+/* Without CSS anchor positioning the menu is placed by script: above the button, right edges aligned. */
+document.addEventListener('toggle', (e) => {
+  const menu = e.target;
+  if (e.newState !== 'open' || CH.anchorSupported || !(menu instanceof HTMLElement) || !menu.matches('[data-ch-model]')) return;
+  const trigger = document.querySelector(`[commandfor="${CSS.escape(menu.id)}"]`);
+  if (trigger) CH.place(trigger, menu, { placement: 'top-end', gap: 7 });
+}, true);

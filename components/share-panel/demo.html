@@ -1,51 +1,81 @@
-<demo title="谁能看到" note="切换三档；指定成员时可以改权限、移除；改回“仅自己可见”先确认" layout="stack" surface="2">
+<demo title="控制台：分享一个文件夹" note="选“指定成员”或“全体管理员”，先点“预检分享”，三项检查都通过后“分享”才能点；已有的分享可以逐项收回，收回前先确认" layout="stack" surface="2">
   <section class="ch-share" data-ch-share data-g-share aria-labelledby="g-sh-t1">
-    <header class="ch-share-head"><h3 class="ch-share-title" id="g-sh-t1">分享</h3><span class="ch-share-fact" data-g-share-fact>已分享给李四、王五</span></header>
-    <div class="ch-share-modes" role="radiogroup" aria-label="谁能看到">
-      <label class="ch-share-mode"><input type="radio" name="g-sh-mode" value="private"><span class="ch-share-mode-icon">{{i lock 14}}</span><span class="ch-share-mode-text"><span class="ch-share-mode-name">仅自己可见</span><span class="ch-share-mode-desc">只在我的知识里</span></span></label>
-      <label class="ch-share-mode"><input type="radio" name="g-sh-mode" value="people" checked><span class="ch-share-mode-icon">{{i users 14}}</span><span class="ch-share-mode-text"><span class="ch-share-mode-name">指定成员</span><span class="ch-share-mode-desc">只有下面的成员能看到</span></span></label>
-      <label class="ch-share-mode"><input type="radio" name="g-sh-mode" value="all"><span class="ch-share-mode-icon">{{i building-2 14}}</span><span class="ch-share-mode-text"><span class="ch-share-mode-name">全员可见</span><span class="ch-share-mode-desc">公共空间里的所有成员都能看到</span></span></label>
+    <header class="ch-share-head"><h3 class="ch-share-title" id="g-sh-t1">分享</h3><span class="ch-share-fact" tabindex="0" interestfor="g-sh-fact-tip" data-g-share-fact>分享：已分享给 2 名成员</span></header>
+    <div popover="hint" id="g-sh-fact-tip" class="ch-tooltip">一项内容可以有多项分享设置，收回其中一项后，仍可能通过其他有效的分享读取。分享只决定谁能读取，不会创建或删除已分享到公共空间的独立副本。</div>
+    <p class="ch-share-what"><b>接口规范</b>（含全部子文件夹）· 只读</p>
+    <div class="ch-share-modes" role="radiogroup" aria-label="分享给">
+      <label class="ch-share-mode"><input type="radio" name="g-sh-mode" value="people" checked><span class="ch-share-mode-icon">{{i user-plus 14}}</span><span class="ch-share-mode-text"><span class="ch-share-mode-name">指定成员</span><span class="ch-share-mode-desc">精确输入成员用户名，不提供成员列表浏览</span></span></label>
+      <label class="ch-share-mode"><input type="radio" name="g-sh-mode" value="admins"><span class="ch-share-mode-icon">{{i shield 14}}</span><span class="ch-share-mode-text"><span class="ch-share-mode-name">全体管理员（当前 3 人）</span><span class="ch-share-mode-desc">包含以后新增的管理员；停用或降为成员后不再可读</span></span></label>
     </div>
-    <div class="ch-share-revoke" hidden data-g-share-revoke>{{i triangle-alert 14}}<p data-g-share-revoke-text>李四、王五将看不到这一条。</p><button type="button" class="ch-btn ch-btn--ghost ch-btn--xs" data-g-share-keep>取消</button><button type="button" class="ch-btn ch-btn--danger ch-btn--xs" data-g-share-revoke-ok>确认收回分享</button></div>
     <div class="ch-share-people-wrap">
       <div class="ch-share-people-inner">
-        <ul class="ch-share-people" aria-label="能看到的成员">
-          <li class="ch-share-person"><span class="ch-avatar ch-avatar--sm ch-avatar--me" data-name="张三" aria-hidden="true"></span><span class="ch-share-name">张三<small>我 · 所有者</small></span><span class="ch-share-role-fixed">可编辑</span></li>
-          <li class="ch-share-person"><span class="ch-avatar ch-avatar--sm" data-name="李四" aria-hidden="true"></span><span class="ch-share-name">李四<small>测试组</small></span><span class="ch-share-role"><select aria-label="李四的权限"><option>可查看</option><option>可编辑</option></select>{{i chevron-down 12}}</span><button type="button" class="ch-icon-btn ch-icon-btn--sm" aria-label="移除 李四" data-ch-share-remove>{{i x 14}}</button></li>
-          <li class="ch-share-person"><span class="ch-avatar ch-avatar--sm" data-name="王五" aria-hidden="true"></span><span class="ch-share-name">王五<small>接口组</small></span><span class="ch-share-role"><select aria-label="王五的权限"><option>可查看</option><option selected>可编辑</option></select>{{i chevron-down 12}}</span><button type="button" class="ch-icon-btn ch-icon-btn--sm" aria-label="移除 王五" data-ch-share-remove>{{i x 14}}</button></li>
-        </ul>
-        <label class="ch-share-add">{{i user-plus 14}}<input type="text" placeholder="添加成员：输入姓名" aria-label="添加成员"></label>
+        <label class="ch-share-add">{{i user-round 14}}<input type="text" value="赵六" aria-label="成员用户名" autocomplete="off"></label>
       </div>
     </div>
-    <footer class="ch-share-foot"><button type="button" class="ch-btn ch-btn--secondary ch-btn--sm">{{i share-2 14}}分享到公共空间…</button><span class="ch-share-note">放进团队文件夹，所有成员都能引用</span></footer>
+    <div class="ch-share-check-foot"><span class="ch-share-note" data-g-share-pre-note>预检不写入任何内容</span><button type="button" class="ch-btn ch-btn--secondary ch-btn--sm" data-g-share-precheck>预检分享</button><button type="button" class="ch-btn ch-btn--primary ch-btn--sm" aria-disabled="true" interestfor="g-sh-grant-why" data-g-share-grant>分享</button></div>
+    <div popover="hint" id="g-sh-grant-why" class="ch-tooltip" data-g-share-grant-why>先预检，检查都通过后才能分享</div>
+    <ul class="ch-share-checks" aria-label="自动检查" data-g-share-prechecks>
+      <li class="ch-share-check" data-state="pending"><span class="ch-share-check-mark">{{i circle-dashed 14}}</span><span class="ch-share-check-text"><span>凭据扫描</span></span><span class="ch-share-check-state">未运行</span></li>
+      <li class="ch-share-check" data-state="pending"><span class="ch-share-check-mark">{{i circle-dashed 14}}</span><span class="ch-share-check-text"><span>引用私人凭据来源的条目</span></span><span class="ch-share-check-state">未运行</span></li>
+      <li class="ch-share-check" data-state="pending"><span class="ch-share-check-mark">{{i circle-dashed 14}}</span><span class="ch-share-check-text"><span>仅本机内容</span></span><span class="ch-share-check-state">未运行</span></li>
+    </ul>
+    <div class="ch-share-revoke" hidden data-g-share-revoke>{{i triangle-alert 14}}<p data-g-share-revoke-text>收回这项分享后，不能再通过它读取；仍可能通过其他有效的分享读取。已读或已引用的内容无法追回。</p><button type="button" class="ch-btn ch-btn--ghost ch-btn--xs" data-g-share-keep>取消</button><button type="button" class="ch-btn ch-btn--danger ch-btn--xs" data-g-share-revoke-ok>收回分享</button></div>
+    <ul class="ch-share-people" aria-label="已有的分享" data-g-share-grants>
+      <li class="ch-share-person"><span class="ch-avatar ch-avatar--sm" data-name="李四" aria-hidden="true"></span><span class="ch-share-name">李四<small>接口规范（含全部子文件夹）· 只读 · 11-03</small></span><button type="button" class="ch-btn ch-btn--ghost ch-btn--xs" aria-label="收回 李四 的分享…" data-g-share-ask>收回分享…</button></li>
+      <li class="ch-share-person"><span class="ch-avatar ch-avatar--sm" data-name="王五" aria-hidden="true"></span><span class="ch-share-name">王五<small>接口规范（含全部子文件夹）· 只读 · 11-02</small></span><button type="button" class="ch-btn ch-btn--ghost ch-btn--xs" aria-label="收回 王五 的分享…" data-g-share-ask>收回分享…</button></li>
+    </ul>
   </section>
 </demo>
 
-<demo title="分享到公共空间前的预检" note="逐项检查：品牌彗星圈转着，有了结果圆底弹出、对勾描出来；全部做完后才能确认。点右上角重播" layout="stack" surface="3" replay>
+<demo title="控制台：分享到公共空间预检" note="只有本人的已验证条目能分享到公共空间。预检逐项进行：检查中是品牌色的彗星圈、文字有扫光；有了结果圆底弹出、描出对勾。全部通过后“确认分享到公共空间”才能点。点右上角重播" layout="stack" surface="3" replay>
   <section class="ch-share" data-g-share-check aria-labelledby="g-sh-t2">
-    <header class="ch-share-head"><h3 class="ch-share-title" id="g-sh-t2">分享到公共空间</h3></header>
-    <p class="ch-share-what">“登录接口在会话过期时返回 401”会放进 <b>团队 › 接口规范 › 认证</b>，公共空间里的所有成员都能看到和引用；之后的修改也会同步到公共空间。</p>
-    <ul class="ch-share-checks" aria-label="检查">
-      <li class="ch-share-check" data-state="pending" data-g-share-result="pass"><span class="ch-share-check-mark">{{i circle-dashed 14}}</span><span class="ch-share-check-text"><span>2 条来源都已验证</span></span></li>
-      <li class="ch-share-check" data-state="pending" data-g-share-result="pass"><span class="ch-share-check-mark">{{i circle-dashed 14}}</span><span class="ch-share-check-text"><span>公共空间里没有同名的条目</span></span></li>
-      <li class="ch-share-check" data-state="pending" data-g-share-result="warn"><span class="ch-share-check-mark">{{i circle-dashed 14}}</span><span class="ch-share-check-text"><span>正文提到“王五的测试机”</span><small>确认可以给所有成员看；不合适就先改掉再分享</small></span></li>
-      <li class="ch-share-check" data-state="pending" data-g-share-result="pass"><span class="ch-share-check-mark">{{i circle-dashed 14}}</span><span class="ch-share-check-text"><span>没有令牌、密码之类的内容</span></span></li>
+    <header class="ch-share-head"><h3 class="ch-share-title" id="g-sh-t2" tabindex="0" interestfor="g-sh-t2-tip">分享到公共空间预检</h3></header>
+    <div popover="hint" id="g-sh-t2-tip" class="ch-tooltip">分享到公共空间是提交一份独立的公共空间副本，不是开放我的条目的访问权限。我的原条目与分享保留；公共空间条目标明提交人，本人和管理员可撤回，撤回不能追回已读内容。确认时重新执行全部检查。</div>
+    <p class="ch-share-what">我的：保留不变 · 仅自己可见<br>公共空间：新写入一条 · 全员可见</p>
+    <div class="ch-share-dest">
+      <div class="ch-field"><label class="ch-field-label" for="g-sh-dest">公共空间文件夹</label><div class="ch-input ch-input--sm"><input id="g-sh-dest" value="/接口规范/认证"></div></div>
+      <button type="button" class="ch-btn ch-btn--secondary ch-btn--sm">重新预检</button>
+    </div>
+    <ul class="ch-share-checks" aria-label="自动检查">
+      <li class="ch-share-check" data-state="pending"><span class="ch-share-check-mark">{{i circle-dashed 14}}</span><span class="ch-share-check-text"><span>来源可解析</span></span><span class="ch-share-check-state">未运行</span></li>
+      <li class="ch-share-check" data-state="pending"><span class="ch-share-check-mark">{{i circle-dashed 14}}</span><span class="ch-share-check-text"><span>引文逐字一致</span></span><span class="ch-share-check-state">未运行</span></li>
+      <li class="ch-share-check" data-state="pending"><span class="ch-share-check-mark">{{i circle-dashed 14}}</span><span class="ch-share-check-text"><span>来源可共享</span></span><span class="ch-share-check-state">未运行</span></li>
+      <li class="ch-share-check" data-state="pending"><span class="ch-share-check-mark">{{i circle-dashed 14}}</span><span class="ch-share-check-text"><span>与团队条目不重复</span></span><span class="ch-share-check-state">未运行</span></li>
+      <li class="ch-share-check" data-state="pending"><span class="ch-share-check-mark">{{i circle-dashed 14}}</span><span class="ch-share-check-text"><span>凭据扫描</span></span><span class="ch-share-check-state">未运行</span></li>
     </ul>
-    <p class="ch-share-done" hidden data-g-share-done>{{i circle-check 16 ch-m-draw}}已分享到公共空间 › 接口规范 › 认证</p>
-    <footer class="ch-share-check-foot"><span class="ch-share-note" data-g-share-status>正在检查</span><button type="button" class="ch-btn ch-btn--ghost ch-btn--sm">取消</button><button type="button" class="ch-btn ch-btn--primary ch-btn--sm" aria-disabled="true" data-g-share-confirm interestfor="g-sh-why">确认分享到公共空间</button></footer>
-    <div popover="hint" id="g-sh-why" class="ch-tooltip" data-g-share-why>检查做完后才能分享</div>
+    <p class="ch-share-done" hidden data-g-share-done>{{i circle-check 16 ch-m-draw}}已分享到公共空间 · 1 条</p>
+    <footer class="ch-share-check-foot"><span class="ch-share-note" data-g-share-status>正在检查</span><button type="button" class="ch-btn ch-btn--primary ch-btn--sm" aria-disabled="true" data-g-share-confirm interestfor="g-sh-why">确认分享到公共空间</button></footer>
+    <div popover="hint" id="g-sh-why" class="ch-tooltip" data-g-share-why>检查全部通过后才能分享</div>
   </section>
 </demo>
 
-<demo title="检查没通过" note="有不通过的项时不能确认，原因写在项里，悬停按钮也能看到" layout="stack" surface="3">
+<demo title="检查没通过" note="检查在第一项没通过处停下，后面的保持“未运行”；原因、拒收码和处理办法写在项里，确认不可用" layout="stack" surface="3">
   <section class="ch-share" aria-labelledby="g-sh-t3">
-    <header class="ch-share-head"><h3 class="ch-share-title" id="g-sh-t3">分享到公共空间</h3></header>
-    <ul class="ch-share-checks" aria-label="检查">
-      <li class="ch-share-check" data-state="pass"><span class="ch-share-check-mark">{{i check 14}}</span><span class="ch-share-check-text"><span>2 条来源都已验证</span></span></li>
-      <li class="ch-share-check" data-state="fail"><span class="ch-share-check-mark">{{i x 14}}</span><span class="ch-share-check-text"><span>公共空间里已有同名的条目</span><small>“访问令牌有效期 30 分钟” · 王五 · 11-02。改个标题，或者先把两条合并。</small></span></li>
-      <li class="ch-share-check" data-state="pass"><span class="ch-share-check-mark">{{i check 14}}</span><span class="ch-share-check-text"><span>没有令牌、密码之类的内容</span></span></li>
+    <header class="ch-share-head"><h3 class="ch-share-title" id="g-sh-t3">分享到公共空间预检</h3></header>
+    <ul class="ch-share-checks" aria-label="自动检查">
+      <li class="ch-share-check" data-state="pass"><span class="ch-share-check-mark">{{i check 14}}</span><span class="ch-share-check-text"><span>来源可解析</span></span><span class="ch-share-check-state">通过</span></li>
+      <li class="ch-share-check" data-state="pass"><span class="ch-share-check-mark">{{i check 14}}</span><span class="ch-share-check-text"><span>引文逐字一致</span></span><span class="ch-share-check-state">通过</span></li>
+      <li class="ch-share-check" data-state="pass"><span class="ch-share-check-mark">{{i check 14}}</span><span class="ch-share-check-text"><span>来源可共享</span></span><span class="ch-share-check-state">通过</span></li>
+      <li class="ch-share-check" data-state="fail"><span class="ch-share-check-mark">{{i x 14}}</span><span class="ch-share-check-text"><span>与团队条目不重复</span><small>团队空间已包含相同内容；使用已有团队条目，或修改陈述后重新核对依据 · 拒收码 SHARE_DUPLICATE</small><a href="#">已有公共空间条目</a></span><span class="ch-share-check-state">未通过</span></li>
+      <li class="ch-share-check" data-state="pending"><span class="ch-share-check-mark">{{i circle-dashed 14}}</span><span class="ch-share-check-text"><span>凭据扫描</span></span><span class="ch-share-check-state">未运行</span></li>
     </ul>
-    <footer class="ch-share-check-foot"><button type="button" class="ch-btn ch-btn--ghost ch-btn--sm">取消</button><button type="button" class="ch-btn ch-btn--primary ch-btn--sm" aria-disabled="true" interestfor="g-sh-why2">确认分享到公共空间</button></footer>
-    <div popover="hint" id="g-sh-why2" class="ch-tooltip">公共空间里已有同名的条目，改个标题或先合并</div>
+    <footer class="ch-share-check-foot"><button type="button" class="ch-btn ch-btn--primary ch-btn--sm" aria-disabled="true" interestfor="g-sh-why2">确认分享到公共空间</button></footer>
+    <div popover="hint" id="g-sh-why2" class="ch-tooltip">与团队条目不重复 未通过：使用已有团队条目，或修改陈述后重新预检</div>
   </section>
+</demo>
+
+<demo title="Circle 工作台：分享到团队" note="先填团队文件夹，点“检查更改”；检查后写明放到哪里、会创建独立的团队副本，再确认。服务器拒绝时原样写出它给的原因和处理办法" layout="row" surface="3">
+  <div class="g-share-pair">
+    <section class="ch-share" aria-labelledby="g-sh-t4">
+      <header class="ch-share-head"><h3 class="ch-share-title" id="g-sh-t4">分享到团队</h3></header>
+      <p class="ch-share-what">登录接口在会话过期时返回 401<br><b>团队 › 接口规范 › 认证</b></p>
+      <p class="ch-share-note">此操作将创建独立的团队副本</p>
+      <footer class="ch-share-check-foot"><button type="button" class="ch-btn ch-btn--ghost ch-btn--sm">取消</button><button type="button" class="ch-btn ch-btn--primary ch-btn--sm">确认分享到团队</button></footer>
+    </section>
+    <section class="ch-share" aria-labelledby="g-sh-t5">
+      <header class="ch-share-head"><h3 class="ch-share-title" id="g-sh-t5">分享到团队</h3></header>
+      <div class="ch-share-refusal" role="alert">{{i circle-x 16}}<div><p class="ch-share-refusal-title">服务器拒绝了这次分享</p><p>团队空间已包含相同内容</p><p>使用已有团队条目，或修改陈述后重新核对依据</p></div></div>
+      <footer class="ch-share-check-foot"><button type="button" class="ch-btn ch-btn--ghost ch-btn--sm">取消</button><button type="button" class="ch-btn ch-btn--primary ch-btn--sm">重新检查分享</button></footer>
+    </section>
+  </div>
 </demo>

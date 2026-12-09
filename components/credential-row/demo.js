@@ -1,30 +1,31 @@
-/* Demo: revoking keeps the row, steps it back and says who did it. */
-CH.init('[data-g-creds]', (list) => {
-  const before = list.innerHTML;
-  const wire = () => {
-    for (const ok of list.querySelectorAll('[data-g-cred-revoke]')) {
-      ok.addEventListener('click', () => {
-        const pop = ok.closest('[popover]');
-        const row = ok.closest('.ch-cred');
-        ok.setAttribute('aria-busy', 'true');
-        setTimeout(() => {
-          pop.hidePopover();
-          row.dataset.state = 'revoked';
-          row.querySelector('.ch-cred-actions').innerHTML = '<span class="ch-cred-revoked ch-m-swap">已收回 · 张三 · 刚刚</span>';
-          row.classList.remove('ch-m-flash');
-          void row.offsetWidth;
-          row.classList.add('ch-m-flash');
-          CH.announce('已收回');
-          (row.nextElementSibling?.querySelector('button') || row.previousElementSibling?.querySelector('button'))?.focus();
-        }, 600);
-      });
+/* Demo: choosing a row puts that credential in the inspector; the content swaps, the pane stays. A revoked one has no actions. */
+CH.init('[data-g-creds]', (split) => {
+  const stage = split.closest('.g-stage-inner') || document;
+  const body = split.querySelector('[data-g-cred-body]');
+  const actions = split.querySelector('[data-g-cred-actions]');
+  const rows = [...split.querySelectorAll('tr[data-g-cred]')];
+  const select = (row, focus) => {
+    if (row.getAttribute('aria-selected') === 'true') return;
+    const c = JSON.parse(row.dataset.gCred);
+    for (const r of rows) {
+      const on = r === row;
+      r.classList.toggle('is-selected', on);
+      if (on) r.setAttribute('aria-selected', 'true'); else r.removeAttribute('aria-selected');
     }
+    const values = { ...c, content: c.revoked ? '已吊销' : '已加密' };
+    for (const el of stage.querySelectorAll('[data-g-cred-f]')) el.textContent = values[el.dataset.gCredF] ?? '';
+    actions.hidden = !!c.revoked;
+    if (CH.motionOK()) {
+      body.classList.remove('is-entering');
+      void body.offsetWidth;
+      body.classList.add('is-entering');
+    }
+    if (focus) CH.announce(`凭据 ${c.name}`);
   };
-  wire();
-  document.addEventListener('ch:replay', (e) => {
-    if (!e.target.contains(list)) return;
-    for (const p of list.querySelectorAll('[popover]')) if (p.matches(':popover-open')) p.hidePopover();
-    list.innerHTML = before;
-    wire();
+  split.addEventListener('click', (e) => {
+    const row = e.target.closest('tr[data-g-cred]');
+    if (!row || e.target.closest('.ch-tech')) return;
+    e.preventDefault();
+    select(row, e.detail === 0);
   });
 });

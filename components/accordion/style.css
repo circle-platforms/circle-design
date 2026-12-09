@@ -11,7 +11,7 @@
   padding: 10px 4px;
   border-radius: var(--radius-sm);
   color: var(--text-primary);
-  font: 500 14px/22px var(--font-sans);
+  font: 500 calc(14px + var(--type-shift))/calc(22px + var(--type-shift)) var(--font-sans);
   list-style: none;
   cursor: pointer;
   user-select: none;
@@ -37,5 +37,5 @@
 .ch-accordion-item[open] > .ch-accordion-body { animation: ch-swap-in var(--dur-slow) var(--ease-enter) both; }
 
 /* Compact: the detail panel's sections. */
-.ch-accordion--sm .ch-accordion-item > summary { min-height: 36px; padding: 6px 2px; font: 500 13px/20px var(--font-sans); }
+.ch-accordion--sm .ch-accordion-item > summary { min-height: 36px; padding: 6px 2px; font: 500 calc(13px + var(--type-shift))/calc(20px + var(--type-shift)) var(--font-sans); }
 .ch-accordion--sm .ch-accordion-body { padding: 0 2px 12px 24px; }

@@ -1,13 +1,19 @@
 // Checks every component against the library's rules. node lint.mjs [id ...]
-import { catalog, builtIds, loadComponent, demos, scriptIcons, syntaxError } from './lib/render.mjs';
+import { catalog, builtIds, loadComponent, demos, scriptIcons, syntaxError, loadCases, hasCase } from './lib/render.mjs';
 import { hasIcon } from './lib/icons.mjs';
+import { readFileSync, existsSync } from 'node:fs';
+
+// The components each product takes (products/*.json): rules that hold only where a product loads the styles.
+const productList = (p) => new Set(JSON.parse(readFileSync(new URL(`./products/${p}.json`, import.meta.url), 'utf8')).components);
+const forConsole = productList('console');
 
 const cat = catalog();
+await loadCases();
 const known = new Map(cat.items.map((i) => [i.id, i]));
 const only = process.argv.slice(2);
 const ids = only.length ? only : builtIds();
 const SHARED = new Set(['ch-gradtext', 'ch-m-rise', 'ch-m-pop', 'ch-m-swap', 'ch-m-emph', 'ch-m-grow-y', 'ch-m-grow-x', 'ch-m-drawline', 'ch-m-fade', 'ch-m-flash', 'ch-m-stagger', 'ch-m-sheen', 'ch-m-pulse', 'ch-m-blip', 'ch-m-draw', 'ch-i', 'ch-mono', 'ch-num', 'ch-time', 'ch-visually-hidden', 'ch-dot', 'ch-dot--pass', 'ch-dot--fail', 'ch-dot--warn', 'ch-dot--info', 'ch-dot--pending', 'ch-float', 'ch-logo', 'ch-hubmark', 'ch-spinning', 'ch-replaying', 'area-knowledge', 'area-workflow', 'area-task', 'area-alert']);
-const MOTION = new Set(['rise', 'pop', 'swap', 'fade', 'out', 'glide', 'slide', 'expand', 'reorder', 'page', 'press', 'count', 'grow', 'line', 'flash', 'blip', 'draw', 'twinkle', 'pulse', 'sheen', 'caret', 'progress', 'sweep', 'beam', 'ring', 'orbit', 'drape', 'floor']);
+const MOTION = new Set(['rise', 'pop', 'swap', 'fade', 'out', 'glide', 'slide', 'expand', 'reorder', 'page', 'press', 'count', 'grow', 'line', 'flash', 'blip', 'draw', 'pulse', 'sheen', 'caret', 'progress', 'sweep', 'beam', 'ring', 'orbit', 'drape', 'floor']);
 const BANNED = [['共享给我的', '与我共享'], ['出处', '来源'], ['依据', '来源'], ['可见范围', '分享'], ['授权', '分享'], ['提交共享', '分享到团队'], ['添加条目', '新建'], ['已核验', '已验证'], ['未核验', '待验证'], ['修订引文', '更新了来源'], ['目录', '文件夹'], ['种类', '类型'], ['继承自上级', '同文件夹设置'], ['暂无数据', '说清楚这里会出现什么'], ['等待你', '等待处理'], ['你的', '我的 / 不写主语'], ['请稍候', '等待××中 / 正在××'], ['加载中...', '正在××']];
 
 const owner = new Map();
@@ -54,11 +60,25 @@ for (const id of ids) {
   for (const d of css.match(/(?:transition|animation)[^;{}]*?\b(?!0m?s\b)\d+(?:\.\d+)?m?s\b/g) || []) add('warn', `写死的时长：${d.trim().slice(0, 80)}（用 --dur-*）`);
   if (/font-weight:\s*(700|800|900|bold)|\b(700|800|900)\s+\d+px/.test(css)) add('error', '字重超过 600');
   if (/@media\s*\(prefers-reduced-motion/.test(css)) add('warn', '组件里不必判断减少动效：时长变量会自动归零');
+  // Type follows the base size (--type-base): every pixel size in a font declaration moves with --type-shift.
+  for (const d of css.match(/\bfont(?:-size)?:[^;{}]*/g) || []) {
+    const bare = d.replace(/calc\([^)]*var\(--type-shift\)\)/g, '');
+    if (/\b[\d.]+px\b/.test(bare)) add('error', `写死的字号：${d.trim().slice(0, 70)}（写成 calc(13px + var(--type-shift)) 或用 --t-*）`);
+  }
+  // The console's Content-Security-Policy allows images from its own origin only (img-src 'self').
+  if (forConsole.has(id) && /url\(\s*["']?data:/.test(c.css)) add('error', 'style.css 里有 data: 图片：控制台用这个组件，它的内容安全策略会挡住');
+  // Markup functions take every word from the caller: no wording in markup.ts.
+  const markupFile = new URL(`./components/${id}/markup.ts`, import.meta.url);
+  if (existsSync(markupFile)) {
+    const code = readFileSync(markupFile, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/.*$/gm, '');
+    if (/[一-鿿]/.test(code)) add('error', 'markup.ts 里写了中文：标记函数的文字都由调用方传入');
+  }
 
   // Markup: no style attributes, icons exist, wording.
   const html = c.demo + c.card;
   if (/\sstyle="/.test(html)) add('error', 'HTML 里有 style 属性（控制台的内容安全策略会拒绝；用类或 data-vars）');
   for (const [, name] of html.matchAll(/\{\{i ([a-z0-9-]+)/g)) if (!hasIcon(name)) add('error', `没有这个图标：${name}`);
+  for (const [, key] of html.matchAll(/\{\{case ([a-z0-9-]+\/[a-z0-9-]+)\}\}/g)) if (!hasCase(key)) add('error', `没有这个示例：${key}（components/${key.split('/')[0]}/demos.ts）`);
   for (const name of scriptIcons(c.js + c.demoJs)) if (!hasIcon(name)) add('error', `脚本声明的图标不存在：${name}`);
   for (const name of new Set([...(c.js + c.demoJs).matchAll(/CH\.icon\('([a-z0-9-]+)'/g)].map((x) => x[1]))) if (!scriptIcons(c.js + c.demoJs).has(name)) add('error', `脚本用了 CH.icon('${name}') 但没在 /* icons: */ 里声明`);
   const text = html.replace(/<[^>]+>/g, ' ') + JSON.stringify(m);

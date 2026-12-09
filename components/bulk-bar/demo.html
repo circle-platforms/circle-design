@@ -1,20 +1,18 @@
-<demo title="勾选后出现" note="勾几行看操作条弹上来；数字滚到新值；“取消选择”或 Esc 清空" layout="stack" height="420" replay>
+<demo title="勾选后出现" note="“我的”文件夹里勾几条已验证的条目，看操作条弹上来；数字滚到新值；“取消选择”或 Esc 清空" layout="stack" height="420" replay>
   <div class="g-bulk-wrap">
-    <div class="g-bulk-list" id="bk-list" role="group" aria-label="知识条目">
-      <label class="g-bulk-head"><input type="checkbox" data-ch-select-all aria-label="全选"><span>标题</span><span class="g-bulk-col">更新</span></label>
-      <label class="g-bulk-row" data-ch-row><input type="checkbox" data-ch-select><span class="g-bulk-title">登录接口在会话过期时返回 401</span><span class="ch-time">今天 10:24</span></label>
-      <label class="g-bulk-row" data-ch-row><input type="checkbox" data-ch-select><span class="g-bulk-title">刷新令牌过期后要求重新登录</span><span class="ch-time">今天 09:12</span></label>
-      <label class="g-bulk-row" data-ch-row><input type="checkbox" data-ch-select><span class="g-bulk-title">错误码 1042 的含义与处理</span><span class="ch-time">昨天 18:30</span></label>
-      <div class="g-bulk-row" data-ch-row><input type="checkbox" data-ch-select disabled aria-label="选择 旧版登录说明"><span class="g-bulk-title">旧版登录说明<span class="ch-badge ch-badge--warn ch-badge--sm">{{i triangle-alert 11}}被取代</span><button type="button" class="ch-toggletip-btn" aria-label="为什么不能选" interestfor="bk-why">{{i circle-help 14}}</button></span><span class="ch-time">10-28</span></div>
-      <div popover="hint" id="bk-why" class="ch-tooltip">被取代的条目不能批量操作，先打开取代它的新条目</div>
-      <label class="g-bulk-row" data-ch-row><input type="checkbox" data-ch-select><span class="g-bulk-title">分页参数的上限</span><span class="ch-time">10-26</span></label>
+    <div class="g-bulk-list" id="bk-list" role="group" aria-label="知识">
+      <label class="g-bulk-head"><input type="checkbox" data-ch-select-all aria-label="全选"><span>陈述</span><span class="g-bulk-col">状态</span></label>
+      <label class="g-bulk-row" data-ch-row><input type="checkbox" data-ch-select aria-label="选择条目"><span class="g-bulk-title">登录接口在会话过期时返回 401</span><span class="ch-badge ch-badge--pass"><span class="ch-dot ch-dot--pass"></span>已验证</span></label>
+      <label class="g-bulk-row" data-ch-row><input type="checkbox" data-ch-select aria-label="选择条目"><span class="g-bulk-title">刷新令牌过期后要求重新登录</span><span class="ch-badge ch-badge--pass"><span class="ch-dot ch-dot--pass"></span>已验证</span></label>
+      <label class="g-bulk-row" data-ch-row><input type="checkbox" data-ch-select aria-label="选择条目"><span class="g-bulk-title">错误码 1042 的含义与处理</span><span class="ch-badge ch-badge--pass"><span class="ch-dot ch-dot--pass"></span>已验证</span></label>
+      <div class="g-bulk-row" data-ch-row><input type="checkbox" data-ch-select disabled aria-label="无法选择条目"><span class="g-bulk-title">分页参数的上限<button type="button" class="ch-toggletip-btn" aria-label="为什么不能选" interestfor="bk-why">{{i circle-help 14}}</button></span><span class="ch-badge ch-badge--pending"><span class="ch-dot ch-dot--pending"></span>待验证</span></div>
+      <div popover="hint" id="bk-why" class="ch-tooltip">只有本人的已验证条目可以分享到公共空间</div>
+      <label class="g-bulk-row" data-ch-row><input type="checkbox" data-ch-select aria-label="选择条目"><span class="g-bulk-title">单点登录的回调地址必须使用 HTTPS</span><span class="ch-badge ch-badge--pass"><span class="ch-dot ch-dot--pass"></span>已验证</span></label>
     </div>
     <div class="ch-bulkbar ch-bulkbar--sticky" role="toolbar" aria-label="对已选条目的操作" data-for="bk-list" hidden>
       <span class="ch-bulkbar-count">已选 <b>0</b> 条</span>
       <div class="ch-bulkbar-actions">
-        <button type="button" class="ch-btn ch-btn--ghost ch-btn--sm">{{i share-2 14}}分享到公共空间…</button>
-        <button type="button" class="ch-btn ch-btn--ghost ch-btn--sm">{{i download 14}}导出</button>
-        <button type="button" class="ch-btn ch-btn--danger ch-btn--sm">{{i trash-2 14}}删除…</button>
+        <button type="button" class="ch-btn ch-btn--primary ch-btn--sm">{{i share-2 14}}分享到公共空间…</button>
         <span class="ch-bulkbar-sep" aria-hidden="true"></span>
         <button type="button" class="ch-btn ch-btn--ghost ch-btn--sm" data-ch-bulk-clear>取消选择</button>
       </div>
@@ -23,11 +21,10 @@
 </demo>
 
 <demo title="外观" note="浮层底色与浮层阴影；窄处操作换到第二行" layout="stack">
-  <div class="ch-bulkbar" role="toolbar" aria-label="对已选会话的操作">
+  <div class="ch-bulkbar" role="toolbar" aria-label="对已选条目的操作">
     <span class="ch-bulkbar-count">已选 <b>12</b> 条</span>
     <div class="ch-bulkbar-actions">
-      <button type="button" class="ch-btn ch-btn--ghost ch-btn--sm">{{i download 14}}导出</button>
-      <button type="button" class="ch-btn ch-btn--ghost ch-btn--sm">{{i archive 14}}归档</button>
+      <button type="button" class="ch-btn ch-btn--primary ch-btn--sm">{{i share-2 14}}分享到公共空间…</button>
       <span class="ch-bulkbar-sep" aria-hidden="true"></span>
       <button type="button" class="ch-btn ch-btn--ghost ch-btn--sm">取消选择</button>
     </div>

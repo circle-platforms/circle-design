@@ -1,16 +1,17 @@
-/* A command and its output, kept exactly as it was. */
+/* A command in its terminal: the command and its state on top, the output exactly as it was below. */
 .ch-term { display: flex; flex-direction: column; min-width: 0; margin: 0; overflow: hidden; border-radius: var(--radius-lg); background: var(--surface-sunken); box-shadow: inset 0 0 0 1px var(--line-hairline); }
 .ch-term-head { display: flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 6px 0 12px; box-shadow: inset 0 -1px 0 var(--line-hairline); font: var(--t-small); }
-.ch-term-prompt { flex: none; font: 500 12px/18px var(--font-mono); color: var(--text-tertiary); user-select: none; }
-.ch-term-cmd { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 500 12px/18px var(--font-mono); color: var(--text-primary); }
+.ch-term-prompt { flex: none; font: 500 calc(12px + var(--type-shift))/calc(18px + var(--type-shift)) var(--font-mono); color: var(--text-tertiary); user-select: none; }
+.ch-term-cmd { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 500 calc(12px + var(--type-shift))/calc(18px + var(--type-shift)) var(--font-mono); color: var(--text-primary); }
 .ch-term-cwd { flex: none; font: var(--t-code-small); color: var(--text-tertiary); white-space: nowrap; }
 .ch-term-end { margin-left: auto; display: inline-flex; align-items: center; gap: 10px; flex: none; padding-left: 8px; }
-.ch-term-state { display: inline-flex; align-items: center; gap: 6px; font: 500 12px/18px var(--font-sans); color: var(--text-tertiary); white-space: nowrap; }
+.ch-term-state { display: inline-flex; align-items: center; gap: 6px; font: 500 calc(12px + var(--type-shift))/calc(18px + var(--type-shift)) var(--font-sans); color: var(--text-tertiary); white-space: nowrap; }
 .ch-term[data-state="done"] .ch-term-state { color: var(--status-pass-text); }
 .ch-term[data-state="failed"] .ch-term-state { color: var(--status-fail-text); }
+.ch-term--tall .ch-term-out { max-height: 200px; }
 .ch-term-spin { width: 12px; height: 12px; border-radius: 50%; border: 1.5px solid var(--text-tertiary); border-right-color: transparent; animation: ch-spin var(--dur-spin) linear infinite; }
 
-.ch-term-out { margin: 0; padding: 10px 14px 12px; overflow: auto; color: var(--text-secondary); font: 400 12px/18px var(--font-mono); white-space: pre-wrap; overflow-wrap: anywhere; tab-size: 2; }
+.ch-term-out { margin: 0; max-height: 360px; padding: 10px 14px 12px; overflow: auto; color: var(--text-secondary); font: 400 calc(12px + var(--type-shift))/calc(18px + var(--type-shift)) var(--font-mono); white-space: pre-wrap; overflow-wrap: anywhere; tab-size: 2; }
 .ch-term.is-open .ch-term-out { max-height: 360px; }
 .ch-term-ok { color: var(--status-pass-text); }
 .ch-term-err { color: var(--status-fail-text); }
@@ -22,7 +23,13 @@
 .ch-term-caret { display: inline-block; width: .6em; height: 1.1em; vertical-align: -.2em; border-radius: 1px; background: var(--text-secondary); animation: ch-caret var(--dur-caret) steps(1, end) infinite; }
 .ch-term:not([data-state="running"]) .ch-term-caret { display: none; }
 
-/* The earlier lines, hidden until asked for. */
+/* A shell of one's own that has exited: how to start it again. */
+.ch-term-dead { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 14px; color: var(--text-secondary); font: var(--t-small); }
+.ch-term-dead p { margin: 0; }
+.ch-term-dead > :last-child { margin-top: 6px; }
+.ch-term-dead:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -2px; }
+
+/* Older pages fold the earlier lines (the product scrolls them instead). */
 .ch-term-earlier { display: none; }
 .ch-term.is-open .ch-term-earlier { display: inline; }
 .ch-term-more { display: flex; align-items: center; gap: 6px; width: 100%; min-height: 30px; padding: 0 14px; border: 0; background: transparent; box-shadow: inset 0 -1px 0 var(--line-hairline); color: var(--text-tertiary); font: var(--t-caption); text-align: left; transition: background-color var(--dur-fast), color var(--dur-fast); }

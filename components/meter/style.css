@@ -3,7 +3,7 @@
 .ch-meter { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 .ch-meter-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 12px; font: var(--t-small); }
 .ch-meter-label { color: var(--text-primary); }
-.ch-meter-value { font: var(--t-num-small); font-size: 12px; font-variant-numeric: tabular-nums; color: var(--text-tertiary); white-space: nowrap; }
+.ch-meter-value { font: var(--t-num-small); font-size: calc(12px + var(--type-shift)); font-variant-numeric: tabular-nums; color: var(--text-tertiary); white-space: nowrap; }
 .ch-meter-value b { font-weight: 500; color: var(--text-primary); }
 .ch-meter-track { position: relative; display: flex; gap: 2px; height: 8px; border-radius: 4px; background: var(--chart-grid); overflow: hidden; }
 .ch-meter-fill { flex: none; width: min(100%, var(--v, 0%)); min-width: 2px; border-radius: 4px; background: var(--s, var(--area-chart)); transition: width var(--dur-slow) var(--ease-standard), background-color var(--dur-base) var(--ease-standard); }

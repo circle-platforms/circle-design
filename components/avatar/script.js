@@ -15,21 +15,17 @@ CH.hoverHint ??= (trigger, hint) => {
   if (!hint.hasAttribute('role')) hint.setAttribute('role', 'tooltip');
 };
 
-/* 张三 → 张三, 欧阳娜娜 → 娜娜 (one character at 20 and 24 px); Alex Chen → AC. */
-CH.initials = (name, small = false) => {
+/* The first character of the name, as the console draws it: 张三 → 张, 欧阳娜娜 → 欧, Alex Chen → A. */
+CH.initials = (name) => {
   const n = String(name || '').trim();
   if (!n) return '?';
-  if (/[㐀-鿿]/.test(n)) { const chars = [...n.replace(/\s+/g, '')]; return small ? chars[0] : chars.slice(-2).join(''); }
-  const words = n.split(/[\s._-]+/).filter(Boolean);
-  return (words.length > 1 ? words[0][0] + words[1][0] : words[0].slice(0, small ? 1 : 2)).toUpperCase();
+  return [...n][0];
 };
 
-/* One character when small or overlapped in a group, where a second one would be cut off. */
-const oneChar = (el) => el.matches('.ch-avatar--xs, .ch-avatar--sm, .ch-avatars > .ch-avatar');
 CH.init('.ch-avatar[data-name]', (el) => {
-  if (!el.textContent.trim() && !el.querySelector('img')) el.textContent = CH.initials(el.dataset.name, oneChar(el));
+  if (!el.textContent.trim() && !el.querySelector('img')) el.textContent = CH.initials(el.dataset.name);
   const img = el.querySelector('img');
-  img?.addEventListener('error', () => { img.remove(); el.textContent = CH.initials(el.dataset.name, oneChar(el)); });
+  img?.addEventListener('error', () => { img.remove(); el.textContent = CH.initials(el.dataset.name); });
 });
 
 /* Inside a group the avatar stands alone, so its name comes up on hover. */

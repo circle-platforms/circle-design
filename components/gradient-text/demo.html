@@ -6,8 +6,9 @@
   </div>
 </demo>
 
-<demo title="扫过一次" note="第一次看到时品牌色从左到右扫过，然后停在普通文字色；点右上角重播" layout="stack" replay>
-  <h3 class="g-gtext-title ch-gradtext is-sweep">欢迎回来，今天有 3 个请求等待处理</h3>
+<demo title="颜色扫进来" note="标题里只给一个词上色：第一次看到（露出六成）时颜色从左往右扫进来，之后停在流动的渐变上；减少动效时直接是完成的样子。点右上角重播" layout="stack" replay>
+  <h3 class="g-gtext-title">欢迎回来，今天有 <span class="ch-gradtext is-sweep">3 个请求</span>等待回应</h3>
+  <h3 class="g-gtext-title g-gtext-title--lg">17 条用例，<span class="ch-gradtext is-sweep">全部交付</span></h3>
 </demo>
 
 <demo title="由模型生成" note="模型写的摘要、标题前面的小标签">
@@ -17,10 +18,12 @@
   </div>
 </demo>
 
-<demo title="字号" note="从标题到标签，同一套颜色">
+<demo title="字号与配色" note="从标题到标签，同一套颜色；知识库的结果偏冷，任务偏暖">
   <div class="g-col g-gtext-sizes">
     <span class="ch-gtext g-gtext-s1">circle-hub</span>
     <span class="ch-gtext g-gtext-s2">知识库 · 工作流 · 任务</span>
-    <span class="ch-gtext g-gtext-s3">由模型判断通过</span>
+    <span class="ch-gtext ch-gtext--small g-gtext-s3">由模型生成的摘要</span>
+    <span class="ch-gtext ch-gtext--flow ch-gtext--knowledge g-gtext-s2">接口规范 › 认证</span>
+    <span class="ch-gtext ch-gtext--flow ch-gtext--task g-gtext-s2">上机验证 · 17 / 17</span>
   </div>
 </demo>

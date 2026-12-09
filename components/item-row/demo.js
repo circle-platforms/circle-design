@@ -1,34 +1,32 @@
-/* Demo: the running item finishes its checks and is delivered. */
+/* Demo: the submission now covers the item; the next result delivers it and the row changes in place. */
 CH.init('[data-g-item-live]', (list) => {
   const before = list.innerHTML;
   let timers = [];
+  const later = (ms, fn) => timers.push(setTimeout(fn, ms));
+  const swap = (el, text) => { el.innerHTML = ''; const s = document.createElement('span'); s.className = 'ch-m-swap'; s.textContent = text; el.append(s); };
   const start = () => {
     for (const t of timers) clearTimeout(t);
     timers = [];
     list.innerHTML = before;
     CH.scan(list);
     const row = list.querySelector('.ch-item');
-    const checks = row.querySelector('.ch-item-checks');
-    const steps = [[4, 3], [5, 2], [6, 1], [7, 0]];
-    steps.forEach(([pass, rest], i) => timers.push(setTimeout(() => {
-      const model = pass === 7 ? 1 : 0;
-      const [p, m, none] = checks.children;
-      p.style.setProperty('--n', String(pass - model));
-      m.style.setProperty('--n', String(model));
-      m.hidden = !model;
-      none.style.setProperty('--n', String(rest));
-      none.hidden = !rest;
-      checks.setAttribute('aria-label', rest ? `7 项检查：通过 ${pass}，还有 ${rest} 项在判定` : '7 项检查：通过 6，由模型判断通过 1');
-      row.querySelector('.ch-item-score').innerHTML = `<span class="ch-item-swap ch-m-swap">${pass} / 7</span>`;
-      if (!rest) {
-        row.dataset.state = 'delivered';
-        row.querySelector('.ch-item-state').innerHTML = '<span class="ch-dot ch-m-blip"></span><span class="ch-item-swap ch-m-swap">已交付</span>';
-        row.querySelector('.ch-item-time').textContent = '6 分钟';
-        CH.announce('1 条已交付');
-      }
-    }, 700 + i * 650)));
+    const cells = [...row.querySelectorAll('.ch-item-cell')];
+    later(1200, () => row.querySelector('.ch-item-why')?.classList.add('g-item-out'));
+    later(1500, () => {
+      row.querySelector('.ch-item-why')?.remove();
+      row.dataset.state = 'accepted';
+      row.querySelector('.ch-item-state').innerHTML = '<span class="ch-dot ch-m-blip" aria-hidden="true"></span><span class="ch-m-swap">已交付</span>';
+    });
+    [['✓ 引用校验：通过', 4], ['✓ 沙箱复验：通过', 2]].forEach(([text, n], i) => later(1800 + i * 260, () => {
+      const cell = cells[i];
+      const [pass, other] = cell.querySelectorAll('.ch-item-bar > span');
+      pass.style.setProperty('--n', String(n));
+      other.style.setProperty('--n', '0');
+      cell.dataset.kind = 'pass';
+      swap(cell.querySelector('.ch-item-text'), text);
+      if (i === 1) CH.announce('1 个条目已交付');
+    }));
   };
-  document.addEventListener('ch:replay', (e) => { if (e.target.contains(list)) start(); });
-  const io = new IntersectionObserver((entries) => { if (entries[0].isIntersecting) { io.disconnect(); start(); } });
-  io.observe(list);
+  list.addEventListener('ch:replay', start);
+  CH.inView(list, start);
 });

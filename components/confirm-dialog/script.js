@@ -1,5 +1,6 @@
 /* icons: check x */
 /* Confirmations.
+   - data-ch-confirm-check on a checkbox: the confirm button stays unavailable until it is checked (“确认清除 Hub 上的私人空间内容”).
    - data-ch-confirm-type on an input: the confirm button stays unavailable until the input matches data-expect.
    - [data-ch-preflight] lists checks (.ch-confirm-check with data-state pending | running | pass | fail);
      CH.preflight(list, results) runs them one after another and opens the confirm button only when all pass.
@@ -20,6 +21,15 @@
       if (tip) { tip.textContent = why; btn.setAttribute('interestfor', tip.id); btn.setAttribute('aria-describedby', tip.id); }
     }
   };
+
+  CH.init('[data-ch-confirm-check]', (box) => {
+    const btn = confirmOf(box);
+    const label = box.closest('label')?.textContent.trim() || '确认';
+    const check = () => setAllowed(btn, box.checked, `勾选“${label}”后才能继续`);
+    box.addEventListener('change', check);
+    box.closest('dialog')?.addEventListener('close', () => { box.checked = false; check(); });
+    check();
+  });
 
   CH.init('[data-ch-confirm-type]', (input) => {
     const btn = confirmOf(input);

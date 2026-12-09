@@ -1,2 +1,3 @@
 .g-jobs-demo { display: flex; flex-direction: column; gap: 12px; max-width: 356px; margin: 0 auto; }
+.g-jobs-states { width: 100%; max-width: 356px; margin: 0 auto; }
 .g-jobs-card { width: 100%; max-width: 250px; }

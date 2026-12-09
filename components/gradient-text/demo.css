@@ -9,3 +9,4 @@
 .g-gtext-s2 { font: 600 18px/26px var(--font-sans); }
 .g-gtext-s3 { font: 500 13px/20px var(--font-sans); }
 .g-gtext-card { font: 600 26px/34px var(--font-sans); text-align: center; letter-spacing: -.01em; }
+.g-gtext-title--lg { font: 600 36px/44px var(--font-sans); letter-spacing: -.02em; }

@@ -1,60 +1,46 @@
-.ch-run { display: flex; flex-direction: column; gap: 12px; min-width: 0; padding-bottom: 18px; box-shadow: inset 0 -1px 0 var(--line-hairline); }
+/* The top of one run's page: where and what (page-header's classes), the result card, a notice, the tabs (page-header's
+   ch-page-tabs). The block only lays these out and draws the card. */
+.ch-run { container-type: inline-size; display: flex; flex-direction: column; gap: 16px; min-width: 0; }
 
-.ch-run-where { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font: var(--t-caption); color: var(--text-tertiary); }
-.ch-run-where a { color: inherit; }
-.ch-run-where a:hover { color: var(--text-primary); }
+/* The result card, as the console draws it: what came out beside what still waits for someone. */
+.ch-run-result { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); min-width: 0; border-radius: var(--radius-lg); background: var(--surface-1); box-shadow: inset 0 0 0 1px var(--line-hairline); }
+.ch-run-outcome, .ch-run-owe { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; min-width: 0; padding: 16px 20px; }
+.ch-run-owe { box-shadow: inset 1px 0 0 var(--line-hairline); }
+.ch-run-owe-body { display: flex; flex-direction: column; gap: 10px; width: 100%; min-width: 0; }
+.ch-run-title { margin: 0; font: var(--t-section-title); color: var(--text-primary); }
 
-.ch-run-top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 8px 16px; }
-.ch-run-title { margin: 0; min-width: 0; flex: 1 1 360px; font: var(--t-page-title); letter-spacing: var(--t-page-title-ls); color: var(--text-primary); text-wrap: balance; }
-.ch-run-verb { color: var(--text-secondary); font-weight: 500; }
-.ch-run-verb::after { content: "·"; margin: 0 .35em; color: var(--text-tertiary); }
-.ch-run-state { flex: none; display: inline-flex; margin-top: 4px; }
+/* One label for the result, and the count of undecided requirements beside it when there is one. */
+.ch-run-state { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; min-height: 22px; }
 
-.ch-run-facts { display: flex; flex-wrap: wrap; align-items: center; margin: -4px 0 0; font: var(--t-caption); color: var(--text-tertiary); }
-.ch-run-facts > * { white-space: nowrap; }
-.ch-run-facts > * + *::before { content: "·"; margin: 0 7px; }
+/* The headline is the Hub's own sentence, in bold; without a result a grey line says so. */
+.ch-run-headline { margin: 0; font: var(--t-body); color: var(--text-primary); overflow-wrap: anywhere; text-wrap: pretty; }
+.ch-run-headline strong { font-weight: 600; }
+.ch-run-note { margin: 0; font: var(--t-small); color: var(--text-tertiary); }
 
-/* Progress: one thin bar split by outcome, the counts underneath. */
-.ch-run-progress { display: flex; flex-direction: column; gap: 8px; }
-.ch-run-bar { display: flex; gap: 2px; height: 6px; }
-.ch-run-seg { flex: var(--n, 0) 1 0; min-width: 0; border-radius: var(--radius-pill); background: var(--chart-grid); transform-origin: 0 50%; transition: flex-grow var(--dur-slow) var(--ease-standard); }
-.ch-run-bar.is-armed:not(.is-seen) > .ch-run-seg { transform: scaleX(0); }
-.ch-run-bar.is-seen > .ch-run-seg { animation: ch-grow-x var(--dur-grow) var(--ease-enter) both; animation-delay: calc(var(--i, 0) * var(--stagger) * 2); }
-.ch-run-seg:not([data-vars]) { flex-grow: 0; }
-.ch-run-seg.is-pass { background: var(--status-pass); }
-.ch-run-seg.is-fail { background: var(--status-fail); }
-/* In progress is work: the brand colours flow through that segment. */
-.ch-run-seg.is-run { background: linear-gradient(90deg, var(--brand-blue), var(--brand-violet), var(--brand-red), var(--brand-orange), var(--brand-blue)) 0 0 / 200% 100%; animation: ch-run-flow var(--dur-beam) linear infinite; }
-.ch-run-bar.is-seen > .ch-run-seg.is-run { animation: ch-grow-x var(--dur-grow) var(--ease-enter) both, ch-run-flow var(--dur-beam) linear infinite; animation-delay: calc(var(--i, 0) * var(--stagger) * 2), calc(var(--stagger) * 0); }
-@keyframes ch-run-flow { to { background-position: 200% 0; } }
-.ch-run-counts { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; font: var(--t-caption); color: var(--text-secondary); }
-.ch-run-counts > span { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; font-variant-numeric: tabular-nums; }
-.ch-run-counts > [hidden] { display: none; }
-.ch-run-total { color: var(--text-primary); font: 600 13px/20px var(--font-sans); font-variant-numeric: tabular-nums; }
-.ch-run-counts b { font-weight: inherit; font-variant-numeric: tabular-nums; }
-.ch-run-key { width: 8px; height: 8px; border-radius: 2px; background: var(--chart-grid); }
-.ch-run-key.is-pass { background: var(--status-pass); }
-.ch-run-key.is-fail { background: var(--status-fail); }
-.ch-run-key.is-run { background: var(--brand-gradient); }
+/* What still waits for someone: how many requests ask the same, then what is missing. */
+.ch-run-asks { display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 0; list-style: none; font: var(--t-small); color: var(--text-secondary); }
+.ch-run-asks > li { display: flex; align-items: baseline; gap: 10px; min-width: 0; }
+.ch-run-asks b { min-width: 0; font-weight: 500; color: var(--text-primary); overflow-wrap: anywhere; }
+.ch-run-ask-n { flex: none; min-width: 28px; padding: 0 6px; border-radius: var(--radius-sm); background: var(--status-warn-bg); color: var(--status-warn-text); font: 600 calc(12px + var(--type-shift))/calc(20px + var(--type-shift)) var(--font-sans); font-variant-numeric: tabular-nums; text-align: center; }
+.ch-run-more { display: flex; flex-wrap: wrap; align-items: center; margin: 0; font: var(--t-small); color: var(--text-tertiary); }
+.ch-run-more a { display: inline-flex; align-items: center; gap: 2px; padding: 2px 4px 2px 6px; border-radius: var(--radius-sm); color: var(--text-secondary); font-weight: 500; text-decoration: none; transition: background-color var(--dur-fast) var(--ease-standard), color var(--dur-fast) var(--ease-standard); }
+.ch-run-more > a:first-child { margin-left: -6px; }
+.ch-run-more a:hover { background: var(--surface-hover); color: var(--text-primary); text-decoration: none; }
+.ch-run-more a:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 1px; }
+.ch-run-more .ch-i { width: 14px; height: 14px; transition: translate var(--dur-fast) var(--ease-standard); }
+.ch-run-more a:hover .ch-i { translate: 2px 0; }
 
-/* Steps, left to right. */
-.ch-run-steps { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 0; margin: 0; padding: 0; list-style: none; font: var(--t-caption); color: var(--text-tertiary); }
-.ch-run-step { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
-.ch-run-step + .ch-run-step::before { content: ""; width: 20px; height: 1px; margin: 0 8px; background: var(--line-control); opacity: .6; }
-.ch-run-step-mark { position: relative; display: grid; place-items: center; width: 14px; height: 14px; }
-.ch-run-step-mark > .ch-i { width: 12px; height: 12px; }
-.ch-run-step-mark > .ch-dot { width: 7px; height: 7px; }
-.ch-run-step[data-step="done"] { color: var(--text-secondary); }
-.ch-run-step[data-step="done"] .ch-run-step-mark { color: var(--status-pass); }
-.ch-run-step[data-step="current"] { color: var(--text-primary); font-weight: 500; }
-.ch-run-step[data-step="failed"] { color: var(--status-fail-text); font-weight: 500; }
-.ch-run-step[data-step="failed"] .ch-run-step-mark { color: var(--status-fail); }
-.ch-run-step[data-step="waiting"] { color: var(--status-warn-text); font-weight: 500; }
+/* A run opened through an administrator's share is read-only, and says so under the card. */
+.ch-run-notice { display: flex; align-items: center; gap: 8px; align-self: flex-start; margin: 0; padding: 6px 12px; border-radius: var(--radius-md); background: var(--surface-2); font: var(--t-small); color: var(--text-secondary); }
+.ch-run-notice > .ch-i { flex: none; width: 14px; height: 14px; color: var(--text-tertiary); }
 
-/* What it is waiting for, or why it stopped. */
-.ch-run-note { display: flex; align-items: flex-start; gap: 8px; margin: 0; padding: 8px 12px; border-radius: var(--radius-md); font: var(--t-small); }
-.ch-run-note > .ch-i { flex: none; width: 14px; height: 14px; margin-top: 3px; }
-.ch-run-note a { margin-left: auto; padding-left: 12px; font-weight: 500; white-space: nowrap; }
-.ch-run-note--wait { background: var(--status-warn-bg); color: var(--status-warn-text); }
-.ch-run-note--fail { background: var(--status-fail-bg); color: var(--status-fail-text); }
-.ch-run-note span { color: var(--text-primary); }
+/* Narrow: the two halves stack. */
+@container (width < 720px) {
+  .ch-run-result { grid-template-columns: minmax(0, 1fr); }
+  .ch-run-owe { box-shadow: inset 0 1px 0 var(--line-hairline); }
+}
+
+@media (forced-colors: active) {
+  .ch-run-result { border: 1px solid CanvasText; }
+  .ch-run-ask-n { border: 1px solid CanvasText; }
+}

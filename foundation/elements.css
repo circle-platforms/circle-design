@@ -1,0 +1,29 @@
+/* Circle 组件库 · 底座（二）全局元素：body、标题、链接、图片、焦点框、滚动条、等宽数字。
+   只给自己没有全局元素规则的页面用：展示站、控制台。工作台有自己的元素规则，不加载这一份。 */
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--surface-0);
+  color: var(--text-primary);
+  font: var(--t-body);
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+h1, h2, h3, h4, p, ul, ol, dl, figure, blockquote { margin: 0; }
+button, input, select, textarea { font: inherit; color: inherit; letter-spacing: inherit; }
+button { cursor: pointer; }
+img, svg { display: block; }
+a { color: var(--text-link); text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: 2px; }
+:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+::selection { background: color-mix(in srgb, var(--focus-ring) 32%, transparent); }
+* { scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--line-control) 60%, transparent) transparent; }
+
+/* One typeface for everything people read: the sans, Chinese through Circle CJK. Digits are tabular everywhere so
+   counts, times and columns line up without a monospaced face (the font shorthand would reset this per element,
+   hence the forced rule). The monospaced face is only for code: code blocks, terminal output, diffs. */
+*, *::before, *::after { font-variant-numeric: tabular-nums !important; }

@@ -8,10 +8,12 @@
   color: var(--text-primary);
 }
 .ch-drape--sunken { --drape-ground: var(--surface-0); }
-.ch-drape-canvas { position: absolute; inset: 0; z-index: -2; display: block; width: 100%; height: 100%; }
+/* Drawn crisp at half size, behind everything; a fine grain over it keeps the cloth from looking computed. */
+.ch-drape-canvas { position: absolute; inset: 0; z-index: -3; display: block; width: 100%; height: 100%; }
+.ch-drape::after { content: ""; position: absolute; inset: 0; z-index: -2; pointer-events: none; opacity: light-dark(.22, .30); mix-blend-mode: soft-light; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
 .ch-drape-probe { display: none; }
 /* Readable content over the colour: a soft wash of the ground behind it. */
-.ch-drape-scrim { position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, color-mix(in srgb, var(--drape-ground) 10%, transparent) 0%, color-mix(in srgb, var(--drape-ground) 55%, transparent) 70%, color-mix(in srgb, var(--drape-ground) 82%, transparent) 100%); pointer-events: none; }
+.ch-drape-scrim { position: absolute; inset: 0; z-index: -1; background: radial-gradient(52% 48% at 50% 48%, color-mix(in srgb, var(--drape-ground) 46%, transparent), transparent 76%); pointer-events: none; }
 /* Without WebGL: four soft fields of the same colours, drifting. */
 .ch-drape.is-fallback::before {
   content: "";

@@ -1,35 +1,40 @@
-/* Permission requests: three choices, digits 1–3 as shortcuts for the newest visible request while the person
-   is not typing. Choosing folds the request into one line and emits ch-answer { choice }. */
-const LABEL = { allowed: '已允许一次', always: '已总是允许', denied: '已拒绝' };
-const visible = new Set();
-const io = new IntersectionObserver((entries) => { for (const e of entries) e.isIntersecting ? visible.add(e.target) : visible.delete(e.target); });
-
-const answer = (req, choice) => {
-  if (req.dataset.state) return;
-  req.dataset.state = choice;
-  const word = req.querySelector('[data-ch-request-word]');
-  if (word) word.textContent = LABEL[choice];
-  req.dispatchEvent(new CustomEvent('ch-answer', { bubbles: true, detail: { choice } }));
-  CH.announce(`${LABEL[choice]}`);
+/* Permission requests. A choice disables the card while it is sent; once taken it fades out and emits
+   ch-answer { choice, words }. "拒绝并说明" opens the box for what to do instead; "工具参数" opens the raw input. */
+const answer = (req, choice, words = '') => {
+  if (req.getAttribute('aria-busy') === 'true') return;
+  req.setAttribute('aria-busy', 'true');
+  for (const b of req.querySelectorAll('button, input')) b.disabled = true;
+  req.dispatchEvent(new CustomEvent('ch-answer', { bubbles: true, detail: { choice, words } }));
+  CH.announce(choice === 'denied' ? '已拒绝' : '已允许');
+  setTimeout(() => {
+    req.classList.add('is-leaving');
+    setTimeout(() => { req.hidden = true; }, CH.dur ? CH.dur('dur-slow') : 320);
+  }, 400);
 };
 
 CH.init('.ch-request', (req) => {
-  io.observe(req);
   req.addEventListener('click', (e) => {
     const b = e.target.closest('[data-ch-request]');
-    if (b) answer(req, b.dataset.chRequest);
+    if (b) { answer(req, b.dataset.chRequest); return; }
+    const explain = e.target.closest('[data-ch-request-explain]');
+    if (explain) {
+      const form = req.querySelector('.ch-request-explain');
+      if (!form) return;
+      form.hidden = false;
+      explain.hidden = true;
+      form.querySelector('input')?.focus();
+      return;
+    }
+    const more = e.target.closest('.ch-request-more');
+    if (more) {
+      const open = more.getAttribute('aria-expanded') !== 'true';
+      more.setAttribute('aria-expanded', String(open));
+      const block = more.nextElementSibling;
+      if (block) block.hidden = !open;
+    }
   });
-});
-
-document.addEventListener('keydown', (e) => {
-  if (!['1', '2', '3'].includes(e.key) || e.metaKey || e.ctrlKey || e.altKey) return;
-  const t = e.target;
-  if (t.closest?.('input, textarea, select, [contenteditable="true"]') && (t.value ?? t.textContent).length) return;
-  const open = [...document.querySelectorAll('.ch-request:not([data-state])')].filter((r) => visible.has(r));
-  const req = open[open.length - 1];
-  if (!req) return;
-  const btn = req.querySelector(`[data-ch-key="${e.key}"]`);
-  if (!btn) return;
-  e.preventDefault();
-  btn.click();
+  req.addEventListener('submit', (e) => {
+    e.preventDefault();
+    answer(req, 'denied', e.target.querySelector('input')?.value.trim() || '');
+  });
 });

@@ -1,3 +1,4 @@
-.g-streaming-follow { display: flex; justify-content: center; align-items: flex-end; height: 100px; border-radius: var(--radius-lg); box-shadow: inset 0 0 0 1px var(--line-hairline); padding-bottom: 4px; }
+.g-streaming-live { display: flex; flex-direction: column; gap: 12px; }
+.g-streaming-stop { display: flex; align-items: center; justify-content: flex-end; gap: 8px; }
 .g-streaming-card { width: 100%; max-width: 250px; }
 .g-streaming-card p { font-size: 13px; line-height: 20px; }

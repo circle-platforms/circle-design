@@ -1,54 +1,57 @@
-<demo title="执行中" note="做完的是通过色圆点，当前一步是紫色圆点在呼吸，未开始的是空心圆点；点右上角重播推进" layout="stack" replay>
+<demo title="执行中" note="做完的是辅助文字色，当前一步是信息色圆点在呼吸，未开始的是空心圆点；点右上角重播推进" layout="stack" replay>
   <section class="ch-plan is-running" aria-label="计划" data-g-plan-live>
-    <header class="ch-plan-head">
-      <span class="ch-plan-title">计划</span><span class="ch-plan-now">补上刷新令牌过期的测试</span>
-      <span class="ch-plan-count">1 / 5</span>
-      <button type="button" class="ch-icon-btn ch-icon-btn--sm ch-plan-toggle" aria-expanded="true" aria-label="收起计划">{{i chevron-down 14}}</button>
-    </header>
-    <div class="ch-plan-fold"><div>
-      <ol class="ch-plan-steps">
-        <li class="ch-plan-step is-done"><span class="ch-plan-mark"></span><span class="ch-plan-text">读出登录接口现有的错误码</span></li>
-        <li class="ch-plan-step is-current" aria-current="step"><span class="ch-plan-mark"></span><span class="ch-plan-text">补上刷新令牌过期的测试</span></li>
-        <li class="ch-plan-step"><span class="ch-plan-mark"></span><span class="ch-plan-text">把过期与吊销分开判断，都返回 401</span></li>
-        <li class="ch-plan-step"><span class="ch-plan-mark"></span><span class="ch-plan-text">响应体带上“请重新登录”的说明</span></li>
-        <li class="ch-plan-step"><span class="ch-plan-mark"></span><span class="ch-plan-text">跑一遍 npm test -- auth</span></li>
-      </ol>
-    </div></div>
+    <header class="ch-plan-head"><span class="ch-plan-title">计划</span><span class="ch-plan-count">1/5</span></header>
+    <ol class="ch-plan-steps">
+      <li class="ch-plan-step is-done"><span class="ch-plan-mark"></span><span class="ch-plan-text">读出登录接口现有的错误码</span></li>
+      <li class="ch-plan-step is-current" aria-current="step"><span class="ch-plan-mark"></span><span class="ch-plan-text">补上刷新令牌过期的测试</span></li>
+      <li class="ch-plan-step"><span class="ch-plan-mark"></span><span class="ch-plan-text">把过期与吊销分开判断，都返回 401</span></li>
+      <li class="ch-plan-step"><span class="ch-plan-mark"></span><span class="ch-plan-text">响应体带上“请重新登录”的说明</span></li>
+      <li class="ch-plan-step"><span class="ch-plan-mark"></span><span class="ch-plan-text">跑一遍 npm test -- auth</span></li>
+    </ol>
   </section>
 </demo>
 
-<demo title="等待确认" note="计划模式下先列出计划，人确认后才动手" layout="stack">
-  <section class="ch-plan" aria-label="计划">
-    <header class="ch-plan-head"><span class="ch-plan-title">计划</span><span class="ch-plan-state">等待确认中</span><span class="ch-plan-count">0 / 4</span></header>
+<demo title="步骤较多与做完之后" note="多于 5 步时只露 5 步，当前一步前面留两步；全部做完后会话里一行“计划已完成”" layout="stack">
+  <section class="ch-plan is-running" aria-label="计划">
+    <header class="ch-plan-head"><span class="ch-plan-title">计划</span><span class="ch-plan-count">3/8</span></header>
     <ol class="ch-plan-steps">
-      <li class="ch-plan-step"><span class="ch-plan-mark"></span><span class="ch-plan-text">读出错误码对照表“认证”一页的第 12–14 行</span></li>
-      <li class="ch-plan-step"><span class="ch-plan-mark"></span><span class="ch-plan-text">对照接口规范 › 认证，列出不一致的地方<span class="ch-plan-note">只列出，不改代码</span></span></li>
-      <li class="ch-plan-step"><span class="ch-plan-mark"></span><span class="ch-plan-text">给每一处写出建议的改法</span></li>
-      <li class="ch-plan-step"><span class="ch-plan-mark"></span><span class="ch-plan-text">汇总成一张表</span></li>
+      <li class="ch-plan-step is-done is-extra"><span class="ch-plan-mark"></span><span class="ch-plan-text">读出登录接口现有的错误码</span></li>
+      <li class="ch-plan-step is-done"><span class="ch-plan-mark"></span><span class="ch-plan-text">复现会话过期时返回 500</span></li>
+      <li class="ch-plan-step is-done"><span class="ch-plan-mark"></span><span class="ch-plan-text">补上刷新令牌过期的测试</span></li>
+      <li class="ch-plan-step is-current" aria-current="step"><span class="ch-plan-mark"></span><span class="ch-plan-text">把过期与吊销分开判断，都返回 401</span></li>
+      <li class="ch-plan-step"><span class="ch-plan-mark"></span><span class="ch-plan-text">响应体带上“请重新登录”的说明</span></li>
+      <li class="ch-plan-step"><span class="ch-plan-mark"></span><span class="ch-plan-text">日志里去掉令牌原文</span></li>
+      <li class="ch-plan-step is-extra"><span class="ch-plan-mark"></span><span class="ch-plan-text">跑一遍 npm test -- auth</span></li>
+      <li class="ch-plan-step is-extra"><span class="ch-plan-mark"></span><span class="ch-plan-text">汇总改动</span></li>
     </ol>
-    <footer class="ch-plan-actions"><span class="ch-plan-actions-note">确认后 Circle 才开始动手</span><button type="button" class="ch-btn ch-btn--secondary ch-btn--sm">继续修改</button><button type="button" class="ch-btn ch-btn--primary ch-btn--sm">按计划执行</button></footer>
+    <button type="button" class="ch-plan-more" aria-expanded="false">{{i chevron-down 12}}再显示 3 个</button>
   </section>
+  <p class="ch-plan-done">计划已完成 · 5 个步骤</p>
 </demo>
 
-<demo title="收起与完成" note="收起后一行写进度和当前步骤；全部完成时进度写满" layout="stack">
-  <section class="ch-plan is-running is-collapsed" aria-label="计划">
-    <header class="ch-plan-head"><span class="ch-plan-title">计划</span><span class="ch-plan-now">把过期与吊销分开判断，都返回 401</span><span class="ch-plan-count">2 / 5</span><button type="button" class="ch-icon-btn ch-icon-btn--sm ch-plan-toggle" aria-expanded="false" aria-label="展开计划">{{i chevron-down 14}}</button></header>
-    <div class="ch-plan-fold"><div>
-      <ol class="ch-plan-steps">
-        <li class="ch-plan-step is-done"><span class="ch-plan-mark"></span><span class="ch-plan-text">读出登录接口现有的错误码</span></li>
-        <li class="ch-plan-step is-done"><span class="ch-plan-mark"></span><span class="ch-plan-text">补上刷新令牌过期的测试</span></li>
-        <li class="ch-plan-step is-current" aria-current="step"><span class="ch-plan-mark"></span><span class="ch-plan-text">把过期与吊销分开判断，都返回 401</span></li>
-        <li class="ch-plan-step"><span class="ch-plan-mark"></span><span class="ch-plan-text">响应体带上“请重新登录”的说明</span></li>
-        <li class="ch-plan-step"><span class="ch-plan-mark"></span><span class="ch-plan-text">跑一遍 npm test -- auth</span></li>
+<demo title="计划模式" note="计划写成文档在文件区打开；写好后会话里问接下来怎么做，选“需要修改”时出现输入框" layout="stack">
+  <section class="ch-plan-doc" aria-label="计划">
+    <header class="ch-plan-doc-head">{{i clipboard-list 15}}<strong>计划</strong><span class="ch-plan-doc-when">更新于 10:24</span><button type="button" class="ch-icon-btn ch-icon-btn--sm" aria-label="关闭计划">{{i x 15}}</button></header>
+    <div class="ch-plan-doc-body ch-reply-body">
+      <h3>补上刷新令牌过期的处理</h3>
+      <ol>
+        <li>读出错误码对照表“认证”一页的第 12–14 行</li>
+        <li>对照接口规范 › 认证，列出不一致的地方</li>
+        <li>把过期与吊销分开判断，都返回 401</li>
+        <li>补三条测试并运行 npm test -- auth</li>
       </ol>
-    </div></div>
+    </div>
   </section>
-  <section class="ch-plan" aria-label="计划">
-    <header class="ch-plan-head"><span class="ch-plan-title">计划</span><span class="ch-plan-count">3 / 3</span></header>
-    <ol class="ch-plan-steps">
-      <li class="ch-plan-step is-done"><span class="ch-plan-mark"></span><span class="ch-plan-text">补上三条测试</span></li>
-      <li class="ch-plan-step is-done"><span class="ch-plan-mark"></span><span class="ch-plan-text">改 refreshSession()</span></li>
-      <li class="ch-plan-step is-done"><span class="ch-plan-mark"></span><span class="ch-plan-text">跑一遍 npm test -- auth，5 项全部通过</span></li>
-    </ol>
+  <section class="ch-plan-card" aria-labelledby="plan-q">
+    <header class="ch-plan-card-head">{{i clipboard-list 14}}<strong id="plan-q">计划写好了，接下来怎么做？</strong></header>
+    <a class="ch-plan-file" href="#">plan.md</a>
+    <div class="ch-ask-opts" role="radiogroup" aria-labelledby="plan-q">
+      <label class="ch-ask-opt"><input type="radio" name="plan-next" value="auto" aria-describedby="plan-n1"><span class="ch-ask-mark"></span><span class="ch-ask-text"><span class="ch-ask-label">自动模式执行</span><span class="ch-ask-desc" id="plan-n1">退出计划模式，改动直接执行，不再询问</span></span></label>
+      <label class="ch-ask-opt"><input type="radio" name="plan-next" value="manual" aria-describedby="plan-n2"><span class="ch-ask-mark"></span><span class="ch-ask-text"><span class="ch-ask-label">手动审批执行</span><span class="ch-ask-desc" id="plan-n2">退出计划模式，每项改动先询问</span></span></label>
+      <label class="ch-ask-opt"><input type="radio" name="plan-next" value="change" aria-describedby="plan-n3" data-ch-plan-change><span class="ch-ask-mark"></span><span class="ch-ask-text"><span class="ch-ask-label">需要修改</span><span class="ch-ask-desc" id="plan-n3">留在计划模式，写下要改什么</span></span></label>
+      <label class="ch-ask-opt"><input type="radio" name="plan-next" value="save" aria-describedby="plan-n4"><span class="ch-ask-mark"></span><span class="ch-ask-text"><span class="ch-ask-label">只保存计划，不做修改</span><span class="ch-ask-desc" id="plan-n4">留在计划模式，什么也不改</span></span></label>
+    </div>
+    <div class="ch-input ch-textarea ch-textarea--short ch-plan-words" hidden><textarea aria-label="要改什么？" placeholder="要改什么？"></textarea></div>
+    <div class="ch-plan-card-foot"><button type="button" class="ch-btn ch-btn--primary ch-btn--sm" data-ch-plan-send aria-disabled="true">发送回答</button></div>
   </section>
 </demo>

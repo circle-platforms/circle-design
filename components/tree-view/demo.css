@@ -1,1 +1,4 @@
 .g-tree-card { width: 100%; max-width: 230px; }
+.g-tree-panel { display: flex; flex-direction: column; gap: 6px; width: 100%; max-width: 320px; margin-inline: auto; }
+.g-tree-states { --g-min: 150px; }
+.g-tree-links { width: 100%; max-width: 232px; margin-inline: auto; }

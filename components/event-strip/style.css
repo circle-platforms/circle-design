@@ -2,7 +2,7 @@
    failed events and refused calls wear the failure colour; submitted results are diamonds. */
 .ch-strip { --chart-ground: var(--ground, var(--surface-1)); container-type: inline-size; display: flex; flex-direction: column; gap: 8px; margin: 0; min-width: 0; }
 .ch-strip-head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; min-height: 30px; }
-.ch-strip-title { font: 600 13px/20px var(--font-sans); color: var(--text-primary); }
+.ch-strip-title { font: 600 calc(13px + var(--type-shift))/calc(20px + var(--type-shift)) var(--font-sans); color: var(--text-primary); }
 .ch-strip-note { font: var(--t-caption); color: var(--text-tertiary); }
 .ch-strip-chart { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 .ch-strip-lanes, .ch-strip-ends { --name: 72px; }

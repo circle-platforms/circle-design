@@ -12,10 +12,12 @@
   overflow: hidden;
 }
 dialog.ch-dialog[open], .ch-dialog:not(dialog) { display: flex; flex-direction: column; }
+/* A dialog written into the page (the console's fragment dialog, a still example) never runs past its container. */
+.ch-dialog:not(dialog) { max-width: 100%; }
 dialog.ch-dialog:modal { overscroll-behavior: contain; }
 dialog.ch-dialog::backdrop { overflow: hidden; overscroll-behavior: contain; background: var(--scrim); }
 .ch-dialog--sm { width: min(420px, calc(100vw - 32px)); }
-.ch-dialog--lg { width: min(720px, calc(100vw - 32px)); }
+.ch-dialog--lg { width: min(840px, calc(100vw - 32px)); }
 .ch-dialog > form { display: contents; }
 
 /* In: rises, grows with a small spring and comes into focus while the scrim fades in. Out: two thirds of the time. */
@@ -28,7 +30,7 @@ dialog.ch-dialog[open]::backdrop { opacity: 1; backdrop-filter: blur(var(--swap-
 
 .ch-dialog-head { display: flex; align-items: flex-start; gap: 12px; flex: none; padding: 18px 14px 6px 22px; }
 .ch-dialog-titles { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
-.ch-dialog-title { margin: 0; font: 600 16px/24px var(--font-sans); color: var(--text-primary); text-wrap: balance; }
+.ch-dialog-title { margin: 0; font: 600 calc(16px + var(--type-shift))/calc(24px + var(--type-shift)) var(--font-sans); color: var(--text-primary); text-wrap: balance; }
 .ch-dialog-sub { margin: 0; font: var(--t-caption); color: var(--text-tertiary); }
 .ch-dialog-body { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; gap: 16px; padding: 10px 22px 20px; font: var(--t-small); color: var(--text-secondary); text-wrap: pretty; }
 .ch-dialog-body > p { margin: 0; }

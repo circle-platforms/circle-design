@@ -1,0 +1,65 @@
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Source+Sans+3:wght@400;500;600&amp;family=Source+Code+Pro:wght@400;500&amp;family=Noto+Sans+SC:wght@400;500;600&amp;display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@ibm/plex-sans-sc@1.1.0/fonts/split/woff2/hinted/IBMPlexSansSC-Regular.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@ibm/plex-sans-sc@1.1.0/fonts/split/woff2/hinted/IBMPlexSansSC-Medium.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@ibm/plex-sans-sc@1.1.0/fonts/split/woff2/hinted/IBMPlexSansSC-SemiBold.css">
+<p>候选的都是免费开源的无衬线字体（SIL OFL 1.1），每种配一款同家族或同风格的等宽字体给代码用。同一段文字、同一组数字和代码并排看；点“整站用这个”，整个组件库换成这套字体，页头右上角的两个选择框也能换（西文与等宽、中文）。IBM Plex 可以连中文一起换成同一家族。只记在这个浏览器里，不改设定。JetBrains 自己界面用的 JetBrains Sans 没有找到开源许可，没有放进来；它开源的是等宽的 JetBrains Mono，和 Inter 配在一组。</p>
+<demo title="西文与等宽" note="字重只用 400、500、600；数字用等宽数字对齐。中文跟随页头的“中文字体”选择" layout="fill" grid="none">
+  <div class="g-fspecs">
+    <article class="g-fspec g-ff-system">
+      <header class="g-fspec-head"><div class="g-fspec-name"><strong>系统字体（现在）</strong><span>SF Pro · 苹方 / Segoe UI · 微软雅黑 · 随系统，不加载网络字体</span></div><button type="button" class="ch-btn ch-btn--secondary ch-btn--xs" data-g-font-apply="system">整站用这个</button></header>
+      <p class="g-fspec-title">接口规范 · Interface spec</p>
+      <p class="g-fspec-body">刷新令牌过期后返回 401，并提示重新登录；Circle 1.22.0 已在 refresh.ts 里补上这处判断。</p>
+      <p class="g-fspec-weights"><span class="is-400">常规 Regular</span><span class="is-500">中等 Medium</span><span class="is-600">半粗 Semibold</span></p>
+      <p class="g-fspec-nums"><span>1,284 次</span><span>12.4 秒</span><span>2026-12-09 10:24</span><span>0123456789</span></p>
+      <pre class="g-fspec-code">const token = await refresh(session); // 401 → 重新登录</pre>
+    </article>
+    <article class="g-fspec g-ff-inter">
+      <header class="g-fspec-head"><div class="g-fspec-name"><strong>Inter · JetBrains Mono</strong><span>Rasmus Andersson · JetBrains · SIL OFL 1.1</span></div><button type="button" class="ch-btn ch-btn--secondary ch-btn--xs" data-g-font-apply="inter">整站用这个</button></header>
+      <p class="g-fspec-title">接口规范 · Interface spec</p>
+      <p class="g-fspec-body">刷新令牌过期后返回 401，并提示重新登录；Circle 1.22.0 已在 refresh.ts 里补上这处判断。</p>
+      <p class="g-fspec-weights"><span class="is-400">常规 Regular</span><span class="is-500">中等 Medium</span><span class="is-600">半粗 Semibold</span></p>
+      <p class="g-fspec-nums"><span>1,284 次</span><span>12.4 秒</span><span>2026-12-09 10:24</span><span>0123456789</span></p>
+      <pre class="g-fspec-code">const token = await refresh(session); // 401 → 重新登录</pre>
+    </article>
+    <article class="g-fspec g-ff-geist">
+      <header class="g-fspec-head"><div class="g-fspec-name"><strong>Geist · Geist Mono</strong><span>Vercel · SIL OFL 1.1</span></div><button type="button" class="ch-btn ch-btn--secondary ch-btn--xs" data-g-font-apply="geist">整站用这个</button></header>
+      <p class="g-fspec-title">接口规范 · Interface spec</p>
+      <p class="g-fspec-body">刷新令牌过期后返回 401，并提示重新登录；Circle 1.22.0 已在 refresh.ts 里补上这处判断。</p>
+      <p class="g-fspec-weights"><span class="is-400">常规 Regular</span><span class="is-500">中等 Medium</span><span class="is-600">半粗 Semibold</span></p>
+      <p class="g-fspec-nums"><span>1,284 次</span><span>12.4 秒</span><span>2026-12-09 10:24</span><span>0123456789</span></p>
+      <pre class="g-fspec-code">const token = await refresh(session); // 401 → 重新登录</pre>
+    </article>
+    <article class="g-fspec g-ff-plex">
+      <header class="g-fspec-head"><div class="g-fspec-name"><strong>IBM Plex Sans · IBM Plex Mono</strong><span>IBM · SIL OFL 1.1</span></div><span class="g-fspec-btns"><button type="button" class="ch-btn ch-btn--secondary ch-btn--xs" data-g-font-apply="plex">整站用这个</button><button type="button" class="ch-btn ch-btn--secondary ch-btn--xs" data-g-font-apply="plex plexsc">连中文一起用</button></span></header>
+      <p class="g-fspec-title">接口规范 · Interface spec</p>
+      <p class="g-fspec-body">刷新令牌过期后返回 401，并提示重新登录；Circle 1.22.0 已在 refresh.ts 里补上这处判断。</p>
+      <p class="g-fspec-weights"><span class="is-400">常规 Regular</span><span class="is-500">中等 Medium</span><span class="is-600">半粗 Semibold</span></p>
+      <p class="g-fspec-nums"><span>1,284 次</span><span>12.4 秒</span><span>2026-12-09 10:24</span><span>0123456789</span></p>
+      <pre class="g-fspec-code">const token = await refresh(session); // 401 → 重新登录</pre>
+    </article>
+    <article class="g-fspec g-ff-source">
+      <header class="g-fspec-head"><div class="g-fspec-name"><strong>Source Sans 3 · Source Code Pro</strong><span>Adobe（与思源黑体同一家族） · SIL OFL 1.1</span></div><button type="button" class="ch-btn ch-btn--secondary ch-btn--xs" data-g-font-apply="source">整站用这个</button></header>
+      <p class="g-fspec-title">接口规范 · Interface spec</p>
+      <p class="g-fspec-body">刷新令牌过期后返回 401，并提示重新登录；Circle 1.22.0 已在 refresh.ts 里补上这处判断。</p>
+      <p class="g-fspec-weights"><span class="is-400">常规 Regular</span><span class="is-500">中等 Medium</span><span class="is-600">半粗 Semibold</span></p>
+      <p class="g-fspec-nums"><span>1,284 次</span><span>12.4 秒</span><span>2026-12-09 10:24</span><span>0123456789</span></p>
+      <pre class="g-fspec-code">const token = await refresh(session); // 401 → 重新登录</pre>
+    </article>
+  </div>
+</demo>
+<demo title="中文" note="第一栏是现在的做法：取系统自带的苹方或微软雅黑，缩到 92% 与西文一样大。后两栏各平台长得一样，但要带上字体文件：思源黑体（Noto Sans SC），和 IBM Plex 家族自己的简体中文 IBM Plex Sans SC（1.1.0，与 IBM Plex Sans 同一套设计）。三栏的西文跟随页头的西文选择" layout="fill" grid="none">
+  <div class="g-fcjk">
+    <section class="g-fcjk-col g-fcjk-system"><header class="g-fspec-head"><div class="g-fspec-name"><strong>苹方 / 微软雅黑</strong><span>系统自带 · 随平台不同</span></div><button type="button" class="ch-btn ch-btn--secondary ch-btn--xs" data-g-cjk-apply="system">中文用这个</button></header>
+      <p class="g-fspec-title">知识库 › 公共空间 › 认证</p><p class="g-fspec-body">近 30 天被引用 1,284 次。已逐字核对来源引文与路径，不代表陈述已获事实确认。</p><p class="g-fspec-weights"><span class="is-400">常规</span><span class="is-500">中等</span><span class="is-600">半粗</span></p></section>
+    <section class="g-fcjk-col g-fcjk-noto"><header class="g-fspec-head"><div class="g-fspec-name"><strong>思源黑体</strong><span>Adobe · Google · SIL OFL 1.1</span></div><button type="button" class="ch-btn ch-btn--secondary ch-btn--xs" data-g-cjk-apply="noto">中文用这个</button></header>
+      <p class="g-fspec-title">知识库 › 公共空间 › 认证</p><p class="g-fspec-body">近 30 天被引用 1,284 次。已逐字核对来源引文与路径，不代表陈述已获事实确认。</p><p class="g-fspec-weights"><span class="is-400">常规</span><span class="is-500">中等</span><span class="is-600">半粗</span></p></section>
+    <section class="g-fcjk-col g-fcjk-plexsc"><header class="g-fspec-head"><div class="g-fspec-name"><strong>IBM Plex Sans SC</strong><span>IBM · SIL OFL 1.1</span></div><button type="button" class="ch-btn ch-btn--secondary ch-btn--xs" data-g-cjk-apply="plexsc">中文用这个</button></header>
+      <p class="g-fspec-title">知识库 › 公共空间 › 认证</p><p class="g-fspec-body">近 30 天被引用 1,284 次。已逐字核对来源引文与路径，不代表陈述已获事实确认。</p><p class="g-fspec-weights"><span class="is-400">常规</span><span class="is-500">中等</span><span class="is-600">半粗</span></p></section>
+  </div>
+</demo>
+<h2>要定下来之前</h2>
+<ul>
+  <li>这几套字体 Windows、macOS、Linux 都不自带：这一页和页头的选择框从 Google Fonts 加载（IBM Plex Sans SC 那里没有，取 IBM 自己的 npm 包），只为预览。产品里要把选中的字体文件放进 Circle 和 circle-hub 自己的静态资源：控制台的内容安全策略只允许本站的样式和字体。</li>
+  <li>思源黑体和 IBM Plex Sans SC 的完整字库都很大；放进产品时只取常用字子集，或者按 unicode-range 分片按需加载（IBM 的包自带分好的 216 片）。</li>
+  <li>定了以后改 tokens.json 里 type.families 的 sans 和 mono，并在“规范变化”里记一笔。</li>
+</ul>

@@ -1,38 +1,80 @@
-<demo title="文件上的右键菜单" note="在任意一行上点右键；用键盘聚焦到行上按菜单键或 Shift + F10。顶部写明作用对象" layout="stack" height="260">
-  <div class="g-ctx-list" role="list" aria-label="改动的文件">
-    <div class="g-ctx-row" role="listitem" tabindex="0" data-ch-ctx="cm-file" data-ctx-title="src/auth/login.ts">{{i file-text 14}}<span>src/auth/login.ts</span><span class="g-ctx-meta">M</span></div>
-    <div class="g-ctx-row" role="listitem" tabindex="0" data-ch-ctx="cm-file" data-ctx-title="src/auth/refresh.ts">{{i file-text 14}}<span>src/auth/refresh.ts</span><span class="g-ctx-meta">M</span></div>
-    <div class="g-ctx-row" role="listitem" tabindex="0" data-ch-ctx="cm-file" data-ctx-title="tests/auth/refresh.test.ts">{{i file-text 14}}<span>tests/auth/refresh.test.ts</span><span class="g-ctx-meta">A</span></div>
+<demo title="终端标签" note="在标签上点右键，菜单在指针处打开；键盘聚焦到标签上按菜单键或 Shift + F10。“重命名…”只给自己开的终端，Circle 正在跑的命令不能关；只有一个标签时“关闭其他”不可用" layout="stack" height="280">
+  <div class="g-col g-context-menu-demo">
+    <div class="g-context-menu-tabs" role="tablist" aria-label="终端">
+      <div class="g-context-menu-tab" data-ch-ctx="cm-term" data-ctx-title="终端 1" data-g-context-menu-kind="shell"><button type="button" role="tab" class="g-context-menu-tab-main" aria-selected="true" tabindex="0">终端 1</button><span class="g-context-menu-tab-x" aria-hidden="true">{{i x 12}}</span></div>
+      <div class="g-context-menu-tab" data-ch-ctx="cm-term" data-ctx-title="终端 2" data-g-context-menu-kind="shell"><button type="button" role="tab" class="g-context-menu-tab-main" aria-selected="false" tabindex="-1">终端 2</button><span class="g-context-menu-tab-x" aria-hidden="true">{{i x 12}}</span></div>
+      <div class="g-context-menu-tab" data-ch-ctx="cm-term" data-ctx-title="npm test -- auth" data-g-context-menu-kind="command"><button type="button" role="tab" class="g-context-menu-tab-main" aria-selected="false" tabindex="-1" title="正在运行"><span class="ch-dot ch-dot--info" aria-hidden="true"></span>npm test -- auth</button></div>
+      <div class="g-context-menu-tab" data-ch-ctx="cm-term" data-ctx-title="构建机 · SSH" data-g-context-menu-kind="device"><button type="button" role="tab" class="g-context-menu-tab-main" aria-selected="false" tabindex="-1">构建机 · SSH</button><span class="g-context-menu-tab-x" aria-hidden="true">{{i x 12}}</span></div>
+    </div>
+    <div class="g-context-menu-tabs" role="tablist" aria-label="只有一个标签的终端">
+      <div class="g-context-menu-tab" data-ch-ctx="cm-term" data-ctx-title="终端 1" data-g-context-menu-kind="shell"><button type="button" role="tab" class="g-context-menu-tab-main" aria-selected="true" tabindex="0">终端 1</button><span class="g-context-menu-tab-x" aria-hidden="true">{{i x 12}}</span></div>
+      <span class="g-context-menu-aside">只有一个标签</span>
+    </div>
+    <p class="g-note" data-g-context-menu-out>还没有选择</p>
   </div>
-  <div id="cm-file" popover="auto" class="ch-float ch-menu ch-ctxmenu" data-ch-menu>
-    <div class="ch-menu-list" focusgroup="menu nomemory" aria-label="文件操作">
-      <div class="ch-menu-heading ch-ctxmenu-title" aria-hidden="true" data-ch-ctx-title>文件</div>
-      <button type="button" class="ch-menu-item">{{i file-text 14}}<span class="ch-menu-label">打开</span><kbd class="ch-menu-kbd">Enter</kbd></button>
-      <button type="button" class="ch-menu-item">{{i panel-right 14}}<span class="ch-menu-label">在旁边打开</span><kbd class="ch-menu-kbd">⌘Enter</kbd></button>
-      <button type="button" class="ch-menu-item">{{i file-diff 14}}<span class="ch-menu-label">查看改动</span></button>
-      <button type="button" class="ch-menu-item">{{i copy 14}}<span class="ch-menu-label">复制路径</span><kbd class="ch-menu-kbd">⌘⇧C</kbd></button>
-      <button type="button" class="ch-menu-item">{{i folder-open 14}}<span class="ch-menu-label">在文件夹中显示</span></button>
+  <div id="cm-term" popover="auto" class="ch-float ch-menu ch-ctxmenu" data-ch-menu>
+    <div class="ch-menu-list" focusgroup="menu nomemory">
+      <div class="ch-menu-heading ch-ctxmenu-title" aria-hidden="true" data-ch-ctx-title>终端</div>
+      <button type="button" class="ch-menu-item" data-g-context-menu-item="rename"><span class="ch-menu-label">重命名…</span></button>
+      <button type="button" class="ch-menu-item" data-g-context-menu-item="close"><span class="ch-menu-label">关闭</span></button>
+      <button type="button" class="ch-menu-item" data-g-context-menu-item="others"><span class="ch-menu-label">关闭其他</span></button>
+      <button type="button" class="ch-menu-item"><span class="ch-menu-label">关闭全部</span></button>
       <hr class="ch-menu-sep">
-      <button type="button" class="ch-menu-item">{{i undo-2 14}}<span class="ch-menu-label">撤销这个文件的改动…</span></button>
-      <button type="button" class="ch-menu-item ch-menu-item--danger">{{i trash-2 14}}<span class="ch-menu-label">删除文件…</span></button>
+      <button type="button" class="ch-menu-item"><span class="ch-menu-label">新建终端</span></button>
     </div>
   </div>
 </demo>
 
-<demo title="会话上的右键菜单" note="同一个菜单底子，项按对象换；可勾选项照样能用" layout="stack" height="220">
-  <div class="g-ctx-list" role="list" aria-label="会话">
-    <div class="g-ctx-row" role="listitem" tabindex="0" data-ch-ctx="cm-session" data-ctx-title="修复刷新令牌过期后的 500">{{i message-square 14}}<span>修复刷新令牌过期后的 500</span><span class="g-ctx-meta">今天 10:24</span></div>
-    <div class="g-ctx-row" role="listitem" tabindex="0" data-ch-ctx="cm-session" data-ctx-title="整理接口规范 › 认证">{{i message-square 14}}<span>整理接口规范 › 认证</span><span class="g-ctx-meta">昨天</span></div>
+<demo title="侧栏会话行" note="右键打开的就是行尾 ⋯ 的会话菜单，贴着 ⋯ 打开，不在指针处；在行上按菜单键或 Shift + F10 也打开，→ 移到 ⋯。已置顶的写“取消置顶会话”；不能归档时该项不可用，下面一行写原因" layout="stack" height="300">
+  <div class="g-col g-context-menu-demo">
+    <div class="g-context-menu-list" role="list" aria-label="会话">
+      <div class="g-context-menu-session" role="listitem" data-ch-ctx="cm-s1" data-ctx-title="修复刷新令牌过期后的 500" data-ctx-label="修复刷新令牌过期后的 500 的会话操作">
+        <button type="button" class="g-context-menu-link" data-g-context-menu-link>修复刷新令牌过期后的 500</button>
+        <button type="button" class="ch-icon-btn ch-icon-btn--sm g-context-menu-more" tabindex="-1" aria-label="修复刷新令牌过期后的 500 的会话操作" commandfor="cm-s1" command="toggle-popover">{{i ellipsis 13}}</button>
+      </div>
+      <div class="g-context-menu-session" role="listitem" data-ch-ctx="cm-s2" data-ctx-title="整理接口规范 › 认证" data-ctx-label="整理接口规范 › 认证 的会话操作">
+        <button type="button" class="g-context-menu-link" data-g-context-menu-link>整理接口规范 › 认证</button>
+        <button type="button" class="ch-icon-btn ch-icon-btn--sm g-context-menu-more" tabindex="-1" aria-label="整理接口规范 › 认证 的会话操作" commandfor="cm-s2" command="toggle-popover">{{i ellipsis 13}}</button>
+      </div>
+      <div class="g-context-menu-session" role="listitem" data-ch-ctx="cm-s3" data-ctx-title="补充登录接口的测试" data-ctx-label="补充登录接口的测试 的会话操作">
+        <button type="button" class="g-context-menu-link" data-g-context-menu-link>补充登录接口的测试<span class="ch-dot ch-dot--info ch-m-pulse g-context-menu-running" aria-hidden="true"></span><span class="ch-visually-hidden">，正在运行</span></button>
+        <button type="button" class="ch-icon-btn ch-icon-btn--sm g-context-menu-more" tabindex="-1" aria-label="补充登录接口的测试 的会话操作" commandfor="cm-s3" command="toggle-popover">{{i ellipsis 13}}</button>
+      </div>
+    </div>
+    <p class="g-note" data-g-context-menu-out>还没有选择</p>
   </div>
-  <div id="cm-session" popover="auto" class="ch-float ch-menu ch-ctxmenu" data-ch-menu>
-    <div class="ch-menu-list" focusgroup="menu nomemory" aria-label="会话操作">
-      <div class="ch-menu-heading ch-ctxmenu-title" aria-hidden="true" data-ch-ctx-title>会话</div>
-      <button type="button" class="ch-menu-item">{{i message-square 14}}<span class="ch-menu-label">打开会话</span></button>
-      <button type="button" class="ch-menu-item">{{i pencil 14}}<span class="ch-menu-label">重命名</span><kbd class="ch-menu-kbd">F2</kbd></button>
-      <button type="button" class="ch-menu-item" role="menuitemcheckbox" aria-checked="false"><span class="ch-menu-label">固定在顶部</span></button>
+  <div id="cm-s1" popover="auto" class="ch-float ch-menu ch-ctxmenu ch-ctxmenu--beside" data-ch-menu data-placement="right-start">
+    <div class="ch-menu-list" focusgroup="menu nomemory" aria-label="修复刷新令牌过期后的 500 的会话操作">
+      <div class="ch-menu-heading ch-ctxmenu-title" aria-hidden="true" data-ch-ctx-title>修复刷新令牌过期后的 500</div>
+      <button type="button" class="ch-menu-item">{{i pin 14}}<span class="ch-menu-label">置顶会话</span></button>
+      <button type="button" class="ch-menu-item">{{i folder-open 14}}<span class="ch-menu-label">在 Finder 中显示</span></button>
+      <button type="button" class="ch-menu-item">{{i pencil 14}}<span class="ch-menu-label">重命名会话</span><kbd class="ch-menu-kbd" aria-hidden="true">F2</kbd></button>
+      <button type="button" class="ch-menu-item">{{i archive 14}}<span class="ch-menu-label">归档会话</span></button>
       <hr class="ch-menu-sep">
-      <button type="button" class="ch-menu-item">{{i archive 14}}<span class="ch-menu-label">归档</span></button>
-      <button type="button" class="ch-menu-item ch-menu-item--danger">{{i trash-2 14}}<span class="ch-menu-label">删除会话…</span></button>
+      <button type="button" class="ch-menu-item ch-menu-item--danger">{{i trash-2 14}}<span class="ch-menu-label">删除会话</span></button>
+    </div>
+  </div>
+  <div id="cm-s2" popover="auto" class="ch-float ch-menu ch-ctxmenu ch-ctxmenu--beside" data-ch-menu data-placement="right-start">
+    <div class="ch-menu-list" focusgroup="menu nomemory" aria-label="整理接口规范 › 认证 的会话操作">
+      <div class="ch-menu-heading ch-ctxmenu-title" aria-hidden="true" data-ch-ctx-title>整理接口规范 › 认证</div>
+      <button type="button" class="ch-menu-item">{{i pin 14}}<span class="ch-menu-label">取消置顶会话</span></button>
+      <button type="button" class="ch-menu-item">{{i folder-open 14}}<span class="ch-menu-label">在 Finder 中显示</span></button>
+      <button type="button" class="ch-menu-item">{{i pencil 14}}<span class="ch-menu-label">重命名会话</span><kbd class="ch-menu-kbd" aria-hidden="true">F2</kbd></button>
+      <button type="button" class="ch-menu-item">{{i archive 14}}<span class="ch-menu-label">归档会话</span></button>
+      <hr class="ch-menu-sep">
+      <button type="button" class="ch-menu-item ch-menu-item--danger">{{i trash-2 14}}<span class="ch-menu-label">删除会话</span></button>
+    </div>
+  </div>
+  <div id="cm-s3" popover="auto" class="ch-float ch-menu ch-ctxmenu ch-ctxmenu--beside" data-ch-menu data-placement="right-start">
+    <div class="ch-menu-list" focusgroup="menu nomemory" aria-label="补充登录接口的测试 的会话操作">
+      <div class="ch-menu-heading ch-ctxmenu-title" aria-hidden="true" data-ch-ctx-title>补充登录接口的测试</div>
+      <button type="button" class="ch-menu-item">{{i pin 14}}<span class="ch-menu-label">置顶会话</span></button>
+      <button type="button" class="ch-menu-item">{{i folder-open 14}}<span class="ch-menu-label">在 Finder 中显示</span></button>
+      <button type="button" class="ch-menu-item">{{i pencil 14}}<span class="ch-menu-label">重命名会话</span><kbd class="ch-menu-kbd" aria-hidden="true">F2</kbd></button>
+      <button type="button" class="ch-menu-item" aria-disabled="true" aria-describedby="cm-s3-why">{{i archive 14}}<span class="ch-menu-label">归档会话</span></button>
+      <div class="ch-ctxmenu-reason" id="cm-s3-why">先停止这一轮，再归档</div>
+      <hr class="ch-menu-sep">
+      <button type="button" class="ch-menu-item ch-menu-item--danger">{{i trash-2 14}}<span class="ch-menu-label">删除会话</span></button>
     </div>
   </div>
 </demo>

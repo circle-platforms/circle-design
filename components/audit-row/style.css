@@ -1,5 +1,5 @@
-/* The records page: one sentence per entry, the time at the end, details folded away. */
-.ch-audit-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+/* The records page, one record a sentence: who, what, on what, the result, the time at the end; the other fields folded away. */
+.ch-audit-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; container-type: inline-size; }
 .ch-audit { position: relative; border-radius: var(--radius-md); }
 .ch-audit + .ch-audit::before { content: ""; position: absolute; top: 0; left: 12px; right: 12px; height: 1px; background: var(--line-hairline); }
 .ch-audit:hover::before, .ch-audit:hover + .ch-audit::before, .ch-audit:has(> details[open])::before, .ch-audit:has(> details[open]) + .ch-audit::before { opacity: 0; }
@@ -28,15 +28,21 @@
 .ch-audit-text { flex: 1; min-width: 0; line-height: 20px; }
 .ch-audit-text b { font-weight: 500; color: var(--text-primary); }
 .ch-audit-obj { color: var(--text-primary); }
-.ch-audit-text--fail b:first-child { color: var(--status-fail-text); }
-.ch-audit-client { margin-left: 6px; font: var(--t-caption); color: var(--text-tertiary); white-space: nowrap; }
-.ch-audit-time { flex: none; font: var(--t-num-small); font-variant-numeric: tabular-nums; color: var(--text-tertiary); white-space: nowrap; }
-.ch-audit-chev { width: 13px; height: 13px; flex: none; color: var(--text-tertiary); transition: rotate var(--dur-base) var(--ease-standard); }
+/* A tool's own name beside its Chinese one, as the call table writes it. */
+.ch-audit-code { font: var(--t-code-small); color: var(--text-tertiary); }
+.ch-audit-aside { margin-left: 6px; font: var(--t-caption); color: var(--text-tertiary); white-space: nowrap; }
+.ch-audit-result { flex: none; }
+.ch-audit-time { flex: none; min-width: 5em; text-align: right; font: var(--t-num-small); font-variant-numeric: tabular-nums; color: var(--text-tertiary); white-space: nowrap; }
+.ch-audit-chev { width: 13px; height: 13px; flex: none; color: var(--text-tertiary); transition: rotate var(--dur-base) var(--ease-pop); }
 .ch-audit > details[open] .ch-audit-chev { rotate: 90deg; }
 .ch-audit-row .ch-audit-chev { visibility: hidden; }
 
 .ch-audit > details::details-content { interpolate-size: allow-keywords; overflow: clip; contain: layout; transition: block-size var(--dur-slow) var(--ease-standard), content-visibility var(--dur-slow); transition-behavior: allow-discrete; }
 .ch-audit > details:not([open])::details-content { block-size: 0; }
-.ch-audit-body { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 2px 12px 12px 48px; }
-.ch-audit-body > dl { align-self: stretch; }
-.ch-audit-open { font: 500 12px/18px var(--font-sans); }
+.ch-audit-body { display: flex; flex-direction: column; gap: 8px; padding: 2px 12px 12px 48px; }
+.ch-audit > details[open] .ch-audit-body { animation: ch-rise var(--dur-slow) var(--ease-enter) both; }
+
+@container (width < 520px) {
+  .ch-audit-aside { display: block; margin-left: 0; white-space: normal; }
+  .ch-audit-body { padding-left: 12px; }
+}

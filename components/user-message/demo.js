@@ -7,8 +7,8 @@ CH.init('[data-g-user-message-thread]', (box) => {
   box.querySelector('[data-g-user-message-send]').addEventListener('click', () => {
     const msg = document.createElement('article');
     msg.className = 'ch-msg is-new';
-    msg.setAttribute('aria-label', '我的消息 · 刚刚');
-    msg.innerHTML = '<div class="ch-msg-bubble"><p class="ch-msg-text"></p></div><div class="ch-msg-foot"><span class="ch-time">刚刚</span></div>';
+    msg.setAttribute('aria-label', `我的消息 · ${new Date().toTimeString().slice(0, 5)}`);
+    msg.innerHTML = `<div class="ch-msg-bubble"><p class="ch-msg-text"></p></div><div class="ch-msg-foot"><span class="ch-time">${new Date().toTimeString().slice(0, 5)}</span></div>`;
     msg.querySelector('.ch-msg-text').textContent = words[i++ % words.length];
     list.append(msg);
     while (list.children.length > 3) list.firstElementChild.remove();

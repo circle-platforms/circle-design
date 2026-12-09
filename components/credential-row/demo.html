@@ -1,49 +1,125 @@
-<demo title="令牌列表" note="点“收回…”看确认；确认后这一行保留并写明谁在什么时候收回；点右上角重播" layout="fill" height="340" replay>
-  <ul class="ch-creds" aria-label="令牌" data-g-creds>
-    <li class="ch-cred" data-state="ok">
-      <span class="ch-cred-icon">{{i key-round 16}}</span>
-      <div class="ch-cred-main"><span class="ch-cred-name">张三 · MacBook · Circle</span><span class="ch-cred-scopes"><span>读取知识</span><span>运行工作流</span></span></div>
-      <dl class="ch-cred-facts"><div><dt>签发</dt><dd>王五 · 11-02</dd></div><div><dt>最近使用</dt><dd>今天 10:24</dd></div><div><dt>到期</dt><dd>2027-01-01</dd></div></dl>
-      <div class="ch-cred-actions">
-        <button type="button" class="ch-btn ch-btn--danger ch-btn--xs" commandfor="g-cred-1" command="toggle-popover" aria-label="收回 张三 · MacBook · Circle…">收回…</button>
-        <dialog id="g-cred-1" popover="auto" class="ch-float ch-cred-confirm" aria-labelledby="g-cred-1t">
-          <p class="ch-cred-confirm-title" id="g-cred-1t">收回这把令牌？</p>
-          <p class="ch-cred-confirm-text">用它连接的客户端会立刻断开，需要重新登录。不能撤销。</p>
-          <div class="ch-cred-confirm-foot"><button type="button" class="ch-btn ch-btn--ghost ch-btn--sm" commandfor="g-cred-1" command="hide-popover" autofocus>取消</button><button type="button" class="ch-btn ch-btn--danger ch-btn--sm" data-g-cred-revoke>确认收回</button></div>
-        </dialog>
+<demo title="凭据列表与详情" note="设置 › 凭据 页签，仅管理员。点一行在右侧看详情，内容模糊交叉切换；“吊销…”“更新…”打开要在运行 Hub 的服务器上执行的命令" layout="fill">
+  <div class="g-cred-split" data-g-creds>
+    <div class="ch-creds">
+      <div class="ch-table-wrap">
+        <div class="ch-table-scroll" tabindex="0" role="region" aria-label="凭据">
+          <table class="ch-table">
+            <caption class="ch-visually-hidden">凭据</caption>
+            <thead><tr><th scope="col"><span class="ch-cred-tip" tabindex="0" interestfor="g-cred-name-tip">名称</span><div popover="hint" id="g-cred-name-tip" class="ch-tooltip">业务系统与运行环境的凭据加密保存；页面、记录与模型只可见名称。更新与吊销在运行 Hub 的服务器上执行</div></th><th scope="col">设置人</th><th scope="col">更新时间</th><th scope="col">内容</th></tr></thead>
+            <tbody>
+              <tr class="ch-cred is-selected" aria-selected="true" data-g-cred='{"name":"DEFECTS_API_TOKEN","by":"张三","at":"今天 09:12","version":"3","rule":"plain","length":"40","entry":"secret.defects_api_token"}'>
+                <td class="is-primary" data-label="名称"><a class="ch-table-title ch-cred-name" href="#">DEFECTS_API_TOKEN</a></td>
+                <td data-label="设置人">张三</td>
+                <td data-label="更新时间" class="is-nowrap"><time class="ch-when ch-when--mono" datetime="2026-12-09T09:12:00+08:00">今天 09:12</time></td>
+                <td data-label="内容"><span class="ch-cred-masked"><span aria-hidden="true">••••••••</span>已加密</span></td>
+              </tr>
+              <tr class="ch-cred" data-g-cred='{"name":"REQUIREMENTS_PASSWORD","by":"李四","at":"12-02","version":"1","rule":"sha512_base64","length":"16","entry":"secret.requirements_password"}'>
+                <td class="is-primary" data-label="名称"><a class="ch-table-title ch-cred-name" href="#">REQUIREMENTS_PASSWORD</a></td>
+                <td data-label="设置人">李四</td>
+                <td data-label="更新时间" class="is-nowrap"><time class="ch-when ch-when--mono" datetime="2026-12-02T15:40:00+08:00">12-02</time></td>
+                <td data-label="内容"><span class="ch-cred-masked"><span aria-hidden="true">••••••••</span>已加密</span></td>
+              </tr>
+              <tr class="ch-cred" data-g-cred='{"name":"BED_B_GATEWAY_KEY","by":"王五","at":"11-20","version":"2","rule":"plain","length":"64","entry":"secret.bed_b_gateway_key"}'>
+                <td class="is-primary" data-label="名称"><a class="ch-table-title ch-cred-name" href="#">BED_B_GATEWAY_KEY</a></td>
+                <td data-label="设置人">王五</td>
+                <td data-label="更新时间" class="is-nowrap"><time class="ch-when ch-when--mono" datetime="2026-11-20T11:05:00+08:00">11-20</time></td>
+                <td data-label="内容"><span class="ch-cred-masked"><span aria-hidden="true">••••••••</span>已加密</span></td>
+              </tr>
+              <tr class="ch-cred" data-g-cred='{"name":"LEGACY_PORTAL_PASSWORD","by":"未知","at":"未知","version":"1","rule":"plain","length":"12","entry":"secret.legacy_portal_password"}'>
+                <td class="is-primary" data-label="名称"><a class="ch-table-title ch-cred-name" href="#">LEGACY_PORTAL_PASSWORD</a></td>
+                <td data-label="设置人"><span class="ch-cred-unknown">未知</span></td>
+                <td data-label="更新时间"><span class="ch-cred-unknown">未知</span></td>
+                <td data-label="内容"><span class="ch-cred-masked"><span aria-hidden="true">••••••••</span>已加密</span></td>
+              </tr>
+              <tr class="ch-cred" data-state="revoked" data-g-cred='{"name":"BUILDS_READER_TOKEN","by":"张三","at":"10-08","version":"4","rule":"plain","length":"40","entry":"secret.builds_reader_token","revoked":true}'>
+                <td class="is-primary" data-label="名称"><a class="ch-table-title ch-cred-name" href="#">BUILDS_READER_TOKEN</a></td>
+                <td data-label="设置人">张三</td>
+                <td data-label="更新时间" class="is-nowrap"><time class="ch-when ch-when--mono" datetime="2026-10-08T17:20:00+08:00">10-08</time></td>
+                <td data-label="内容"><span class="ch-status ch-status--pending"><span class="ch-dot"></span>已吊销</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
       </div>
-    </li>
-    <li class="ch-cred" data-state="ok">
-      <span class="ch-cred-icon">{{i key-round 16}}</span>
-      <div class="ch-cred-main"><span class="ch-cred-name">李四 · 测试机 · Cursor</span><span class="ch-cred-scopes"><span>读取知识</span></span></div>
-      <dl class="ch-cred-facts"><div><dt>签发</dt><dd>王五 · 10-20</dd></div><div><dt>最近使用</dt><dd class="is-warn">{{i triangle-alert 13}}9 天未使用</dd></div><div><dt>到期</dt><dd>2027-04-20</dd></div></dl>
-      <div class="ch-cred-actions">
-        <button type="button" class="ch-btn ch-btn--danger ch-btn--xs" commandfor="g-cred-2" command="toggle-popover" aria-label="收回 李四 · 测试机 · Cursor…">收回…</button>
-        <dialog id="g-cred-2" popover="auto" class="ch-float ch-cred-confirm" aria-labelledby="g-cred-2t">
-          <p class="ch-cred-confirm-title" id="g-cred-2t">收回这把令牌？</p>
-          <p class="ch-cred-confirm-text">用它连接的客户端会立刻断开，需要重新登录。不能撤销。</p>
-          <div class="ch-cred-confirm-foot"><button type="button" class="ch-btn ch-btn--ghost ch-btn--sm" commandfor="g-cred-2" command="hide-popover" autofocus>取消</button><button type="button" class="ch-btn ch-btn--danger ch-btn--sm" data-g-cred-revoke>确认收回</button></div>
-        </dialog>
+    </div>
+    <aside class="ch-inspector g-cred-insp" aria-label="凭据详情">
+      <div class="ch-inspector-body" data-g-cred-body>
+        <div class="ch-inspector-head">
+          <div class="ch-inspector-top"><p class="ch-inspector-kind">凭据</p></div>
+          <h2 class="ch-inspector-title" data-g-cred-f="name">DEFECTS_API_TOKEN</h2>
+        </div>
+        <dl class="ch-kv">
+          <div><dt>内容</dt><dd data-g-cred-f="content">已加密</dd></div>
+          <div><dt>设置人</dt><dd data-g-cred-f="by">张三</dd></div>
+          <div><dt>更新时间</dt><dd data-g-cred-f="at">今天 09:12</dd></div>
+          <div><dt>版本</dt><dd data-g-cred-f="version">3</dd></div>
+          <div><dt>摘要规则</dt><dd data-g-cred-f="rule">plain</dd></div>
+          <div><dt>长度</dt><dd data-g-cred-f="length">40</dd></div>
+        </dl>
+        <details class="ch-tech">
+          <summary>{{i chevron-right 12 ch-tech-chev}}查看技术信息</summary>
+          <div class="ch-tech-body"><dl class="ch-tech-list"><div><dt>条目编号</dt><dd data-g-cred-f="entry">secret.defects_api_token</dd><button type="button" class="ch-tech-copy" aria-label="复制 条目编号">{{i copy 13}}</button></div></dl></div>
+        </details>
       </div>
-    </li>
-    <li class="ch-cred" data-state="ok">
-      <span class="ch-cred-icon">{{i key-round 16}}</span>
-      <div class="ch-cred-main"><span class="ch-cred-name">构建服务器 · 夜间巡检</span><span class="ch-cred-scopes"><span>运行工作流</span></span></div>
-      <dl class="ch-cred-facts"><div><dt>签发</dt><dd>赵六 · 06-15</dd></div><div><dt>最近使用</dt><dd>今天 03:00</dd></div><div><dt>到期</dt><dd class="is-warn">{{i triangle-alert 13}}12-15 到期</dd></div></dl>
-      <div class="ch-cred-actions">
-        <button type="button" class="ch-btn ch-btn--danger ch-btn--xs" commandfor="g-cred-3" command="toggle-popover" aria-label="收回 构建服务器 · 夜间巡检…">收回…</button>
-        <dialog id="g-cred-3" popover="auto" class="ch-float ch-cred-confirm" aria-labelledby="g-cred-3t">
-          <p class="ch-cred-confirm-title" id="g-cred-3t">收回这把令牌？</p>
-          <p class="ch-cred-confirm-text">用它连接的客户端会立刻断开，需要重新登录。不能撤销。</p>
-          <div class="ch-cred-confirm-foot"><button type="button" class="ch-btn ch-btn--ghost ch-btn--sm" commandfor="g-cred-3" command="hide-popover" autofocus>取消</button><button type="button" class="ch-btn ch-btn--danger ch-btn--sm" data-g-cred-revoke>确认收回</button></div>
-        </dialog>
+      <div class="ch-inspector-foot" data-g-cred-actions>
+        <button type="button" class="ch-btn ch-btn--danger ch-btn--sm" command="show-modal" commandfor="g-cred-unset">吊销…</button>
+        <button type="button" class="ch-btn ch-btn--primary ch-btn--sm" command="show-modal" commandfor="g-cred-set">更新…</button>
       </div>
-    </li>
-    <li class="ch-cred" data-state="revoked">
-      <span class="ch-cred-icon">{{i key-round 16}}</span>
-      <div class="ch-cred-main"><span class="ch-cred-name">王五 · 旧笔记本 · Claude Code</span><span class="ch-cred-scopes"><span>读取知识</span><span>管理成员</span></span></div>
-      <dl class="ch-cred-facts"><div><dt>签发</dt><dd>王五 · 03-02</dd></div><div><dt>最近使用</dt><dd class="is-muted">09-30</dd></div><div><dt>到期</dt><dd class="is-muted">已过期</dd></div></dl>
-      <div class="ch-cred-actions"><span class="ch-cred-revoked">已收回 · 王五 · 10-08</span></div>
-    </li>
-  </ul>
+    </aside>
+  </div>
+  <dialog id="g-cred-unset" class="ch-dialog" aria-labelledby="g-cred-unset-t" closedby="any">
+    <div class="ch-dialog-head">
+      <div class="ch-dialog-titles"><h1 class="ch-dialog-title" id="g-cred-unset-t">吊销凭据 <span data-g-cred-f="name">DEFECTS_API_TOKEN</span></h1><p class="ch-dialog-sub">请在运行 Hub 的服务器上执行下面的命令。</p></div>
+      <button type="button" class="ch-icon-btn" commandfor="g-cred-unset" command="close" aria-label="关闭">{{i x}}</button>
+    </div>
+    <div class="ch-dialog-body">
+      <p>吊销后引用该凭据的读取与在运行环境上执行不再可用；密钥库保留版本元数据。</p>
+      <figure class="ch-code ch-code--plain is-wrap">
+        <figcaption class="ch-code-head"><span class="ch-code-lang">命令</span><span class="ch-code-tools"><button type="button" class="ch-icon-btn ch-icon-btn--sm ch-code-copy" aria-label="复制代码">{{i copy 14 is-idle}}{{i check 14 is-done}}</button></span></figcaption>
+        <pre class="ch-code-body" tabindex="0"><code><span class="ch-code-line"><span class="ch-code-pr">$ </span>circle-hub secret unset --name=<span data-g-cred-f="name">DEFECTS_API_TOKEN</span> '--reason=请填写理由'</span></code></pre>
+      </figure>
+    </div>
+    <div class="ch-dialog-foot"><button type="button" class="ch-btn ch-btn--secondary" commandfor="g-cred-unset" command="close" autofocus>关闭</button></div>
+  </dialog>
+  <dialog id="g-cred-set" class="ch-dialog" aria-labelledby="g-cred-set-t" closedby="any">
+    <div class="ch-dialog-head">
+      <div class="ch-dialog-titles"><h1 class="ch-dialog-title" id="g-cred-set-t">更新凭据 <span data-g-cred-f="name">DEFECTS_API_TOKEN</span></h1><p class="ch-dialog-sub">请在运行 Hub 的服务器上执行下面的命令。</p></div>
+      <button type="button" class="ch-icon-btn" commandfor="g-cred-set" command="close" aria-label="关闭">{{i x}}</button>
+    </div>
+    <div class="ch-dialog-body">
+      <p>新内容从标准输入读取，不出现在命令、记录和页面中；不必先有资源或执行器引用这个名字。引用它的业务系统与运行环境下次使用新版本。</p>
+      <figure class="ch-code ch-code--plain is-wrap">
+        <figcaption class="ch-code-head"><span class="ch-code-lang">命令</span><span class="ch-code-tools"><button type="button" class="ch-icon-btn ch-icon-btn--sm ch-code-copy" aria-label="复制代码">{{i copy 14 is-idle}}{{i check 14 is-done}}</button></span></figcaption>
+        <pre class="ch-code-body" tabindex="0"><code><span class="ch-code-line"><span class="ch-code-pr">$ </span>circle-hub secret set --name=<span data-g-cred-f="name">DEFECTS_API_TOKEN</span> '--reason=请填写理由'</span></code></pre>
+      </figure>
+    </div>
+    <div class="ch-dialog-foot"><button type="button" class="ch-btn ch-btn--secondary" commandfor="g-cred-set" command="close" autofocus>关闭</button></div>
+  </dialog>
+</demo>
+
+<demo title="设置凭据" note="列表下面的卡片：内容只进密钥库，不进命令参数和页面；不必先有业务系统或执行器引用这个名字" layout="stack">
+  <section class="ch-cred-set" aria-labelledby="g-cred-set-head">
+    <h3 class="ch-cred-set-title" id="g-cred-set-head"><span class="ch-cred-tip" tabindex="0" interestfor="g-cred-set-tip">设置凭据</span></h3>
+    <div popover="hint" id="g-cred-set-tip" class="ch-tooltip">不必先有资源或执行器引用这个名字；内容只进密钥库，不进命令参数和页面。</div>
+    <div class="ch-cred-set-fields">
+      <div class="ch-field"><label class="ch-field-label" for="g-cred-n">密钥名</label><div class="ch-input ch-textarea ch-textarea--short"><textarea id="g-cred-n" rows="2" required aria-describedby="g-cred-n-h"></textarea></div><div class="ch-field-foot"><p class="ch-field-hint" id="g-cred-n-h">命名密钥，不是密钥值；每行一项</p></div></div>
+      <div class="ch-field"><label class="ch-field-label" for="g-cred-d">摘要规则</label><div class="ch-input ch-textarea ch-textarea--short"><textarea id="g-cred-d" rows="2" aria-describedby="g-cred-d-h"></textarea></div><div class="ch-field-foot"><p class="ch-field-hint" id="g-cred-d-h">当前只接受 名字=sha512_base64；原服务校验对应名字及生成词表代码；每行一项</p></div></div>
+      <div class="ch-field"><label class="ch-field-label" for="g-cred-s">短值声明</label><div class="ch-input ch-textarea ch-textarea--short"><textarea id="g-cred-s" rows="2" aria-describedby="g-cred-s-h"></textarea></div><div class="ch-field-foot"><p class="ch-field-hint" id="g-cred-s-h">每项是 --name 中明确声明的名字；每行一项</p></div></div>
+      <div class="ch-field"><label class="ch-field-label" for="g-cred-r">理由</label><div class="ch-input"><input id="g-cred-r" type="text" required autocomplete="off" aria-describedby="g-cred-r-h"></div><div class="ch-field-foot"><p class="ch-field-hint" id="g-cred-r-h">必填、至多 500 字符；原服务检查凭据内容，不在表单中替代扫描</p></div></div>
+      <div class="ch-field"><label class="ch-field-label" for="g-cred-v">密钥内容</label><div class="ch-input ch-secret">{{i key-round 14}}<input id="g-cred-v" type="password" autocomplete="off" spellcheck="false" aria-describedby="g-cred-v-h"></div><div class="ch-field-foot"><p class="ch-field-hint" id="g-cred-v-h">每个命名密钥对应一个 readSecret(name) 输入；绝不进入 argv 或公开形状</p></div></div>
+    </div>
+    <div class="ch-cred-set-foot"><button type="button" class="ch-btn ch-btn--primary ch-btn--sm">设置</button></div>
+  </section>
+</demo>
+
+<demo title="没有凭据 · 读不到" note="还没有凭据时说明什么时候会有；读不到列表时直接说读不到，不当作没有" layout="row">
+  <div class="g-grid g-cred-empties">
+    <div class="ch-empty ch-empty--center ch-empty--compact ch-empty--framed">
+      <h3 class="ch-empty-title">尚无凭据</h3>
+      <p class="ch-empty-text">接入业务系统时设置。</p>
+    </div>
+    <div class="ch-empty ch-empty--center ch-empty--compact ch-empty--framed">
+      <p class="ch-cred-error">{{i triangle-alert 14}}凭据列表暂不可用</p>
+    </div>
+  </div>
 </demo>

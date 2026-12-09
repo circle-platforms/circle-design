@@ -2,7 +2,6 @@
 .ch-client { display: inline-flex; align-items: center; gap: 8px; min-width: 0; font: var(--t-small); color: var(--text-primary); vertical-align: middle; }
 .ch-client-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ch-client-ver { flex: none; color: var(--text-tertiary); font: var(--t-num-small); font-variant-numeric: tabular-nums; }
-.ch-client--off { opacity: .5; }
 .ch-client--sm { gap: 6px; font: var(--t-caption); }
 
 /* The mark: a rounded tile on the sunken ground, pixels in two greys. */

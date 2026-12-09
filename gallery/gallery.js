@@ -28,6 +28,35 @@
       });
     }
 
+    /* Font candidates: the Latin and mono pair, and the Chinese face, for the whole site; “整站用这个” on the font page
+       chooses the same way. Kept in this browser only. */
+    const fontSel = document.querySelector('[data-g-font]');
+    const cjkSel = document.querySelector('[data-g-cjk]');
+    const NAMES = { system: '系统字体', inter: 'Inter 与 JetBrains Mono', geist: 'Geist 与 Geist Mono', plex: 'IBM Plex Sans 与 IBM Plex Mono', source: 'Source Sans 3 与 Source Code Pro', noto: '思源黑体', plexsc: 'IBM Plex Sans SC' };
+    const CJK = { system: '苹方 / 雅黑', noto: '思源黑体', plexsc: 'IBM Plex Sans SC' };
+    const setFont = (v) => {
+      if (v === 'system' || !v) { delete root.dataset.font; store.set('ch-font', null); }
+      else { window.G_LOADFONT?.(v); root.dataset.font = v; store.set('ch-font', v); }
+      if (fontSel) fontSel.value = v || 'system';
+    };
+    const setCjk = (v) => {
+      if (v !== 'noto' && v !== 'plexsc') { v = 'system'; delete root.dataset.cjk; store.set('ch-cjk', null); }
+      else { window.G_LOADFONT?.(v); root.dataset.cjk = v; store.set('ch-cjk', v); }
+      if (cjkSel) cjkSel.value = v;
+    };
+    if (fontSel) { fontSel.value = root.dataset.font || 'system'; fontSel.addEventListener('change', () => { setFont(fontSel.value); CH.announce(`字体：${NAMES[fontSel.value]}`); }); }
+    if (cjkSel) { cjkSel.value = root.dataset.cjk || 'system'; cjkSel.addEventListener('change', () => { setCjk(cjkSel.value); CH.announce(`中文字体：${CJK[cjkSel.value]}`); }); }
+    document.addEventListener('click', (e) => {
+      const c = e.target.closest('[data-g-cjk-apply]');
+      if (c) { setCjk(c.dataset.gCjkApply); CH.announce(`中文字体：${CJK[c.dataset.gCjkApply] || CJK.system}`); return; }
+      const b = e.target.closest('[data-g-font-apply]');
+      if (!b) return;
+      const [font, cjk] = b.dataset.gFontApply.split(' ');
+      setFont(font);
+      if (cjk) setCjk(cjk);
+      CH.announce(`整站字体：${NAMES[font]}`);
+    });
+
     /* Search: filters the navigation and, on the index, the cards. */
     const mac = /Mac|iPhone|iPad/.test(navigator.platform);
     for (const k of document.querySelectorAll('[data-g-mod]')) k.textContent = mac ? '⌘K' : 'Ctrl K';

@@ -1,4 +1,4 @@
-/* Demo: walk the current step down the plan. */
+/* Demo: walk the current step down the plan, then the line that says it is done. */
 CH.init('[data-g-plan-live]', (plan) => {
   let timer;
   const run = () => {

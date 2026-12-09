@@ -3,5 +3,11 @@
 .ch-changes-n .is-add { color: var(--status-pass-text); }
 .ch-changes-n .is-del { color: var(--status-fail-text); }
 .ch-changes-n b { font-weight: inherit; }
-.ch-changes-pr > .ch-i { color: var(--area-workflow); }
+.ch-changes-pr { align-items: flex-start; padding: 5px 0; }
+.ch-changes-pr > .ch-i { margin-top: 2px; color: var(--area-workflow); }
+/* The title opens the pull request on GitHub: a quiet button that underlines on hover. */
+.ch-changes-title { padding: 0; border: 0; background: none; color: var(--text-primary); font: inherit; text-align: left; cursor: pointer; }
+.ch-changes-title:hover { text-decoration: underline; text-underline-offset: 3px; }
+.ch-changes-title:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; border-radius: var(--radius-xs); }
 .ch-changes-state--fail { color: var(--status-fail-text); }
+.ch-changes-state--run { color: var(--status-info-text); }

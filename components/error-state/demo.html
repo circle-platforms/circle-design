@@ -8,7 +8,7 @@
       <button type="button" class="ch-btn ch-btn--ghost">仅保存在本机，继续</button>
     </div>
     <details class="ch-error-more">
-      <summary>{{i chevron-right 12}}技术详情</summary>
+      <summary>{{i chevron-right 12}}查看技术信息</summary>
       <dl>
         <dt>地址</dt><dd>https://hub.example.com/mcp</dd>
         <dt>最后一次成功</dt><dd>2026-12-08 10:24:37</dd>
@@ -21,18 +21,18 @@
 
 <demo title="服务器拒绝" note="服务器的说明原样放在灰底里，不改写；我们自己的话只写修正办法" layout="stack" replay>
   <div class="ch-error ch-error--framed ch-m-stagger">
-    <h3 class="ch-error-title">{{i circle-alert 16}}提交没有被接收</h3>
+    <h3 class="ch-error-title">{{i circle-alert 16}}条目未保存</h3>
     <div class="ch-error-server">
       <span class="ch-error-server-label">服务器拒绝了</span>
       <p>引用的原文找不到：接口规范 › 认证 的第 3 段已被删除。</p>
     </div>
-    <p class="ch-error-fix">重新选择引用的段落后再提交。</p>
+    <p class="ch-error-fix">重新选择引用的段落后再保存；填过的内容已回填到下面的表单里。</p>
     <div class="ch-error-actions">
       <button type="button" class="ch-btn ch-btn--secondary ch-btn--sm">重新选择段落…</button>
-      <button type="button" class="ch-btn ch-btn--ghost ch-btn--sm">查看提交内容</button>
+      <button type="button" class="ch-btn ch-btn--ghost ch-btn--sm">查看当前内容</button>
     </div>
     <details class="ch-error-more">
-      <summary>{{i chevron-right 12}}技术详情</summary>
+      <summary>{{i chevron-right 12}}查看技术信息</summary>
       <dl>
         <dt>代码</dt><dd>REFERENCE_UNRESOLVED</dd>
         <dt>时间</dt><dd>2026-12-08 10:21:07</dd>
@@ -68,8 +68,20 @@
   <div class="ch-error ch-error--inline">
     {{i circle-alert 16 ch-error-icon}}
     <div class="ch-error-body ch-m-stagger">
-      <p class="ch-error-title">没有权限打开 接口规范 › 认证</p>
-      <p class="ch-error-text">这条知识仅张三可见，需要张三分享后才能打开。</p>
+      <p class="ch-error-title">该内容不存在或无权查看</p>
+      <p class="ch-error-text">内容可能已删除，或当前账号没有查看权限，两种情况的显示相同。请返回总览或列表重新进入；仍需要时联系内容所有者或管理员确认。</p>
+      <div class="ch-error-actions"><a class="ch-btn ch-btn--secondary ch-btn--xs" href="#">返回总览</a></div>
+    </div>
+  </div>
+</demo>
+
+<demo title="保存结果不确定" note="提交后连接断了，不知道保存了没有：输入留着，不自动重发；先核对，再继续编辑" layout="stack" replay>
+  <div class="ch-error ch-error--framed ch-m-stagger" role="status">
+    <h3 class="ch-error-title">{{i circle-alert 16}}未能确认保存结果</h3>
+    <p class="ch-error-text">输入已保留，请先查看当前内容或记录，确认后再继续编辑；不会自动重发。</p>
+    <div class="ch-error-actions">
+      <button type="button" class="ch-btn ch-btn--secondary ch-btn--sm">已核对结果，继续编辑</button>
+      <a class="ch-btn ch-btn--ghost ch-btn--sm" href="#" target="_blank" rel="noopener">在新页面核对当前内容{{i arrow-up-right 14}}<span class="ch-visually-hidden">（在新标签页打开）</span></a>
     </div>
   </div>
 </demo>

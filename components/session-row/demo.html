@@ -1,72 +1,108 @@
-<demo title="会话列表" note="按时间排，最新的在上；整行可点；进行中的会话带脉冲圆点" layout="fill">
-  <ul class="ch-session-list">
-    <li class="ch-session-head" aria-hidden="true"><span>会话</span><span>事件</span><span>结果</span><span>时间</span></li>
-    <li><a class="ch-session" href="#">
-      <span class="ch-session-main"><span class="ch-session-title">生成用例 · 多端同时登录</span><span class="ch-session-meta"><span>张三</span><span>Circle 1.22.0</span></span></span>
-      <span class="ch-session-events"><span><b>12</b>个事件</span></span>
-      <span class="ch-session-result"><span class="ch-status ch-status--info"><span class="ch-dot ch-m-pulse"></span>正在进行</span></span>
-      <span class="ch-session-time"><time datetime="2026-12-08T09:15">今天 09:15</time><small>已用 2 小时 15 分</small></span>
-    </a></li>
-    <li><a class="ch-session" href="#">
-      <span class="ch-session-main"><span class="ch-session-title">查看资料 · 接口规范 › 认证</span><span class="ch-session-meta"><span>赵六</span><span>Google Antigravity</span></span></span>
-      <span class="ch-session-events"><span><b>7</b>个事件</span></span>
-      <span class="ch-session-result"><span class="ch-status ch-status--info"><span class="ch-dot ch-m-pulse"></span>正在进行</span></span>
-      <span class="ch-session-time"><time datetime="2026-12-08T10:20">今天 10:20</time><small>已用 1 小时 10 分</small></span>
-    </a></li>
-    <li><a class="ch-session" href="#">
-      <span class="ch-session-main"><span class="ch-session-title">生成用例 · 账号锁定策略</span><span class="ch-session-meta"><span>张三</span><span>Circle 1.22.0</span></span></span>
-      <span class="ch-session-events"><span><b>41</b>个事件</span><span class="is-bad">2 次被拒绝</span></span>
-      <span class="ch-session-result"><span class="ch-status ch-status--fail"><span class="ch-dot"></span>失败</span></span>
-      <span class="ch-session-time"><time datetime="2026-12-07T19:45">昨天 19:45</time><small>用时 5 小时 25 分</small></span>
-    </a></li>
-    <li><a class="ch-session" href="#">
-      <span class="ch-session-main"><span class="ch-session-title">用例评审 · 登录改造</span><span class="ch-session-meta"><span>王五</span><span>Cursor</span></span></span>
-      <span class="ch-session-events"><span><b>22</b>个事件</span></span>
-      <span class="ch-session-result"><span class="ch-status ch-status--warn"><span class="ch-dot"></span>等待回应中</span></span>
-      <span class="ch-session-time"><time datetime="2026-12-06T12:10">12-06</time><small>用时 2 小时 40 分</small></span>
-    </a></li>
-    <li><a class="ch-session" href="#">
-      <span class="ch-session-main"><span class="ch-session-title">回归范围 · 登录改造</span><span class="ch-session-meta"><span>李四</span><span>Claude Code</span></span></span>
-      <span class="ch-session-events"><span><b>54</b>个事件</span><span class="is-bad">3 次被拒绝</span></span>
-      <span class="ch-session-result"><span class="ch-status ch-status--pass"><span class="ch-dot"></span>已完成</span></span>
-      <span class="ch-session-time"><time datetime="2026-12-06T15:57">12-06</time><small>用时 20 小时 57 分</small></span>
-    </a></li>
-    <li><a class="ch-session" href="#">
-      <span class="ch-session-main"><span class="ch-session-title">客户端 · 会话</span><span class="ch-session-meta"><span>赵六</span><span>客户端</span></span></span>
-      <span class="ch-session-events"><span><b>3</b>个事件</span></span>
-      <span class="ch-session-result"><span class="ch-status ch-status--pass"><span class="ch-dot"></span>已完成</span></span>
-      <span class="ch-session-time"><time datetime="2026-12-05T14:30">12-05</time><small>用时 30 分</small></span>
-    </a></li>
-  </ul>
-</demo>
-
-<demo title="选中" note="区域色淡底加细描边，标题加粗；用右上角的窄屏按钮看 375 像素的排法" layout="fill">
-  <ul class="ch-session-list area-knowledge">
-    <li><a class="ch-session" href="#">
-      <span class="ch-session-main"><span class="ch-session-title">查看缺陷 · 登录超时</span><span class="ch-session-meta"><span>李四</span><span>Claude Code</span></span></span>
-      <span class="ch-session-events"><span><b>4</b>个事件</span></span>
-      <span class="ch-session-result"><span class="ch-status ch-status--pass"><span class="ch-dot"></span>已完成</span></span>
-      <span class="ch-session-time"><time datetime="2026-12-08T09:05">今天 09:05</time><small>用时 25 分</small></span>
-    </a></li>
-    <li><a class="ch-session" href="#" aria-current="true">
-      <span class="ch-session-main"><span class="ch-session-title">生成用例 · 验证码过期后重新获取</span><span class="ch-session-meta"><span>赵六</span><span>Google Antigravity</span></span></span>
-      <span class="ch-session-events"><span><b>29</b>个事件</span><span class="is-bad">1 次被拒绝</span></span>
-      <span class="ch-session-result"><span class="ch-status ch-status--pass"><span class="ch-dot"></span>已完成</span></span>
-      <span class="ch-session-time"><time datetime="2026-12-07T13:30">昨天 13:30</time><small>用时 4 小时 20 分</small></span>
-    </a></li>
-  </ul>
-</demo>
-
-<demo title="新会话到达" note="点“来一个新会话”：新的一行从顶部浮现并闪一下高亮" layout="fill" replay>
-  <div class="g-session-row-live" data-g-session-live>
-    <button type="button" class="ch-btn ch-btn--secondary ch-btn--sm" data-g-session-add>{{i plus 14}}来一个新会话</button>
-    <ul class="ch-session-list">
-      <li><a class="ch-session" href="#">
-        <span class="ch-session-main"><span class="ch-session-title">生成用例 · 多端同时登录</span><span class="ch-session-meta"><span>张三</span><span>Circle 1.22.0</span></span></span>
-        <span class="ch-session-events"><span><b>12</b>个事件</span></span>
-        <span class="ch-session-result"><span class="ch-status ch-status--info"><span class="ch-dot ch-m-pulse"></span>正在进行</span></span>
-        <span class="ch-session-time"><time datetime="2026-12-08T09:15">今天 09:15</time><small>已用 2 小时 15 分</small></span>
-      </a></li>
-    </ul>
+<demo title="侧栏" note="工作台左侧：悬停一行看小卡和 ⋯，右键或 ⋯ 打开菜单；Tab 进入后 ↑ ↓ 移动，→ 到 ⋯，Shift+F10 开菜单，F2 重命名当前会话" layout="stack" surface="0" height="320">
+  <div class="g-session-side" data-g-session-menus>
+    <nav class="ch-session-list ch-session-list--nav" aria-label="会话">
+      <div class="ch-session ch-session--nav" data-g-f2 data-g-reason="先停止这一轮，再归档">
+        <a class="ch-session-link" href="#" aria-current="page" interestfor="ss-c1"><span class="ch-session-title">补上刷新令牌过期的处理</span><span class="ch-session-dot ch-m-pulse" data-state="running"><span class="ch-visually-hidden">，运行中</span></span></a>
+        <button type="button" class="ch-icon-btn ch-icon-btn--sm ch-session-more" aria-label="补上刷新令牌过期的处理 的会话操作">{{i ellipsis 14}}</button>
+        <div popover="hint" id="ss-c1" class="ch-float ch-session-card" data-placement="right-start"><span>登录改造</span><span>刚刚</span><span>2026/12/9 10:24:00</span></div>
+      </div>
+      <div class="ch-session ch-session--nav" data-g-f2 data-g-pinned>
+        <a class="ch-session-link" href="#" interestfor="ss-c2"><span class="ch-session-title">登录页的错误提示改成中文</span></a>
+        <button type="button" class="ch-icon-btn ch-icon-btn--sm ch-session-more" aria-label="登录页的错误提示改成中文 的会话操作">{{i ellipsis 14}}</button>
+        <div popover="hint" id="ss-c2" class="ch-float ch-session-card" data-placement="right-start"><span>登录改造</span><span>12 分钟前</span><span>2026/12/9 10:12:00</span></div>
+      </div>
+      <button type="button" class="ch-session-tasks-toggle" aria-expanded="true" aria-controls="ss-t2">{{i chevron-right 12 ch-session-chev}}<span>2 个任务</span><span class="ch-session-dot" data-state="attention"><span class="ch-visually-hidden">，等待回应中</span></span></button>
+      <div class="ch-session-tasks" id="ss-t2" role="group" aria-label="登录页的错误提示改成中文 的任务">
+        <div class="ch-session ch-session--nav" data-g-f2 data-g-reason="先回答待处理的请求">
+          <a class="ch-session-link" href="#" interestfor="ss-c3"><span class="ch-session-title">整理错误码对照表</span><span class="ch-session-dot" data-state="attention"><span class="ch-visually-hidden">，等待回应中</span></span></a>
+          <button type="button" class="ch-icon-btn ch-icon-btn--sm ch-session-more" aria-label="整理错误码对照表 的会话操作">{{i ellipsis 14}}</button>
+          <div popover="hint" id="ss-c3" class="ch-float ch-session-card" data-placement="right-start"><span>等待回应中</span><span>5 分钟前</span><span>2026/12/9 10:19:00</span></div>
+        </div>
+        <div class="ch-session ch-session--nav" data-g-f2>
+          <a class="ch-session-link" href="#" interestfor="ss-c4"><span class="ch-session-title">核对接口规范 › 认证</span><span class="ch-session-dot" data-state="completed"><span class="ch-visually-hidden">，完成</span></span></a>
+          <button type="button" class="ch-icon-btn ch-icon-btn--sm ch-session-more" aria-label="核对接口规范 › 认证 的会话操作">{{i ellipsis 14}}</button>
+          <div popover="hint" id="ss-c4" class="ch-float ch-session-card" data-placement="right-start"><span>完成</span><span>1 小时前</span><span>2026/12/9 09:20:00</span></div>
+        </div>
+      </div>
+      <div class="ch-session ch-session--nav" data-g-f2>
+        <a class="ch-session-link" href="#" interestfor="ss-c5"><span class="ch-session-title">分页参数的上限是多少</span></a>
+        <button type="button" class="ch-icon-btn ch-icon-btn--sm ch-session-more" aria-label="分页参数的上限是多少 的会话操作">{{i ellipsis 14}}</button>
+        <div popover="hint" id="ss-c5" class="ch-float ch-session-card" data-placement="right-start"><span>不在项目中工作</span><span>2 天前</span><span>2026/12/7 16:05:00</span></div>
+      </div>
+    </nav>
+    <template data-g-session-menu>
+      <div popover="auto" class="ch-float ch-menu" data-ch-menu>
+        <div class="ch-menu-list" focusgroup="menu nomemory">
+          <button type="button" class="ch-menu-item" data-g-item="pin">{{i pin 14}}<span class="ch-menu-label">置顶会话</span></button>
+          <button type="button" class="ch-menu-item">{{i folder-open 14}}<span class="ch-menu-label">在 Finder 中显示</span></button>
+          <button type="button" class="ch-menu-item" data-g-item="rename">{{i pencil 14}}<span class="ch-menu-label">重命名会话</span><kbd class="ch-menu-kbd">F2</kbd></button>
+          <button type="button" class="ch-menu-item" data-g-item="archive">{{i archive 14}}<span class="ch-menu-label">归档会话</span></button>
+          <p class="ch-session-reason" hidden></p>
+          <hr class="ch-menu-sep">
+          <button type="button" class="ch-menu-item ch-menu-item--danger">{{i trash-2 14}}<span class="ch-menu-label">删除会话</span></button>
+        </div>
+      </div>
+    </template>
   </div>
+</demo>
+
+<demo title="“会话”页" note="所有会话：点一行打开会话；关掉“所有工作区”只看当前项目，打开“已归档会话”看归档的；在搜索框里输入“登录”" layout="stack" surface="1">
+  <div class="g-session-page" data-g-session-menus data-g-session-page>
+    <div class="g-session-tools">
+      <div class="ch-input ch-input--sm ch-search g-session-search" role="search">{{i search 14}}<input type="search" placeholder="搜索会话" aria-label="搜索会话"><button type="button" class="ch-search-clear" aria-label="清除搜索">{{i x 14}}</button></div>
+      <label class="ch-switch"><span class="ch-switch-text"><span class="ch-switch-label">所有工作区</span></span><input type="checkbox" switch role="switch" class="ch-switch-ctl ch-switch-ctl--sm" checked data-g-session-all></label>
+      <label class="ch-switch"><span class="ch-switch-text"><span class="ch-switch-label">已归档会话</span></span><input type="checkbox" switch role="switch" class="ch-switch-ctl ch-switch-ctl--sm" data-g-session-archived></label>
+    </div>
+    <ul class="ch-session-list">
+      <li class="ch-session" data-g-ws="here" data-g-pinned>
+        <button type="button" class="ch-session-main">{{i message-square 17 ch-session-icon}}<span class="ch-session-text"><span class="ch-session-title">补上刷新令牌过期的处理</span><span class="ch-session-meta">登录改造 · 10:24</span></span><span class="ch-session-viewing">正在查看</span></button>
+        <span class="ch-session-actions"><button type="button" class="ch-icon-btn ch-icon-btn--sm ch-session-pin" aria-pressed="true" aria-label="置顶 补上刷新令牌过期的处理">{{i pin 14}}</button><button type="button" class="ch-icon-btn ch-icon-btn--sm ch-session-more" aria-label="补上刷新令牌过期的处理 的会话操作">{{i ellipsis 14}}</button><button type="button" class="ch-icon-btn ch-icon-btn--sm" aria-label="重命名 补上刷新令牌过期的处理">{{i file-text 14}}</button><button type="button" class="ch-icon-btn ch-icon-btn--sm" aria-label="删除 补上刷新令牌过期的处理">{{i trash-2 14}}</button></span>
+      </li>
+      <li class="ch-session" data-g-ws="here">
+        <button type="button" class="ch-session-main">{{i message-square 17 ch-session-icon}}<span class="ch-session-text"><span class="ch-session-title">登录页的错误提示改成中文</span><span class="ch-session-meta">登录改造 · 10:12</span></span></button>
+        <span class="ch-session-actions"><button type="button" class="ch-icon-btn ch-icon-btn--sm ch-session-pin" aria-pressed="false" aria-label="置顶 登录页的错误提示改成中文">{{i pin 14}}</button><button type="button" class="ch-icon-btn ch-icon-btn--sm ch-session-more" aria-label="登录页的错误提示改成中文 的会话操作">{{i ellipsis 14}}</button><button type="button" class="ch-icon-btn ch-icon-btn--sm" aria-label="重命名 登录页的错误提示改成中文">{{i file-text 14}}</button><button type="button" class="ch-icon-btn ch-icon-btn--sm" aria-label="删除 登录页的错误提示改成中文">{{i trash-2 14}}</button></span>
+      </li>
+      <li class="ch-session" data-g-ws="other">
+        <button type="button" class="ch-session-main">{{i message-square 17 ch-session-icon}}<span class="ch-session-text"><span class="ch-session-title">分页参数的上限是多少</span><span class="ch-session-meta">不在项目中工作 · 12月7日 16:05</span></span></button>
+        <span class="ch-session-actions"><button type="button" class="ch-icon-btn ch-icon-btn--sm ch-session-pin" aria-pressed="false" aria-label="置顶 分页参数的上限是多少">{{i pin 14}}</button><button type="button" class="ch-icon-btn ch-icon-btn--sm ch-session-more" aria-label="分页参数的上限是多少 的会话操作">{{i ellipsis 14}}</button><button type="button" class="ch-icon-btn ch-icon-btn--sm" aria-label="重命名 分页参数的上限是多少">{{i file-text 14}}</button><button type="button" class="ch-icon-btn ch-icon-btn--sm" aria-label="删除 分页参数的上限是多少">{{i trash-2 14}}</button></span>
+      </li>
+      <li class="ch-session" data-g-ws="other">
+        <button type="button" class="ch-session-main">{{i message-square 17 ch-session-icon}}<span class="ch-session-text"><span class="ch-session-title">整理接口规范的章节</span><span class="ch-session-meta">接口文档 · 12月6日 09:40</span></span></button>
+        <span class="ch-session-actions"><button type="button" class="ch-icon-btn ch-icon-btn--sm ch-session-pin" aria-pressed="false" aria-label="置顶 整理接口规范的章节">{{i pin 14}}</button><button type="button" class="ch-icon-btn ch-icon-btn--sm ch-session-more" aria-label="整理接口规范的章节 的会话操作">{{i ellipsis 14}}</button><button type="button" class="ch-icon-btn ch-icon-btn--sm" aria-label="重命名 整理接口规范的章节">{{i file-text 14}}</button><button type="button" class="ch-icon-btn ch-icon-btn--sm" aria-label="删除 整理接口规范的章节">{{i trash-2 14}}</button></span>
+      </li>
+      <li class="ch-session" data-g-ws="here" data-g-archived hidden>
+        <button type="button" class="ch-session-main">{{i message-square 17 ch-session-icon}}<span class="ch-session-text"><span class="ch-session-title">升级登录页依赖</span><span class="ch-session-meta">登录改造 · 12月1日 14:12</span></span><span class="ch-tag ch-tag--sm">已归档</span></button>
+        <span class="ch-session-actions"><button type="button" class="ch-icon-btn ch-icon-btn--sm ch-session-pin" aria-pressed="false" aria-label="置顶 升级登录页依赖">{{i pin 14}}</button><button type="button" class="ch-icon-btn ch-icon-btn--sm ch-session-more" aria-label="升级登录页依赖 的会话操作">{{i ellipsis 14}}</button><button type="button" class="ch-icon-btn ch-icon-btn--sm" aria-label="重命名 升级登录页依赖">{{i file-text 14}}</button><button type="button" class="ch-icon-btn ch-icon-btn--sm" aria-label="删除 升级登录页依赖">{{i trash-2 14}}</button></span>
+      </li>
+    </ul>
+    <template data-g-session-menu>
+      <div popover="auto" class="ch-float ch-menu" data-ch-menu>
+        <div class="ch-menu-list" focusgroup="menu nomemory">
+          <button type="button" class="ch-menu-item" data-g-item="pin">{{i pin 14}}<span class="ch-menu-label">置顶会话</span></button>
+          <button type="button" class="ch-menu-item">{{i folder-open 14}}<span class="ch-menu-label">在 Finder 中显示</span></button>
+          <button type="button" class="ch-menu-item">{{i pencil 14}}<span class="ch-menu-label">重命名会话</span></button>
+          <button type="button" class="ch-menu-item" data-g-item="archive">{{i archive 14}}<span class="ch-menu-label">归档会话</span></button>
+          <p class="ch-session-reason" hidden></p>
+          <hr class="ch-menu-sep">
+          <button type="button" class="ch-menu-item ch-menu-item--danger">{{i trash-2 14}}<span class="ch-menu-label">删除会话</span></button>
+        </div>
+      </div>
+    </template>
+  </div>
+</demo>
+
+<demo title="控制台：会话列表（提议）" note="会话总览的提议：一行一个会话，按最近活动排序；标题写对哪个对象做了什么，下面是谁、用的哪个客户端；事件是这个会话里的运行，被拒绝的调用写在旁边；结果先写状态，再用 Hub 的结果词写为什么。只能在客户端里做的事只写在哪里做" layout="fill" surface="1" pad="none">
+  <section class="ch-card g-session-hub" aria-labelledby="g-session-hub-title">
+    <div class="ch-card-head"><h2 class="ch-card-title" id="g-session-hub-title"><span class="ch-stat-tip" tabindex="0" interestfor="g-session-hub-tip">近 7 天 · 24 个会话</span></h2><div popover="hint" id="g-session-hub-tip" class="ch-tooltip">每行一个会话：客户端报了会话编号的按它归组，没有报的按连接归组；只列至少运行过一次的会话，按最近活动排序。</div></div>
+    <div class="ch-card-body" data-flush>
+      <div class="ch-session-list ch-session-list--hub">
+        <div class="ch-session-cols" aria-hidden="true"><span>会话</span><span>事件</span><span>结果</span><span>最近活动</span></div>
+        <a class="ch-session ch-session--hub" href="#"><span class="ch-session-text"><span class="ch-session-title">把登录模块的原始用例重组一遍</span><span class="ch-session-who">张三 · <span class="ch-client-mark ch-client-mark--16" data-client-mark="circle"></span>Circle 1.22.0</span></span><span class="ch-session-events">2 个事件</span><span class="ch-session-result"><span class="ch-badge ch-badge--info"><span class="ch-dot ch-dot--info"></span>进行中</span><span class="ch-session-why">第 2 次运行等待提交中</span></span><span class="ch-session-when">今天 15:40</span></a>
+        <a class="ch-session ch-session--hub" href="#"><span class="ch-session-text"><span class="ch-session-title">为 登录模块需求说明.docx 做脚本编写</span><span class="ch-session-who">李四 · <span class="ch-client-mark ch-client-mark--16" data-client-mark="Claude Code"></span>Claude Code</span></span><span class="ch-session-events">3 个事件<small class="is-refused">被拒绝 2 次</small></span><span class="ch-session-result"><span class="ch-badge ch-badge--fail"><span class="ch-dot ch-dot--fail"></span>错误</span><span class="ch-session-why">已拒收 · 修复次数已用完</span></span><span class="ch-session-when">今天 14:58</span></a>
+        <a class="ch-session ch-session--hub" href="#"><span class="ch-session-text"><span class="ch-session-title">核对错误码对照表里 4012 的说明</span><span class="ch-session-who">王五 · <span class="ch-client-mark ch-client-mark--16" data-client-mark="circle"></span>Circle 1.22.0</span></span><span class="ch-session-events">1 个事件</span><span class="ch-session-result"><span class="ch-badge ch-badge--info"><span class="ch-dot ch-dot--info"></span>进行中</span><span class="ch-session-why">2 项请求等待回应中 · 在 Circle 里回应</span></span><span class="ch-session-when">今天 11:06</span></a>
+        <a class="ch-session ch-session--hub" href="#"><span class="ch-session-text"><span class="ch-session-title">查看 接口规范.xlsx</span><span class="ch-session-who">赵六 · <span class="ch-client-mark ch-client-mark--16" data-client-mark="Cursor"></span>Cursor · 按连接归组</span></span><span class="ch-session-events">1 个事件</span><span class="ch-session-result"><span class="ch-badge ch-badge--pass"><span class="ch-dot ch-dot--pass"></span>已完成</span><span class="ch-session-why">已交付</span></span><span class="ch-session-when">昨天</span></a>
+        <a class="ch-session ch-session--hub" href="#"><span class="ch-session-text"><span class="ch-session-title">为 支付回调需求 做用例重组</span><span class="ch-session-who">张三 · <span class="ch-client-mark ch-client-mark--16" data-client-mark="Google Antigravity"></span>Google Antigravity</span></span><span class="ch-session-events">1 个事件</span><span class="ch-session-result"><span class="ch-badge ch-badge--pass"><span class="ch-dot ch-dot--pass"></span>已完成</span><span class="ch-session-why">已放弃</span></span><span class="ch-session-when">12-06</span></a>
+      </div>
+    </div>
+  </section>
 </demo>

@@ -1,1 +1,7 @@
 .g-flow-card { width: 100%; max-width: 250px; }
+.g-flow-page { display: flex; flex-direction: column; gap: 12px; width: 100%; }
+.g-flow-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; }
+.g-flow-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.g-flow-heads { display: flex; flex-direction: column; gap: 28px; }
+.g-flow-title { margin: 0; font: var(--t-page-title); color: var(--text-primary); }
+.g-flow-empties { --g-min: 220px; }

@@ -7,7 +7,7 @@
     <form method="dialog">
       <div class="ch-dialog-head">
         <div class="ch-dialog-titles"><h1 class="ch-dialog-title" id="dlg-new-title">新建知识条目</h1><p class="ch-dialog-sub">保存到 接口规范 › 认证 · 仅自己可见</p></div>
-        <button type="button" class="ch-icon-btn" commandfor="dlg-new" command="close" aria-label="关闭">{{i x}}</button>
+        <button type="button" class="ch-icon-btn" commandfor="dlg-new" command="close" aria-label="关闭对话框">{{i x}}</button>
       </div>
       <div class="ch-dialog-body">
         <div class="ch-field">
@@ -33,7 +33,7 @@
   <dialog id="dlg-long" class="ch-dialog ch-dialog--long" aria-labelledby="dlg-long-title" closedby="any">
     <div class="ch-dialog-head">
       <div class="ch-dialog-titles"><h1 class="ch-dialog-title" id="dlg-long-title">版本记录</h1><p class="ch-dialog-sub">登录接口在会话过期时返回 401 · 12 个版本</p></div>
-      <button type="button" class="ch-icon-btn" commandfor="dlg-long" command="close" aria-label="关闭">{{i x}}</button>
+      <button type="button" class="ch-icon-btn" commandfor="dlg-long" command="close" aria-label="关闭对话框">{{i x}}</button>
     </div>
     <div class="ch-dialog-body">
       <ol class="g-dialog-versions">
@@ -64,7 +64,7 @@
     <form method="dialog">
       <div class="ch-dialog-head">
         <div class="ch-dialog-titles"><h1 class="ch-dialog-title" id="dlg-edit-title">编辑结论</h1></div>
-        <button type="button" class="ch-icon-btn" commandfor="dlg-edit" command="request-close" aria-label="关闭">{{i x}}</button>
+        <button type="button" class="ch-icon-btn" commandfor="dlg-edit" command="request-close" aria-label="关闭对话框">{{i x}}</button>
       </div>
       <div class="ch-dialog-body">
         <div class="ch-field">
@@ -88,4 +88,8 @@
     <div class="ch-dialog-body"><p>移到 接口规范 › 订单 后，分享设置改为“同文件夹设置”：订单文件夹已分享给李四、王五。</p></div>
     <div class="ch-dialog-foot"><span class="ch-btn ch-btn--ghost">取消</span><span class="ch-btn ch-btn--primary">移到这里</span></div>
   </div>
+</demo>
+
+<demo title="控制台现在的写法" note="由 markup.ts 生成，控制台的 dialog() 输出的就是这个：点按钮时网址片段指向它，它就打开（:target），不用脚本；关闭链接指回 #_。组件库给它补上的样式在之后的版本里" layout="stack">
+  {{case dialog/console}}
 </demo>

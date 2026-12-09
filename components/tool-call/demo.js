@@ -1,27 +1,27 @@
-/* icons: file-text search square-terminal pencil */
-/* Demo: three calls run one after another, the way they stream into a conversation. */
+/* icons: file-text terminal file-diff check */
+/* Demo: calls run one after another, the way they stream into an opened tool group. */
 CH.init('[data-g-toolcall-live]', (list) => {
   const calls = [
-    ['file-text', '读取', '正在读取', 'src/auth/refresh.ts', '第 1–120 行', 700, '0.7 秒'],
-    ['search', '搜索', '正在搜索', '"isExpired("', '', 900, '0.2 秒'],
-    ['square-terminal', '运行', '正在运行', 'npm test -- auth', '', 2200, '12.8 秒'],
-    ['pencil', '编辑', '正在编辑', 'src/auth/refresh.ts', '', 900, null],
+    ['file-text', 'read_file', 'src/auth/refresh.ts', 700, '0.7 秒', ''],
+    ['file-text', 'grep', 'isExpired(', 900, '0.2 秒', ''],
+    ['terminal', 'execute', '运行认证相关的测试', 2200, '12.8 秒', ''],
+    ['file-diff', 'edit_file', 'src/auth/refresh.ts', 900, '0.2 秒', '<span class="ch-toolcall-diff ch-m-fade"><span class="is-add">+12</span> <span class="is-del">−3</span></span>'],
   ];
   let timers = [];
   const clear = () => { for (const t of timers) clearTimeout(t); timers = []; list.replaceChildren(); };
   const add = (i) => {
     if (i >= calls.length) return;
-    const [icon, verb, doing, obj, meta, ms, time] = calls[i];
+    const [icon, name, obj, ms, time, diff] = calls[i];
     const el = document.createElement('div');
     el.className = 'ch-toolcall ch-m-rise';
     el.dataset.state = 'running';
-    el.innerHTML = `<div class="ch-toolcall-row">${CH.icon(icon, 14, 'ch-toolcall-icon')}<span class="ch-toolcall-verb">${doing}</span><code class="ch-toolcall-obj"></code>${meta ? `<span class="ch-toolcall-meta">${meta}</span>` : ''}<span class="ch-toolcall-end"><span class="ch-toolcall-spin" aria-hidden="true"></span></span></div>`;
-    el.querySelector('code').textContent = obj;
+    el.innerHTML = `<div class="ch-toolcall-row">${CH.icon(icon, 14, 'ch-toolcall-icon')}<span class="ch-toolcall-verb"></span><span class="ch-toolcall-obj"></span><span class="ch-toolcall-end"><span class="ch-toolcall-spin" aria-hidden="true"></span><span class="ch-toolcall-state">运行中</span></span></div>`;
+    el.querySelector('.ch-toolcall-verb').textContent = name;
+    el.querySelector('.ch-toolcall-obj').textContent = obj;
     list.append(el);
     timers.push(setTimeout(() => {
       el.dataset.state = 'done';
-      el.querySelector('.ch-toolcall-verb').textContent = verb;
-      el.querySelector('.ch-toolcall-end').innerHTML = time ? `<span class="ch-toolcall-time ch-m-fade">${time}</span>` : '<span class="ch-toolcall-diff ch-m-fade"><span class="is-add">+12</span> <span class="is-del">−3</span></span>';
+      el.querySelector('.ch-toolcall-end').innerHTML = `${diff}<span class="ch-toolcall-time ch-m-fade">${time}</span>${CH.icon('check', 13, 'ch-toolcall-done')}<span class="ch-visually-hidden">完成</span>`;
       timers.push(setTimeout(() => add(i + 1), 260));
     }, ms));
   };

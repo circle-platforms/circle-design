@@ -1,41 +1,41 @@
-<demo title="四种结果" note="未通过排在最前并默认展开；点任意一行看证据" layout="stack">
-  <p class="g-req-head">7 项检查 · 未通过 1 · 无结论 1 · 由模型判断通过 1 · 已通过 4</p>
-  <ul class="ch-reqs" aria-label="验收检查">
-    <li><details class="ch-req" data-result="fail" open>
-      <summary><span class="ch-req-mark" aria-hidden="true">{{i x 12}}</span><span class="ch-req-text">刷新令牌过期后返回 401 并要求重新登录</span><span class="ch-req-side"><span class="ch-req-result">未通过</span><span class="ch-req-count">证据 1</span></span>{{i chevron-right 14 ch-req-chev}}</summary>
+<demo title="一个条目的各要求项" note="条目页签里一个条目的要求项，按工作流声明的顺序；行里是要求项状态，点开看各检查方式的结果和主张；未满足的默认展开" layout="stack">
+  <p class="g-req-head">条目：刷新令牌过期后要求重新登录</p>
+  <ul class="ch-reqs" aria-label="刷新令牌过期后要求重新登录的要求项">
+    <li><details class="ch-req" data-result="pass">
+      <summary><span class="ch-req-mark" aria-hidden="true">{{i check 12}}</span><span class="ch-req-text">步骤可执行</span><span class="ch-req-side"><span class="ch-req-result">满足</span></span>{{i chevron-right 14 ch-req-chev}}</summary>
       <div class="ch-req-body">
-        <figure class="ch-evidence" data-verdict="against"><figcaption class="ch-evidence-head"><span class="ch-evidence-verdict">{{i x 13}}与这一项不符</span><span class="ch-evidence-judge">规则判定 · 值不一致</span></figcaption><blockquote class="ch-evidence-quote">步骤 6：刷新令牌过期后再次刷新。预期结果：接口<mark>返回 500</mark>，页面提示“服务异常”。</blockquote><div class="ch-evidence-foot">{{i file-spreadsheet 13}}<span class="ch-evidence-loc">登录-会话过期.xlsx · 第 11 行</span><a class="ch-evidence-open" href="#">打开原文{{i arrow-up-right 12}}</a></div></figure>
+        <ul class="ch-req-layers"><li data-kind="pass">✓ 引用校验：通过</li><li data-kind="na">沙箱复验：本层不适用</li></ul>
+        <figure class="ch-evidence" data-verdict="pass"><figcaption class="ch-evidence-head"><span class="ch-evidence-verdict">{{i check 13}}通过</span><span class="ch-evidence-judge">程序 · 已确认</span></figcaption><p class="ch-evidence-why"><b>陈述</b>每一步写明了操作和期望结果</p></figure>
       </div>
     </details></li>
-    <li><details class="ch-req" data-result="none">
-      <summary><span class="ch-req-mark" aria-hidden="true">{{i circle-dashed 16}}</span><span class="ch-req-text">退出登录后旧令牌立即失效</span><span class="ch-req-side"><span class="ch-req-result">无结论</span><span class="ch-req-count">没有找到证据</span></span>{{i chevron-right 14 ch-req-chev}}</summary>
+    <li><details class="ch-req" data-result="fail" open>
+      <summary><span class="ch-req-mark" aria-hidden="true">{{i x 12}}</span><span class="ch-req-text">期望结果与知识一致</span><span class="ch-req-side"><span class="ch-req-result">未满足（结果不符合期望）</span></span>{{i chevron-right 14 ch-req-chev}}</summary>
       <div class="ch-req-body">
-        <figure class="ch-evidence" data-verdict="unclear"><figcaption class="ch-evidence-head"><span class="ch-evidence-verdict">{{i circle-dashed 13}}不足以判断</span><span class="ch-evidence-judge">规则判定 · 没有找到</span></figcaption><blockquote class="ch-evidence-quote">用例里没有写退出登录后旧令牌是否失效。</blockquote></figure>
+        <ul class="ch-req-layers"><li data-kind="fail">✗ 引用校验：未通过，QUOTE_MISMATCH，阻断项，原因归类 原始用例的问题</li><li data-kind="na">沙箱复验：本层不适用</li></ul>
+        <figure class="ch-evidence" data-verdict="fail"><figcaption class="ch-evidence-head"><span class="ch-evidence-verdict">{{i x 13}}未通过</span><span class="ch-evidence-judge">程序 · 已确认</span></figcaption><p class="ch-evidence-why"><b>陈述</b>期望结果与引用的知识不一致</p><blockquote class="ch-evidence-quote">步骤 6：刷新令牌过期后再次刷新。预期结果：接口<mark>返回 500</mark>，页面提示“服务异常”。</blockquote><div class="ch-evidence-foot">{{i file-spreadsheet 13}}<span class="ch-evidence-loc">登录-会话过期.xlsx · 第 11 行</span><a class="ch-evidence-open" href="#">打开原文<span class="ch-visually-hidden">：登录-会话过期.xlsx · 第 11 行</span>{{i arrow-up-right 12}}</a></div></figure>
       </div>
     </details></li>
     <li><details class="ch-req" data-result="model">
-      <summary><span class="ch-req-mark" aria-hidden="true">{{i sparkles 12}}</span><span class="ch-req-text">令牌失效后要求重新登录，且不丢失已填写的内容</span><span class="ch-req-side"><span class="ch-req-result">由模型判断通过</span><span class="ch-req-count">证据 1</span></span>{{i chevron-right 14 ch-req-chev}}</summary>
+      <summary><span class="ch-req-mark" aria-hidden="true">{{i sparkles 12}}</span><span class="ch-req-text">用例覆盖需求要点</span><span class="ch-req-side"><span class="ch-req-result">满足（未确认）</span></span>{{i chevron-right 14 ch-req-chev}}</summary>
       <div class="ch-req-body">
-        <figure class="ch-evidence" data-verdict="support"><figcaption class="ch-evidence-head"><span class="ch-evidence-verdict">{{i check 13}}支持这一项</span><span class="ch-evidence-judge">{{i sparkles 12}}模型判断</span></figcaption><blockquote class="ch-evidence-quote">步骤 9：令牌失效后，页面<mark>跳回登录页</mark>，保留已填写的订单备注。</blockquote><p class="ch-evidence-why"><b>理由</b>“跳回登录页”就是要求重新登录；“保留已填写的订单备注”对应不丢失已填写的内容。</p></figure>
+        <ul class="ch-req-layers"><li data-kind="model">◇ 引用校验：通过（未确认）</li><li data-kind="na">沙箱复验：本层不适用</li></ul>
+        <figure class="ch-evidence" data-verdict="pass"><figcaption class="ch-evidence-head"><span class="ch-evidence-verdict">{{i check 13}}通过</span><span class="ch-evidence-judge is-model">{{i sparkles 12}}模型 · 未确认</span></figcaption><p class="ch-evidence-why"><b>陈述</b>需求里“过期后要求重新登录”由步骤 9 覆盖：跳回登录页就是要求重新登录。</p><blockquote class="ch-evidence-quote">步骤 9：令牌失效后，页面<mark>跳回登录页</mark>，保留已填写的订单备注。</blockquote></figure>
       </div>
     </details></li>
-    <li><details class="ch-req" data-result="pass">
-      <summary><span class="ch-req-mark" aria-hidden="true">{{i check 12}}</span><span class="ch-req-text">会话过期时接口返回 401</span><span class="ch-req-side"><span class="ch-req-result">已通过</span><span class="ch-req-count">证据 2</span></span>{{i chevron-right 14 ch-req-chev}}</summary>
+    <li><details class="ch-req" data-result="none">
+      <summary><span class="ch-req-mark" aria-hidden="true">{{i circle-dashed 16}}</span><span class="ch-req-text">设备上复验通过</span><span class="ch-req-side"><span class="ch-req-result">未决</span></span>{{i chevron-right 14 ch-req-chev}}</summary>
       <div class="ch-req-body">
-        <figure class="ch-evidence" data-verdict="support"><figcaption class="ch-evidence-head"><span class="ch-evidence-verdict">{{i check 13}}支持这一项</span><span class="ch-evidence-judge">规则判定 · 值一致</span></figcaption><blockquote class="ch-evidence-quote">预期结果：接口<mark>返回 401</mark>，响应体含错误码 E1042。</blockquote></figure>
+        <ul class="ch-req-layers"><li data-kind="na">引用校验：本层不适用</li><li data-kind="none">○ 沙箱复验：未运行，缺少输入</li></ul>
+        <p class="ch-req-note">测试环境没有预订；2026-12-10 18:00 前，张三：发请求</p>
       </div>
-    </details></li>
-    <li><details class="ch-req" data-result="pass">
-      <summary><span class="ch-req-mark" aria-hidden="true">{{i check 12}}</span><span class="ch-req-text">响应体里给出错误码 E1042</span><span class="ch-req-side"><span class="ch-req-result">已通过</span><span class="ch-req-count">证据 1</span></span>{{i chevron-right 14 ch-req-chev}}</summary>
-      <div class="ch-req-body"><figure class="ch-evidence" data-verdict="support"><figcaption class="ch-evidence-head"><span class="ch-evidence-verdict">{{i check 13}}支持这一项</span><span class="ch-evidence-judge">规则判定 · 值一致</span></figcaption><blockquote class="ch-evidence-quote">响应体含错误码 <mark>E1042</mark>。</blockquote></figure></div>
     </details></li>
   </ul>
 </demo>
 
-<demo title="判定中" note="品牌色的彗星圈表示模型在判定；结果到来时标记弹出并荡开一圈，模型判断的带一闪星光；未通过的自动展开证据。点右上角重播" layout="stack" replay>
-  <ul class="ch-reqs" aria-label="验收检查" data-g-req-live>
-    <li><details class="ch-req" data-result="running" data-g-req-to="pass"><summary><span class="ch-req-mark" aria-hidden="true"><span class="ch-req-spin"></span></span><span class="ch-req-text">会话过期时接口返回 401</span><span class="ch-req-side"><span class="ch-req-result">正在判定</span><span class="ch-req-count" data-g-req-count="证据 2"></span></span>{{i chevron-right 14 ch-req-chev}}</summary><div class="ch-req-body"><figure class="ch-evidence" data-verdict="support"><figcaption class="ch-evidence-head"><span class="ch-evidence-verdict">{{i check 13}}支持这一项</span><span class="ch-evidence-judge">规则判定 · 值一致</span></figcaption><blockquote class="ch-evidence-quote">预期结果：接口<mark>返回 401</mark>。</blockquote></figure></div></details></li>
-    <li><details class="ch-req" data-result="running" data-g-req-to="model"><summary><span class="ch-req-mark" aria-hidden="true"><span class="ch-req-spin"></span></span><span class="ch-req-text">令牌失效后要求重新登录</span><span class="ch-req-side"><span class="ch-req-result">正在判定</span><span class="ch-req-count" data-g-req-count="证据 1"></span></span>{{i chevron-right 14 ch-req-chev}}</summary><div class="ch-req-body"><figure class="ch-evidence" data-verdict="support"><figcaption class="ch-evidence-head"><span class="ch-evidence-verdict">{{i check 13}}支持这一项</span><span class="ch-evidence-judge is-model">{{i sparkles 12}}模型判断</span></figcaption><blockquote class="ch-evidence-quote">步骤 9：令牌失效后，页面<mark>跳回登录页</mark>。</blockquote><p class="ch-evidence-why"><b>理由</b>“跳回登录页”就是要求重新登录，意思一致，只是说法不同。</p></figure></div></details></li>
-    <li><details class="ch-req" data-result="running" data-g-req-to="fail"><summary><span class="ch-req-mark" aria-hidden="true"><span class="ch-req-spin"></span></span><span class="ch-req-text">刷新令牌过期后返回 401</span><span class="ch-req-side"><span class="ch-req-result">正在判定</span><span class="ch-req-count" data-g-req-count="证据 1"></span></span>{{i chevron-right 14 ch-req-chev}}</summary><div class="ch-req-body"><figure class="ch-evidence" data-verdict="against"><figcaption class="ch-evidence-head"><span class="ch-evidence-verdict">{{i x 13}}与这一项不符</span><span class="ch-evidence-judge">规则判定 · 值不一致</span></figcaption><blockquote class="ch-evidence-quote">步骤 6：刷新令牌过期后再次刷新。预期结果：接口<mark>返回 500</mark>，页面提示“服务异常”。</blockquote><div class="ch-evidence-foot">{{i file-spreadsheet 13}}<span class="ch-evidence-loc">登录-会话过期.xlsx · 第 11 行</span></div></figure></div></details></li>
+<demo title="结果到来" note="未决的要求项有了结论：标记弹性弹出并荡开一圈结果色的环，文字模糊交叉切换；未满足的自动展开。点右上角重播" layout="stack" replay>
+  <ul class="ch-reqs" aria-label="要求项" data-g-req-live>
+    <li><details class="ch-req" data-result="none" data-g-req-to="pass"><summary><span class="ch-req-mark" aria-hidden="true">{{i circle-dashed 16}}</span><span class="ch-req-text">步骤可执行</span><span class="ch-req-side"><span class="ch-req-result">未决</span></span>{{i chevron-right 14 ch-req-chev}}</summary><div class="ch-req-body"><ul class="ch-req-layers"><li data-kind="pass">✓ 引用校验：通过</li><li data-kind="na">沙箱复验：本层不适用</li></ul></div></details></li>
+    <li><details class="ch-req" data-result="none" data-g-req-to="model"><summary><span class="ch-req-mark" aria-hidden="true">{{i circle-dashed 16}}</span><span class="ch-req-text">用例覆盖需求要点</span><span class="ch-req-side"><span class="ch-req-result">未决</span></span>{{i chevron-right 14 ch-req-chev}}</summary><div class="ch-req-body"><ul class="ch-req-layers"><li data-kind="model">◇ 引用校验：通过（未确认）</li><li data-kind="na">沙箱复验：本层不适用</li></ul><figure class="ch-evidence" data-verdict="pass"><figcaption class="ch-evidence-head"><span class="ch-evidence-verdict">{{i check 13}}通过</span><span class="ch-evidence-judge is-model">{{i sparkles 12}}模型 · 未确认</span></figcaption><p class="ch-evidence-why"><b>陈述</b>跳回登录页就是要求重新登录，意思一致，只是说法不同。</p></figure></div></details></li>
+    <li><details class="ch-req" data-result="none" data-g-req-to="fail"><summary><span class="ch-req-mark" aria-hidden="true">{{i circle-dashed 16}}</span><span class="ch-req-text">期望结果与知识一致</span><span class="ch-req-side"><span class="ch-req-result">未决</span></span>{{i chevron-right 14 ch-req-chev}}</summary><div class="ch-req-body"><ul class="ch-req-layers"><li data-kind="fail">✗ 引用校验：未通过，QUOTE_MISMATCH，阻断项</li><li data-kind="na">沙箱复验：本层不适用</li></ul><figure class="ch-evidence" data-verdict="fail"><figcaption class="ch-evidence-head"><span class="ch-evidence-verdict">{{i x 13}}未通过</span><span class="ch-evidence-judge">程序 · 已确认</span></figcaption><blockquote class="ch-evidence-quote">预期结果：接口<mark>返回 500</mark>，页面提示“服务异常”。</blockquote><div class="ch-evidence-foot">{{i file-spreadsheet 13}}<span class="ch-evidence-loc">登录-会话过期.xlsx · 第 11 行</span></div></figure></div></details></li>
   </ul>
 </demo>

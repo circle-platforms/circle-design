@@ -1,19 +1,26 @@
-<demo title="概览里的上下文卡" note="点标题展开看事实；拖动下面的滑块看量条与百分比怎么变，80% 起变注意色，95% 起变失败色" layout="stack" surface="1" replay>
+<demo title="概览里的上下文卡" note="点标题展开看事实；拖动下面的滑块看量条与百分比怎么变，70% 起变注意色，90% 起变失败色" layout="stack" surface="1" replay>
   <div class="g-ctx-demo" data-g-ctx>
-    <details class="ch-overview-card ch-ctx" data-ctx="20">
+    <details class="ch-overview-card ch-ctx" data-ctx="20" open>
       <summary class="ch-overview-head">上下文{{i chevron-down 14 ch-overview-chev}}<span class="ch-overview-summary"><span class="ch-ctx-pct">20%</span><span class="ch-ctx-meter" role="img" aria-label="上下文已用 20%"></span></span></summary>
       <div class="ch-overview-body">
-        <dl class="ch-overview-facts"><dt>用量</dt><dd data-g-ctx-used>40K / 200K</dd><dt>费用</dt><dd>约 $0.42</dd><dt>缓存</dt><dd>命中 62%</dd><dt>指令</dt><dd>CLAUDE.md · AGENTS.md</dd><dt>本会话记忆</dt><dd>3 条 · 我的 2 · 团队 1</dd></dl>
+        <dl class="ch-overview-facts">
+          <dt>token 数</dt><dd data-g-ctx-used>40.0k / 200.0k</dd>
+          <dt>费用</dt><dd title="按模型公开价格估算">$0.42</dd>
+          <dt>缓存</dt><dd>62.0%</dd>
+          <dt>指令</dt><dd><span class="ch-ctx-file">{{i file-text 14}}AGENTS.md</span><span class="ch-ctx-file">{{i file-text 14}}CLAUDE.md</span></dd>
+          <dt>本会话的记忆</dt><dd><details class="ch-ctx-memory"><summary>团队 1 篇、我的 2 篇 · 本会话已加载</summary><ul><li>接口规范 › 认证<small>团队 · 本会话已加载</small></li><li>回复用中文<small>我的 · 本会话已加载</small></li><li>测试环境的选择<small>我的 · 本会话已部分加载</small></li></ul></details></dd>
+        </dl>
       </div>
     </details>
     <label class="g-ctx-range"><span class="g-note">模拟用量</span><input type="range" min="0" max="100" value="20" data-g-ctx-range aria-label="模拟上下文用量"></label>
   </div>
 </demo>
 
-<demo title="三种程度" note="同一张卡在 20%、84%、97% 时" layout="stack" surface="1">
+<demo title="四种程度" note="同一张卡在 20%、76%、93% 和端点没报用量时" layout="stack" surface="1">
   <div class="g-col g-ctx-three">
     <details class="ch-overview-card ch-ctx" data-ctx="20"><summary class="ch-overview-head">上下文{{i chevron-down 14 ch-overview-chev}}<span class="ch-overview-summary"><span class="ch-ctx-pct">20%</span><span class="ch-ctx-meter" role="img"></span></span></summary></details>
-    <details class="ch-overview-card ch-ctx" data-ctx="84"><summary class="ch-overview-head">上下文{{i chevron-down 14 ch-overview-chev}}<span class="ch-overview-summary"><span class="ch-ctx-pct">84%</span><span class="ch-ctx-meter" role="img"></span></span></summary></details>
-    <details class="ch-overview-card ch-ctx" data-ctx="97"><summary class="ch-overview-head">上下文{{i chevron-down 14 ch-overview-chev}}<span class="ch-overview-summary"><span class="ch-ctx-pct">97%</span><span class="ch-ctx-meter" role="img"></span></span></summary></details>
+    <details class="ch-overview-card ch-ctx" data-ctx="76"><summary class="ch-overview-head">上下文{{i chevron-down 14 ch-overview-chev}}<span class="ch-overview-summary"><span class="ch-ctx-pct">76%</span><span class="ch-ctx-meter" role="img"></span></span></summary></details>
+    <details class="ch-overview-card ch-ctx" data-ctx="93"><summary class="ch-overview-head">上下文{{i chevron-down 14 ch-overview-chev}}<span class="ch-overview-summary"><span class="ch-ctx-pct">93%</span><span class="ch-ctx-meter" role="img"></span></span></summary></details>
+    <details class="ch-overview-card ch-ctx"><summary class="ch-overview-head">上下文{{i chevron-down 14 ch-overview-chev}}<span class="ch-overview-summary">暂不可用</span></summary></details>
   </div>
 </demo>

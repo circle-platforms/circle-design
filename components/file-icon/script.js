@@ -7,8 +7,8 @@
   };
   const EXT = {
     xlsx: 'sheet', xls: 'sheet', csv: 'sheet', numbers: 'sheet',
-    pdf: 'doc', docx: 'doc', doc: 'doc', md: 'doc', txt: 'doc', pptx: 'doc', rtf: 'doc',
-    json: 'data', yaml: 'data', yml: 'data', xml: 'data', toml: 'data',
+    pdf: 'doc', docx: 'doc', doc: 'doc', md: 'doc', mdx: 'doc', rst: 'doc', txt: 'doc', pptx: 'doc', rtf: 'doc',
+    json: 'data', jsonc: 'data', yaml: 'data', yml: 'data', xml: 'data', toml: 'data', lock: 'data', ini: 'data', env: 'data',
     ts: 'code', tsx: 'code', js: 'code', mjs: 'code', py: 'code', go: 'code', java: 'code', rs: 'code', sh: 'code', sql: 'code', c: 'code', cpp: 'code',
     png: 'image', jpg: 'image', jpeg: 'image', gif: 'image', svg: 'image', webp: 'image',
     zip: 'archive', gz: 'archive', tar: 'archive', '7z': 'archive', rar: 'archive',

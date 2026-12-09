@@ -1,60 +1,213 @@
-<demo title="连接的客户端" note="正在连接带脉冲；断开的写最近连接；收回的整行变淡" layout="fill">
-  <ul class="ch-clientrow-list" aria-label="连接的客户端">
-    <li class="ch-clientrow">
-      <span class="ch-client-mark ch-client-mark--32" data-client-mark="Circle"></span>
-      <div class="ch-clientrow-main"><a class="ch-clientrow-name" href="#">Circle<span class="ch-clientrow-ver">1.22.0</span></a><span class="ch-clientrow-sub">张三 · OAuth 登录</span></div>
-      <span class="ch-clientrow-state ch-status ch-status--info"><span class="ch-dot ch-m-pulse"></span>正在连接</span>
-      <span class="ch-clientrow-time">今天 10:24</span>
-      <span class="ch-clientrow-actions"><button type="button" class="ch-btn ch-btn--ghost ch-btn--xs" aria-label="收回 Circle 的连接…">收回…</button></span>
-    </li>
-    <li class="ch-clientrow">
-      <span class="ch-client-mark ch-client-mark--32" data-client-mark="Claude Code"></span>
-      <div class="ch-clientrow-main"><a class="ch-clientrow-name" href="#">Claude Code<span class="ch-clientrow-ver">2.1</span></a><span class="ch-clientrow-sub">李四 · OAuth 登录</span></div>
-      <span class="ch-clientrow-state ch-status ch-status--info"><span class="ch-dot ch-m-pulse"></span>正在连接</span>
-      <span class="ch-clientrow-time">今天 09:12</span>
-      <span class="ch-clientrow-actions"><button type="button" class="ch-btn ch-btn--ghost ch-btn--xs" aria-label="收回 Claude Code 的连接…">收回…</button></span>
-    </li>
-    <li class="ch-clientrow">
-      <span class="ch-client-mark ch-client-mark--32" data-client-mark="Cursor"></span>
-      <div class="ch-clientrow-main"><a class="ch-clientrow-name" href="#">Cursor<span class="ch-clientrow-ver">2.3</span></a><span class="ch-clientrow-sub">王五 · 令牌“测试机”</span></div>
-      <span class="ch-clientrow-state ch-status ch-status--pending"><span class="ch-dot"></span>已断开</span>
-      <span class="ch-clientrow-time">昨天 16:20</span>
-      <span class="ch-clientrow-actions"><button type="button" class="ch-btn ch-btn--ghost ch-btn--xs" aria-label="收回 Cursor 的连接…">收回…</button></span>
-    </li>
-    <li class="ch-clientrow">
-      <span class="ch-client-mark ch-client-mark--32" data-client-mark=""></span>
-      <div class="ch-clientrow-main"><a class="ch-clientrow-name" href="#">客户端</a><span class="ch-clientrow-sub">管理员签发的令牌“夜间巡检脚本”</span></div>
-      <span class="ch-clientrow-state ch-status ch-status--pending"><span class="ch-dot"></span>已断开</span>
-      <span class="ch-clientrow-time">11-30</span>
-      <span class="ch-clientrow-actions"><button type="button" class="ch-btn ch-btn--ghost ch-btn--xs" aria-label="收回 客户端 的连接…">收回…</button></span>
-    </li>
-    <li class="ch-clientrow is-off">
-      <span class="ch-client-mark ch-client-mark--32" data-client-mark="Zed"></span>
-      <div class="ch-clientrow-main"><a class="ch-clientrow-name" href="#">Zed<span class="ch-clientrow-ver">0.180</span></a><span class="ch-clientrow-sub">吴九 · 11-02 由 张三 收回</span></div>
-      <span class="ch-clientrow-state ch-status ch-status--fail"><span class="ch-dot"></span>已收回</span>
-      <span class="ch-clientrow-time">10-28</span>
-      <span class="ch-clientrow-actions"></span>
-    </li>
-  </ul>
+<demo title="客户端列表与详情" note="连接 › 客户端 页签，管理员看全部成员。只列有效凭据，按最近凭据使用从新到旧；点一行在右侧看详情，内容模糊交叉切换；“断开…”打开要在运行 Hub 的服务器上执行的命令" layout="fill">
+  <div class="g-clientrow-split" data-g-clientrows>
+    <div class="ch-clientrow-list">
+      <p class="ch-clientrow-facts"><span class="ch-clientrow-tip" tabindex="0" interestfor="g-clientrow-recent">24 小时内使用过 3 个</span></p>
+      <div popover="hint" id="g-clientrow-recent" class="ch-tooltip">每行对应有效凭据；名称优先取最近报告，其次登记名称或令牌标签。最近凭据使用不是在线状态，未记录不表示离线。</div>
+      <div class="ch-table-wrap">
+        <div class="ch-table-scroll" tabindex="0" role="region" aria-label="客户端">
+          <table class="ch-table">
+            <caption class="ch-visually-hidden">客户端</caption>
+            <thead><tr><th scope="col">客户端</th><th scope="col">成员</th><th scope="col">连接方式</th><th scope="col">最近凭据使用</th></tr></thead>
+            <tbody>
+              <tr class="ch-clientrow is-selected" aria-selected="true" data-g-clientrow='{"name":"circle","ver":"1.22.0","owner":"张三","way":"标准连接确认 · Circle on lab-01","used":"今天 10:24","reported":"今天 10:24","origin":"MCP initialize clientInfo","token":"tok_01jef3k5m7p9r1t3v5x7z9b1d3","label":"Circle on lab-01","client":"cli_01jdz4m6p8r0t2v4x6z8b0d2f4"}'>
+                <td class="is-primary" data-label="客户端"><a class="ch-client ch-clientrow-name" href="#"><span class="ch-client-mark" data-client-mark="circle"></span><span class="ch-client-name">circle</span><span class="ch-client-ver">1.22.0</span></a></td>
+                <td data-label="成员">张三</td>
+                <td class="ch-clientrow-way" data-label="连接方式">标准连接确认 · Circle on lab-01</td>
+                <td data-label="最近凭据使用"><time class="ch-when ch-when--mono" datetime="2026-12-09T10:24:00+08:00">今天 10:24</time></td>
+              </tr>
+              <tr class="ch-clientrow" data-g-clientrow='{"name":"Claude Code","ver":"","owner":"李四","way":"标准连接确认 · Claude Code","used":"今天 09:12","reported":"","origin":"OAuth client_name（cli_01jdy3l5n7q9s1u3w5y7a9c1e3）","token":"tok_01jee2h4k6m8p0r2t4v6x8z0b2","label":"Claude Code","client":"cli_01jdy3l5n7q9s1u3w5y7a9c1e3"}'>
+                <td class="is-primary" data-label="客户端"><a class="ch-client ch-clientrow-name" href="#"><span class="ch-client-mark" data-client-mark="Claude Code"></span><span class="ch-client-name">Claude Code</span></a></td>
+                <td data-label="成员">李四</td>
+                <td class="ch-clientrow-way" data-label="连接方式">标准连接确认 · Claude Code</td>
+                <td data-label="最近凭据使用"><time class="ch-when ch-when--mono" datetime="2026-12-09T09:12:00+08:00">今天 09:12</time></td>
+              </tr>
+              <tr class="ch-clientrow" data-g-clientrow='{"name":"Cursor","ver":"2.3","owner":"王五","way":"访问令牌 · 测试机","used":"昨天","reported":"昨天","origin":"MCP initialize clientInfo","token":"tok_01jed1g3j5l7n9q1s3u5w7y9a1","label":"测试机","client":""}'>
+                <td class="is-primary" data-label="客户端"><a class="ch-client ch-clientrow-name" href="#"><span class="ch-client-mark" data-client-mark="Cursor"></span><span class="ch-client-name">Cursor</span><span class="ch-client-ver">2.3</span></a></td>
+                <td data-label="成员">王五</td>
+                <td class="ch-clientrow-way" data-label="连接方式">访问令牌 · 测试机</td>
+                <td data-label="最近凭据使用"><time class="ch-when ch-when--mono" datetime="2026-12-08T16:20:00+08:00">昨天</time></td>
+              </tr>
+              <tr class="ch-clientrow" data-g-clientrow='{"name":"circle","ver":"1.22.0","owner":"赵六","way":"标准连接确认 · Circle on lab-02 · 允许使用机器人","used":"12-05","reported":"12-05","origin":"MCP initialize clientInfo","token":"tok_01jea8c0e2g4i6k8m0o2q4s6u8","label":"Circle on lab-02","client":"cli_01jdx2k4m6p8r0t2v4x6z8b0d2"}'>
+                <td class="is-primary" data-label="客户端"><a class="ch-client ch-clientrow-name" href="#"><span class="ch-client-mark" data-client-mark="circle"></span><span class="ch-client-name">circle</span><span class="ch-client-ver">1.22.0</span></a></td>
+                <td data-label="成员">赵六</td>
+                <td class="ch-clientrow-way" data-label="连接方式">标准连接确认 · Circle on lab-02 · 允许使用机器人</td>
+                <td data-label="最近凭据使用"><time class="ch-when ch-when--mono" datetime="2026-12-05T14:03:00+08:00">12-05</time></td>
+              </tr>
+              <tr class="ch-clientrow" data-g-clientrow='{"name":"Google Antigravity","ver":"","owner":"赵六","way":"标准连接确认 · Google Antigravity","used":"11-28","reported":"","origin":"OAuth client_name（cli_01jdw1j3l5n7q9s1u3w5y7a9c1）","token":"tok_01je97b9d1f3h5j7l9n1p3r5t7","label":"Google Antigravity","client":"cli_01jdw1j3l5n7q9s1u3w5y7a9c1"}'>
+                <td class="is-primary" data-label="客户端"><a class="ch-client ch-clientrow-name" href="#"><span class="ch-client-mark" data-client-mark="Google Antigravity"></span><span class="ch-client-name">Google Antigravity</span></a></td>
+                <td data-label="成员">赵六</td>
+                <td class="ch-clientrow-way" data-label="连接方式">标准连接确认 · Google Antigravity</td>
+                <td data-label="最近凭据使用"><time class="ch-when ch-when--mono" datetime="2026-11-28T11:40:00+08:00">11-28</time></td>
+              </tr>
+              <tr class="ch-clientrow" data-g-clientrow='{"name":"客户端","ver":"","owner":"李四","way":"访问令牌 · 客户端","used":"","reported":"","origin":"管理员命名的令牌","token":"tok_01je86a8c0e2g4i6k8m0o2q4s6","label":"客户端","client":""}'>
+                <td class="is-primary" data-label="客户端"><a class="ch-client ch-clientrow-name" href="#"><span class="ch-client-mark" data-client-mark="客户端"></span><span class="ch-client-name">客户端</span></a></td>
+                <td data-label="成员">李四</td>
+                <td class="ch-clientrow-way" data-label="连接方式">访问令牌 · 客户端</td>
+                <td data-label="最近凭据使用"><span class="ch-clientrow-none">未记录</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <aside class="ch-inspector g-clientrow-insp" aria-label="客户端详情">
+      <div class="ch-inspector-body" data-g-clientrow-body>
+        <div class="ch-inspector-head">
+          <div class="ch-inspector-top"><p class="ch-inspector-kind">客户端</p></div>
+          <h2 class="ch-inspector-title" data-g-clientrow-f="name">circle</h2>
+        </div>
+        <dl class="ch-kv">
+          <div><dt>客户端版本</dt><dd data-g-clientrow-f="ver">1.22.0</dd></div>
+          <div><dt>成员</dt><dd data-g-clientrow-f="owner">张三</dd></div>
+          <div><dt>连接方式</dt><dd data-g-clientrow-f="way">标准连接确认 · Circle on lab-01</dd></div>
+          <div><dt>最近凭据使用</dt><dd data-g-clientrow-f="used">今天 10:24</dd></div>
+          <div><dt>最近报告名称</dt><dd data-g-clientrow-f="reported">今天 10:24</dd></div>
+        </dl>
+        <p class="ch-inspector-text">此项来自有效凭据和客户端声明，不代表实时在线；未记录不表示离线。</p>
+        <details class="ch-tech">
+          <summary>{{i chevron-right 12 ch-tech-chev}}查看技术信息</summary>
+          <div class="ch-tech-body"><dl class="ch-tech-list">
+            <div><dt>名称来源</dt><dd data-g-clientrow-f="origin">MCP initialize clientInfo</dd><button type="button" class="ch-tech-copy" aria-label="复制 名称来源">{{i copy 13}}</button></div>
+            <div><dt>令牌</dt><dd data-g-clientrow-f="token">tok_01jef3k5m7p9r1t3v5x7z9b1d3</dd><button type="button" class="ch-tech-copy" aria-label="复制 令牌">{{i copy 13}}</button></div>
+            <div data-g-clientrow-client><dt>已登记的客户端</dt><dd data-g-clientrow-f="client">cli_01jdz4m6p8r0t2v4x6z8b0d2f4</dd><button type="button" class="ch-tech-copy" aria-label="复制 已登记的客户端">{{i copy 13}}</button></div>
+          </dl></div>
+        </details>
+      </div>
+      <div class="ch-inspector-foot">
+        <button type="button" class="ch-btn ch-btn--danger ch-btn--sm" command="show-modal" commandfor="g-clientrow-off">断开…</button>
+      </div>
+    </aside>
+  </div>
+  <dialog id="g-clientrow-off" class="ch-dialog" aria-labelledby="g-clientrow-off-t" closedby="any">
+    <div class="ch-dialog-head">
+      <div class="ch-dialog-titles"><h1 class="ch-dialog-title" id="g-clientrow-off-t">断开 <span data-g-clientrow-f="owner">张三</span> 的客户端</h1><p class="ch-dialog-sub">请在运行 Hub 的服务器上执行下面的命令。</p></div>
+      <button type="button" class="ch-icon-btn" commandfor="g-clientrow-off" command="close" aria-label="关闭">{{i x}}</button>
+    </div>
+    <div class="ch-dialog-body">
+      <p>吊销令牌 <span data-g-clientrow-f="token">tok_01jef3k5m7p9r1t3v5x7z9b1d3</span>（<span data-g-clientrow-f="label">Circle on lab-01</span>）：使用该令牌的客户端与控制台会话立即断开，其他令牌不受影响。</p>
+      <figure class="ch-code ch-code--plain is-wrap">
+        <figcaption class="ch-code-head"><span class="ch-code-lang">命令</span><span class="ch-code-tools"><button type="button" class="ch-icon-btn ch-icon-btn--sm ch-code-copy" aria-label="复制代码">{{i copy 14 is-idle}}{{i check 14 is-done}}</button></span></figcaption>
+        <pre class="ch-code-body" tabindex="0"><code><span class="ch-code-line"><span class="ch-code-pr">$ </span>circle-hub token revoke <span data-g-clientrow-f="token">tok_01jef3k5m7p9r1t3v5x7z9b1d3</span></span></code></pre>
+      </figure>
+    </div>
+    <div class="ch-dialog-foot"><button type="button" class="ch-btn ch-btn--secondary" commandfor="g-clientrow-off" command="close" autofocus>关闭</button></div>
+  </dialog>
 </demo>
 
-<demo title="窄宽度" note="窄于 600 像素时状态移到名字下方，时间收起" layout="stack">
-  <div class="g-clientrow-narrow">
-    <ul class="ch-clientrow-list" aria-label="连接的客户端">
-      <li class="ch-clientrow">
-        <span class="ch-client-mark ch-client-mark--32" data-client-mark="Circle"></span>
-        <div class="ch-clientrow-main"><a class="ch-clientrow-name" href="#">Circle<span class="ch-clientrow-ver">1.22.0</span></a><span class="ch-clientrow-sub">张三 · OAuth 登录</span></div>
-        <span class="ch-clientrow-state ch-status ch-status--info"><span class="ch-dot ch-m-pulse"></span>正在连接</span>
-        <span class="ch-clientrow-time">今天 10:24</span>
-        <span class="ch-clientrow-actions"><button type="button" class="ch-icon-btn ch-icon-btn--sm" aria-label="Circle 的更多操作">{{i ellipsis 14}}</button></span>
-      </li>
-      <li class="ch-clientrow">
-        <span class="ch-client-mark ch-client-mark--32" data-client-mark="Cursor"></span>
-        <div class="ch-clientrow-main"><a class="ch-clientrow-name" href="#">Cursor<span class="ch-clientrow-ver">2.3</span></a><span class="ch-clientrow-sub">王五 · 令牌“测试机”</span></div>
-        <span class="ch-clientrow-state ch-status ch-status--pending"><span class="ch-dot"></span>已断开 · 昨天 16:20</span>
-        <span class="ch-clientrow-time">昨天 16:20</span>
-        <span class="ch-clientrow-actions"><button type="button" class="ch-icon-btn ch-icon-btn--sm" aria-label="Cursor 的更多操作">{{i ellipsis 14}}</button></span>
-      </li>
-    </ul>
+<demo title="成员看到的" note="成员在 连接 › 客户端 只看到自己的；详情底部是“在设置页断开”，到 设置 › 我的客户端 去断开" layout="fill">
+  <div class="g-clientrow-split" data-g-clientrows>
+    <div class="ch-clientrow-list">
+      <p class="ch-clientrow-facts"><span class="ch-clientrow-tip" tabindex="0" interestfor="g-clientrow-recent-2">24 小时内使用过 1 个</span></p>
+      <div popover="hint" id="g-clientrow-recent-2" class="ch-tooltip">每行对应有效凭据；名称优先取最近报告，其次登记名称或令牌标签。最近凭据使用不是在线状态，未记录不表示离线。</div>
+      <div class="ch-table-wrap">
+        <div class="ch-table-scroll" tabindex="0" role="region" aria-label="我的客户端">
+          <table class="ch-table">
+            <caption class="ch-visually-hidden">客户端</caption>
+            <thead><tr><th scope="col">客户端</th><th scope="col">成员</th><th scope="col">连接方式</th><th scope="col">最近凭据使用</th></tr></thead>
+            <tbody>
+              <tr class="ch-clientrow is-selected" aria-selected="true" data-g-clientrow='{"name":"Claude Code","ver":"","owner":"李四","way":"标准连接确认 · Claude Code","used":"今天 09:12","reported":"","origin":"OAuth client_name（cli_01jdy3l5n7q9s1u3w5y7a9c1e3）","token":"tok_01jee2h4k6m8p0r2t4v6x8z0b2","label":"Claude Code","client":"cli_01jdy3l5n7q9s1u3w5y7a9c1e3"}'>
+                <td class="is-primary" data-label="客户端"><a class="ch-client ch-clientrow-name" href="#"><span class="ch-client-mark" data-client-mark="Claude Code"></span><span class="ch-client-name">Claude Code</span></a></td>
+                <td data-label="成员">李四</td>
+                <td class="ch-clientrow-way" data-label="连接方式">标准连接确认 · Claude Code</td>
+                <td data-label="最近凭据使用"><time class="ch-when ch-when--mono" datetime="2026-12-09T09:12:00+08:00">今天 09:12</time></td>
+              </tr>
+              <tr class="ch-clientrow" data-g-clientrow='{"name":"客户端","ver":"","owner":"李四","way":"访问令牌 · 客户端","used":"","reported":"","origin":"管理员命名的令牌","token":"tok_01je86a8c0e2g4i6k8m0o2q4s6","label":"客户端","client":""}'>
+                <td class="is-primary" data-label="客户端"><a class="ch-client ch-clientrow-name" href="#"><span class="ch-client-mark" data-client-mark="客户端"></span><span class="ch-client-name">客户端</span></a></td>
+                <td data-label="成员">李四</td>
+                <td class="ch-clientrow-way" data-label="连接方式">访问令牌 · 客户端</td>
+                <td data-label="最近凭据使用"><span class="ch-clientrow-none">未记录</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <aside class="ch-inspector g-clientrow-insp" aria-label="客户端详情">
+      <div class="ch-inspector-body" data-g-clientrow-body>
+        <div class="ch-inspector-head">
+          <div class="ch-inspector-top"><p class="ch-inspector-kind">客户端</p></div>
+          <h2 class="ch-inspector-title" data-g-clientrow-f="name">Claude Code</h2>
+        </div>
+        <dl class="ch-kv">
+          <div><dt>客户端版本</dt><dd data-g-clientrow-f="ver">未报告</dd></div>
+          <div><dt>成员</dt><dd data-g-clientrow-f="owner">李四</dd></div>
+          <div><dt>连接方式</dt><dd data-g-clientrow-f="way">标准连接确认 · Claude Code</dd></div>
+          <div><dt>最近凭据使用</dt><dd data-g-clientrow-f="used">今天 09:12</dd></div>
+          <div><dt>最近报告名称</dt><dd data-g-clientrow-f="reported">未报告</dd></div>
+        </dl>
+        <p class="ch-inspector-text">此项来自有效凭据和客户端声明，不代表实时在线；未记录不表示离线。</p>
+        <details class="ch-tech">
+          <summary>{{i chevron-right 12 ch-tech-chev}}查看技术信息</summary>
+          <div class="ch-tech-body"><dl class="ch-tech-list">
+            <div><dt>名称来源</dt><dd data-g-clientrow-f="origin">OAuth client_name（cli_01jdy3l5n7q9s1u3w5y7a9c1e3）</dd><button type="button" class="ch-tech-copy" aria-label="复制 名称来源">{{i copy 13}}</button></div>
+            <div><dt>令牌</dt><dd data-g-clientrow-f="token">tok_01jee2h4k6m8p0r2t4v6x8z0b2</dd><button type="button" class="ch-tech-copy" aria-label="复制 令牌">{{i copy 13}}</button></div>
+            <div data-g-clientrow-client><dt>已登记的客户端</dt><dd data-g-clientrow-f="client">cli_01jdy3l5n7q9s1u3w5y7a9c1e3</dd><button type="button" class="ch-tech-copy" aria-label="复制 已登记的客户端">{{i copy 13}}</button></div>
+          </dl></div>
+        </details>
+      </div>
+      <div class="ch-inspector-foot">
+        <a class="ch-btn ch-btn--secondary ch-btn--sm" href="#">在设置页断开</a>
+      </div>
+    </aside>
+  </div>
+</demo>
+
+<demo title="设置 › 我的客户端" note="成员自己的客户端多一列“操作”；下面每个客户端一个“断开”按钮，按钮上写名字和版本。点行里的“断开”，下面对应的按钮高亮并得到焦点" layout="stack">
+  <section class="ch-card g-clientrow-mine" aria-labelledby="g-clientrow-mine-t" data-g-clientrow-mine>
+    <div class="ch-card-head"><h2 class="ch-card-title g-clientrow-who" id="g-clientrow-mine-t"><span class="ch-avatar ch-avatar--sm" data-name="李四" aria-hidden="true"></span>李四</h2><span class="ch-card-tail"><span class="ch-tag ch-tag--sm">成员</span></span></div>
+    <div class="ch-card-body">
+      <div class="ch-section-head"><h3 class="ch-section-label"><span class="ch-clientrow-tip" tabindex="0" interestfor="g-clientrow-mine-tip">我的客户端</span></h3></div>
+      <div popover="hint" id="g-clientrow-mine-tip" class="ch-tooltip">每台设备上的客户端独立连接；名称和版本照客户端报的写；不再使用的设备可在下方断开</div>
+      <div class="ch-table-wrap ch-table-wrap--on2">
+        <div class="ch-table-scroll" tabindex="0" role="region" aria-label="我的客户端">
+          <table class="ch-table">
+            <caption class="ch-visually-hidden">我的客户端</caption>
+            <thead><tr><th scope="col">客户端</th><th scope="col">成员</th><th scope="col">连接方式</th><th scope="col">最近凭据使用</th><th scope="col">操作</th></tr></thead>
+            <tbody>
+              <tr class="ch-clientrow">
+                <td class="is-primary" data-label="客户端"><span class="ch-client ch-clientrow-name"><span class="ch-client-mark" data-client-mark="circle"></span><span class="ch-client-name">circle</span><span class="ch-client-ver">1.22.0</span></span></td>
+                <td data-label="成员">李四</td>
+                <td class="ch-clientrow-way" data-label="连接方式">标准连接确认 · Circle on lab-03</td>
+                <td data-label="最近凭据使用"><time class="ch-when ch-when--mono" datetime="2026-12-09T10:02:00+08:00">今天 10:02</time></td>
+                <td data-label="操作"><button type="button" class="ch-btn ch-btn--ghost ch-btn--xs" data-g-clientrow-go="0" aria-label="断开 circle 1.22.0">断开</button></td>
+              </tr>
+              <tr class="ch-clientrow">
+                <td class="is-primary" data-label="客户端"><span class="ch-client ch-clientrow-name"><span class="ch-client-mark" data-client-mark="Claude Code"></span><span class="ch-client-name">Claude Code</span></span></td>
+                <td data-label="成员">李四</td>
+                <td class="ch-clientrow-way" data-label="连接方式">标准连接确认 · Claude Code</td>
+                <td data-label="最近凭据使用"><time class="ch-when ch-when--mono" datetime="2026-12-09T09:12:00+08:00">今天 09:12</time></td>
+                <td data-label="操作"><button type="button" class="ch-btn ch-btn--ghost ch-btn--xs" data-g-clientrow-go="1" aria-label="断开 Claude Code">断开</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <section class="ch-clientrow-off" aria-labelledby="g-clientrow-off-h">
+        <h4 class="ch-clientrow-off-title" id="g-clientrow-off-h">断开已连接的客户端</h4>
+        <div class="ch-clientrow-off-list">
+          <button type="button" class="ch-btn ch-btn--secondary ch-btn--sm" data-g-clientrow-off>断开 circle 1.22.0</button>
+          <button type="button" class="ch-btn ch-btn--secondary ch-btn--sm" data-g-clientrow-off>断开 Claude Code</button>
+        </div>
+      </section>
+    </div>
+  </section>
+</demo>
+
+<demo title="还没有客户端" note="管理员的空表给“打开团队”，成员的给“查看连接配置”；设置 › 我的客户端 只写一句怎么连" layout="row">
+  <div class="g-grid g-clientrow-empties">
+    <div class="ch-empty ch-empty--center ch-empty--compact ch-empty--framed">
+      <h3 class="ch-empty-title">尚无已登记的客户端</h3>
+      <p class="ch-empty-text">有效客户端凭据列在这里；名称取最近报告、登记名称或令牌标签，不表示当前在线。</p>
+      <div class="ch-empty-actions"><a class="ch-btn ch-btn--primary ch-btn--sm" href="#">打开团队</a></div>
+    </div>
+    <div class="ch-empty ch-empty--center ch-empty--compact ch-empty--framed">
+      <h3 class="ch-empty-title">尚无已登记的客户端</h3>
+      <p class="ch-empty-text">有效客户端凭据列在这里；名称取最近报告、登记名称或令牌标签，不表示当前在线。</p>
+      <div class="ch-empty-actions"><a class="ch-btn ch-btn--primary ch-btn--sm" href="#">查看连接配置</a></div>
+    </div>
+    <div class="ch-empty ch-empty--center ch-empty--compact ch-empty--framed">
+      <h3 class="ch-empty-title">尚无已连接的客户端</h3>
+      <p class="ch-empty-text">按“连接新的客户端”的配置连接后，客户端列在这里。</p>
+    </div>
   </div>
 </demo>

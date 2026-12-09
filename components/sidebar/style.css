@@ -16,7 +16,7 @@
 .ch-nav-head { display: flex; align-items: center; gap: 8px; flex: none; min-width: 0; }
 .ch-nav-brand { display: flex; align-items: center; gap: 10px; height: 30px; padding: 0 8px; flex: none; color: var(--text-primary); text-decoration: none; }
 .ch-nav-brand:hover { text-decoration: none; }
-.ch-nav-word { display: flex; align-items: baseline; gap: 6px; font: 600 15px/1 var(--font-sans); letter-spacing: -.01em; }
+.ch-nav-word { display: flex; align-items: baseline; gap: 6px; font: 600 calc(15px + var(--type-shift))/1 var(--font-sans); letter-spacing: -.01em; }
 .ch-nav-word small { font: var(--t-caption); letter-spacing: 0; color: var(--text-tertiary); }
 .ch-nav-menu { display: none; margin-left: auto; }
 
@@ -77,14 +77,14 @@
 
 /* Who is signed in, and the way out. */
 .ch-nav-foot { display: flex; align-items: center; gap: 10px; flex: none; margin: 0 -12px; padding: 12px 12px 0 20px; box-shadow: inset 0 1px 0 var(--line-hairline); }
-.ch-nav-me { display: flex; flex-direction: column; min-width: 0; flex: 1; font: 500 13px/18px var(--font-sans); color: var(--text-primary); }
+.ch-nav-me { display: flex; flex-direction: column; min-width: 0; flex: 1; font: 500 calc(13px + var(--type-shift))/calc(18px + var(--type-shift)) var(--font-sans); color: var(--text-primary); }
 .ch-nav-me small { font: var(--t-caption); color: var(--text-tertiary); }
 
 /* The workbench's workspace switcher (its session list is the workbench shell's). */
 .ch-nav-workspace { display: flex; align-items: center; gap: 10px; width: 100%; flex: none; padding: 8px 10px; border: 0; border-radius: var(--radius-lg); background: transparent; box-shadow: inset 0 0 0 1px var(--line-control); color: var(--text-primary); text-align: left; cursor: pointer; transition: background-color var(--dur-fast) var(--ease-standard); }
 .ch-nav-workspace:hover { background: var(--surface-hover); }
 .ch-nav-workspace > .ch-i { color: var(--text-tertiary); }
-.ch-nav-ws { display: flex; flex-direction: column; min-width: 0; flex: 1; font: 500 13px/18px var(--font-sans); }
+.ch-nav-ws { display: flex; flex-direction: column; min-width: 0; flex: 1; font: 500 calc(13px + var(--type-shift))/calc(18px + var(--type-shift)) var(--font-sans); }
 .ch-nav-ws small { font: var(--t-num-small); color: var(--text-tertiary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 /* Inside a console shell narrower than 760 px the navigation is one row at the top: brand and the menu button. */

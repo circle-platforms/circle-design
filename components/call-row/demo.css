@@ -1,1 +1,4 @@
 .g-call-card { width: 100%; max-width: 260px; }
+.g-call-page { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.g-call-facts { margin: 0; font: var(--t-caption); color: var(--text-tertiary); }
+.g-call-narrow { width: 100%; max-width: 400px; }

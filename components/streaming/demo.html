@@ -1,30 +1,32 @@
-<demo title="正在回复" note="新文字淡入，末尾光标闪；点“停止”或按 Esc 停下，点右上角重播" layout="stack" height="260" replay>
-  <div class="ch-stream" data-state="streaming" aria-busy="true" data-g-streaming-live>
-    <div class="ch-stream-text"></div>
-    <div class="ch-stream-bar">
-      <span class="ch-stream-status">正在回复</span>
-      <button type="button" class="ch-btn ch-btn--ghost ch-btn--xs" data-ch-stream-stop>{{i square 12}}停止<kbd>Esc</kbd></button>
+<demo title="正在回复" note="新文字淡入，末尾光标闪；下面是 Circle 的色环和这一轮的用时；点输入区的“暂停对话”或按 Esc 停下，点右上角重播" layout="stack" height="280" replay>
+  <div class="g-streaming-live">
+    <div class="ch-stream" data-state="streaming" aria-busy="true" data-g-streaming-live>
+      <div class="ch-stream-text"></div>
+      <div class="ch-stream-bar"><span class="ch-stream-ring" aria-hidden="true"></span><span class="ch-stream-status" aria-live="off" data-g-streaming-clock>思考 · 0.0 秒</span></div>
     </div>
+    <div class="g-streaming-stop"><span class="g-note">输入区</span><button type="button" class="ch-icon-btn ch-icon-btn--sm" aria-label="暂停对话" interestfor="st-t1" data-g-streaming-stop>{{i square 13}}</button><div popover="hint" id="st-t1" class="ch-tooltip">暂停对话 · Esc</div></div>
   </div>
 </demo>
 
-<demo title="三种结束方式" note="完成后转为普通回复；停止保留已写出的部分；中断写明并给出重试" layout="stack">
+<demo title="几种结束方式" note="完成后转为普通回复；停下保留已写出的部分，写“✖ 已中断”；出错是一行失败色的原因，点开看详情和下一步" layout="stack">
   <div class="ch-stream" data-state="streaming" aria-busy="true">
     <div class="ch-stream-text"><p>刷新令牌过期时有两条路径会进入 <code>refreshSession()</code>：一条来自定时续期，另一条来自<span class="ch-stream-caret" aria-hidden="true"></span></p></div>
-    <div class="ch-stream-bar"><span class="ch-stream-status">正在回复</span><button type="button" class="ch-btn ch-btn--ghost ch-btn--xs" data-ch-stream-stop>{{i square 12}}停止<kbd>Esc</kbd></button></div>
+    <div class="ch-stream-bar"><span class="ch-stream-ring" aria-hidden="true"></span><span class="ch-stream-status">等待重试中（网络错误）2/10 · 9.6 秒</span></div>
   </div>
   <div class="ch-stream" data-state="stopped">
     <div class="ch-stream-text"><p>刷新令牌过期时有两条路径会进入 <code>refreshSession()</code>：一条来自定时续期，另一条来自接口返回 401 后的重试。</p></div>
-    <div class="ch-stream-bar"><span class="ch-stream-status">{{i circle-stop 12}}已停止生成</span><button type="button" class="ch-btn ch-btn--ghost ch-btn--xs">继续</button></div>
+    <p class="ch-stream-note">✖ 已中断</p>
+    <p class="ch-stream-note">本地对话已暂停 · 远端状态未确认</p>
   </div>
   <div class="ch-stream" data-state="error">
-    <div class="ch-stream-text"><p>刷新令牌过期时有两条路径会进入 <code>refreshSession()</code>：一条来自定时续期，</p></div>
-    <div class="ch-stream-bar"><span class="ch-stream-status">{{i triangle-alert 12}}连接中断，已收到的内容保留</span><button type="button" class="ch-btn ch-btn--ghost ch-btn--xs">{{i rotate-ccw 12}}重试</button></div>
-  </div>
-</demo>
-
-<demo title="回到最新" note="往上翻看时不再跟随，底部出现回到最新" layout="stack" height="160">
-  <div class="g-streaming-follow">
-    <button type="button" class="ch-stream-latest">{{i arrow-down 12}}回到最新</button>
+    <details class="ch-stream-fail" role="alert" aria-label="操作失败">
+      <summary><span class="ch-stream-cause">✖ 无法连接到模型端点</span>{{i chevron-right 13 ch-stream-chev}}</summary>
+      <div class="ch-stream-fail-body">
+        <pre class="ch-stream-detail">fetch failed: ECONNRESET</pre>
+        <p class="ch-stream-hint">请检查网络连接、VPN、HTTPS_PROXY / HTTP_PROXY 代理配置，以及连接配置中的 API 地址是否可达。</p>
+        <div class="ch-stream-acts"><button type="button" class="ch-btn ch-btn--secondary ch-btn--sm">返回输入框</button><button type="button" class="ch-btn ch-btn--secondary ch-btn--sm">检查连接配置</button></div>
+      </div>
+    </details>
+    <span class="ch-stream-copy"><button type="button" class="ch-copy" aria-label="复制错误详情"><span class="ch-copy-marks">{{i copy 14 ch-copy-idle}}{{i check 14 ch-copy-done}}</span></button></span>
   </div>
 </demo>

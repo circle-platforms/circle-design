@@ -1,23 +1,59 @@
-/* Demo: new sessions arrive at the top of the list, rise in and flash once; the list announces them. */
-CH.init('[data-g-session-live]', (box) => {
-  const list = box.querySelector('.ch-session-list');
-  const first = list.innerHTML;
-  const incoming = [
-    ['查看资料 · 错误码对照表.xlsx · 第 12–14 行', '李四', 'Claude Code'],
-    ['准备测试环境 · 预发环境 B', '王五', 'Cursor'],
-    ['生成用例 · 退出登录后令牌失效', '赵六', 'Google Antigravity'],
-    ['客户端 · 会话', '张三', '客户端'],
-  ];
-  let i = 0;
-  const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
-  box.querySelector('[data-g-session-add]').addEventListener('click', () => {
-    const [title, who, client] = incoming[i++ % incoming.length];
-    const li = document.createElement('li');
-    li.className = 'is-new';
-    li.innerHTML = `<a class="ch-session" href="#"><span class="ch-session-main"><span class="ch-session-title">${esc(title)}</span><span class="ch-session-meta"><span>${esc(who)}</span><span>${esc(client)}</span></span></span><span class="ch-session-events"><span><b>1</b>个事件</span></span><span class="ch-session-result"><span class="ch-status ch-status--info"><span class="ch-dot ch-m-pulse"></span>正在进行</span></span><span class="ch-session-time"><time>今天 11:3${i % 10}</time><small>刚刚开始</small></span></a>`;
-    list.prepend(li);
-    CH.announce(`新会话：${title}，${who}`);
-    while (list.children.length > 5) list.lastElementChild.remove();
-  });
-  document.addEventListener('ch:replay', (e) => { if (e.target.contains?.(box)) { list.innerHTML = first; i = 0; } });
+/* Demo: every ⋯ gets its own copy of the session menu, written for its row: pinned or not, archived or not, the reason
+   archiving is unavailable, and in the sidebar the F2 rename. */
+CH.init('[data-g-session-menus]', (box) => {
+  const tpl = box.querySelector('template[data-g-session-menu]');
+  for (const more of box.querySelectorAll('.ch-session-more')) {
+    const row = more.closest('.ch-session');
+    const menu = tpl.content.firstElementChild.cloneNode(true);
+    menu.id = CH.uid('g-session-menu');
+    const set = (key, text) => { const label = menu.querySelector(`[data-g-item="${key}"] .ch-menu-label`); if (label) label.textContent = text; };
+    if (row.hasAttribute('data-g-pinned')) set('pin', '取消置顶会话');
+    if (row.hasAttribute('data-g-archived')) set('archive', '恢复会话');
+    const reason = row.dataset.gReason;
+    if (reason) {
+      menu.querySelector('[data-g-item="archive"]').setAttribute('aria-disabled', 'true');
+      const note = menu.querySelector('.ch-session-reason');
+      note.textContent = reason;
+      note.hidden = false;
+    }
+    const rename = menu.querySelector('[data-g-item="rename"]');
+    if (rename && row.hasAttribute('data-g-f2')) rename.setAttribute('data-ch-session-rename', '');
+    more.setAttribute('commandfor', menu.id);
+    more.setAttribute('command', 'toggle-popover');
+    more.after(menu);
+  }
+  /* Icon buttons on the page say what they do on hover, as the workbench's do. */
+  for (const btn of box.querySelectorAll('.ch-session-actions > .ch-icon-btn[aria-label]')) {
+    const hint = document.createElement('div');
+    hint.id = CH.uid('g-session-tip');
+    hint.setAttribute('popover', 'hint');
+    hint.className = 'ch-tooltip';
+    hint.textContent = btn.getAttribute('aria-label');
+    btn.setAttribute('interestfor', hint.id);
+    btn.after(hint);
+  }
+  CH.scan(box);
+  CH.wireHints?.(box);
+});
+
+/* Demo: the 会话 page's search and its two switches decide which rows show. */
+CH.init('[data-g-session-page]', (box) => {
+  const input = box.querySelector('.ch-search input');
+  const all = box.querySelector('[data-g-session-all]');
+  const archived = box.querySelector('[data-g-session-archived]');
+  const search = box.querySelector('.ch-search');
+  const apply = () => {
+    const q = input.value.trim().toLowerCase();
+    let shown = 0;
+    for (const row of box.querySelectorAll('.ch-session-list > .ch-session')) {
+      const title = row.querySelector('.ch-session-title').textContent.toLowerCase();
+      row.hidden = row.hasAttribute('data-g-archived') !== archived.checked || (!all.checked && row.dataset.gWs !== 'here') || (q && !title.includes(q));
+      if (!row.hidden) shown++;
+    }
+    return shown;
+  };
+  input.addEventListener('input', apply);
+  search.addEventListener('ch-search', (e) => CH.searchDone(search, apply(), e.detail.query));
+  all.addEventListener('change', apply);
+  archived.addEventListener('change', apply);
 });

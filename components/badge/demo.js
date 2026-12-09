@@ -4,10 +4,10 @@ CH.init('[data-g-badge-live]', (box) => {
   const status = box.querySelector('[data-g-status-target]');
   const label = box.querySelector('[data-g-badge-step]');
   const steps = [
-    ['info', '等待判定中', 'info', '等待判定中', true],
-    ['info', '正在判定', 'info', '正在判定', false],
-    ['pass', '已通过', 'warn', '等待回应中', false],
-    ['fail', '未通过', 'pass', '已通过', false],
+    ['info', '等待提交中', 'pending', '待验证', true],
+    ['pending', '未完成', 'pass', '已验证', false],
+    ['pass', '已交付', 'warn', '被取代', false],
+    ['fail', '已拒收', 'fail', '已撤回', false],
   ];
   let i = 0;
   const show = () => {

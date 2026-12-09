@@ -1,4 +1,4 @@
-/* A session opened from this one: a card that is one link. */
+/* A task opened from this conversation, with a conversation of its own: a card that is one link. */
 .ch-linked { position: relative; display: flex; align-items: flex-start; gap: 12px; min-width: 0; padding: 10px 12px; border-radius: var(--radius-lg); background: var(--surface-2); color: var(--text-primary); text-decoration: none; transition: background-color var(--dur-fast) var(--ease-standard), box-shadow var(--dur-fast) var(--ease-standard); }
 .ch-linked:hover { text-decoration: none; background-image: linear-gradient(var(--surface-hover), var(--surface-hover)); }
 .ch-linked:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
@@ -18,6 +18,7 @@
 .ch-linked-end > .ch-i { width: 14px; height: 14px; transition: translate var(--dur-fast) var(--ease-standard); }
 .ch-linked:hover .ch-linked-end > .ch-i { translate: 2px 0; color: var(--text-secondary); }
 .ch-linked[data-state="waiting"] { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--status-warn) 45%, transparent); }
+.ch-linked--row[data-state="waiting"] { box-shadow: none; }
 
 /* One line per session, for a list of them. */
 .ch-linked--row { align-items: center; gap: 10px; padding: 6px 10px; border-radius: var(--radius-md); background: transparent; }

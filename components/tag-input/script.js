@@ -24,7 +24,7 @@ CH.init('[data-ch-people]', (box) => {
   const sync = () => {
     const ok = chips().filter((c) => !c.classList.contains('is-invalid'));
     const bad = chips().filter((c) => c.classList.contains('is-invalid'));
-    if (hint) hint.textContent = ok.length ? `已选 ${ok.length} 人 · 他们会在“全部”里看到` : '还没有选人';
+    if (hint) hint.textContent = ok.length ? `已选 ${ok.length} 人 · 他们会在“与我共享”里看到` : '还没有选人';
     if (error) {
       error.hidden = !bad.length;
       if (bad.length) error.querySelector('span').textContent = `${bad.map((c) => c.dataset.name).join('、')} 不是团队成员。删掉，或改成成员的姓名`;

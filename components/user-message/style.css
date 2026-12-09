@@ -1,54 +1,37 @@
-/* A message from the person: right-aligned, surface-2, no border. Actions show on hover or focus. */
-.ch-msg { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; min-width: 0; }
+/* A message from the person: right-aligned, surface-2, no border. The time and the copy button sit under it. */
+.ch-msg { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; min-width: 0; margin-left: 48px; }
 .ch-msg-bubble {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  max-width: 86%;
+  max-width: 100%;
   min-width: 0;
-  padding: 10px 14px;
-  border-radius: var(--radius-lg);
+  padding: 10px 15px;
+  border-radius: var(--radius-xl);
   background: var(--surface-2);
   color: var(--text-primary);
   font: var(--t-body);
   overflow-wrap: break-word;
 }
 .ch-msg-text { margin: 0; white-space: pre-wrap; }
-.ch-msg-text code { padding: 1px 5px; border-radius: var(--radius-xs); background: var(--surface-hover); font: 400 12.5px/1 var(--font-sans); }
+.ch-msg-text code { padding: 1px 5px; border-radius: var(--radius-xs); background: var(--surface-hover); font: 400 calc(12.5px + var(--type-shift))/1 var(--font-sans); }
+@media (max-width: 760px) { .ch-msg { margin-left: 12px; } }
 
-/* Attachments sit above the words. */
-.ch-msg-atts { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
-.ch-msg-att { display: inline-flex; align-items: center; gap: 8px; max-width: 240px; min-height: 36px; padding: 4px 10px 4px 8px; border-radius: var(--radius-md); background: var(--surface-1); box-shadow: inset 0 0 0 1px var(--line-hairline); font: var(--t-caption); color: var(--text-primary); }
-.ch-msg-att > .ch-i { width: 16px; height: 16px; color: var(--text-tertiary); }
-.ch-msg-att-text { display: flex; flex-direction: column; min-width: 0; line-height: 16px; }
-.ch-msg-att-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.ch-msg-att-size { font: var(--t-num-small); color: var(--text-tertiary); }
+/* Files sent with the words: a row of chips under them, each opening its preview. */
+.ch-msg-atts { display: flex; flex-wrap: wrap; gap: 6px; }
+.ch-msg-att { display: inline-flex; align-items: center; gap: 4px; max-width: 220px; min-height: var(--control-height-xs); padding: 0 8px 0 6px; border: 0; border-radius: var(--radius-sm); background: var(--surface-1); box-shadow: inset 0 0 0 1px var(--line-hairline); color: var(--text-secondary); font: var(--t-caption); cursor: pointer; transition: background-color var(--dur-fast) var(--ease-standard), color var(--dur-fast) var(--ease-standard); }
+.ch-msg-att:hover { background: var(--surface-hover); color: var(--text-primary); }
+.ch-msg-att:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 1px; }
+.ch-msg-att > .ch-i { flex: none; width: 12px; height: 12px; color: var(--text-tertiary); }
+.ch-msg-att-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
-/* Long messages: the first six lines, then "展开全文". */
-.ch-msg.is-long:not(.is-open) .ch-msg-text { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 6; overflow: hidden; }
-.ch-msg-more { align-self: flex-start; padding: 0; border: 0; background: none; color: var(--text-link); font: var(--t-caption); }
-.ch-msg-more:hover { text-decoration: underline; text-underline-offset: 2px; }
+/* A "!" message ran in the terminal: its call fills the block, the exit code under it. */
+.ch-msg--shell .ch-msg-bubble { width: min(560px, 100%); padding: 6px; gap: 4px; }
+.ch-msg-exit { padding: 0 6px 2px; font: var(--t-num-small); color: var(--text-tertiary); }
 
-/* Time and actions under the bubble, visible on hover and focus. */
-.ch-msg-foot { display: flex; align-items: center; gap: 2px; min-height: 26px; opacity: 0; transition: opacity var(--dur-fast) var(--ease-standard); }
-.ch-msg:hover .ch-msg-foot, .ch-msg:focus-within .ch-msg-foot, .ch-msg.is-editing .ch-msg-foot { opacity: 1; }
+/* Time and copy under the block, always there. */
+.ch-msg-foot { display: flex; align-items: center; gap: 2px; min-height: 24px; color: var(--text-tertiary); }
 .ch-msg-foot .ch-time { margin-right: 6px; }
-.ch-msg-edited { margin-right: 6px; font: var(--t-caption); color: var(--text-tertiary); }
-
-/* Queued while Circle works: a dashed outline instead of the fill. */
-.ch-msg--queued .ch-msg-bubble { background: transparent; outline: 1px dashed var(--line-control); outline-offset: -1px; color: var(--text-secondary); }
-.ch-msg-queue { display: flex; align-items: center; gap: 6px; font: var(--t-caption); color: var(--text-tertiary); }
-.ch-msg-queue > .ch-i { width: 12px; height: 12px; }
-.ch-msg-queue button { padding: 0; border: 0; background: none; color: var(--text-link); font: inherit; }
-.ch-msg--queued .ch-msg-foot { opacity: 1; }
-
-/* Editing in place. */
-.ch-msg-edit { display: none; width: min(560px, 86%); flex-direction: column; gap: 8px; padding: 10px 12px; border-radius: var(--radius-lg); background: var(--surface-sunken); box-shadow: inset 0 0 0 1px var(--focus-ring); }
-.ch-msg-edit textarea { width: 100%; min-height: 44px; max-height: 220px; margin: 0; padding: 0; border: 0; outline: none; resize: none; background: transparent; color: var(--text-primary); font: var(--t-body); field-sizing: content; }
-.ch-msg-edit-acts { display: flex; justify-content: flex-end; align-items: center; gap: 8px; }
-.ch-msg-edit-note { margin-right: auto; font: var(--t-caption); color: var(--text-tertiary); }
-.ch-msg.is-editing .ch-msg-bubble { display: none; }
-.ch-msg.is-editing .ch-msg-edit { display: flex; animation: ch-fade var(--dur-base) var(--ease-standard); }
 
 /* A message just sent comes up out of the composer: from below, out of a blur, with a small spring,
    anchored at its bottom-right corner. */

@@ -1,40 +1,45 @@
-/* Who is doing what: a tree of agents and their calls, joined by thin elbows. */
-.ch-agents { --ag-line: color-mix(in srgb, var(--line-control) 55%, transparent); list-style: none; margin: 0; padding: 0; min-width: 0; font: var(--t-small); color: var(--text-secondary); }
-.ch-agents-node { position: relative; min-width: 0; outline: none; }
-.ch-agents-row { display: flex; align-items: center; gap: 8px; min-height: 32px; padding: 0 6px 0 4px; border-radius: var(--radius-md); cursor: default; transition: background-color var(--dur-fast) var(--ease-standard); }
-.ch-agents-node[aria-expanded] > .ch-agents-row { cursor: pointer; }
+/* The conversation's subagents: a list in two groups, running and finished, and one opened beside it. */
+.ch-agents { display: flex; flex-direction: column; min-width: 0; font: var(--t-small); color: var(--text-secondary); }
+.ch-agents-head { display: flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 6px 0 10px; color: var(--text-primary); font-weight: 500; }
+.ch-agents-head > .ch-i { flex: none; width: 14px; height: 14px; color: var(--text-tertiary); }
+.ch-agents-title { display: flex; align-items: baseline; gap: 8px; min-width: 0; overflow: hidden; white-space: nowrap; }
+.ch-agents-title > small { min-width: 0; overflow: hidden; text-overflow: ellipsis; font: var(--t-caption); font-weight: 400; color: var(--text-tertiary); }
+.ch-agents-acts { display: inline-flex; gap: 2px; flex: none; margin-left: auto; }
+.ch-agents-list { display: flex; flex-direction: column; padding: 2px 6px 6px; }
+.ch-agents-group { display: flex; flex-direction: column; }
+.ch-agents-group[hidden] { display: none; }
+.ch-agents-label { margin: 0; padding: 10px 8px 4px; font: var(--t-caption); font-weight: 400; color: var(--text-tertiary); }
+
+/* One subagent: its dot, its type with what it was sent to do under it, its time. */
+.ch-agents-row { display: flex; align-items: flex-start; gap: 8px; width: 100%; min-width: 0; padding: 6px 8px; border: 0; border-radius: var(--radius-sm); background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer; transition: background-color var(--dur-fast) var(--ease-standard); }
 .ch-agents-row:hover { background: var(--surface-hover); }
-.ch-agents-node:focus-visible > .ch-agents-row { outline: 2px solid var(--focus-ring); outline-offset: -2px; }
-.ch-agents-node.is-current > .ch-agents-row { background: var(--surface-pressed); }
+.ch-agents-row:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -2px; }
+.ch-agents-row[aria-current] { background: var(--surface-pressed); }
+.ch-agents-row.is-new { animation: ch-rise var(--dur-slow) var(--ease-enter) both; }
+.ch-agents-text { display: flex; flex: 1; flex-direction: column; gap: 1px; min-width: 0; }
+.ch-agents-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-primary); }
+.ch-agents-detail { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: var(--t-caption); color: var(--text-tertiary); }
+.ch-agents-detail.is-new { animation: ch-swap-in var(--dur-slow) var(--ease-enter) both; }
+.ch-agents-time { flex: none; margin-top: 2px; font: var(--t-num-small); color: var(--text-tertiary); white-space: nowrap; }
 
-.ch-agents-toggle { display: grid; place-items: center; flex: none; width: 16px; height: 16px; margin-left: -4px; color: var(--text-tertiary); }
-.ch-agents-toggle > .ch-i { width: 12px; height: 12px; transition: rotate var(--dur-base) var(--ease-standard); }
-.ch-agents-node[aria-expanded="true"] > .ch-agents-row .ch-agents-toggle > .ch-i { rotate: 90deg; }
-.ch-agents-mark { display: grid; place-items: center; flex: none; width: 20px; height: 20px; border-radius: var(--radius-sm); background: var(--surface-2); color: var(--text-secondary); }
-.ch-agents-mark > .ch-i { width: 13px; height: 13px; }
-.ch-agents-mark--call { background: transparent; color: var(--text-tertiary); }
-.ch-agents-name { flex: 0 1 auto; min-width: 3em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-primary); font-weight: 500; }
-.ch-agents-verb { flex: none; color: var(--text-secondary); white-space: nowrap; }
-.ch-agents-obj { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 400 12px/18px var(--font-sans); color: var(--text-primary); }
-/* The meta line gives way long before the name does. */
-.ch-agents-meta { flex: 0 100 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; font: var(--t-caption); color: var(--text-tertiary); white-space: nowrap; }
-.ch-agents-end { margin-left: auto; display: inline-flex; align-items: center; gap: 10px; flex: none; padding-left: 8px; }
-.ch-agents-node[data-state="running"] > .ch-agents-row .ch-agents-verb { color: transparent; background: linear-gradient(90deg, var(--text-tertiary) 0 38%, var(--text-primary) 50%, var(--text-tertiary) 62% 100%) 0 0 / 250% 100% no-repeat; -webkit-background-clip: text; background-clip: text; animation: ch-sheen var(--dur-sheen) linear infinite; }
-.ch-agents-why { margin: 0 0 4px 32px; padding: 6px 10px; border-radius: var(--radius-sm); background: var(--status-fail-bg); color: var(--status-fail-text); font: var(--t-caption); }
+/* The dot: blue and breathing while it works, the attention colour while it waits for a person, the failure
+   colour when it failed or was cut off, a hollow ring when it is done. It jumps once when the state changes. */
+.ch-agents-dot { position: relative; flex: none; width: 6px; height: 6px; margin-top: 7px; border-radius: 50%; background: var(--status-muted); }
+.ch-agents-dot[data-state="run"] { background: var(--status-info); }
+.ch-agents-dot[data-state="run"]::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: inherit; animation: ch-pulse var(--dur-pulse) var(--ease-exit) infinite; }
+.ch-agents-dot[data-state="wait"] { background: var(--status-warn); }
+.ch-agents-dot[data-state="fail"] { background: var(--status-fail); }
+.ch-agents-dot[data-state="done"] { background: transparent; box-shadow: inset 0 0 0 1px var(--text-tertiary); }
+.ch-agents-dot.is-new { animation: ch-blip var(--dur-slow) var(--ease-pop) both; }
 
-/* Children: indented one level, a spine and a rounded elbow into every row. */
-.ch-agents-group { position: relative; list-style: none; margin: 0 0 0 13px; padding: 0 0 0 18px; interpolate-size: allow-keywords; overflow: clip; transition: height var(--dur-slow) var(--ease-standard), visibility var(--dur-slow); transition-behavior: allow-discrete; }
-.ch-agents-node[aria-expanded="false"] > .ch-agents-group { height: 0; visibility: hidden; }
-.ch-agents-group > .ch-agents-node::before { content: ""; position: absolute; left: -18px; top: 0; width: 14px; height: 16px; border-left: 1px solid var(--ag-line); border-bottom: 1px solid var(--ag-line); border-bottom-left-radius: 7px; pointer-events: none; }
-.ch-agents-group > .ch-agents-node:not(:last-child)::after { content: ""; position: absolute; left: -18px; top: 16px; bottom: 0; border-left: 1px solid var(--ag-line); pointer-events: none; }
+/* One subagent opened: its own conversation, written as the main one is. */
+.ch-agents--detail .ch-agents-head { box-shadow: inset 0 -1px 0 var(--line-hairline); }
+.ch-agents-transcript { display: flex; flex-direction: column; gap: 10px; padding: 12px 14px 14px; }
+/* What it waits for is answered where it was sent from; here it is only said. */
+.ch-agents-asking { margin: 0; padding: 6px 10px; border-radius: var(--radius-md); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--status-warn) 55%, transparent); color: var(--status-warn-text); font: var(--t-code-small); overflow-wrap: anywhere; }
 
-/* Drawing the branches: each elbow comes down from the parent, then turns towards its row; the spine continues
-   below; the row rises in as its elbow arrives. Played when a tree is first seen and when a node opens. */
-@keyframes ch-agents-elbow { 0% { clip-path: inset(0 calc(100% - 1px) 100% 0); } 55% { clip-path: inset(0 calc(100% - 1px) 0 0); } 100% { clip-path: inset(0 0 0 0); } }
-@keyframes ch-agents-spine { from { clip-path: inset(0 0 100% 0); } }
-.ch-agents-group.is-drawing > .ch-agents-node::before { animation: ch-agents-elbow var(--dur-slow) var(--ease-glide) both; animation-delay: calc(var(--i, 0) * var(--stagger) * 2); }
-.ch-agents-group.is-drawing > .ch-agents-node:not(:last-child)::after { animation: ch-agents-spine var(--dur-slow) var(--ease-glide) both; animation-delay: calc(var(--i, 0) * var(--stagger) * 2 + var(--dur-slow) * .5); }
-.ch-agents-group.is-drawing > .ch-agents-node > .ch-agents-row { animation: ch-rise var(--dur-slow) var(--ease-enter) both; animation-delay: calc(var(--i, 0) * var(--stagger) * 2 + var(--dur-slow) * .35); }
-/* Until a tree is first seen, its branches wait undrawn (only with motion; without script the tree simply shows). */
-.ch-agents.is-waiting .ch-agents-group > .ch-agents-node::before, .ch-agents.is-waiting .ch-agents-group > .ch-agents-node::after { clip-path: inset(0 0 100% 0); }
-.ch-agents.is-waiting .ch-agents-group > .ch-agents-node > .ch-agents-row { opacity: 0; }
+/* None yet: what this place is for. */
+.ch-agents-empty { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 28px 16px; text-align: center; color: var(--text-tertiary); }
+.ch-agents-empty > .ch-i { width: 20px; height: 20px; }
+.ch-agents-empty > strong { font: var(--t-body-strong); color: var(--text-secondary); }
+.ch-agents-empty > p { margin: 0; }

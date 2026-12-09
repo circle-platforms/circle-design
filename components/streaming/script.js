@@ -39,7 +39,7 @@ CH.stream = (el) => {
       return this;
     },
     end() { set('done'); CH.announce('回复已完成'); return this; },
-    stop() { set('stopped'); CH.announce('已停止生成'); return this; },
+    stop() { set('stopped'); CH.announce('已中断'); return this; },
     fail() { set('error'); return this; },
     reset() { text.replaceChildren(); set('streaming'); caret(); return this; },
   };

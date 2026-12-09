@@ -1,4 +1,4 @@
-<p>动效只说明状态在变：东西出现了、选中换了、事情做完了、还在进行。每种变化有固定的做法，组件只引用这里的时长和曲线。出现时位移不超过 4 像素、缩放不超过 1.5%，消失用出现的三分之二时长；数字不滚动计数，图表不逐条生长；一个组件最多一个显眼的动效。系统或页面开启“减少动效”时，所有时长归零，东西直接到位，只保留高亮的颜色淡出。右上角“减少动效”可以随时对比。</p>
+<p>动效让界面活起来，但每一个都要说得出它在说明什么：东西出现了、选中换了、数字变了、事情做完了、还在进行。每种变化有固定的做法，组件只引用这里的时长和曲线。出现由虚到实地浮上来，浮层弹性弹出，选中滑移，关键数字滚到新值，图表第一次看到时生长、画线，内容原地替换走模糊交叉；每个组件挑一个最能说明它的动效做到精致，其余克制。带颜色的光只有四种，都当成落在石墨上的光来画：色绸、光底、渐变字、流光，见本页最后一节。系统或页面开启“减少动效”时，所有时长归零，东西直接到位，只保留高亮的颜色淡出。右上角“减少动效”可以随时对比。</p>
 
 <h2>时长</h2>
 {{gen durations}}
@@ -8,7 +8,7 @@
 
 <h2>出现与离开</h2>
 
-<demo anchor="rise" title="浮现 · rise" note="内容进入页面：淡入并上移 4 像素，180 毫秒，--ease-enter；列表依次错开 28 毫秒，最多 8 个" layout="stack" replay>
+<demo anchor="rise" title="浮现 · rise" note="内容进入页面：淡入、上移 8 像素，并由 2 像素的模糊变清晰，320 毫秒，--ease-enter；列表依次错开 40 毫秒，最多 10 个" layout="stack" replay>
   <div class="g-m-list ch-m-stagger">
     <div class="g-m-item"><span class="ch-dot ch-dot--pass"></span>接口规范 › 认证<span class="ch-time">今天 10:24</span></div>
     <div class="g-m-item"><span class="ch-dot ch-dot--pass"></span>错误码对照表<span class="ch-time">今天 09:12</span></div>
@@ -17,7 +17,7 @@
   </div>
 </demo>
 
-<demo anchor="pop" title="弹出 · pop" note="浮层从触发它的地方出来：从 98.5% 放大并淡入，180 毫秒，--ease-pop 略微越过再回来；收起 120 毫秒" height="220" replay>
+<demo anchor="pop" title="弹出 · pop" note="浮层从触发它的地方出来：从 96% 放大并淡入，320 毫秒，--ease-pop 越过一点再回来；收起更快" height="220" replay>
   <div class="g-col g-m-pop">
     <button type="button" class="ch-btn ch-btn--secondary ch-btn--sm" commandfor="g-m-menu" command="toggle-popover">{{i ellipsis 14}}更多操作</button>
     <div popover="auto" id="g-m-menu" class="ch-float g-m-menu"><button type="button">{{i copy 14}}复制链接</button><button type="button">{{i share-2 14}}分享…</button><button type="button">{{i download 14}}导出</button></div>
@@ -25,21 +25,21 @@
   </div>
 </demo>
 
-<demo anchor="slide" title="滑入 · slide" note="面板从边缘整块滑入：240 毫秒，--ease-standard；退出 160 毫秒。用于窄屏的详情和抽屉" height="240" pad="none" replay>
+<demo anchor="slide" title="滑入 · slide" note="面板从边缘整块滑入：320 毫秒；退出用三分之二的时长。用于窄屏的详情和抽屉" height="240" pad="none" replay>
   <div class="g-m-frame" data-g-slide>
     <div class="g-m-frame-main"><button type="button" class="ch-btn ch-btn--secondary ch-btn--sm" data-g-slide-toggle>打开详情</button></div>
     <aside class="g-m-panel" data-open="true"><strong>登录接口在会话过期时返回 401</strong><span class="g-note">已验证 · 张三 · 今天 10:24</span><span class="g-m-skel"></span><span class="g-m-skel is-short"></span></aside>
   </div>
 </demo>
 
-<demo anchor="expand" title="展开 · expand" note="展开收起时高度过渡到内容本身的高度（interpolate-size），箭头转 90°，240 毫秒" layout="stack">
+<demo anchor="expand" title="展开 · expand" note="展开收起时高度过渡到内容本身的高度（interpolate-size），箭头转 90°，320 毫秒" layout="stack">
   <details class="g-m-details" open>
     <summary>{{i chevron-right 14}}思考了 12 秒</summary>
     <p>会话过期后，刷新令牌也已过期，服务端应当返回 401 并要求重新登录，而不是 500。先看 refresh.ts 里过期判断的分支。</p>
   </details>
 </demo>
 
-<demo anchor="out" title="退出 · out" note="离开的东西淡出并上移 4 像素，用出现的三分之二时长，然后让出位置；点 × 试试" replay>
+<demo anchor="out" title="退出 · out" note="离开的东西淡出并上移 8 像素，用出现的三分之二时长，然后让出位置；点 × 试试" replay>
   <div class="g-row g-m-chips" data-g-out>
     <span class="g-m-chip">张三<button type="button" aria-label="移除张三">{{i x 12}}</button></span>
     <span class="g-m-chip">李四<button type="button" aria-label="移除李四">{{i x 12}}</button></span>
@@ -50,7 +50,7 @@
 
 <h2>选择与切换</h2>
 
-<demo anchor="glide" title="滑移 · glide" note="选中的标记从旧位置滑到新位置，240 毫秒；分段选择、标签页下划线、导航选中项都用它">
+<demo anchor="glide" title="滑移 · glide" note="选中的标记从旧位置滑到新位置，320 毫秒，--ease-glide 慢起慢落；分段选择、标签页下划线、导航选中项都用它">
   <div class="ch-seg" role="radiogroup" aria-label="时间范围">
     <button type="button" role="radio" aria-checked="true">近 7 天</button>
     <button type="button" role="radio" aria-checked="false">近 14 天</button>
@@ -58,7 +58,7 @@
   </div>
 </demo>
 
-<demo anchor="fade" title="淡入替换 · fade" note="数值或文字变了：新值淡入原位，180 毫秒；数字不滚动、不跳动" replay>
+<demo anchor="fade" title="淡入替换 · fade" note="次要的数值或文字变了：新值淡入原位，200 毫秒。关键数字用下面的数字滚动，整段内容用模糊切换" replay>
   <div class="g-m-stat" data-g-fade>
     <span class="g-note">近 30 天被引用</span>
     <span class="g-m-stat-value" data-g-fade-value>1,284</span>
@@ -66,7 +66,14 @@
   </div>
 </demo>
 
-<demo anchor="reorder" title="重排 · reorder" note="排序或筛选后，留下的行从旧位置移到新位置（视图过渡），240 毫秒；减少动效时直接换好" layout="stack">
+<demo anchor="swap" title="模糊切换 · swap" note="一段内容原地换成另一段：旧的经过 6 像素的模糊淡出，新的由虚到实浮上来，盒子平滑变到新内容的大小，320 毫秒。状态文字、摘要、标签页的内容都用它" layout="stack" replay>
+  <div class="g-col g-m-swap" data-g-swapdemo>
+    <p class="g-m-swap-box" data-g-swapdemo-box>刷新令牌过期后应当返回 401，并在响应里说明需要重新登录。</p>
+    <button type="button" class="ch-btn ch-btn--ghost ch-btn--sm" data-g-swapdemo-next>换一段</button>
+  </div>
+</demo>
+
+<demo anchor="reorder" title="重排 · reorder" note="排序或筛选后，留下的行从旧位置移到新位置（视图过渡）；减少动效时直接换好" layout="stack">
   <div class="g-col g-m-reorder" data-g-reorder>
     <div class="ch-seg ch-seg--sm" role="radiogroup" aria-label="排序"><button type="button" role="radio" aria-checked="true" data-value="time">按时间</button><button type="button" role="radio" aria-checked="false" data-value="name">按名称</button><button type="button" role="radio" aria-checked="false" data-value="count">按引用</button></div>
     <ol class="g-m-list" data-g-reorder-list>
@@ -78,7 +85,7 @@
   </div>
 </demo>
 
-<demo anchor="page" title="页面切换 · page" note="在同一个产品里换页：导航和顶栏不动，正文交叉淡入，180 毫秒（跨文档视图过渡）。这个组件库的每次换页就是它，点左侧任意一项看">
+<demo anchor="page" title="页面切换 · page" note="在同一个产品里换页：导航和顶栏不动，正文交叉淡入，200 毫秒（跨文档视图过渡）。这个组件库的每次换页就是它，点左侧任意一项看">
   <p class="g-note g-m-wide">导航与顶栏各自带 view-transition-name，留在原地；其余内容整体交叉淡入。打开“减少动效”后换页不再过渡。</p>
 </demo>
 
@@ -88,11 +95,33 @@
   <button type="button" class="ch-icon-btn" aria-label="复制">{{i copy}}</button>
 </demo>
 
+<h2>数字与图表</h2>
+
+<demo anchor="count" title="数字滚动 · count" note="关键数字逐位滚到新值，像里程表，900 毫秒；第一次看到时从 0 滚上来。千位分隔和单位不动" replay>
+  <div class="g-m-stat" data-g-countdemo>
+    <span class="g-note">近 30 天被引用</span>
+    <span class="g-m-stat-value"><span data-roll="1284" data-g-countdemo-value>1,284</span></span>
+    <button type="button" class="ch-btn ch-btn--ghost ch-btn--sm" data-g-countdemo-next>模拟新数据</button>
+  </div>
+</demo>
+
+<demo anchor="grow" title="生长 · grow" note="图表第一次进入视口时，柱子从基线长上来，640 毫秒，一根接一根错开 40 毫秒；之后数据更新只做平滑过渡" replay>
+  <svg class="g-m-bars" viewBox="0 0 140 64" width="210" height="96" role="img" aria-label="每日运行次数，七天">
+    <rect class="ch-m-grow-y" data-vars="--i:0" x="4" y="36" width="14" height="28" rx="2"/><rect class="ch-m-grow-y" data-vars="--i:1" x="24" y="20" width="14" height="44" rx="2"/><rect class="ch-m-grow-y" data-vars="--i:2" x="44" y="46" width="14" height="18" rx="2"/><rect class="ch-m-grow-y" data-vars="--i:3" x="64" y="58" width="14" height="6" rx="2"/><rect class="ch-m-grow-y" data-vars="--i:4" x="84" y="52" width="14" height="12" rx="2"/><rect class="ch-m-grow-y" data-vars="--i:5" x="104" y="12" width="14" height="52" rx="2"/><rect class="ch-m-grow-y is-now" data-vars="--i:6" x="124" y="2" width="14" height="62" rx="2"/>
+  </svg>
+</demo>
+
+<demo anchor="line" title="画线 · line" note="折线和连线第一次看到时从头画到尾，640 毫秒；最新一点随后出现" replay>
+  <svg class="g-m-line" viewBox="0 0 140 64" width="210" height="96" role="img" aria-label="近七天的趋势">
+    <path class="ch-m-drawline" pathLength="1" d="M4 48 L26 40 L48 44 L70 26 L92 30 L114 14 L136 10"/>
+  </svg>
+</demo>
+
 <h2>状态</h2>
 
 <demo anchor="flash" title="高亮 · flash" note="一行刚变过：先铺一层进行中的淡色，1.2 秒淡回原色；只是颜色，减少动效时也保留" layout="stack" replay>
   <div class="g-m-list" data-g-flash>
-    <div class="g-m-item"><span class="ch-dot ch-dot--pass"></span>原始用例 · 登录成功后返回令牌<span class="ch-time">已通过</span></div>
+    <div class="g-m-item"><span class="ch-dot ch-dot--pass"></span>原始用例 · 登录成功后返回令牌<span class="ch-time">通过</span></div>
     <div class="g-m-item" data-g-flash-row><span class="ch-dot ch-dot--info"></span>原始用例 · 会话过期时返回 401<span class="ch-time" data-g-flash-text>等待判定中</span></div>
     <div class="g-m-item"><span class="ch-dot ch-dot--pending"></span>原始用例 · 退出后令牌失效<span class="ch-time">未检查</span></div>
     <button type="button" class="ch-btn ch-btn--ghost ch-btn--sm g-m-start" data-g-flash-go>模拟更新</button>
@@ -101,7 +130,7 @@
 
 <demo anchor="blip" title="跳变 · blip" note="状态点换了颜色时，从点上散开一圈，600 毫秒，只一次" replay>
   <div class="g-row g-m-blip" data-g-blip>
-    <span class="ch-status ch-status--info"><span class="ch-dot ch-m-blip"></span><span>正在判定</span></span>
+    <span class="ch-status ch-status--info"><span class="ch-dot ch-m-blip"></span><span>等待提交中</span></span>
     <button type="button" class="ch-btn ch-btn--ghost ch-btn--sm" data-g-blip-next>下一个状态</button>
   </div>
 </demo>
@@ -141,10 +170,29 @@
   <button type="button" class="ch-btn ch-btn--secondary" aria-busy="true">正在分享</button>
 </demo>
 
-<demo anchor="ring" title="色环 · ring" note="Circle 工作时输入区的外框：蓝 → 紫 → 红 → 橙，3.6 秒转一圈。整个系统里唯一的装饰性动效，减少动效时静止" layout="stack" replay>
+<demo anchor="ring" title="色环 · ring" note="Circle 工作时输入区的外框：蓝 → 紫 → 红 → 橙，3.6 秒转一圈；等人回应时停住。减少动效时静止" layout="stack" replay>
   <div class="g-m-ring"><span class="g-m-ring-text">正在运行 npm test…</span><span class="ch-time">Esc 停止</span></div>
 </demo>
 
 <demo anchor="orbit" title="轨道 · orbit" note="Hub 在工作时，标志的四颗卫星沿轨道绕行，2.4 秒一圈；用作 Hub 的转圈" replay>
   <div class="g-row g-m-orbit">{{logo hub 40}}<span class="g-note">正在同步 12 条知识</span></div>
+</demo>
+
+<h2>光</h2>
+<p>带颜色的光只有这四种，颜色只用品牌色环上的那一条光谱（蓝、紫、玫瑰、琥珀），做得细、慢、少。它们只给三样东西：正在进行、模型生成的内容、画面的主角。</p>
+
+<demo anchor="drape" title="色绸 · drape" note="一匹被柔光照着的闪色绸：两种丝线的颜色随褶子朝向互换，褶脊一线高光，32 秒一圈回到起点。一个画面最多一块，放在主角处。详见“色绸背景”" pad="none" grid="none" layout="fill">
+  <div class="ch-drape g-m-light" data-drape="circle" data-seed="7"></div>
+</demo>
+
+<demo anchor="floor" title="光底 · floor" note="地平线上的光：一道发丝细的亮弧升出底边，光谱沿弧散开，上方一层随高度变淡的光气；颜色慢慢漂，偶尔一点亮光沿弧走过。详见“光底”" pad="none" grid="none" layout="fill">
+  <div class="ch-floor g-m-light"></div>
+</demo>
+
+<demo anchor="sweep" title="渐变扫过 · sweep" note="渐变字第一次看到时，颜色带着一道亮边从左往右扫进来，约 1.4 秒，之后停在缓缓漂移的颜色上；像珠光油墨。一个画面最多一处。详见“渐变字”" layout="stack" replay>
+  <p class="g-m-sweep">17 条用例，<span class="ch-gradtext is-sweep">全部交付</span></p>
+</demo>
+
+<demo anchor="beam" title="流光 · beam" note="正在进行的东西上，一道很淡的光斜着滑过整块，约 2.3 秒滑完，歇 1.5 秒再来；光在底色上、文字下面。详见“流光”" replay>
+  <div class="ch-beam g-m-beam"><span class="ch-status ch-status--info"><span class="ch-dot ch-m-pulse"></span>正在验证</span><span class="g-note">核对 17 条用例与 9 个检查项</span></div>
 </demo>
