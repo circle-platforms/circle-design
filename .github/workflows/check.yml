@@ -1,0 +1,57 @@
+name: Check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+jobs:
+  library:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npm test
+      - run: npm run typecheck
+      - run: node lint.mjs
+      - run: npx playwright install --with-deps chromium
+      - name: Every page in both themes and three widths
+        run: |
+          node serve.mjs 8791 &
+          for i in $(seq 1 30); do curl -sf http://127.0.0.1:8791/index.html > /dev/null && break; sleep 1; done
+          node check.mjs
+      - run: npm run package
+
+  products:
+    # The package this commit would publish, installed into Circle and circle-hub at their main branches.
+    runs-on: ubuntu-24.04
+    needs: library
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: circle-design
+      - uses: actions/checkout@v4
+        with:
+          repository: circle-platforms/circle-hub
+          path: circle-hub
+          fetch-depth: 0
+      - uses: actions/checkout@v4
+        with:
+          repository: circle-platforms/circle
+          path: circle
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci
+        working-directory: circle-design
+      - run: node downstream.mjs --hub ../circle-hub --circle ../circle
+        working-directory: circle-design

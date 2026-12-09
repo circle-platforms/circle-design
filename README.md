@@ -74,7 +74,7 @@ npm install https://github.com/circle-platforms/circle-design/releases/download/
 node downstream.mjs --hub ../circle-hub --circle ../circle
 ```
 
-它把这次要发布的包装进两个产品的临时工作目录（默认取各自的 `origin/main`，`--ref` 可改），跑类型检查、单元测试、控制台测试、文档检查和工作台构建；加 `--full` 再跑 hub 的全部单元测试和工作台的界面测试。产品的清单和锁文件不动，什么都不提交。
+它把这次要发布的包装进两个产品的临时工作目录（默认取各自的 `origin/main`，`--ref` 可改），跑类型检查、单元测试、控制台测试、文档检查和工作台构建；加 `--full` 再跑 hub 的全部单元测试和工作台的界面测试。产品的清单和锁文件不动，什么都不提交。GitHub 上每次推送、拉取请求和发布都自动跑这些检查（`.github/workflows/check.yml`），其中产品检查用两个产品的 `main`。
 
 ## 目录
 

@@ -43,8 +43,10 @@ for (const [product, given] of Object.entries(products)) {
     // Copy what is installed (fast on APFS), then make it exactly the lockfile.
     const apps = product === 'circle' ? ['.', 'apps/desktop', 'apps/workbench'] : ['.'];
     for (const app of apps) {
-      if (existsSync(join(repo, app, 'node_modules'))) run('cp', ['-Rc', join(repo, app, 'node_modules'), join(dir, app, 'node_modules')], dir);
-      if (app !== 'apps/desktop') check(product, `npm ci (${app})`, run('npm', ['ci', '--prefer-offline', '--no-audit', '--no-fund'], join(dir, app)));
+      if (existsSync(join(repo, app, 'node_modules'))) run('cp', [process.platform === 'darwin' ? '-Rc' : '-R', join(repo, app, 'node_modules'), join(dir, app, 'node_modules')], dir);
+      // The desktop app is only needed for the type packages the workbench build checks (node-pty…): no native builds.
+      const extra = app === 'apps/desktop' ? ['--ignore-scripts'] : [];
+      check(product, `npm ci (${app})`, run('npm', ['ci', '--prefer-offline', '--no-audit', '--no-fund', ...extra], join(dir, app)));
     }
     const target = product === 'circle' ? join(dir, 'apps/workbench') : dir;
     // --no-save: the product keeps its manifest and lockfile (they pin the published release); only node_modules changes.
