@@ -9,6 +9,7 @@ import { segClass } from '../components/segmented/markup.ts';
 import { emptyClass, emptyState } from '../components/empty-state/markup.ts';
 import { fragmentDialog, dialogLink } from '../components/dialog/markup.ts';
 import { descriptionList } from '../components/description-list/markup.ts';
+import { linkTabs } from '../components/tabs/markup.ts';
 import { table, nameTables } from '../components/data-table/markup.ts';
 
 test('text and attribute values are escaped with the five entities', () => {
@@ -69,6 +70,12 @@ test('empty state: title always, text and action only when given', () => {
 test('description list: one div per name and value', () => {
   assert.equal(toHtml(descriptionList({ pairs: [['A', '1'], ['B', raw('<code>x</code>')]] })), '<dl class="ch-kv"><div><dt>A</dt><dd>1</dd></div><div><dt>B</dt><dd><code>x</code></dd></div></dl>');
   assert.equal(toHtml(descriptionList({ wide: true, pairs: [] })), '<dl class="ch-kv ch-kv--wide"></dl>');
+});
+
+test('link tabs: the current one carries aria-current, a count only when given, data attributes on the nav', () => {
+  assert.equal(toHtml(linkTabs({ label: 'L', attrs: { 'data-x': true }, items: [{ href: '/a', label: 'A', count: '2', current: true }, { href: '/b?x=1&y=2', label: 'B' }] })),
+    '<nav class="ch-tabs" aria-label="L" data-x><div class="ch-tabs-list"><a class="ch-tabs-tab" href="/a" aria-current="page">A <span class="ch-tabs-count">2</span></a><a class="ch-tabs-tab" href="/b?x=1&amp;y=2">B</a></div></nav>');
+  assert.match(toHtml(linkTabs({ label: 'L', size: 'sm', items: [] })), /^<nav class="ch-tabs ch-tabs--sm"/);
 });
 
 test('fragment dialog, with and without a form', () => {

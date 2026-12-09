@@ -5,6 +5,7 @@
     "button",
     "icon-button",
     "empty-state",
-    "description-list"
+    "description-list",
+    "tabs"
   ]
 }
