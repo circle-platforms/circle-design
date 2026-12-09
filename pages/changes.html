@@ -136,6 +136,7 @@
   <div class="g-change"><span class="g-change-was">字段列表每行自己设了 12 像素的列间隔，按子网格的规则这会从两边的列里各扣掉 6 像素，名称列实际只有 70 像素，六个字的名称会折行；宽版后面又被改成固定 120 像素</span><span class="g-change-now">间隔改设在列表上，名称列是完整的 76 像素；宽版照规则按最长的名称（0.1.8）。工作台升到这一版时，字段列表的值会往右 6 像素</span></div>
   <div class="g-change"><span class="g-change-was">控制台的页签画成分段控件的样子（凹槽里一块高亮）</span><span class="g-change-now">照规则改成组件库的链接标签（0.1.9）：控制台的 segments() 由组件库的 linkTabs() 写出，当前页签主文字色加 2 像素下划线，没有脚本时也画得出来；数量跟在名称后面；总览和记录的时间范围用小号</span></div>
   <div class="g-change"><span class="g-change-was">强制颜色模式下没有脚本时，选中的标签没有任何标记（下划线是阴影，被去掉了）</span><span class="g-change-now">强制颜色模式下没有脚本时，选中的标签画一圈系统高亮色的细框（0.1.9）</span></div>
+  <div class="g-change"><span class="g-change-was">控制台的筛选和主题切换用旧样式</span><span class="g-change-now">改用组件库的筛选标签和分段控件（0.1.10）：控制台的 pills() 由组件库的 chipLinks() 写出，数量用组件库的数字样式；主题切换的标记本来就是组件库的写法。选中项的焦点色细线是控制台自己的规则（circle-hub PR #135，选中状态的对比度），留在控制台里</span></div>
   <div class="g-change"><span class="g-change-was">文字规则在旧规范的“文字”一节</span><span class="g-change-now">搬成基础里的“用语”一页，规范只在这里改</span></div>
 </div>
 

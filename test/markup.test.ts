@@ -10,6 +10,7 @@ import { emptyClass, emptyState } from '../components/empty-state/markup.ts';
 import { fragmentDialog, dialogLink } from '../components/dialog/markup.ts';
 import { descriptionList } from '../components/description-list/markup.ts';
 import { linkTabs } from '../components/tabs/markup.ts';
+import { chipLinks } from '../components/filter-chip/markup.ts';
 import { table, nameTables } from '../components/data-table/markup.ts';
 
 test('text and attribute values are escaped with the five entities', () => {
@@ -76,6 +77,11 @@ test('link tabs: the current one carries aria-current, a count only when given, 
   assert.equal(toHtml(linkTabs({ label: 'L', attrs: { 'data-x': true }, items: [{ href: '/a', label: 'A', count: '2', current: true }, { href: '/b?x=1&y=2', label: 'B' }] })),
     '<nav class="ch-tabs" aria-label="L" data-x><div class="ch-tabs-list"><a class="ch-tabs-tab" href="/a" aria-current="page">A <span class="ch-tabs-count">2</span></a><a class="ch-tabs-tab" href="/b?x=1&amp;y=2">B</a></div></nav>');
   assert.match(toHtml(linkTabs({ label: 'L', size: 'sm', items: [] })), /^<nav class="ch-tabs ch-tabs--sm"/);
+});
+
+test('filter links: the one in effect carries aria-current="true", a count only when given', () => {
+  assert.equal(toHtml(chipLinks({ label: 'F', items: [{ href: '/a', label: 'A', count: '3', current: true }, { href: '/b', label: 'B' }] })),
+    '<nav class="ch-chip-row" aria-label="F"><a class="ch-chip" href="/a" aria-current="true">A <span class="ch-chip-count">3</span></a><a class="ch-chip" href="/b">B</a></nav>');
 });
 
 test('fragment dialog, with and without a form', () => {

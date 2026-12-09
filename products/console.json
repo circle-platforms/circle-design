@@ -6,6 +6,8 @@
     "icon-button",
     "empty-state",
     "description-list",
-    "tabs"
+    "tabs",
+    "filter-chip",
+    "segmented"
   ]
 }
