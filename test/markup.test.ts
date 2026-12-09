@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { h, raw, toHtml, cx } from '../lib/markup.ts';
 import { badge, badgeClass, statusClass } from '../components/badge/markup.ts';
 import { button, linkButton, btnClass } from '../components/button/markup.ts';
+import { iconBtnClass } from '../components/icon-button/markup.ts';
 import { fragmentDialog, dialogLink } from '../components/dialog/markup.ts';
 import { table, nameTables } from '../components/data-table/markup.ts';
 
@@ -41,6 +42,9 @@ test('badge leads with a dot of its tone unless an icon is given', () => {
 
 test('buttons and link buttons', () => {
   assert.equal(btnClass(), 'ch-btn ch-btn--secondary');
+  assert.equal(btnClass({ variant: 'primary', size: 'sm' }), 'ch-btn ch-btn--primary ch-btn--sm');
+  assert.equal(iconBtnClass(), 'ch-icon-btn');
+  assert.equal(iconBtnClass({ size: 'sm', danger: true }), 'ch-icon-btn ch-icon-btn--sm ch-icon-btn--danger');
   assert.equal(toHtml(button({ type: 'submit', variant: 'danger', name: 'op', value: '', formnovalidate: true, disabled: true, children: '删除' })),
     '<button type="submit" class="ch-btn ch-btn--danger" name="op" value="" formnovalidate disabled>删除</button>');
   assert.equal(toHtml(linkButton({ href: '/x', variant: 'primary', title: '', download: true, children: '导出' })), '<a class="ch-btn ch-btn--primary" href="/x" title="" download>导出</a>');
