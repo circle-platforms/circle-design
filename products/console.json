@@ -4,6 +4,7 @@
     "badge",
     "button",
     "icon-button",
-    "empty-state"
+    "empty-state",
+    "description-list"
   ]
 }

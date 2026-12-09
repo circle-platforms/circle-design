@@ -1,12 +1,14 @@
-/* Attributes of one thing: a name, a value, one pair per row. Rows share one label column through subgrid. */
+/* Attributes of one thing: a name, a value, one pair per row. Rows share one label column through subgrid; the gap is the
+   list's, so the name column keeps its whole width (a row's own gap would come out of the columns beside it). */
 .ch-kv {
   --kv-label: 76px;
   display: grid;
   grid-template-columns: var(--kv-label) minmax(0, 1fr) auto;
+  column-gap: 12px;
   margin: 0;
   font: var(--t-small);
 }
-.ch-kv > div { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: start; column-gap: 12px; padding: 5px 6px; margin: 0 -6px; border-radius: var(--radius-sm); transition: background-color var(--dur-fast) var(--ease-standard); }
+.ch-kv > div { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: start; padding: 5px 6px; margin: 0 -6px; border-radius: var(--radius-sm); transition: background-color var(--dur-fast) var(--ease-standard); }
 .ch-kv dt { grid-column: 1; color: var(--text-tertiary); }
 .ch-kv dd { grid-column: 2; margin: 0; min-width: 0; color: var(--text-primary); overflow-wrap: break-word; }
 .ch-kv dd > .ch-i { width: 14px; height: 14px; color: var(--text-tertiary); margin-right: 4px; }
@@ -23,7 +25,6 @@
 .ch-kv-copy > .ch-i { width: 14px; height: 14px; }
 .ch-kv-copy.is-done { color: var(--status-pass); }
 
-.ch-kv--wide { --kv-label: 120px; }
 .ch-kv--dense > div { padding-block: 3px; }
 
 /* Stacked: the name above the value, for narrow places. */

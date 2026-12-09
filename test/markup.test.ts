@@ -8,6 +8,7 @@ import { switchClass, switchCtlClass } from '../components/switch/markup.ts';
 import { segClass } from '../components/segmented/markup.ts';
 import { emptyClass, emptyState } from '../components/empty-state/markup.ts';
 import { fragmentDialog, dialogLink } from '../components/dialog/markup.ts';
+import { descriptionList } from '../components/description-list/markup.ts';
 import { table, nameTables } from '../components/data-table/markup.ts';
 
 test('text and attribute values are escaped with the five entities', () => {
@@ -63,6 +64,11 @@ test('buttons and link buttons', () => {
 test('empty state: title always, text and action only when given', () => {
   assert.equal(toHtml(emptyState({ framed: true, title: 'T' })), '<div class="ch-empty ch-empty--framed"><p class="ch-empty-title">T</p></div>');
   assert.equal(toHtml(emptyState({ title: 'T', text: 'x', action: raw('<a href="/n">N</a>') })), '<div class="ch-empty"><p class="ch-empty-title">T</p><p class="ch-empty-text">x</p><div class="ch-empty-actions"><a href="/n">N</a></div></div>');
+});
+
+test('description list: one div per name and value', () => {
+  assert.equal(toHtml(descriptionList({ pairs: [['A', '1'], ['B', raw('<code>x</code>')]] })), '<dl class="ch-kv"><div><dt>A</dt><dd>1</dd></div><div><dt>B</dt><dd><code>x</code></dd></div></dl>');
+  assert.equal(toHtml(descriptionList({ wide: true, pairs: [] })), '<dl class="ch-kv ch-kv--wide"></dl>');
 });
 
 test('fragment dialog, with and without a form', () => {
