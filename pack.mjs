@@ -29,7 +29,10 @@ const list = (product) => {
   return ids;
 };
 const consoleIds = list('console'), workbenchIds = list('workbench');
-const consoleCss = cssFor(consoleIds);
+// The console's style sheet: its earlier styles, moved here as they were (foundation/console-legacy.css), then the
+// components it has taken over in the library's own form. Their foundation arrives with the first of them.
+const legacy = readFileSync(join(ROOT, 'foundation', 'console-legacy.css'), 'utf8');
+const consoleCss = consoleIds.length ? `${legacy}\n${cssFor(consoleIds)}` : legacy;
 const workbenchCss = `/* Circle 组件库 · 工作台：设定、共用小部件和组件样式，全部在 design 层里。不含全局元素规则。 */\n@layer design {\n${cssFor(workbenchIds, { elements: false })}\n}\n`;
 writeFileSync(join(dist, 'console.css'), consoleCss);
 writeFileSync(join(dist, 'workbench.css'), workbenchCss);

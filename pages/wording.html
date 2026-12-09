@@ -1,0 +1,58 @@
+<p>两个产品的中文界面用同一套写法。这一页从 circle-hub 的《Circle 设计规范》“文字”一节搬来（2026-12-09），以后只在这里改；Circle 终端里的英文不在此列，只有“知识与同步的说法”一表同时列出终端的用词。</p>
+
+<ul class="g-wording-list">
+  <li>用主流软件的说法；不用系统内部的概念、代号、哈希、引用编号和版本号。</li>
+  <li>不用“你、他”作主语，状态写成事实，例如“已分享给李四、王五”“3 个请求等待处理”。</li>
+  <li>等待别人或外部条件的状态写成“等待××中”，例如“等待判定中”“等待回应中”“等待运行时重启中”；产品自己正在执行的动作写成“正在××”，例如“正在读取 1 个文件”“正在运行 2 条命令”。</li>
+  <li>说明性的文字放在悬停提示里；页面只常驻事实：数量、时间、状态。</li>
+  <li>按钮写动作：“新建”“新会话”“分享…”“分享到团队…”。带省略号表示会打开对话框，不带的直接执行。</li>
+</ul>
+
+<h2>用词对照</h2>
+
+<p class="g-note">左边的写法不再出现在界面上</p>
+
+<div class="ch-table-wrap"><div class="ch-table-scroll" tabindex="0" role="region" aria-label="用词对照"><table class="ch-table">
+  <thead><tr><th scope="col">不用</th><th scope="col">改用</th></tr></thead>
+  <tbody>
+    <tr><td>共享给我的</td><td>与我共享</td></tr>
+    <tr><td>个人（作为范围）</td><td>我的</td></tr>
+    <tr><td>出处、依据</td><td>来源</td></tr>
+    <tr><td>可见范围、授权</td><td>分享、已分享给…、仅自己可见、全员可见</td></tr>
+    <tr><td>提交共享</td><td>分享到团队</td></tr>
+    <tr><td>添加条目</td><td>新建</td></tr>
+    <tr><td>已核验 / 未核验</td><td>已验证 / 待验证</td></tr>
+    <tr><td>历史、修订引文</td><td>版本记录、更新了来源</td></tr>
+    <tr><td>目录</td><td>文件夹</td></tr>
+    <tr><td>种类</td><td>类型</td></tr>
+    <tr><td>继承自上级</td><td>同文件夹设置</td></tr>
+    <tr><td>{n} 个请求等待你处理</td><td>{n} 个请求等待处理</td></tr>
+    <tr><td>Circle 已把它交给你</td><td>等待回应中</td></tr>
+    <tr><td><code>src:9f2c…</code>、<code>tree:7a1b…</code>、v3</td><td>错误码对照表.xlsx · 第 12–14 行、打开原文、查看</td></tr>
+  </tbody></table></div></div>
+
+<h2>知识与同步的说法</h2>
+
+<p class="g-note">控制台、工作台和 Circle 终端共用；终端一列是英文小写</p>
+
+<div class="ch-table-wrap"><div class="ch-table-scroll" tabindex="0" role="region" aria-label="知识与同步的说法"><table class="ch-table">
+  <thead><tr><th scope="col">概念</th><th scope="col">控制台、工作台</th><th scope="col">终端</th><th scope="col">不用</th></tr></thead>
+  <tbody>
+    <tr><td>对端</td><td>同步服务器；有名字时显示连接名，例如“团队服务器”</td><td><code>sync server</code>，有名字时显示连接名</td><td>Hub（Circle 里）</td></tr>
+    <tr><td>模式</td><td>同步到服务器 / 仅保存在本机</td><td><code>synced</code> / <code>local only</code></td><td>同步到 Hub</td></tr>
+    <tr><td>范围</td><td>我的 / 团队 / 与我共享</td><td><code>mine</code> / <code>team</code> / <code>shared</code></td><td>个人、共享给我的</td></tr>
+    <tr><td>状态</td><td>已验证 / 待验证 / 有冲突 / 已停用 / 已撤回 / 被取代</td><td><code>verified</code> / <code>unverified</code> / <code>conflict</code> / <code>disabled</code> / <code>withdrawn</code> / <code>superseded</code></td><td>已核验、失效</td></tr>
+    <tr><td>谁改的</td><td>张三 · Cursor · 11-03 14:20 更新；客户端没报名字时写“客户端”</td><td><code>zhang · cursor · 11-03 14:20</code></td><td>提交人 usr_…、会话号</td></tr>
+    <tr><td>会话载入</td><td>本会话已加载 / 部分加载 / 未加载</td><td><code>loaded</code> / <code>partly loaded</code> / <code>not loaded</code></td><td>—</td></tr>
+    <tr><td>被拒</td><td>服务器拒绝了：{服务器给的说明}。{修正办法}</td><td><code>refused: {detail}</code></td><td>写死的“到 Hub 控制台…”</td></tr>
+    <tr><td>部分结果</td><td>显示 100 / 共 342</td><td><code>100 of 342</code></td><td>只显示前 100、不说明</td></tr>
+  </tbody></table></div></div>
+
+<ul class="g-wording-list">
+  <li>Circle 里不出现 Hub 字样；控制台是 Hub 自己的界面，可以写 circle-hub。</li>
+  <li>连上来的程序照实写它报的名字，没报名字的写“客户端”，不默认写成 Circle。名字来自 MCP 握手 <code>initialize</code> 的 <code>clientInfo</code>、OAuth 动态注册的 <code>client_name</code> 或管理员签发令牌时写的标签；三者都是声明，界面上不加标注，来源写在技术详情里。</li>
+  <li>哈希、引用编号和内部账号号不出现在屏幕上，放进可以复制的“技术详情”。</li>
+  <li>服务器给的说明（同步接口的 <code>detail</code>、MCP 回答里的修正）原样显示，不改写，也不另编一套。</li>
+</ul>
+
+<p>控制台的界面用语写在 Hub 模型的“界面用语”里，由合约生成；工作台的界面用语写在 <code>apps/workbench/src/i18n/zh-CN</code>。两边都不在组件里手写中文。</p>

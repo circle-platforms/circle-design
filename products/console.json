@@ -1,8 +1,4 @@
 {
-  "$comment": "circle-hub 控制台用到的组件：按控制台现在写出的 ch- 类名对出来（2026-12-09）。stacked-bar、todo-list、toast 与控制台的 ch-stack、ch-todo、ch-toast 同名不同义，解决之前不放进来。",
-  "components": [
-    "activity-feed", "app-shell", "avatar", "badge", "breadcrumb", "bulk-bar", "button", "card", "chart-parts", "count",
-    "data-table", "description-list", "dialog", "empty-state", "filter-chip", "icon-button", "inspector", "kbd", "list-row",
-    "logo", "page-header", "parts-bar", "section", "segmented", "sidebar", "source-block", "stat", "tag", "text-field", "toolbar"
-  ]
+  "$comment": "circle-hub 控制台用到的组件库组件。现在控制台的样式是 foundation/console-legacy.css（原样搬来的旧样式）；一个组件把控制台的标记换成组件库的写法后加进这里，同时删掉旧样式里属于它的规则（2026-12-09）。",
+  "components": []
 }

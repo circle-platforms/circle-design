@@ -68,7 +68,13 @@ npm install https://github.com/circle-platforms/circle-design/releases/download/
 | `circle-design/icons` | Lucide 图标，按名字导出（`ArrowRight` 这样的写法） |
 | `circle-design/tokens.json` | 设定 |
 
-发布一个版本之前，`npm test`、`npm run typecheck`、`node lint.mjs`、`node check.mjs` 都要通过。
+发布一个版本之前，`npm test`、`npm run typecheck`、`node lint.mjs`、`node check.mjs` 都要通过，再用两个产品检查一遍：
+
+```bash
+node downstream.mjs --hub ../circle-hub --circle ../circle
+```
+
+它把这次要发布的包装进两个产品的临时工作目录（默认取各自的 `origin/main`，`--ref` 可改），跑类型检查、单元测试、控制台测试、文档检查和工作台构建；加 `--full` 再跑 hub 的全部单元测试和工作台的界面测试。产品的清单和锁文件不动，什么都不提交。
 
 ## 目录
 
@@ -89,6 +95,6 @@ npm install https://github.com/circle-platforms/circle-design/releases/download/
 ## 来源与授权
 
 - 代码按 Apache-2.0 授权，见 `LICENSE` 与 `NOTICE`。
-- 文字规范源自 circle-hub 仓库的 `docs/design/circle-design-system`（CC BY 4.0，署名 Circle Hub 与 qingshanfeihu）；本仓库“规范变化”一页列出了相对它的全部改动。
+- 文字规范源自 circle-hub 仓库原来的 `docs/design/circle-design-system`（CC BY 4.0，署名 Circle Hub 与 qingshanfeihu；2026-12-09 起两个产品不再各存一份，规范只在这里）；本仓库“规范变化”一页列出了相对它的全部改动，“用语”一页是它的“文字”一节。
 - 图标来自 Lucide（ISC），许可见 `vendor/lucide/LICENSE`，包里随图标附 `dist/LUCIDE-LICENSE`。
 - Circle 与 circle-hub 的名称和标志是商标，不在授权范围内。

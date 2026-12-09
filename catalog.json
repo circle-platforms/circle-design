@@ -11,6 +11,11 @@
       "en": "Typography"
     },
     {
+      "id": "wording",
+      "name": "用语",
+      "en": "Wording"
+    },
+    {
       "id": "fonts",
       "name": "字体候选",
       "en": "Font candidates"

@@ -128,6 +128,8 @@
   <div class="g-change"><span class="g-change-was">没有给产品用的产物</span><span class="g-change-now">npm run package 打出一个包：标记函数（JavaScript 和类型声明）、控制台和工作台各自的样式（按 products/ 下的清单取组件）、按名字导出的图标；包里没有安装脚本</span></div>
   <div class="g-change"><span class="g-change-was">产品的截图差异逐张由所有者确认</span><span class="g-change-now">组件的样子在组件库里定一次；产品换上组件后，由 Claude 核对差异只出现在换掉的元素上，有出入才交所有者（所有者 2026-12-09）。组件库不变，产品就不用重新检查</span></div>
   <div class="g-change"><span class="g-change-same">保留</span><span class="g-change-now">工作台的行为（React、Radix）和控制台的交互脚本都留在各自的产品里，这次不统一</span></div>
+  <div class="g-change"><span class="g-change-was">控制台的样式由 circle-hub 从旧规范生成，两个产品各存一份旧规范</span><span class="g-change-now">控制台原来的样式原样搬进组件库（foundation/console-legacy.css，0.1.1），控制台改从包里取，生成器和两份旧规范都删了；以后组件逐个换成组件库的写法，换一个就从这份旧样式里删掉属于它的规则</span></div>
+  <div class="g-change"><span class="g-change-was">文字规则在旧规范的“文字”一节</span><span class="g-change-now">搬成基础里的“用语”一页，规范只在这里改</span></div>
 </div>
 
 <h2>字体候选（未定）</h2>
