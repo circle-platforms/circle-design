@@ -130,6 +130,7 @@
   <div class="g-change"><span class="g-change-same">保留</span><span class="g-change-now">工作台的行为（React、Radix）和控制台的交互脚本都留在各自的产品里，这次不统一</span></div>
   <div class="g-change"><span class="g-change-was">控制台的样式由 circle-hub 从旧规范生成，两个产品各存一份旧规范</span><span class="g-change-now">控制台原来的样式原样搬进组件库（foundation/console-legacy.css，0.1.1），控制台改从包里取，生成器和两份旧规范都删了；以后组件逐个换成组件库的写法，换一个就从这份旧样式里删掉属于它的规则</span></div>
   <div class="g-change"><span class="g-change-was">控制台的状态标签前面是同色圆点</span><span class="g-change-now">控制台的状态标签换成组件库的写法：前面是状态的图标（0.1.4，第一个按组件换过去的）。组件库的设定随它进了控制台，等宽字体因此换成组件库的设定（多了 Menlo 和中文回退）；其余不变</span></div>
+  <div class="g-change"><span class="g-change-was">控制台的按钮和图标按钮用旧样式</span><span class="g-change-now">改用组件库的按钮和图标按钮样式（0.1.6）：标记本来就一样，画面只差几个像素</span></div>
   <div class="g-change"><span class="g-change-was">文字规则在旧规范的“文字”一节</span><span class="g-change-now">搬成基础里的“用语”一页，规范只在这里改</span></div>
 </div>
 
