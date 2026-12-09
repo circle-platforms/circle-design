@@ -83,3 +83,21 @@
   /* Forced colours drop box shadows: without the script the selected tab is outlined instead. */
   .ch-tabs-list:not(.is-ready) > :is(.ch-tabs-tab[aria-selected="true"], .ch-tabs-tab[aria-current]) { outline: 1px solid Highlight; outline-offset: -1px; }
 }
+
+/* The console's page tab strip (its page tabs and periods). Its rules came from the page header, where it is shown. */
+/* Page tabs and periods: links in one sunken track; the current one is a raised block with a focus-coloured edge,
+   and the block glides when another becomes current. A count follows the name. */
+.ch-page-tabs { position: relative; isolation: isolate; display: inline-flex; align-self: flex-start; gap: 2px; max-width: 100%; padding: 3px; border-radius: var(--radius-md); background: var(--surface-sunken); box-shadow: inset 0 0 0 1px var(--line-hairline); overflow-x: auto; scrollbar-width: none; }
+.ch-page-tabs > a { display: inline-flex; align-items: center; gap: 8px; min-height: 28px; flex: none; padding: 0 12px; border-radius: var(--radius-sm); color: var(--text-secondary); font: 500 calc(12px + var(--type-shift))/1 var(--font-sans); white-space: nowrap; text-decoration: none; transition: color var(--dur-fast) var(--ease-standard); }
+.ch-page-tabs > a:hover { color: var(--text-primary); text-decoration: none; }
+.ch-page-tabs > a[aria-current] { color: var(--text-primary); }
+.ch-page-tabs > a:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -2px; }
+.ch-page-tabs:not(.is-ready) > a[aria-current] { background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--focus-ring); }
+.ch-page-tabs-glide { position: absolute; z-index: -1; top: 3px; left: 0; width: var(--tab-w, 0); height: calc(100% - 6px); border-radius: var(--radius-sm); background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--focus-ring); translate: var(--tab-x, 0) 0; transition: translate var(--dur-slow) var(--ease-glide), width var(--dur-slow) var(--ease-glide), opacity var(--dur-fast); pointer-events: none; }
+.ch-page-tabs-glide.is-instant { transition: none; }
+.ch-page-tabs-count { font: 400 calc(11px + var(--type-shift))/calc(16px + var(--type-shift)) var(--font-sans); font-variant-numeric: tabular-nums; color: var(--text-tertiary); }
+.ch-page-tabs > a[aria-current] > .ch-page-tabs-count { color: var(--text-secondary); }
+
+@media (forced-colors: active) {
+  .ch-page-tabs > a[aria-current], .ch-page-tabs-glide { outline: 1px solid Highlight; outline-offset: -1px; }
+}

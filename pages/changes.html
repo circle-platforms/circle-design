@@ -137,6 +137,7 @@
   <div class="g-change"><span class="g-change-was">控制台的页签画成分段控件的样子（凹槽里一块高亮）</span><span class="g-change-now">照规则改成组件库的链接标签（0.1.9）：控制台的 segments() 由组件库的 linkTabs() 写出，当前页签主文字色加 2 像素下划线，没有脚本时也画得出来；数量跟在名称后面；总览和记录的时间范围用小号</span></div>
   <div class="g-change"><span class="g-change-was">强制颜色模式下没有脚本时，选中的标签没有任何标记（下划线是阴影，被去掉了）</span><span class="g-change-now">强制颜色模式下没有脚本时，选中的标签画一圈系统高亮色的细框（0.1.9）</span></div>
   <div class="g-change"><span class="g-change-was">控制台的筛选和主题切换用旧样式</span><span class="g-change-now">改用组件库的筛选标签和分段控件（0.1.10）：控制台的 pills() 由组件库的 chipLinks() 写出，数量用组件库的数字样式；主题切换的标记本来就是组件库的写法。选中项的焦点色细线是控制台自己的规则（circle-hub PR #135，选中状态的对比度），留在控制台里</span></div>
+  <div class="g-change"><span class="g-change-was">0.1.9 照标签页的规则把控制台的页签换成了下划线的链接标签；可页头的规则写的是控制台的页签和时间范围用页签条（凹槽里当前的一块抬起、带焦点色细边），两条规则互相矛盾</span><span class="g-change-now">以只管控制台的页头规则为准（0.1.11）：页签条（ch-page-tabs）连同它的脚本从页头搬进标签页，标签页的规则改成“控制台的页签和时间范围用页签条”，页头的规则指过去；控制台的 segments() 由 pageTabs() 写出，样子回到原来的页签条。和 0.1.8 以前比，只是凹槽按页签的宽度而不是撑满一行，数量用组件库的数字样式。linkTabs() 只有控制台用过，删掉</span></div>
   <div class="g-change"><span class="g-change-was">文字规则在旧规范的“文字”一节</span><span class="g-change-now">搬成基础里的“用语”一页，规范只在这里改</span></div>
 </div>
 

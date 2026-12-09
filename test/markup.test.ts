@@ -9,7 +9,7 @@ import { segClass } from '../components/segmented/markup.ts';
 import { emptyClass, emptyState } from '../components/empty-state/markup.ts';
 import { fragmentDialog, dialogLink } from '../components/dialog/markup.ts';
 import { descriptionList } from '../components/description-list/markup.ts';
-import { linkTabs } from '../components/tabs/markup.ts';
+import { pageTabs } from '../components/tabs/markup.ts';
 import { chipLinks } from '../components/filter-chip/markup.ts';
 import { table, nameTables } from '../components/data-table/markup.ts';
 
@@ -73,10 +73,9 @@ test('description list: one div per name and value', () => {
   assert.equal(toHtml(descriptionList({ wide: true, pairs: [] })), '<dl class="ch-kv ch-kv--wide"></dl>');
 });
 
-test('link tabs: the current one carries aria-current, a count only when given, data attributes on the nav', () => {
-  assert.equal(toHtml(linkTabs({ label: 'L', attrs: { 'data-x': true }, items: [{ href: '/a', label: 'A', count: '2', current: true }, { href: '/b?x=1&y=2', label: 'B' }] })),
-    '<nav class="ch-tabs" aria-label="L" data-x><div class="ch-tabs-list"><a class="ch-tabs-tab" href="/a" aria-current="page">A <span class="ch-tabs-count">2</span></a><a class="ch-tabs-tab" href="/b?x=1&amp;y=2">B</a></div></nav>');
-  assert.match(toHtml(linkTabs({ label: 'L', size: 'sm', items: [] })), /^<nav class="ch-tabs ch-tabs--sm"/);
+test('page tabs: the current one carries aria-current, a count only when given, data attributes on the nav', () => {
+  assert.equal(toHtml(pageTabs({ label: 'L', attrs: { 'data-x': true }, items: [{ href: '/a', label: 'A', count: '2', current: true }, { href: '/b?x=1&y=2', label: 'B' }] })),
+    '<nav class="ch-page-tabs" aria-label="L" data-x><a href="/a" aria-current="page">A <span class="ch-page-tabs-count">2</span></a><a href="/b?x=1&amp;y=2">B</a></nav>');
 });
 
 test('filter links: the one in effect carries aria-current="true", a count only when given', () => {
