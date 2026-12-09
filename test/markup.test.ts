@@ -6,6 +6,7 @@ import { button, linkButton, btnClass } from '../components/button/markup.ts';
 import { iconBtnClass } from '../components/icon-button/markup.ts';
 import { switchClass, switchCtlClass } from '../components/switch/markup.ts';
 import { segClass } from '../components/segmented/markup.ts';
+import { emptyClass } from '../components/empty-state/markup.ts';
 import { fragmentDialog, dialogLink } from '../components/dialog/markup.ts';
 import { table, nameTables } from '../components/data-table/markup.ts';
 
@@ -51,6 +52,7 @@ test('buttons and link buttons', () => {
   assert.equal(switchClass(), 'ch-switch');
   assert.equal(switchCtlClass({ size: 'sm' }), 'ch-switch-ctl ch-switch-ctl--sm');
   assert.equal(segClass({ block: true }), 'ch-seg ch-seg--block');
+  assert.equal(emptyClass({ center: true, compact: true }), 'ch-empty ch-empty--center ch-empty--compact');
   assert.equal(iconBtnClass({ size: 'sm', danger: true }), 'ch-icon-btn ch-icon-btn--sm ch-icon-btn--danger');
   assert.equal(toHtml(button({ type: 'submit', variant: 'danger', name: 'op', value: '', formnovalidate: true, disabled: true, children: '删除' })),
     '<button type="submit" class="ch-btn ch-btn--danger" name="op" value="" formnovalidate disabled>删除</button>');
