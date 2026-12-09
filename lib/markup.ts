@@ -76,3 +76,8 @@ export function toHtml(child: Child): string {
   const open = `<${el.tag}${attrText(el.attrs)}>`;
   return VOID.has(el.tag) ? open : `${open}${el.children.map(toHtml).join('')}</${el.tag}>`;
 }
+
+/** A Lucide icon's inner markup drawn inline at a size: stroke follows the text colour (the .ch-i class). */
+export function icon(inner: string, { size = 16, className }: { size?: number; className?: string } = {}): El {
+  return h('svg', { class: cx('ch-i', className), width: size, height: size, viewBox: '0 0 24 24', 'aria-hidden': 'true', focusable: 'false' }, raw(inner));
+}

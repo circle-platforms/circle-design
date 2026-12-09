@@ -1,4 +1,4 @@
-// 控制台现在写出的状态标签，由 markup.ts 生成：前面一个同色圆点。
+// 控制台写出的状态标签，由 markup.ts 生成：前面是状态的图标。
 import { badge } from './markup.ts';
 
 export const cases = {

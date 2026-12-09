@@ -34,8 +34,10 @@ test('raw markup passes through; nested arrays, null and false vanish; numbers p
   assert.equal(cx('a', false, null, 'b'), 'a b');
 });
 
-test('badge leads with a dot of its tone unless an icon is given', () => {
-  assert.equal(toHtml(badge({ tone: 'warn', children: '未完成' })), '<span class="ch-badge ch-badge--warn"><span class="ch-dot ch-dot--warn" aria-hidden="true"></span>未完成</span>');
+test('badge leads with its tone\'s icon, or a dot when asked', () => {
+  assert.match(toHtml(badge({ tone: 'warn', children: '未完成' })), /^<span class="ch-badge ch-badge--warn"><svg class="ch-i" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true" focusable="false">.+<\/svg>未完成<\/span>$/);
+  assert.equal(toHtml(badge({ tone: 'warn', mark: 'dot', children: '未完成' })), '<span class="ch-badge ch-badge--warn"><span class="ch-dot ch-dot--warn" aria-hidden="true"></span>未完成</span>');
+  assert.equal(toHtml(badge({ tone: 'pass', mark: 'none', children: '通过' })), '<span class="ch-badge ch-badge--pass">通过</span>');
   assert.equal(badgeClass({ tone: 'pass', size: 'sm' }), 'ch-badge ch-badge--pass ch-badge--sm');
   assert.equal(statusClass({ tone: 'info' }), 'ch-status ch-status--info');
   assert.equal(badgeClass(), 'ch-badge');
