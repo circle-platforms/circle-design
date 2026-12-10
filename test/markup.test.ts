@@ -12,6 +12,7 @@ import { descriptionList } from '../components/description-list/markup.ts';
 import { pageTabs } from '../components/tabs/markup.ts';
 import { chipLinks } from '../components/filter-chip/markup.ts';
 import { field } from '../components/text-field/markup.ts';
+import { tip } from '../components/tooltip/markup.ts';
 import { table, nameTables } from '../components/data-table/markup.ts';
 
 test('text and attribute values are escaped with the five entities', () => {
@@ -87,6 +88,12 @@ test('filter links: the one in effect carries aria-current="true", a count only 
 test('field: the label wraps the name, the box and the error; a title only when given', () => {
   assert.equal(toHtml(field({ label: 'N', control: h('input', { name: 'n' }) })), '<label class="ch-field"><span class="ch-field-label">N</span><span class="ch-input"><input name="n"></span></label>');
   assert.equal(toHtml(field({ label: 'N', title: 'hint', control: raw('<textarea rows="2"></textarea>'), error: raw('<span class="ch-field-error">x</span>') })), '<label class="ch-field" title="hint"><span class="ch-field-label">N</span><span class="ch-input"><textarea rows="2"></textarea></span><span class="ch-field-error">x</span></label>');
+});
+
+test('tip: described by its own words, or by the bubble when it has an id', () => {
+  assert.equal(toHtml(tip({ start: true, label: 'L', text: 'a "b"' })), '<span class="ch-tip ch-tip--start" tabindex="0" title="a &quot;b&quot;" aria-description="a &quot;b&quot;">L<span class="ch-tip-bubble" role="tooltip" aria-hidden="true">a &quot;b&quot;</span></span>');
+  assert.equal(toHtml(tip({ start: true, id: 'h', label: 'T', text: 'x' })), '<span class="ch-tip ch-tip--start" tabindex="0" title="x" aria-describedby="h">T<span class="ch-tip-bubble" id="h" role="tooltip">x</span></span>');
+  assert.match(toHtml(tip({ start: true, className: 'ch-capacity-value', label: '1 KB', text: '1,024 字节' })), /^<span class="ch-tip ch-tip--start ch-capacity-value" tabindex="0"/);
 });
 
 test('fragment dialog, with and without a form', () => {

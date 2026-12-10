@@ -44,3 +44,38 @@
 /* The "?" that opens a toggletip. */
 .ch-toggletip-btn { display: inline-grid; place-items: center; width: 18px; height: 18px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--text-tertiary); cursor: pointer; vertical-align: -3px; transition: color var(--dur-fast), background-color var(--dur-fast); }
 .ch-toggletip-btn:hover, .ch-toggletip-btn[aria-expanded="true"] { color: var(--text-primary); background: var(--surface-hover); }
+
+/* The tooltip that needs no script (the console's): a focusable trigger holds its bubble, which shows while the trigger
+   is hovered or focused and looks like every tooltip. The pointer can move onto the bubble without losing it. A script
+   that finds no room flips it below the trigger (.is-below) or against its right edge (.is-edge-right). The bubble's
+   own rule stays as light as a class, so a product can set its type size over it. */
+/* A span made into a trigger stays one box; a button or link the script makes into one keeps its own layout. */
+:where(.ch-tip) { position: relative; display: inline-flex; }
+.ch-tip-bubble {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  z-index: 40;
+  display: none;
+  translate: -50% 0;
+  width: max-content;
+  max-width: 260px;
+  padding: 5px 9px;
+  border-radius: var(--radius-md);
+  background: var(--surface-3);
+  color: var(--text-secondary);
+  box-shadow: var(--shadow-popover), inset 0 1px 0 var(--edge-light);
+  font: var(--t-caption);
+  font-weight: 400;
+  letter-spacing: normal;
+  text-align: start;
+  text-wrap: pretty;
+  white-space: normal;
+}
+/* The gap between the trigger and the bubble belongs to the bubble, so the pointer can cross it. */
+.ch-tip-bubble::after { content: ""; position: absolute; inset: 100% 0 -6px; }
+.ch-tip:is(:hover, :focus-within, .is-open) > .ch-tip-bubble { display: block; animation: ch-fade var(--dur-fast) var(--ease-enter); }
+.ch-tip--start > .ch-tip-bubble { left: 0; translate: none; }
+.ch-tip.is-below > .ch-tip-bubble { top: calc(100% + 6px); bottom: auto; }
+.ch-tip.is-below > .ch-tip-bubble::after { inset: -6px 0 100%; }
+.ch-tip.is-edge-right > .ch-tip-bubble { left: auto; right: 0; translate: none; }
