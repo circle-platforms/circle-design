@@ -8,6 +8,7 @@
     "description-list",
     "tabs",
     "filter-chip",
-    "segmented"
+    "segmented",
+    "dialog"
   ]
 }

@@ -12,6 +12,8 @@
   overflow: hidden;
 }
 dialog.ch-dialog[open], .ch-dialog:not(dialog) { display: flex; flex-direction: column; }
+/* The dialog takes focus itself only so its name is read when it opens; it is not a control and draws no ring. */
+.ch-dialog:focus { outline: none; }
 /* A dialog written into the page (the console's fragment dialog, a still example) never runs past its container. */
 .ch-dialog:not(dialog) { max-width: 100%; }
 dialog.ch-dialog:modal { overscroll-behavior: contain; }
@@ -28,7 +30,10 @@ dialog.ch-dialog::backdrop { opacity: 0; backdrop-filter: blur(0); transition: o
 dialog.ch-dialog[open]::backdrop { opacity: 1; backdrop-filter: blur(var(--swap-blur)); transition: opacity var(--dur-slow) var(--ease-enter), backdrop-filter var(--dur-slow) var(--ease-enter), display var(--dur-slow), overlay var(--dur-slow); transition-behavior: allow-discrete; }
 @starting-style { dialog.ch-dialog[open]::backdrop { opacity: 0; backdrop-filter: blur(0); } }
 
-.ch-dialog-head { display: flex; align-items: flex-start; gap: 12px; flex: none; padding: 18px 14px 6px 22px; }
+.ch-dialog-head { display: flex; align-items: flex-start; gap: 12px; flex: none; padding: 18px 22px 6px; }
+/* A close button at the right of the title sits nearer the edge; a head with only its title (the console closes from the
+   foot) keeps the same inset on both sides. */
+.ch-dialog-head:has(> :not(.ch-dialog-title, .ch-dialog-titles)) { padding-right: 14px; }
 .ch-dialog-titles { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
 .ch-dialog-title { margin: 0; font: 600 calc(16px + var(--type-shift))/calc(24px + var(--type-shift)) var(--font-sans); color: var(--text-primary); text-wrap: balance; }
 .ch-dialog-sub { margin: 0; font: var(--t-caption); color: var(--text-tertiary); }
@@ -39,7 +44,40 @@ dialog.ch-dialog[open]::backdrop { opacity: 1; backdrop-filter: blur(var(--swap-
 .ch-dialog-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; flex: none; padding: 14px 22px; box-shadow: inset 0 1px 0 var(--line-hairline); }
 .ch-dialog-note { margin-right: auto; font: var(--t-caption); color: var(--text-tertiary); }
 
+/* The console's dialog, which needs no script: a layer over the page holds the card and shows while the address names it
+   (:target); any other fragment closes it. The layer is the scrim and scrolls a card taller than the window; the card is
+   the same as everywhere and moves the same way: it rises, grows and comes into focus while the scrim fades in. */
+.ch-dialog-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: none;
+  box-sizing: border-box;
+  /* It covers the window whatever the layout around it asks of its children. */
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 16px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: var(--scrim);
+  opacity: 0;
+  backdrop-filter: blur(0);
+  transition: opacity calc(var(--dur-base) * .67) var(--ease-exit), backdrop-filter calc(var(--dur-base) * .67) var(--ease-exit), display calc(var(--dur-base) * .67);
+  transition-behavior: allow-discrete;
+}
+.ch-dialog-layer:target { display: flex; opacity: 1; backdrop-filter: blur(var(--swap-blur)); transition: opacity var(--dur-slow) var(--ease-enter), backdrop-filter var(--dur-slow) var(--ease-enter), display var(--dur-slow); transition-behavior: allow-discrete; }
+@starting-style { .ch-dialog-layer:target { opacity: 0; backdrop-filter: blur(0); } }
+.ch-dialog-layer > .ch-dialog { transform: translateY(var(--rise)) scale(var(--pop-scale)); filter: blur(var(--rise-blur)); transition: transform calc(var(--dur-base) * .67) var(--ease-exit), filter calc(var(--dur-base) * .67) var(--ease-exit); }
+.ch-dialog-layer:target > .ch-dialog { transform: none; filter: none; transition: transform var(--dur-slow) var(--ease-pop), filter var(--dur-base) var(--ease-enter); }
+@starting-style { .ch-dialog-layer:target > .ch-dialog { transform: translateY(var(--rise)) scale(var(--pop-scale)); filter: blur(var(--rise-blur)); } }
+
 /* Unsaved changes: the warning takes reserved space, so nothing under the pointer moves when it appears. */
 .ch-dialog-guard { display: flex; align-items: center; gap: 8px; margin-right: auto; font: var(--t-caption); color: var(--status-warn-text); visibility: hidden; }
 .ch-dialog-guard.is-shown { visibility: visible; animation: ch-fade var(--dur-base) var(--ease-standard); }
 .ch-dialog-guard > .ch-i { color: var(--status-warn); }
+
+/* Forced colours drop the shadow that edges the card: it gets a line of its own. */
+@media (forced-colors: active) {
+  .ch-dialog { border: 1px solid CanvasText; }
+}

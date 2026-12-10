@@ -85,9 +85,9 @@ test('filter links: the one in effect carries aria-current="true", a count only 
 
 test('fragment dialog, with and without a form', () => {
   const plain = toHtml(fragmentDialog({ id: 'd', label: '确认', title: '确认', body: 'x', close: '关闭' }));
-  assert.equal(plain, '<div class="ch-dialog" id="d" role="dialog" aria-modal="true" aria-label="确认"><div class="ch-dialog-panel"><div class="ch-dialog-head"><h2 class="ch-dialog-title">确认</h2></div><div class="ch-dialog-body">x</div><div class="ch-dialog-foot"><a class="ch-btn ch-btn--secondary" href="#_">关闭</a></div></div></div>');
+  assert.equal(plain, '<div class="ch-dialog-layer" id="d"><div class="ch-dialog" role="dialog" aria-modal="true" aria-label="确认"><div class="ch-dialog-head"><h2 class="ch-dialog-title">确认</h2></div><div class="ch-dialog-body">x</div><div class="ch-dialog-foot"><a class="ch-btn ch-btn--secondary" href="#_">关闭</a></div></div></div>');
   const form = toHtml(fragmentDialog({ id: 'd', label: 'T', title: 'T', level: 3, body: '', close: 'Close', form: { action: '/a', multipart: true } }));
-  assert.match(form, /^<div class="ch-dialog" id="d" role="dialog" aria-modal="true" aria-label="T"><form class="ch-dialog-panel" method="post" action="\/a" enctype="multipart\/form-data"><div class="ch-dialog-head"><h3 class="ch-dialog-title">T<\/h3>/);
+  assert.match(form, /^<div class="ch-dialog-layer" id="d"><div class="ch-dialog" role="dialog" aria-modal="true" aria-label="T"><form method="post" action="\/a" enctype="multipart\/form-data"><div class="ch-dialog-head"><h3 class="ch-dialog-title">T<\/h3>/);
 });
 
 test('table and naming the tables that still carry the placeholder', () => {

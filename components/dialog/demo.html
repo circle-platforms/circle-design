@@ -90,6 +90,7 @@
   </div>
 </demo>
 
-<demo title="控制台现在的写法" note="由 markup.ts 生成，控制台的 dialog() 输出的就是这个：点按钮时网址片段指向它，它就打开（:target），不用脚本；关闭链接指回 #_。组件库给它补上的样式在之后的版本里" layout="stack">
+<demo title="控制台的写法：不用脚本的对话框" note="由 markup.ts 生成，控制台的 dialog() 输出的就是这个：点按钮时网址片段指向它，遮罩和对话框一起出现（:target），不用脚本；“关闭”指回 #_，对话框退下。卡片和别处的对话框是同一个" layout="stack">
+  {{case dialog/opener}}
   {{case dialog/console}}
 </demo>

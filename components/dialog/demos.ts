@@ -1,4 +1,4 @@
-// 控制台现在写出的对话框，由 markup.ts 生成：靠网址片段打开（:target），不用脚本。
+// 控制台写出的对话框，由 markup.ts 生成：一层遮罩里放组件库的对话框卡片，靠网址片段打开（:target），不用脚本。
 import { h } from '../../lib/markup.ts';
 import { fragmentDialog, dialogLink } from './markup.ts';
 
