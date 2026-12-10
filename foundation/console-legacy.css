@@ -72,10 +72,6 @@ a:hover { text-decoration: underline; }
 }
 
 /* Page header */
-.ch-crumbs { font-size: 12px; line-height: 18px; color: var(--text-tertiary); }
-.ch-crumbs a { color: inherit; }
-.ch-page-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--space-3); }
-.ch-title { margin: 0; font: 600 22px/30px var(--font-sans); letter-spacing: .01em; color: var(--text-primary); }
 .ch-meta { font-size: 12px; line-height: 18px; color: var(--text-tertiary); }
 .ch-actions, .ch-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
 

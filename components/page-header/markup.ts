@@ -1,0 +1,31 @@
+// 页头. The title, facts, state and actions come from the caller; this file holds no wording.
+import { h, icon, type Child, type El } from '../../lib/markup.ts';
+
+/**
+ * The top of a console page: where it is (crumbs(), on detail pages), the title as the page's only h1, one line of facts,
+ * then what the page is doing now, and the actions at the right on the title block's bottom edge. Each fact is one child;
+ * the style sheet draws the " · " between them, so a fact never writes its own. factsId names the facts line for a script
+ * that updates it. state goes after the facts as it is: status badges in a .ch-page-head-state, or a live status line.
+ */
+export function pageHead({ crumbs, title, facts, factsId, state, actions }: {
+  crumbs?: Child;
+  title: Child;
+  facts?: readonly Child[];
+  factsId?: string;
+  state?: Child;
+  actions?: Child;
+}): El {
+  return h('header', { class: 'ch-page-head' },
+    crumbs,
+    h('div', { class: 'ch-page-head-top' },
+      h('div', { class: 'ch-page-head-main' },
+        h('h1', { class: 'ch-page-head-title' }, title),
+        facts === undefined ? null : h('p', { class: 'ch-page-head-facts', id: factsId }, facts.map((fact) => h('span', null, fact))),
+        state),
+      actions === undefined ? null : h('div', { class: 'ch-page-head-actions' }, actions)));
+}
+
+/** Back to the list a detail page was opened from: a quiet link led by a chevron (Lucide chevron-left). */
+export function backLink({ href, label }: { href: string; label: Child }): El {
+  return h('a', { class: 'ch-page-head-back', href }, icon('<path d="m15 18-6-6 6-6"/>', { size: 14 }), label);
+}

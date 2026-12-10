@@ -14,6 +14,8 @@ import { chipLinks } from '../components/filter-chip/markup.ts';
 import { field } from '../components/text-field/markup.ts';
 import { tip } from '../components/tooltip/markup.ts';
 import { table, nameTables } from '../components/data-table/markup.ts';
+import { crumbs } from '../components/breadcrumb/markup.ts';
+import { pageHead, backLink } from '../components/page-header/markup.ts';
 
 test('text and attribute values are escaped with the five entities', () => {
   assert.equal(toHtml(h('a', { href: `?a=1&b="x"'` }, '<b> & \'q\'')), '<a href="?a=1&amp;b=&quot;x&quot;&#39;">&lt;b&gt; &amp; &#39;q&#39;</a>');
@@ -109,6 +111,20 @@ test('table and naming the tables that still carry the placeholder', () => {
   const named = nameTables(t + t.replace('aria-label="表格"', 'aria-label="已命名"'), '任务 <近期>', '表格');
   assert.equal(named.split('<caption class="ch-visually-hidden">任务 &lt;近期&gt;</caption>').length, 2);
   assert.ok(named.includes('aria-label="已命名"'));
+});
+
+test('crumbs: levels as links, the page as a link to itself; data-collapse only when asked', () => {
+  assert.equal(toHtml(crumbs({ label: '位置', above: [{ href: '/a?x=1&y=2', label: '任务' }], current: '生成 <用例>' })),
+    '<nav class="ch-crumbs" aria-label="位置"><ol class="ch-crumbs-list"><li class="ch-crumbs-item"><a class="ch-crumbs-link" href="/a?x=1&amp;y=2">任务</a></li><li class="ch-crumbs-item"><a class="ch-crumbs-current" href="" aria-current="page">生成 &lt;用例&gt;</a></li></ol></nav>');
+  assert.ok(toHtml(crumbs({ label: '位置', above: [], current: 'x', collapse: true })).startsWith('<nav class="ch-crumbs" aria-label="位置" data-collapse>'));
+});
+
+test('page head: crumbs, the h1, one element per fact, state as given, actions only when given', () => {
+  assert.equal(toHtml(pageHead({ title: '总览' })),
+    '<header class="ch-page-head"><div class="ch-page-head-top"><div class="ch-page-head-main"><h1 class="ch-page-head-title">总览</h1></div></div></header>');
+  assert.equal(toHtml(pageHead({ crumbs: raw('<nav></nav>'), title: 't', facts: ['a', h('b', null, '2')], factsId: 'page-sub', state: raw('<p hidden></p>'), actions: 'x' })),
+    '<header class="ch-page-head"><nav></nav><div class="ch-page-head-top"><div class="ch-page-head-main"><h1 class="ch-page-head-title">t</h1><p class="ch-page-head-facts" id="page-sub"><span>a</span><span><b>2</b></span></p><p hidden></p></div><div class="ch-page-head-actions">x</div></div></header>');
+  assert.ok(toHtml(backLink({ href: '/list', label: '返回列表' })).startsWith('<a class="ch-page-head-back" href="/list"><svg class="ch-i" width="14" height="14"'));
 });
 
 test('every gallery case renders', async () => {

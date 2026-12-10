@@ -144,6 +144,7 @@
   <div class="g-change"><span class="g-change-was">组件库的悬停提示要脚本（popover 加锚点定位）；控制台不用脚本的提示（ch-tip）没有组件库的写法，指针移到提示上它就消失</span><span class="g-change-now">补上不用脚本的写法（0.1.15）：可聚焦的触发元素里放着提示，悬停或聚焦时出现，样子和其他提示一样；触发元素和提示之间的空隙算提示的，指针移上去不消失；脚本放不下时可把它翻到下方或贴右边。控制台的提示改用它（tip()），边距照组件库的收紧一点</span></div>
   <div class="g-change"><span class="g-change-was">数据表格在区域窄于 560 像素时一律折成卡片（可控制台的规则是表格横向滚动）；外框总是尺寸容器；单元格竖向居中，一格折成两行时别的格浮在中间</span><span class="g-change-now">折成卡片改成表格自己选（ch-table-wrap--fold，单元格带 data-label），组件库里 27 个这样的表都加上了，不加的在自己的区域里横向滚动；只有要折的外框才是尺寸容器；单元格按第一行文字的基线对齐，名字、状态标签、数字落在一条线上（0.1.16）。控制台的表格改用它：数字格用组件库的 is-num，数字用组件库的数字字体；行矮 2 像素</span></div>
   <div class="g-change"><span class="g-change-was">控制台的旧样式开头还留着一大段旧设定。浅色主题下它们的选择器更具体，压过组件库的设定：今天取值相同看不出来，但组件库改了浅色的值到不了控制台。其中 46 个排版设定（--type-*）谁也不用</span><span class="g-change-now">整段删掉（0.1.17）：控制台的颜色、阴影、时长和区域色只来自组件库的设定，画面不变</span></div>
+  <div class="g-change"><span class="g-change-was">控制台的页头、标题和位置用它自己的写法（ch-title、ch-meta、不带类名的位置列表），副标题里的“ · ”是自己拼的，详情栏的返回链接借用位置的类名；组件库的位置没有脚本就不折行，放不下会撑出页面；带悬停提示的页面标题被两行截断，提示跟着被裁掉</span><span class="g-change-now">组件库补上 pageHead()、crumbs() 和 backLink()（0.2.0）：事实一条一个元素，分隔点由样式画；没有脚本时位置在两层之间折行，有脚本（data-collapse）时才收进“…”；带提示的标题不截。控制台的页头、位置和详情栏的返回链接改用它们，旧样式里删掉页头、标题和位置的规则</span></div>
   <div class="g-change"><span class="g-change-was">文字规则在旧规范的“文字”一节</span><span class="g-change-now">搬成基础里的“用语”一页，规范只在这里改</span></div>
 </div>
 

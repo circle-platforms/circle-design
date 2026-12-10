@@ -13,6 +13,8 @@
     "text-field",
     "textarea",
     "tooltip",
-    "data-table"
+    "data-table",
+    "page-header",
+    "breadcrumb"
   ]
 }
