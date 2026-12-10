@@ -9,12 +9,12 @@ export interface Row { cells: readonly Cell[]; selected?: boolean; href?: string
 export function table(p: { label: string; view?: string; columns: readonly Column[]; rows: readonly Row[] }): El {
   return h('div', { class: 'ch-table-wrap', tabindex: '0', role: 'region', 'aria-label': p.label },
     h('table', { class: 'ch-table', 'data-view': p.view },
-      h('thead', null, h('tr', null, p.columns.map((c) => h('th', { scope: 'col', class: c.num ? 'num' : undefined }, c.head)))),
+      h('thead', null, h('tr', null, p.columns.map((c) => h('th', { scope: 'col', class: c.num ? 'is-num' : undefined }, c.head)))),
       h('tbody', null, p.rows.map((r) => h('tr', {
         class: r.selected ? 'is-selected' : undefined,
         'aria-selected': r.selected ? 'true' : undefined,
         'data-row-href': r.href || undefined,
-      }, r.cells.map((c) => h('td', { class: c.num ? 'num' : undefined }, c.value)))))));
+      }, r.cells.map((c) => h('td', { class: c.num ? 'is-num' : undefined }, c.value)))))));
 }
 
 /**

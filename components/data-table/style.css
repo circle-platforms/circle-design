@@ -1,14 +1,15 @@
-/* Tables for comparing by column. The wrap frames it and is the container narrow layouts respond to. */
+/* Tables for comparing by column. The wrap frames it; a table that is too wide scrolls inside it. A wrap marked to fold
+   (.ch-table-wrap--fold, its cells carrying data-label) is the container its narrow layout responds to. */
 .ch-table-wrap {
   --table-bg: var(--surface-1);
   position: relative;
-  container-type: inline-size;
   border-radius: var(--radius-lg);
   background: var(--table-bg);
   box-shadow: inset 0 0 0 1px var(--line-hairline);
   overflow: clip;
 }
 .ch-table-wrap--on2 { --table-bg: var(--surface-2); }
+.ch-table-wrap--fold { container-type: inline-size; }
 /* A table that is the whole body of a card: the card already frames it. */
 .ch-table-wrap--flush { --table-bg: transparent; border-radius: 0; box-shadow: none; }
 .ch-table-scroll { overflow: auto; overscroll-behavior-x: contain; }
@@ -29,7 +30,8 @@
   color: var(--text-tertiary);
   white-space: nowrap;
 }
-.ch-table td { padding: 10px 14px; vertical-align: middle; transition: background-color var(--dur-fast) var(--ease-standard); }
+/* Cells line up on their first line of text: a name that wraps, a badge and a number sit on one baseline. */
+.ch-table td { padding: 10px 14px; vertical-align: baseline; transition: background-color var(--dur-fast) var(--ease-standard); }
 .ch-table tbody tr + tr td { box-shadow: inset 0 1px 0 var(--line-hairline); }
 .ch-table tbody tr:hover td { background: var(--surface-hover); }
 /* A row that just arrived rises into focus and flashes. */
@@ -83,22 +85,22 @@ a.ch-table-title:hover { color: var(--text-link); text-decoration: none; }
 
 .ch-table-empty td { padding: 32px 14px; text-align: center; color: var(--text-tertiary); }
 
-/* Narrow: each row becomes a card. The primary cell is the title; the rest read "label value". */
+/* Narrow, for a table that folds: each row becomes a card. The primary cell is the title; the rest read "label value". */
 @container (width < 560px) {
-  .ch-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .ch-table, .ch-table tbody, .ch-table tr { display: block; }
-  .ch-table tbody tr { position: relative; padding: 10px 14px; }
-  .ch-table tbody tr + tr { box-shadow: inset 0 1px 0 var(--line-hairline); }
-  .ch-table tbody tr + tr td, .ch-table td { box-shadow: none; }
-  .ch-table tbody tr:hover td, .ch-table tbody tr:is(.is-selected, .is-checked) td { background: transparent; }
-  .ch-table tbody tr:hover { background: var(--surface-hover); }
-  .ch-table tbody tr:is(.is-selected, .is-checked) { background: color-mix(in srgb, var(--area) 8%, transparent); }
-  .ch-table td { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 3px 0; text-align: right; }
-  .ch-table td[data-label]::before { content: attr(data-label); flex: none; font: var(--t-caption); color: var(--text-tertiary); text-align: left; }
-  .ch-table td.is-primary { display: block; padding: 0 32px 6px 0; text-align: left; }
-  .ch-table td.is-primary::before { content: none; }
-  .ch-table td.ch-table-check { position: absolute; top: 12px; right: 14px; width: auto; padding: 0; }
-  .ch-table-title { max-width: none; white-space: normal; }
+  .ch-table-wrap--fold .ch-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .ch-table-wrap--fold .ch-table, .ch-table-wrap--fold .ch-table tbody, .ch-table-wrap--fold .ch-table tr { display: block; }
+  .ch-table-wrap--fold .ch-table tbody tr { position: relative; padding: 10px 14px; }
+  .ch-table-wrap--fold .ch-table tbody tr + tr { box-shadow: inset 0 1px 0 var(--line-hairline); }
+  .ch-table-wrap--fold .ch-table tbody tr + tr td, .ch-table-wrap--fold .ch-table td { box-shadow: none; }
+  .ch-table-wrap--fold .ch-table tbody tr:hover td, .ch-table-wrap--fold .ch-table tbody tr:is(.is-selected, .is-checked) td { background: transparent; }
+  .ch-table-wrap--fold .ch-table tbody tr:hover { background: var(--surface-hover); }
+  .ch-table-wrap--fold .ch-table tbody tr:is(.is-selected, .is-checked) { background: color-mix(in srgb, var(--area) 8%, transparent); }
+  .ch-table-wrap--fold .ch-table td { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 3px 0; text-align: right; }
+  .ch-table-wrap--fold .ch-table td[data-label]::before { content: attr(data-label); flex: none; font: var(--t-caption); color: var(--text-tertiary); text-align: left; }
+  .ch-table-wrap--fold .ch-table td.is-primary { display: block; padding: 0 32px 6px 0; text-align: left; }
+  .ch-table-wrap--fold .ch-table td.is-primary::before { content: none; }
+  .ch-table-wrap--fold .ch-table td.ch-table-check { position: absolute; top: 12px; right: 14px; width: auto; padding: 0; }
+  .ch-table-wrap--fold .ch-table-title { max-width: none; white-space: normal; }
 }
 
 @media (forced-colors: active) {

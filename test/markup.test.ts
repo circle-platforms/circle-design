@@ -105,7 +105,7 @@ test('fragment dialog, with and without a form', () => {
 
 test('table and naming the tables that still carry the placeholder', () => {
   const t = toHtml(table({ label: '表格', view: 'runs', columns: [{ head: '名称' }, { head: '次数', num: true }], rows: [{ cells: [{ value: 'a' }, { value: '1,200', num: true }], selected: true, href: '/r/1' }] }));
-  assert.equal(t, '<div class="ch-table-wrap" tabindex="0" role="region" aria-label="表格"><table class="ch-table" data-view="runs"><thead><tr><th scope="col">名称</th><th scope="col" class="num">次数</th></tr></thead><tbody><tr class="is-selected" aria-selected="true" data-row-href="/r/1"><td>a</td><td class="num">1,200</td></tr></tbody></table></div>');
+  assert.equal(t, '<div class="ch-table-wrap" tabindex="0" role="region" aria-label="表格"><table class="ch-table" data-view="runs"><thead><tr><th scope="col">名称</th><th scope="col" class="is-num">次数</th></tr></thead><tbody><tr class="is-selected" aria-selected="true" data-row-href="/r/1"><td>a</td><td class="is-num">1,200</td></tr></tbody></table></div>');
   const named = nameTables(t + t.replace('aria-label="表格"', 'aria-label="已命名"'), '任务 <近期>', '表格');
   assert.equal(named.split('<caption class="ch-visually-hidden">任务 &lt;近期&gt;</caption>').length, 2);
   assert.ok(named.includes('aria-label="已命名"'));

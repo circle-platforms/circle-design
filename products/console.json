@@ -12,6 +12,7 @@
     "dialog",
     "text-field",
     "textarea",
-    "tooltip"
+    "tooltip",
+    "data-table"
   ]
 }

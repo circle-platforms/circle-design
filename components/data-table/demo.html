@@ -1,5 +1,5 @@
 <demo title="任务表与实时更新" note="控制台 任务 › 任务 页签：整行可点进任务页。结果照状态标签的词和颜色；“2 项未决”“1 项请求等待回应中”跟在结果旁边和下面。点下面的按钮模拟实时更新" layout="fill" replay>
-  <div class="ch-table-wrap" data-g-table-live>
+  <div class="ch-table-wrap ch-table-wrap--fold" data-g-table-live>
     <div class="ch-table-scroll" tabindex="0" role="region" aria-label="任务">
       <table class="ch-table">
         <caption class="ch-visually-hidden">任务</caption>
@@ -22,7 +22,7 @@
 <demo title="选中一行" note="记录 › 调用记录：点一行或用 Tab 到行首的时间后按 ↑ ↓，选中的一行区域色淡底，控制台在右侧打开它的详情。耗时是数字，右对齐、等宽、千位分隔" layout="fill">
   <div class="g-table-select" data-g-table-select>
     <p class="g-table-facts">本页 6 条 · 新的在前</p>
-    <div class="ch-table-wrap">
+    <div class="ch-table-wrap ch-table-wrap--fold">
       <div class="ch-table-scroll" tabindex="0" role="region" aria-label="调用记录">
         <table class="ch-table" data-table-select>
           <caption class="ch-visually-hidden">调用记录</caption>
@@ -43,7 +43,7 @@
 </demo>
 
 <demo title="勾选与批量操作" note="知识库里我的条目表：只有本人的已验证条目能勾，其余勾选框不可用，悬停看原因；勾上以后表上面出现“已选 n 条”和“分享到公共空间…”" layout="fill">
-  <div class="ch-table-wrap area-knowledge">
+  <div class="ch-table-wrap ch-table-wrap--fold area-knowledge">
     <div class="ch-table-bulk" hidden><span class="ch-table-bulk-count">已选 0 条</span><button type="button" class="ch-btn ch-btn--secondary ch-btn--xs ch-table-bulk-end">分享到公共空间…</button></div>
     <div class="ch-table-scroll" tabindex="0" role="region" aria-label="知识条目">
       <table class="ch-table">
@@ -68,7 +68,7 @@
 </demo>
 
 <demo title="排序与表头吸顶（工作台）" note="工作台 知识库 › 工作流：按 名称、类型、状态 排，默认按名称从 A 到 Z，再点同一列反过来；每一行滑到新位置。区域固定高度，滚动时表头留在顶上" layout="fill">
-  <div class="ch-table-wrap ch-table-wrap--fixed" data-vars="--table-max:248px">
+  <div class="ch-table-wrap ch-table-wrap--fold ch-table-wrap--fixed" data-vars="--table-max:248px">
     <div class="ch-table-scroll" tabindex="0" role="region" aria-label="工作流，可滚动">
       <table class="ch-table">
         <caption class="ch-visually-hidden">工作流</caption>
@@ -119,7 +119,7 @@
       </div>
     </div>
     <div class="g-col">
-      <div class="ch-table-wrap" data-g-table-reload>
+      <div class="ch-table-wrap ch-table-wrap--fold" data-g-table-reload>
         <div class="ch-table-scroll">
           <table class="ch-table">
             <caption class="ch-visually-hidden">凭据</caption>
@@ -139,7 +139,7 @@
 
 <demo title="窄宽度折成卡片" note="表格区域窄于 560 像素时，每行一张卡：主列作标题，其余写成“名称 值”，勾选框在右上。控制台的知识条目表在窗口窄于 760 像素时也这样折" layout="stack">
   <div class="g-table-narrow">
-    <div class="ch-table-wrap area-knowledge">
+    <div class="ch-table-wrap ch-table-wrap--fold area-knowledge">
       <table class="ch-table">
         <caption class="ch-visually-hidden">接口规范 › 认证 中的知识</caption>
         <thead><tr><th scope="col" class="ch-table-check">选择</th><th scope="col">陈述</th><th scope="col">类型</th><th scope="col">状态</th><th scope="col" class="is-num">被引用</th></tr></thead>
