@@ -49,7 +49,9 @@ writeFileSync(join(dist, 'icons.d.ts'), `export interface Icon { readonly name: 
 
 writeFileSync(join(dist, 'LUCIDE-LICENSE'), readFileSync(join(ROOT, 'vendor', 'lucide', 'LICENSE'), 'utf8'));
 
+// Only this version's tarball stays in dist-pack/, so nothing can pick up an older one by mistake.
 const out = join(ROOT, 'dist-pack');
+rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });
 const tgz = execFileSync('npm', ['pack', '--pack-destination', out, '--silent'], { cwd: ROOT, encoding: 'utf8' }).trim().split('\n').pop();
 const kb = (s) => `${Math.round(Buffer.byteLength(s) / 1024)} KB`;

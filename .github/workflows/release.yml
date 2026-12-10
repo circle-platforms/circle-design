@@ -1,0 +1,49 @@
+name: Release
+
+# A version is published from an annotated tag vX.Y.Z, and only after the checks every push gets have passed on that
+# commit. The tag's message is the release notes and must carry the 产品检查：… line from node downstream.mjs (see
+# README). This job then packs the tarball, appends its SHA-256 to the notes and publishes the GitHub Release.
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    uses: ./.github/workflows/check.yml
+
+  publish:
+    needs: checks
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: The tag names this version
+        run: |
+          version=$(node -p "require('./package.json').version")
+          test "$GITHUB_REF_NAME" = "v$version" || { echo "::error::tag $GITHUB_REF_NAME does not match package.json version $version"; exit 1; }
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+      - name: Release notes from the tag
+        run: |
+          # checkout may leave a lightweight copy of the tag: fetch the annotated one, whose message is the notes.
+          git fetch --force origin "refs/tags/$GITHUB_REF_NAME:refs/tags/$GITHUB_REF_NAME"
+          test "$(git cat-file -t "$GITHUB_REF_NAME")" = tag || { echo "::error::use an annotated tag: its message is the release notes"; exit 1; }
+          git tag -l --format='%(contents)' "$GITHUB_REF_NAME" > notes.md
+          line=$(grep '^产品检查：' notes.md || true)
+          test -n "$line" || { echo "::error::the notes need the 产品检查：… line that node downstream.mjs prints (see README)"; exit 1; }
+          case "$line" in *失败*) echo "::error::the product check in the notes failed: $line"; exit 1 ;; esac
+      - run: npm ci
+      - run: npm run package
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tgz="dist-pack/circle-design-$VERSION.tgz"
+          printf '\ntarball SHA-256: %s\n' "$(sha256sum "$tgz" | cut -d' ' -f1)" >> notes.md
+          gh release create "$GITHUB_REF_NAME" "$tgz" --title "$GITHUB_REF_NAME" --notes-file notes.md --verify-tag

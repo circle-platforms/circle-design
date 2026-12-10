@@ -4,8 +4,8 @@ on:
   push:
     branches: [main]
   pull_request:
-  release:
-    types: [published]
+  # release.yml runs these same checks on a version tag before it publishes anything.
+  workflow_call:
 
 permissions:
   contents: read
@@ -31,7 +31,9 @@ jobs:
       - run: npm run package
 
   products:
-    # The package this commit would publish, installed into Circle and circle-hub at their main branches.
+    # The package this commit would publish, installed into Circle and circle-hub at their main branches. A product
+    # whose main does not depend on circle-design yet is reported as skipped, not passed: the code that uses the
+    # library is still on unpushed branches, which the release steps in README check on a local machine.
     runs-on: ubuntu-24.04
     needs: library
     steps:

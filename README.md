@@ -53,28 +53,44 @@ npm ci
 npm run package
 ```
 
-打出 `dist-pack/circle-design-<版本>.tgz`，包里没有安装脚本。产品按固定版本从发布页安装，例如：
+打出 `dist-pack/circle-design-<版本>.tgz`（目录里只留这一版），包里没有安装脚本。产品按固定版本从发布页安装，例如：
 
 ```bash
-npm install https://github.com/circle-platforms/circle-design/releases/download/v0.1.0/circle-design-0.1.0.tgz --save-exact
+npm install https://github.com/circle-platforms/circle-design/releases/download/v0.1.16/circle-design-0.1.16.tgz --save-exact
 ```
 
 | 入口 | 内容 |
 | --- | --- |
 | `circle-design/markup` | 标记运行时：`h()`、`toHtml()`、`raw()`、`cx()` |
-| `circle-design/components/<id>` | 组件的标记函数和类名函数，目前有 `badge`、`button`、`icon-button`、`switch`、`segmented`、`empty-state`、`dialog`、`data-table` |
+| `circle-design/components/<id>` | 组件的标记函数和类名函数，目前有 `badge`、`button`、`data-table`、`description-list`、`dialog`、`empty-state`、`filter-chip`、`icon-button`、`segmented`、`switch`、`tabs`、`text-field`、`tooltip` |
 | `circle-design/console-css` | 控制台的样式，导出成 JavaScript 字符串（控制台运行时不读文件） |
 | `circle-design/console.css`、`circle-design/workbench.css` | 两个产品各自的样式，组件按 `products/console.json`、`products/workbench.json` 取；工作台的样式整个在 `design` 层里，不含全局元素规则 |
 | `circle-design/icons` | Lucide 图标，按名字导出（`ArrowRight` 这样的写法） |
 | `circle-design/tokens.json` | 设定 |
 
-发布一个版本之前，`npm test`、`npm run typecheck`、`node lint.mjs`、`node check.mjs` 都要通过，再用两个产品检查一遍：
+## 发布
 
-```bash
-node downstream.mjs --hub ../circle-hub --circle ../circle
-```
+**版本号。** 1.0.0 之前，凡是使用方要跟着改的变化都升小版本（0.2.0、0.3.0……）：标记函数的输出、类名、样式要求的 DOM 结构、导出，删掉使用方的标记还在用的规则，产品会设置或读取的自定义属性的含义或取值。补丁号只给不需要使用方改动的修复和增补。
 
-它把这次要发布的包装进两个产品的临时工作目录（默认取各自的 `origin/main`，`--ref` 可改），跑类型检查、单元测试、控制台测试、文档检查和工作台构建；加 `--full` 再跑 hub 的全部单元测试和工作台的界面测试。产品的清单和锁文件不动，什么都不提交。GitHub 上每次推送、拉取请求和发布都自动跑这些检查（`.github/workflows/check.yml`），其中产品检查用两个产品的 `main`。
+1. 本机：`npm test`、`npm run typecheck`、`node lint.mjs`、`node check.mjs` 都通过。
+2. 本机产品检查。两个产品用组件库的代码现在在各自还没推送的 `design-unify` 分支上，GitHub 上看不到，所以在本机对这两个分支跑：
+
+   ```bash
+   node downstream.mjs --hub <circle-hub 检出> --circle <circle 检出> --ref design-unify --full
+   ```
+
+   它打出这次要发布的包，装进两个产品在该分支上的临时工作目录，跑类型检查、单元测试、控制台测试、文档检查和工作台构建；`--full` 再跑 hub 的全部单元测试和工作台的界面测试。产品的清单和锁文件不动，什么都不提交。某个产品在该分支上没有依赖组件库，就记为“跳过”，不算通过。最后一行“产品检查：……”原样放进发布说明。
+3. 改 `package.json` 的版本号，提交，推送 `main`。
+4. 打附注标签，标签说明就是发布说明：每条改动分“控制台”“工作台”写清使用方要做什么，最后放第 2 步的“产品检查：……”一行。然后推送标签：
+
+   ```bash
+   git tag -a v0.2.0 -F notes.md
+   git push origin v0.2.0
+   ```
+
+5. `.github/workflows/release.yml` 在这个提交上把全部检查再跑一遍，都通过后才打包、建 GitHub 发布、挂上发布包，并在说明末尾写上发布包的 SHA-256。标签和版本号对不上、不是附注标签、说明里没有“产品检查：”一行或这一行写着失败，都不发布。不在本机建发布。
+
+每次推送和拉取请求也跑同样的检查（`.github/workflows/check.yml`）。其中产品检查取两个产品的 `main`，而它们的 `main` 还没用组件库，所以现在显示“跳过”；等 `design-unify` 合进 `main`，这一步才真正检查到产品。
 
 ## 目录
 
