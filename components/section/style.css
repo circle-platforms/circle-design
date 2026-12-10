@@ -2,7 +2,8 @@
 .ch-sections { display: flex; flex-direction: column; gap: 28px; min-width: 0; }
 .ch-sections--panel { gap: 22px; }
 .ch-section { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
-.ch-section-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 26px; min-width: 0; }
+/* When the title and the actions do not fit on one line, the actions move under the title. */
+.ch-section-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; min-height: 26px; min-width: 0; }
 .ch-section-title { display: flex; align-items: baseline; gap: 8px; min-width: 0; margin: 0; font: var(--t-section-title); color: var(--text-primary); }
 .ch-section-label { display: flex; align-items: baseline; gap: 6px; min-width: 0; margin: 0; font: var(--t-label); letter-spacing: var(--t-label-ls); color: var(--text-tertiary); }
 .ch-section-count { font: var(--t-num-small); font-variant-numeric: tabular-nums; letter-spacing: 0; color: var(--text-tertiary); }

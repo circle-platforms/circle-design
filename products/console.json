@@ -15,6 +15,7 @@
     "tooltip",
     "data-table",
     "page-header",
-    "breadcrumb"
+    "breadcrumb",
+    "section"
   ]
 }
