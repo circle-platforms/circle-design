@@ -129,7 +129,7 @@ test('page head: crumbs, the h1, one element per fact, state as given, actions o
 });
 
 test('section: the heading line with its count and actions, a text under it; named by the heading when it has an id', () => {
-  assert.equal(toHtml(sectionHead({ title: '任务', count: '2 个' })), '<div class="ch-section-head"><h2 class="ch-section-title">任务<span class="ch-section-count">2 个</span></h2></div>');
+  assert.equal(toHtml(sectionHead({ title: '任务', count: '2 个' })), '<div class="ch-section-head"><h2 class="ch-section-title">任务 <span class="ch-section-count">2 个</span></h2></div>');
   assert.equal(toHtml(sectionHead({ title: '同步方式', label: true, level: 3, actions: 'x' })), '<div class="ch-section-head"><h3 class="ch-section-label">同步方式</h3><div class="ch-section-actions">x</div></div>');
   assert.equal(toHtml(section({ head: { title: '记录', id: 's-1' }, text: '说明', attrs: { 'data-view': 'v' }, children: h('p', null, '正文') })),
     '<section class="ch-section" data-view="v" aria-labelledby="s-1"><div class="ch-section-head"><h2 class="ch-section-title" id="s-1">记录</h2></div><p class="ch-section-text">说明</p><p>正文</p></section>');

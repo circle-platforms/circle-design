@@ -16,10 +16,13 @@ export interface SectionHead {
   id?: string;
 }
 
-/** A section's heading line: the title (or label) with its count, the actions at the right. */
+/**
+ * A section's heading line: the title (or label) with its count, the actions at the right. A space stands before the count,
+ * so the heading reads (and copies) as “来源 1”, not “来源1”; the flex line does not draw it.
+ */
 export function sectionHead({ title, count, actions, label = false, level = 2, id }: SectionHead): El {
   return h('div', { class: 'ch-section-head' },
-    h(`h${level}`, { class: label ? 'ch-section-label' : 'ch-section-title', id }, title, count === undefined || count === null ? null : h('span', { class: 'ch-section-count' }, count)),
+    h(`h${level}`, { class: label ? 'ch-section-label' : 'ch-section-title', id }, title, count === undefined || count === null ? null : [' ', h('span', { class: 'ch-section-count' }, count)]),
     actions === undefined || actions === null ? null : h('div', { class: 'ch-section-actions' }, actions));
 }
 
