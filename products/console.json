@@ -9,6 +9,8 @@
     "tabs",
     "filter-chip",
     "segmented",
-    "dialog"
+    "dialog",
+    "text-field",
+    "textarea"
   ]
 }

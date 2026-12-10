@@ -11,6 +11,7 @@ import { fragmentDialog, dialogLink } from '../components/dialog/markup.ts';
 import { descriptionList } from '../components/description-list/markup.ts';
 import { pageTabs } from '../components/tabs/markup.ts';
 import { chipLinks } from '../components/filter-chip/markup.ts';
+import { field } from '../components/text-field/markup.ts';
 import { table, nameTables } from '../components/data-table/markup.ts';
 
 test('text and attribute values are escaped with the five entities', () => {
@@ -81,6 +82,11 @@ test('page tabs: the current one carries aria-current, a count only when given, 
 test('filter links: the one in effect carries aria-current="true", a count only when given', () => {
   assert.equal(toHtml(chipLinks({ label: 'F', items: [{ href: '/a', label: 'A', count: '3', current: true }, { href: '/b', label: 'B' }] })),
     '<nav class="ch-chip-row" aria-label="F"><a class="ch-chip" href="/a" aria-current="true">A <span class="ch-chip-count">3</span></a><a class="ch-chip" href="/b">B</a></nav>');
+});
+
+test('field: the label wraps the name, the box and the error; a title only when given', () => {
+  assert.equal(toHtml(field({ label: 'N', control: h('input', { name: 'n' }) })), '<label class="ch-field"><span class="ch-field-label">N</span><span class="ch-input"><input name="n"></span></label>');
+  assert.equal(toHtml(field({ label: 'N', title: 'hint', control: raw('<textarea rows="2"></textarea>'), error: raw('<span class="ch-field-error">x</span>') })), '<label class="ch-field" title="hint"><span class="ch-field-label">N</span><span class="ch-input"><textarea rows="2"></textarea></span><span class="ch-field-error">x</span></label>');
 });
 
 test('fragment dialog, with and without a form', () => {

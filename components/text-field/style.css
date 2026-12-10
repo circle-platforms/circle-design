@@ -37,7 +37,6 @@
 .ch-input > input, .ch-input > textarea, .ch-input > select {
   flex: 1;
   min-width: 0;
-  height: calc(var(--input-h) - 2px);
   margin: 0;
   padding: 0;
   border: 0;
@@ -48,6 +47,27 @@
   font-variant-numeric: tabular-nums;
 }
 .ch-input > input::placeholder, .ch-input > textarea::placeholder { color: var(--text-tertiary); opacity: 1; }
+.ch-input > input, .ch-input > select { height: calc(var(--input-h) - 2px); }
+/* A file input draws its own button, which does not centre in a stretched box: it keeps its height and the box centres it. */
+.ch-input > input[type="file"] { height: auto; }
+
+/* A textarea in the box makes it a multi-line well, with or without the textarea's class: it grows with its content
+   between --ta-min and --ta-max lines, then scrolls inside, and is not dragged to size. Its rows attribute picks the
+   size: 1 or 2 a short one, none or 3 the usual, 4 and more one for body text. */
+.ch-input:has(> textarea) { --ta-min: 3; --ta-max: 10; align-items: stretch; padding-block: 7px; }
+.ch-input:has(> textarea:is([rows="1"], [rows="2"])) { --ta-min: 2; --ta-max: 6; }
+.ch-input:has(> textarea[rows]:not([rows="1"], [rows="2"], [rows="3"])) { --ta-min: 4; --ta-max: 24; }
+.ch-input > textarea {
+  height: auto;
+  min-height: calc(var(--ta-min) * 20px);
+  max-height: calc(var(--ta-max) * 20px);
+  line-height: 20px;
+  resize: none;
+  field-sizing: content;
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+  scrollbar-gutter: stable;
+}
 .ch-input > .ch-i { width: 14px; height: 14px; color: var(--text-tertiary); }
 .ch-input:focus-within > .ch-i { color: var(--text-secondary); }
 

@@ -140,6 +140,7 @@
   <div class="g-change"><span class="g-change-was">0.1.9 照标签页的规则把控制台的页签换成了下划线的链接标签；可页头的规则写的是控制台的页签和时间范围用页签条（凹槽里当前的一块抬起、带焦点色细边），两条规则互相矛盾</span><span class="g-change-now">以只管控制台的页头规则为准（0.1.11）：页签条（ch-page-tabs）连同它的脚本从页头搬进标签页，标签页的规则改成“控制台的页签和时间范围用页签条”，页头的规则指过去；控制台的 segments() 由 pageTabs() 写出，样子回到原来的页签条。和 0.1.8 以前比，只是凹槽按页签的宽度而不是撑满一行，数量用组件库的数字样式。linkTabs() 只有控制台用过，删掉</span></div>
   <div class="g-change"><span class="g-change-was">控制台的旧样式里还带着工作台的规则（对话、输入框、计划、后台任务、抽屉、文件树、改动标记等）和控制台从来不写的类</span><span class="g-change-now">删掉 77 条控制台用不到的规则（0.1.12），控制台的样式从 87 KB 降到 78 KB，画面不变</span></div>
   <div class="g-change"><span class="g-change-was">组件库的对话框只有原生 &lt;dialog&gt; 一种，要脚本打开；控制台不用脚本、靠网址片段打开的对话框没有组件库的写法，样式还在旧样式里</span><span class="g-change-now">补上控制台那种（0.1.13）：一层遮罩（ch-dialog-layer）带着网址片段的编号，里面是和别处一样的对话框卡片；网址指到它就出现，“关闭”指回 #_ 就退下，动效和原生对话框一样。卡片自己拿到焦点时不画焦点框（它不是控件，拿焦点只为读出名字）；标题旁没有关闭按钮时，标题左右留一样的边。控制台的对话框改用它：居中、背后的页面变模糊、正文 13 像素次级文字色</span></div>
+  <div class="g-change"><span class="g-change-was">文本框的凹槽把里面的控件一律压成一行高，多行文本框要另加 ch-textarea 才不被压扁；文件选择框的按钮会贴到凹槽顶上</span><span class="g-change-now">凹槽里放 textarea 就按多行排，不用另加类，高矮看 rows：写 1、2 是短的（2 到 6 行），不写或写 3 是平常的（3 到 10 行），写 4 及以上是写正文的长的（4 到 24 行，新加 ch-textarea--long）；文件选择框保持自己的高度，在凹槽里居中（0.1.14）。控制台的字段改用组件库的写法和样式：field() 由组件库写出；多行文本框不能再拖大小、随内容长高；出错的字段描一圈失败色</span></div>
   <div class="g-change"><span class="g-change-was">文字规则在旧规范的“文字”一节</span><span class="g-change-now">搬成基础里的“用语”一页，规范只在这里改</span></div>
 </div>
 
