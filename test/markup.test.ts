@@ -469,6 +469,8 @@ test('the workbench knowledge page\'s class helpers name classes their style she
   assert.equal((await m('page-header')).pageHeadClass(), 'ch-page-head');
   assert.equal((await m('split-pane')).splitHandleClass({ free: true }), 'ch-split-handle ch-split-handle--free');
   assert.equal((await m('workbench-shell')).wbNavClass({ dialog: true }), 'ch-wb-nav ch-wb-nav--dialog');
+  assert.equal((await m('tooltip')).tooltipClass({ lines: true }), 'ch-tooltip ch-tooltip--lines');
+  assert.equal((await m('tooltip')).tooltipClass({ below: true }), 'ch-tooltip ch-tooltip--below');
   assert.equal((await m('split-pane')).splitHandleClass({ edge: true }), 'ch-split-handle ch-split-handle--edge');
   const sets: [string, string][] = [
     ['empty-state', 'EMPTY_PARTS'],
