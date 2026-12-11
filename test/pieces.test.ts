@@ -210,3 +210,10 @@ test('a plain list, neither rows nor lines: no marker, no indent, its items one 
   assert.equal(listClass({ plain: true }), 'ch-list ch-list--plain');
   assert.match(cssFor(['list-row']), /\.ch-list--plain \{ display: block; \}/);
 });
+
+test('what an opened row says first reads as one statement: body text, primary colour, at most 62 characters a line', async () => {
+  const { cssFor } = await import('../lib/render.mjs');
+  const { ROW_PARTS } = await import('../components/list-row/markup.ts');
+  assert.equal(ROW_PARTS.moreText, 'ch-row-more-text');
+  assert.match(cssFor(['list-row']), /\.ch-row-more-text \{ margin: 0; max-width: 62ch; font: var\(--t-body\); color: var\(--text-primary\); \}/);
+});

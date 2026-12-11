@@ -99,4 +99,4 @@ export function rowClass({ selected }: { selected?: boolean } = {}): string {
 /** The classes of a row's parts: the lead, the body with its title (a link, a button or text) and facts, the end with
  *  the state, what is owed, the time and the actions that take the time's place on hover; for a row that opens in
  *  place, its details, the arrow and what opens. */
-export const ROW_PARTS = { lead: 'ch-row-lead', check: 'ch-row-check', body: 'ch-row-body', title: 'ch-row-title', meta: 'ch-row-meta', side: 'ch-row-side', state: 'ch-row-state', owed: 'ch-row-owed', swap: 'ch-row-swap', time: 'ch-row-time', actions: 'ch-row-actions', shown: 'ch-row-actions--shown', fold: 'ch-row-fold', chev: 'ch-row-chev', more: 'ch-row-more' } as const;
+export const ROW_PARTS = { lead: 'ch-row-lead', check: 'ch-row-check', body: 'ch-row-body', title: 'ch-row-title', meta: 'ch-row-meta', side: 'ch-row-side', state: 'ch-row-state', owed: 'ch-row-owed', swap: 'ch-row-swap', time: 'ch-row-time', actions: 'ch-row-actions', shown: 'ch-row-actions--shown', fold: 'ch-row-fold', chev: 'ch-row-chev', more: 'ch-row-more', moreText: 'ch-row-more-text' } as const;

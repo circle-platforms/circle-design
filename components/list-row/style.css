@@ -83,6 +83,9 @@ button.ch-row:focus-visible { outline: 2px solid var(--focus-ring); outline-offs
 :is(.ch-row-fold > summary, a.ch-row-title):hover .ch-row-chev { color: var(--text-primary); }
 .ch-row-fold[open] > summary .ch-row-chev { rotate: 90deg; }
 .ch-row-more { display: flex; flex-direction: column; gap: 16px; min-width: 0; padding: 4px 12px 20px; }
+/* What an opened row says first (a crash: what was running and for how long): body text in the primary colour, at most
+   62 characters a line so it reads as one statement. */
+.ch-row-more-text { margin: 0; max-width: 62ch; font: var(--t-body); color: var(--text-primary); }
 .ch-row-fold:has(> summary > .ch-row-lead) > .ch-row-more { padding-left: 38px; }
 .ch-row-fold::details-content { interpolate-size: allow-keywords; overflow: clip; contain: layout; transition: block-size var(--dur-slow) var(--ease-standard), content-visibility var(--dur-slow); transition-behavior: allow-discrete; }
 /* Opening shows what opens at once; only closing keeps it visible while the height runs out. */
