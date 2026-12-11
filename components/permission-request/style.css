@@ -85,3 +85,10 @@
 .ch-request[data-state="denied"] .ch-request-yes { display: none; }
 .ch-request[data-state="denied"] .ch-request-no { display: inline-block; }
 .ch-request-done b { font-weight: 500; color: var(--text-primary); }
+
+/* Whose a grant is, outside a request (the workbench's access to files outside the workspace, in a dialog): a shield, the
+   scope in the surrounding words and, on the line under it, the session's name in the text colour. */
+.ch-request-scope { display: flex; align-items: flex-start; gap: 8px; min-width: 0; }
+.ch-request-scope > svg { flex: none; margin-top: 2px; }
+.ch-request-scope > span { min-width: 0; }
+.ch-request-scope strong { display: block; margin-top: 3px; color: var(--text-primary); font-weight: 500; overflow-wrap: anywhere; }
