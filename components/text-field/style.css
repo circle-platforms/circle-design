@@ -54,10 +54,19 @@
 
 /* A textarea in the box makes it a multi-line well, with or without the textarea's class: it grows with its content
    between --ta-min and --ta-max lines, then scrolls inside, and is not dragged to size. Its rows attribute picks the
-   size: 1 or 2 a short one, none or 3 the usual, 4 and more one for body text. */
+   size: 1 or 2 a short one, none or 3 the usual, 4 and more one for body text, which starts as many lines high as its
+   rows ask, up to 12 (an editor's statement 5, a memory's body 8). */
 .ch-input:has(> textarea) { --ta-min: 3; --ta-max: 10; align-items: stretch; padding-block: 7px; }
 .ch-input:has(> textarea:is([rows="1"], [rows="2"])) { --ta-min: 2; --ta-max: 6; }
-.ch-input:has(> textarea[rows]:not([rows="1"], [rows="2"], [rows="3"])) { --ta-min: 4; --ta-max: 24; }
+.ch-input:has(> textarea:where([rows]:not([rows="1"], [rows="2"], [rows="3"]))) { --ta-min: 4; --ta-max: 24; }
+.ch-input:has(> textarea[rows="5"]) { --ta-min: 5; }
+.ch-input:has(> textarea[rows="6"]) { --ta-min: 6; }
+.ch-input:has(> textarea[rows="7"]) { --ta-min: 7; }
+.ch-input:has(> textarea[rows="8"]) { --ta-min: 8; }
+.ch-input:has(> textarea[rows="9"]) { --ta-min: 9; }
+.ch-input:has(> textarea[rows="10"]) { --ta-min: 10; }
+.ch-input:has(> textarea[rows="11"]) { --ta-min: 11; }
+.ch-input:has(> textarea[rows]:not([rows="1"], [rows="2"], [rows="3"], [rows="4"], [rows="5"], [rows="6"], [rows="7"], [rows="8"], [rows="9"], [rows="10"], [rows="11"])) { --ta-min: 12; }
 .ch-input > textarea {
   height: auto;
   min-height: calc(var(--ta-min) * 20px);

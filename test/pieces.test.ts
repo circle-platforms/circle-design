@@ -222,3 +222,12 @@ test('words kept on one line outside a table: a number with its unit, a count, a
   const { cssFor } = await import('../lib/render.mjs');
   assert.match(cssFor([]), /\n\.ch-nowrap \{ white-space: nowrap; \}/);
 });
+
+test('a textarea in a box starts as many lines high as its rows ask, from 5 to 12', async () => {
+  const { cssFor } = await import('../lib/render.mjs');
+  const css = cssFor(['text-field']);
+  for (const n of [5, 6, 7, 8, 9, 10, 11]) assert.match(css, new RegExp(`\\.ch-input:has\\(> textarea\\[rows="${n}"\\]\\) \\{ --ta-min: ${n}; \\}`), `rows ${n}`);
+  assert.match(css, /\[rows="11"\]\)\) \{ --ta-min: 12; \}/);
+  // 4 and the rest keep the 4 lines they had.
+  assert.match(css, /\.ch-input:has\(> textarea:where\(\[rows\]:not\(\[rows="1"\], \[rows="2"\], \[rows="3"\]\)\)\) \{ --ta-min: 4; --ta-max: 24; \}/);
+});
