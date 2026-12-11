@@ -21,7 +21,7 @@
 .ch-figure--legible.is-loading { --chart-dim: 1; }
 .ch-figure-head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; min-width: 0; min-height: 30px; }
 .ch-figure-title { margin: 0; font: 600 calc(13px + var(--type-shift))/calc(20px + var(--type-shift)) var(--font-sans); color: var(--text-primary); }
-.ch-figure-note { font: var(--t-caption); color: var(--text-tertiary); }
+.ch-figure-note { font: var(--t-note); color: var(--text-tertiary); }
 .ch-figure-head > .ch-legend, .ch-legend--end { margin-left: auto; }
 /* Untitled: the head of the card the figure fills already names it, so its own title is read, not shown, and its head
    keeps no room for it. */
@@ -50,7 +50,7 @@
 .ch-figure-tableview { align-self: start; }
 
 /* Legend: squares for bars and areas, short strokes for lines, hatched and hollow keys for verdicts. */
-.ch-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; margin: 0; padding: 0; list-style: none; font: var(--t-caption); color: var(--text-secondary); }
+.ch-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; margin: 0; padding: 0; list-style: none; font: var(--t-note); color: var(--text-secondary); }
 .ch-legend-item { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
 .ch-legend-item::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 2px; background: var(--s, var(--area-chart)); }
 .ch-legend--line .ch-legend-item::before { width: 12px; height: 2px; border-radius: 1px; }

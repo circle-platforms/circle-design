@@ -8,9 +8,10 @@
 .ch-time { font: var(--t-num-small); color: var(--text-tertiary); white-space: nowrap; }
 .ch-visually-hidden { position: absolute !important; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
 
-/* A line of quiet facts next to the thing it describes (a time, a count, who did it): the caption size, the tertiary
-   colour. A row of actions: buttons and links side by side, wrapping when they run out of room. */
-.ch-meta { font: var(--t-caption); color: var(--text-tertiary); }
+/* A line of quiet facts next to the thing it describes (a time, a count, who did it): the note size (--t-note, the
+   caption size unless the product reads its notes larger), the tertiary colour. A row of actions: buttons and links side
+   by side, wrapping when they run out of room. */
+.ch-meta { font: var(--t-note); color: var(--text-tertiary); }
 .ch-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
 
 /* Status dot: the smallest status mark, always next to a word. */

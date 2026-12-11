@@ -5,7 +5,7 @@
 /* A number on its own (a chart of one row, a resource's value now) has no frame; in a framed row each is a tile. */
 .ch-stat { position: relative; display: flex; flex-direction: column; gap: 2px; min-width: 0; color: var(--text-primary); }
 .ch-stats:not(.ch-stats--plain) > .ch-stat { padding: 14px 16px 12px; box-shadow: -1px 0 0 var(--line-hairline), 0 -1px 0 var(--line-hairline); }
-.ch-stat-label { font: var(--t-caption); color: var(--text-tertiary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ch-stat-label { font: var(--t-note); color: var(--text-tertiary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 /* A name led by a state's dot: the dot centred on the name's line, 8 px before it. */
 .ch-stat-label.has-lead { display: flex; align-items: center; gap: var(--space-2); }
 /* A name whose explanation opens in a bubble beside it (a trigger described by the bubble) is not cut off. */
@@ -16,7 +16,7 @@
 .ch-stat-value { display: flex; align-items: baseline; gap: 4px; font: var(--t-stat-value); font-variant-numeric: tabular-nums; color: var(--text-primary); white-space: nowrap; }
 .ch-stat-value small, .ch-stat-unit { font: 500 calc(13px + var(--type-shift))/calc(20px + var(--type-shift)) var(--font-sans); color: var(--text-tertiary); }
 .ch-stat-value.is-empty { color: var(--text-tertiary); }
-.ch-stat-note, .ch-stat-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; min-height: 18px; font: var(--t-caption); color: var(--text-tertiary); }
+.ch-stat-note, .ch-stat-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; min-height: 18px; font: var(--t-note); color: var(--text-tertiary); }
 .ch-stat.is-loading :is(.ch-stat-value, .ch-stat-note, .ch-stat-foot) { opacity: .5; transition: opacity var(--dur-base) var(--ease-standard); }
 /* Rows of figures one under another (the Hub's own observations: what it wrote, then how long it took) stand 8 px apart. */
 .ch-stats + .ch-stats { margin-top: var(--space-2); }

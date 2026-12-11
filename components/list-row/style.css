@@ -44,7 +44,7 @@ button.ch-row-title:focus-visible { outline: none; }
 button.ch-row { width: 100%; margin: 0; border: 0; background-color: transparent; color: inherit; font: inherit; text-align: start; cursor: pointer; }
 button.ch-row:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -2px; }
 
-.ch-row-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 12px; min-width: 0; font: var(--t-caption); color: var(--text-tertiary); transition: color var(--dur-fast) var(--ease-standard); }
+.ch-row-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 12px; min-width: 0; font: var(--t-note); color: var(--text-tertiary); transition: color var(--dur-fast) var(--ease-standard); }
 .ch-row-meta > * { display: inline-flex; align-items: center; gap: 5px; min-width: 0; }
 .ch-row:hover .ch-row-meta, .ch-row.is-selected .ch-row-meta, .ch-row.is-checked .ch-row-meta { color: var(--text-secondary); }
 /* The time too: on a selected row pointed at in a gliding list (the hover layer over the selection) the quiet colour

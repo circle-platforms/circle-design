@@ -114,3 +114,21 @@ test('states that must read 3:1: a pressed chip and a checked option keep a focu
   assert.doesNotMatch(css, /--seg-lift/);
   assert.match(css, /\.ch-row:hover \.ch-row-time, \.ch-row\.is-selected \.ch-row-time, \.ch-row\.is-checked \.ch-row-time \{ color: var\(--text-secondary\); \}/);
 });
+
+test('notes and heads read one step larger where the product asks: data-notes="small" on its root, nothing else changes', async () => {
+  const { cssFor } = await import('../lib/render.mjs');
+  const css = cssFor(['list-row', 'breadcrumb', 'stat', 'chart-parts', 'text-field', 'tooltip', 'data-table', 'section']);
+  // By default the notes are the caption size and the heads the label style, as before.
+  assert.match(css, /--t-note: var\(--t-caption\);\n  --t-head: var\(--t-label\);/);
+  assert.match(css, /\[data-notes="small"\] \{\n  --t-note: var\(--t-small\);\n  --t-head: 500 calc\(13px \+ var\(--type-shift\)\)\/calc\(18px \+ var\(--type-shift\)\) var\(--font-sans\);\n\}/);
+  for (const selector of ['.ch-meta', '.ch-row-meta', '.ch-crumbs', '.ch-stat-label', '.ch-stat-note, .ch-stat-foot', '.ch-figure-note', '.ch-legend', '.ch-field-hint', '.ch-field-error']) {
+    assert.match(css, new RegExp(`\\n${selector.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')} \\{[^}]*font: var\\(--t-note\\);`), selector);
+  }
+  assert.match(css, /\.ch-tip-bubble \{[^}]*font: var\(--t-note\);\n  font-weight: 400;/);
+  assert.match(css, /\.ch-table th \{[^}]*font: var\(--t-head\);\n  letter-spacing: var\(--t-label-ls\);/);
+  assert.match(css, /\.ch-table th\.is-num \{ font: var\(--t-head\); letter-spacing: var\(--t-label-ls\); \}/);
+  assert.match(css, /\.ch-section-label \{[^}]*font: var\(--t-head\); letter-spacing: var\(--t-label-ls\);/);
+  // The other caption and label text stays where it was: the stat's unit and the field's label are 13px already.
+  assert.match(css, /\.ch-stat-value small, \.ch-stat-unit \{ font: 500 calc\(13px/);
+  assert.doesNotMatch(css, /\.ch-field-opt \{[^}]*--t-note/);
+});

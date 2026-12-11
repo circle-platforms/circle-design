@@ -48,7 +48,7 @@
 /* The tooltip that needs no script (the console's): a focusable trigger holds its bubble, which shows while the trigger
    is hovered or focused and looks like every tooltip. The pointer can move onto the bubble without losing it. A script
    that finds no room flips it below the trigger (.is-below) or against its right edge (.is-edge-right). The bubble's
-   own rule stays as light as a class, so a product can set its type size over it. */
+   words are notes (--t-note): the caption size, or the small size where the product reads its notes larger. */
 /* A span made into a trigger stays one box; a button or link the script makes into one keeps its own layout. */
 :where(.ch-tip) { position: relative; display: inline-flex; }
 .ch-tip-bubble {
@@ -65,7 +65,7 @@
   background: var(--surface-3);
   color: var(--text-secondary);
   box-shadow: var(--shadow-popover), inset 0 1px 0 var(--edge-light);
-  font: var(--t-caption);
+  font: var(--t-note);
   font-weight: 400;
   letter-spacing: normal;
   text-align: start;
