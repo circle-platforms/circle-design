@@ -254,6 +254,7 @@
   <div class="g-change"><span class="g-change-was">命令运行出错时，说明出错的那一行和错误输出没有写法：控制台用自己的类把它们写成失败色</span><span class="g-change-now">底座补上 ch-failed（0.18.0）：失败色的字，出错由字说明，颜色只是标记；代码块的规则写明命令结果这样写</span></div>
   <div class="g-change"><span class="g-change-was">全局元素规则把列表和标题的外边距都设成 0；控制台自己写的正文（没有类名的列表、说明行的列表、二级和三级标题）要正文的间距，用自己的规则加回来</span><span class="g-change-now">补上 ch-flow（0.18.0）：产品的 body 写上它，这些列表上下各留 1em，二级标题 0.83em、三级标题 1em；组件库的组件和没有写它的页面（展示站）不变</span></div>
   <div class="g-change"><span class="g-change-was">几条短句子（删除成员会做的事、等待确认的清除请求）没有写法：列表行是一行行的条目；控制台用自己的类排，句子里的时间是 11 像素的等宽字</span><span class="g-change-now">列表补上 lines（0.18.0，ch-list--lines，listClass({ lines: true })）：没有项目符号，行距 10 像素，13 像素的次要文字色，行末的时间靠右、用时间自己的样子；写了 ch-flow 的产品里它和别的正文列表一样上下各留 1em</span></div>
+  <div class="g-change"><span class="g-change-was">表格格子里的几个名字、组合包里的几个包这样的短列表没有写法：控制台用自己的类去掉项目符号和缩进</span><span class="g-change-now">列表补上 plain（0.18.0，ch-list--plain，listClass({ plain: true })）：没有项目符号也不缩进，一项一行，字和周围一样；写了 ch-flow 的产品里它和别的正文列表一样上下各留 1em</span></div>
   <div class="g-change"><span class="g-change-was">字体用系统自带的：SF Pro 与苹方、Segoe UI 与微软雅黑，中文由 Circle CJK 缩到 92%，不带字体文件，各平台长得不一样</span><span class="g-change-now">字体是 IBM Plex Sans、IBM Plex Sans SC 和 IBM Plex Mono（所有者 2026-12-09 定，0.9.0）：文件随包发布，按字符范围分片，页面用到哪片才下载哪片；中文同样缩到 92%；系统字体留作下载完之前的后备</span></div>
   <div class="g-change"><span class="g-change-was">文字规则在旧规范的“文字”一节</span><span class="g-change-now">搬成基础里的“用语”一页，规范只在这里改</span></div>
 </div>

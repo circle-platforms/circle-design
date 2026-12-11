@@ -123,6 +123,9 @@ button.ch-row:focus-visible { outline: 2px solid var(--focus-ring); outline-offs
 .ch-list--lines { gap: 10px; font: var(--t-small); color: var(--text-secondary); }
 .ch-list--lines > li { display: flex; align-items: baseline; gap: var(--space-2); min-width: 0; overflow-wrap: anywhere; }
 .ch-list--lines > li > time:last-of-type { margin-left: auto; }
+/* A plain list, neither rows nor lines (a few names in a table cell, the packs of a bundle): no marker, no indent, its
+   items one under another in the words around it. */
+.ch-list--plain { display: block; }
 
 @media (forced-colors: active) {
   .ch-row.is-selected { outline: 2px solid Highlight; }

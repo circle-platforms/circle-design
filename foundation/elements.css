@@ -16,10 +16,10 @@ body {
 h1, h2, h3, h4, p, ul, ol, dl, figure, blockquote { margin: 0; }
 /* Running text a product writes without a library class – its own steps and rules as a list, a plain heading over them –
    keeps the spacing running text has where the product asks for it with ch-flow on its body (the console): a list 1em
-   above and below (a list of notes, ul.ch-meta, and of short lines, ch-list--lines, too), a plain h2 and h3 their em
-   margins. The library's components keep
+   above and below (a list of notes, ul.ch-meta, of short lines, ch-list--lines, and a plain list, ch-list--plain, too), a
+   plain h2 and h3 their em margins. The library's components keep
    their own spacing, and a page without ch-flow (the gallery) keeps every margin at 0. */
-:where(.ch-flow) :is(ul, ol):is(:not([class*="ch-"]), .ch-meta, .ch-list--lines) { margin-block: 1em; }
+:where(.ch-flow) :is(ul, ol):is(:not([class*="ch-"]), .ch-meta, .ch-list--lines, .ch-list--plain) { margin-block: 1em; }
 :where(.ch-flow) h2:not([class]) { margin-block: .83em; }
 :where(.ch-flow) h3:not([class]) { margin-block: 1em; }
 /* Strong words are 600, the heaviest weight the interface uses; the browser's bolder would ask for 700. */

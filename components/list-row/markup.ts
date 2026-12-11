@@ -85,9 +85,10 @@ export function list(p: { label?: string; lined?: boolean; wrap?: boolean; flush
 
 /** The class of a list for products that write their own rows. lined: hairlines between rows; wrap: titles wrap; dense:
  *  one line a row; flush: the whole body of a card, the rows at the card's inset; lines: short lines rather than rows
- *  (li elements holding a sentence, a time at the end), small secondary words 10 px apart. */
-export function listClass({ lined, wrap, dense, flush, lines }: { lined?: boolean; wrap?: boolean; dense?: boolean; flush?: boolean; lines?: boolean } = {}): string {
-  return cx('ch-list', lined && 'ch-list--lined', wrap && 'ch-list--wrap', dense && 'ch-list--dense', flush && 'ch-list--flush', lines && 'ch-list--lines');
+ *  (li elements holding a sentence, a time at the end), small secondary words 10 px apart; plain: neither rows nor lines,
+ *  no marker and no indent, the items in the words around them. */
+export function listClass({ lined, wrap, dense, flush, lines, plain }: { lined?: boolean; wrap?: boolean; dense?: boolean; flush?: boolean; lines?: boolean; plain?: boolean } = {}): string {
+  return cx('ch-list', lined && 'ch-list--lined', wrap && 'ch-list--wrap', dense && 'ch-list--dense', flush && 'ch-list--flush', lines && 'ch-list--lines', plain && 'ch-list--plain');
 }
 
 /** The class of a row. selected: the row the page is about. */
