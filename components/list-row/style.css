@@ -39,6 +39,10 @@ button.ch-row-title::after { content: ""; position: absolute; inset: 0; border-r
 button.ch-row-title:focus-visible { outline: none; }
 .ch-row:has(> .ch-row-body > button.ch-row-title:focus-visible) { outline: 2px solid var(--focus-ring); outline-offset: -2px; }
 .ch-row.is-selected .ch-row-title { font-weight: 600; }
+/* A whole row that is a button (a command to run, a model or a match to choose, a node of a tree): as wide as its list,
+   its words from the start, as a row's are. */
+button.ch-row { width: 100%; margin: 0; border: 0; background-color: transparent; color: inherit; font: inherit; text-align: start; cursor: pointer; }
+button.ch-row:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -2px; }
 
 .ch-row-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 12px; min-width: 0; font: var(--t-caption); color: var(--text-tertiary); transition: color var(--dur-fast) var(--ease-standard); }
 .ch-row-meta > * { display: inline-flex; align-items: center; gap: 5px; min-width: 0; }

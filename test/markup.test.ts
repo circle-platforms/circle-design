@@ -396,6 +396,7 @@ test('class functions for the workbench\'s own elements', async () => {
   const { DRAWER_PARTS, drawerBarClass, drawerFrameClass } = await import('../components/drawer/markup.ts');
   assert.equal(drawerBarClass({ tight: true }), 'ch-drawer-bar ch-drawer-bar--tight');
   assert.equal(drawerFrameClass({ page: true }), 'ch-drawer-frame ch-drawer-frame--page');
+  assert.equal(DRAWER_PARTS.fileHead, 'ch-drawer-file-head');
   const { countClass } = await import('../components/count/markup.ts');
   const { thinkClass, THINK_PARTS } = await import('../components/thinking/markup.ts');
   assert.equal(thinkClass(), 'ch-think');
@@ -467,6 +468,7 @@ test('the workbench knowledge page\'s class helpers name classes their style she
   assert.equal((await m('sync-conflict')).conflictClass(), 'ch-conflict');
   assert.equal((await m('page-header')).pageHeadClass(), 'ch-page-head');
   const sets: [string, string][] = [
+    ['empty-state', 'EMPTY_PARTS'],
     ['knowledge-row', 'ENTRY_PARTS'],
     ['memory-item', 'MEMORY_PARTS'],
     ['source-block', 'SOURCE_PARTS'],
@@ -474,6 +476,7 @@ test('the workbench knowledge page\'s class helpers name classes their style she
     ['version-history', 'VERSIONS_PARTS'],
     ['sync-conflict', 'CONFLICT_PARTS'],
     ['page-header', 'PAGE_HEAD_PARTS'],
+    ['workbench-shell', 'WB_PARTS'],
   ];
   for (const [id, name] of sets) {
     const parts = (await m(id))[name] as Record<string, string>;

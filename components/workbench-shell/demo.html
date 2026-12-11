@@ -107,3 +107,13 @@
     </div>
   </div>
 </demo>
+
+<demo title="新会话的欢迎" note="会话还没有消息时：大号色环、欢迎语（在项目里写项目名，名字下面一条线）；下面是会话所在文件夹的小标签（信任状态、文件夹名、从开头省略的路径），点开是信任设置；连着 Hub 时多一个“我的机器人”；最下一行小字是 Circle 在这个文件夹里读的说明文件，点名字打开" layout="center" surface="1">
+  <div class="g-wbs-welcome">
+    <span class="ch-logo" data-size="40" aria-hidden="true"></span>
+    <h2 class="ch-wb-greet">准备在 <span class="ch-wb-greet-name">circle-auth</span> 中做什么？</h2>
+    <a class="ch-wb-where" href="#">我的机器人</a>
+    <button type="button" class="ch-wb-where g-wbs-folder" title="/Users/zhangsan/code/circle-auth"><span class="ch-status ch-status--pass"><span class="ch-dot" aria-hidden="true"></span>已信任</span><span>circle-auth</span><span class="ch-meta g-wbs-path"><bdi dir="ltr">/Users/zhangsan/code/circle-auth</bdi></span></button>
+    <div class="ch-meta g-wbs-files"><button type="button" class="ch-link ch-link--quiet ch-link--sm" title="/Users/zhangsan/code/circle-auth/AGENTS.md">{{i file-text 12}}AGENTS.md</button><button type="button" class="ch-link ch-link--quiet ch-link--sm" title="/Users/zhangsan/code/circle-auth/CLAUDE.md">{{i file-text 12}}CLAUDE.md</button></div>
+  </div>
+</demo>

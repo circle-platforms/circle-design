@@ -10,3 +10,4 @@
 .g-table-narrow { max-width: 360px !important; }
 .g-table-card { width: 100%; max-width: 270px; zoom: .9; }
 .g-table-tight { width: 100%; max-width: 520px; }
+.g-table-vars { width: 100%; max-width: 480px; margin: 0 auto; }

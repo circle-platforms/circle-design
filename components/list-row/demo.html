@@ -131,3 +131,11 @@
     <li class="ch-row"><span class="ch-row-lead">{{i message-square 16}}</span><div class="ch-row-body"><button type="button" class="ch-row-title">补齐刷新令牌的测试</button><div class="ch-row-meta"><span>circle · 昨天</span></div></div><div class="ch-row-side"><span class="ch-row-actions"><button type="button" class="ch-icon-btn ch-icon-btn--sm" aria-label="置顶">{{i pin 14}}</button></span></div></li>
   </ul>
 </demo>
+
+<demo title="整行是按钮" note="工作台设置 › 帮助 的命令、选择模型、搜索结果、会话树：点一行就执行或选中它，整行是一个按钮，和列表一样宽，文字从行首开始" layout="stack" surface="1">
+  <div class="ch-list ch-list--lined" aria-label="命令">
+    <button type="button" class="ch-row"><span class="ch-row-body"><span class="ch-row-title">/help</span><span class="ch-row-meta"><span>列出斜杠命令</span></span></span><span class="ch-row-side">{{i chevron-right 13}}</span></button>
+    <button type="button" class="ch-row"><span class="ch-row-body"><span class="ch-row-title">/login</span><span class="ch-row-meta"><span>登录，或更换端点、密钥和模型</span><span>/connect</span></span></span><span class="ch-row-side">{{i chevron-right 13}}</span></button>
+    <button type="button" class="ch-row"><span class="ch-row-body"><span class="ch-row-title">/init</span><span class="ch-row-meta"><span>分析仓库并写出 AGENTS.md</span></span></span><span class="ch-row-side">{{i chevron-right 13}}</span></button>
+  </div>
+</demo>

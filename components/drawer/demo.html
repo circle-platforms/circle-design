@@ -94,6 +94,54 @@
   </div>
 </demo>
 
+<demo title="打开的文件" note="文件模式里打开一个文件：头一行是文件名和它的状态，下面一行小字写它在哪个文件夹、属于哪个工作区或子代理，只读时加一个柔和的“只读”标签，右端是模式的按钮；第二行是查看方式、是否已保存和保存；保存不了时整宽一条失败提示条；最下面一行写语言和行数。文档可以按页面阅读，图片完整地画在凹下的底上" layout="stack" surface="1">
+  <div class="g-drawer-files-open">
+    <section class="ch-drawer-file g-drawer-file" aria-label="refresh.ts">
+      <header class="ch-drawer-file-head">
+        <div class="ch-drawer-file-titles">
+          <div class="ch-drawer-file-name">{{i file-text 15}}<strong>refresh.ts</strong><span class="ch-status"><span class="ch-dot" aria-hidden="true"></span>已修改</span></div>
+          <div class="ch-drawer-file-from"><span>src/auth</span><span tabindex="0" aria-label="工作区：circle-auth">circle-auth</span></div>
+        </div>
+        <span class="ch-drawer-bar-end"><button type="button" class="ch-icon-btn ch-icon-btn--sm" aria-label="完整视图">{{i maximize-2 14}}</button><button type="button" class="ch-icon-btn ch-icon-btn--sm" aria-label="关闭文件">{{i x 15}}</button></span>
+      </header>
+      <div class="ch-drawer-file-tools">
+        <div class="ch-seg" role="group" aria-label="查看方式"><button type="button" aria-pressed="true">编辑</button><button type="button" aria-pressed="false">差异</button></div>
+        <span class="ch-drawer-file-state ch-status ch-status--warn" role="status"><span class="ch-dot" aria-hidden="true"></span>未保存的修改</span>
+        <button type="button" class="ch-btn ch-btn--primary ch-btn--sm">{{i save 13}}保存</button>
+      </div>
+      <div class="ch-banner ch-banner--page ch-banner--fail" role="alert"><div class="ch-banner-in">{{i circle-alert 16 ch-banner-icon}}<p class="ch-banner-body"><span class="ch-banner-text">磁盘上的文件已改变，编辑内容仍保留</span></p><div class="ch-banner-actions"><button type="button" class="ch-btn ch-btn--secondary ch-btn--sm">审阅磁盘改动</button></div></div></div>
+      <pre class="g-drawer-code"><span>export async function refresh(token: string) {</span><span>  const session = await sessions.find(token);</span><span>  if (session.expired) throw new AuthError(401);</span><span>  return issue(session);</span><span>}</span></pre>
+      <footer class="ch-drawer-file-foot"><span>typescript · 24 行</span></footer>
+    </section>
+    <section class="ch-drawer-file g-drawer-file" aria-label="README.md">
+      <header class="ch-drawer-file-head">
+        <div class="ch-drawer-file-titles">
+          <div class="ch-drawer-file-name">{{i file-text 15}}<strong>README.md</strong></div>
+          <div class="ch-drawer-file-from"><span>docs</span><span tabindex="0" aria-label="Agent 来源：审查">Agent 来源：审查</span><span class="ch-tag ch-tag--soft ch-tag--sm">只读</span></div>
+        </div>
+        <span class="ch-drawer-bar-end"><button type="button" class="ch-icon-btn ch-icon-btn--sm" aria-label="关闭文件">{{i x 15}}</button></span>
+      </header>
+      <div class="ch-drawer-file-tools">
+        <div class="ch-seg" role="group" aria-label="查看方式"><button type="button" aria-pressed="false">源码</button><button type="button" aria-pressed="false">差异</button><button type="button" aria-pressed="true">阅读</button></div>
+        <span class="ch-drawer-file-state ch-meta" role="status">所有改动已保存</span>
+        <button type="button" class="ch-btn ch-btn--secondary ch-btn--sm" disabled>{{i save 13}}保存</button>
+      </div>
+      <div class="ch-drawer-file-read" role="region" aria-label="文档阅读视图" tabindex="0"><div class="ch-prose"><h2>刷新令牌</h2><p>令牌过期后，客户端用刷新令牌换一个新的；刷新令牌也过期时，回到登录页。</p><ul><li>过期与吊销分开判断，都返回 401</li><li>测试：<code>npm test -- auth</code></li></ul></div></div>
+      <footer class="ch-drawer-file-foot"><span>markdown · 12 行</span></footer>
+    </section>
+    <section class="ch-drawer-file g-drawer-file g-drawer-file--short" aria-label="login.png">
+      <header class="ch-drawer-file-head">
+        <div class="ch-drawer-file-titles">
+          <div class="ch-drawer-file-name">{{i image 15}}<strong>login.png</strong></div>
+          <div class="ch-drawer-file-from"><span>docs/images</span><span>320 × 200 · 1.2 KB</span></div>
+        </div>
+        <span class="ch-drawer-bar-end"><button type="button" class="ch-icon-btn ch-icon-btn--sm" aria-label="关闭文件">{{i x 15}}</button></span>
+      </header>
+      <div class="ch-drawer-file-picture" role="region" aria-label="login.png" tabindex="0"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='200' viewBox='0 0 320 200'%3E%3Crect width='320' height='200' fill='%23f3f4f6'/%3E%3Crect x='0' y='0' width='320' height='28' fill='%23e3e6ea'/%3E%3Ccircle cx='14' cy='14' r='5' fill='%23c3c8cf'/%3E%3Crect x='96' y='64' width='128' height='16' rx='4' fill='%23c3c8cf'/%3E%3Crect x='96' y='92' width='128' height='24' rx='6' fill='%23ffffff' stroke='%23c3c8cf'/%3E%3Crect x='96' y='124' width='128' height='24' rx='6' fill='%23ffffff' stroke='%23c3c8cf'/%3E%3Crect x='96' y='158' width='128' height='24' rx='6' fill='%230a6fd1'/%3E%3C/svg%3E" alt="login.png"></div>
+    </section>
+  </div>
+</demo>
+
 <demo title="Circle 在里面工作时的框" note="终端和网页外面一圈框：Circle 在里面操作时是蓝色，等人回应时是橙色；没有颜色时也留着这圈的位置，里面的内容不变大小。网页的框平时是一条细线，颜色圈宽 4 像素" layout="row" surface="1">
   <div class="g-grid g-drawer-frames">
     <div class="g-ex"><div class="ch-drawer-frame g-drawer-frame-in" data-state="run"><span class="g-drawer-screen">$ npm test -- auth<br>✔ 登录成功后返回令牌</span></div><span class="g-ex-label">run</span></div>

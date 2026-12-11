@@ -122,7 +122,10 @@ a.ch-table-title:hover { color: var(--text-link); text-decoration: none; }
 .ch-table-wrap--legible[aria-busy="true"] tbody { opacity: .9; }
 .ch-table-wrap[aria-busy="true"] tbody:has(.ch-table-skel) { opacity: 1; }
 
+/* A table that keeps its head and frame with no rows (the workbench's variables, listed as Windows lists environment
+   variables): one row across the columns says so in the quiet colour. It is a message, not a row to choose. */
 .ch-table-empty td { padding: 32px 14px; text-align: center; color: var(--text-tertiary); }
+.ch-table tbody tr.ch-table-empty:hover td { background: transparent; }
 
 /* Narrow, for a table that folds: each row becomes a card. The primary cell is the title; the rest read "label value". */
 @container (width < 560px) {
