@@ -1,7 +1,7 @@
 /* The tool calls between two messages, folded into one quiet line; open, the step's thinking and its calls
    stacked in one block. The line takes no box of its own: it reads as part of the conversation. */
 .ch-toolgroup { display: block; min-width: 0; color: var(--text-secondary); font: var(--t-small); }
-.ch-toolgroup > summary {
+.ch-toolgroup > :is(summary, .ch-toolgroup-head) {
   display: flex;
   align-items: center;
   gap: 7px;
@@ -18,10 +18,13 @@
   transition: background-color var(--dur-fast) var(--ease-standard), color var(--dur-fast) var(--ease-standard);
 }
 .ch-toolgroup > summary::-webkit-details-marker { display: none; }
-.ch-toolgroup > summary:hover { color: var(--text-primary); background: var(--surface-hover); }
-.ch-toolgroup > summary:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 1px; }
-.ch-toolgroup:is([data-state="running"], [data-state="waiting"]) > summary { color: var(--text-secondary); }
-.ch-toolgroup[data-state="waiting"] > summary { color: var(--text-primary); }
+/* The head can be a button when the product opens the group itself (it renders the calls only while open): the same
+   line, its arrow turned by aria-expanded. */
+.ch-toolgroup-head { border: 0; background: transparent; font: inherit; text-align: start; }
+.ch-toolgroup > :is(summary, .ch-toolgroup-head):hover { color: var(--text-primary); background: var(--surface-hover); }
+.ch-toolgroup > :is(summary, .ch-toolgroup-head):focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 1px; }
+.ch-toolgroup:is([data-state="running"], [data-state="waiting"]) > :is(summary, .ch-toolgroup-head) { color: var(--text-secondary); }
+.ch-toolgroup[data-state="waiting"] > :is(summary, .ch-toolgroup-head) { color: var(--text-primary); }
 
 /* The words give way first; the counts keep theirs; the turn's clock is cut short, not wrapped. */
 .ch-toolgroup-sum { flex-shrink: 1000000; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -33,13 +36,13 @@
 .ch-toolgroup-diff .is-add { color: var(--status-pass-text); }
 .ch-toolgroup-diff .is-del { color: var(--status-fail-text); }
 .ch-toolgroup-run { flex-shrink: 1000000; min-width: 0; max-width: 320px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-tertiary); font: var(--t-code-small); }
-.ch-toolgroup[open] .ch-toolgroup-run { display: none; }
+.ch-toolgroup:is([open], :has(> .ch-toolgroup-head[aria-expanded="true"])) .ch-toolgroup-run { display: none; }
 .ch-toolgroup-clock { flex-shrink: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-tertiary); font: var(--t-num-small); font-variant-numeric: tabular-nums; }
 .ch-toolgroup-time { font: var(--t-num-small); font-variant-numeric: tabular-nums; color: var(--text-tertiary); white-space: nowrap; }
 .ch-toolgroup-end { display: inline-flex; align-items: center; gap: 8px; flex: none; }
 .ch-toolgroup-icon { flex: none; width: 14px; height: 14px; color: var(--text-tertiary); }
 .ch-toolgroup-chev { flex: none; width: 14px; height: 14px; color: var(--text-tertiary); transition: rotate var(--dur-base) var(--ease-standard); }
-.ch-toolgroup[open] .ch-toolgroup-chev { rotate: 90deg; }
+.ch-toolgroup:is([open], :has(> .ch-toolgroup-head[aria-expanded="true"])) .ch-toolgroup-chev { rotate: 90deg; }
 
 /* What leads the line: a turning ring while a call runs, the attention dot while one waits for approval. */
 .ch-toolgroup-spin { flex: none; width: 12px; height: 12px; border-radius: 50%; border: 1.5px solid var(--text-tertiary); border-right-color: transparent; animation: ch-spin var(--dur-spin) linear infinite; }

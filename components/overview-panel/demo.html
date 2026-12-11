@@ -93,3 +93,14 @@
     </details>
   </div>
 </demo>
+
+<demo title="按钮开合的卡片" note="产品自己开合时，卡片是 section，标题里放一个按钮（aria-expanded），只在打开时画出卡片的内容" layout="stack" surface="1">
+  <div class="ch-overview">
+    <div class="ch-overview-list">
+      <section class="ch-overview-card" aria-labelledby="ov-btn-h"><h3 id="ov-btn-h"><button type="button" class="ch-overview-head" aria-expanded="true" aria-controls="ov-btn-body">环境{{i chevron-down 14 ch-overview-chev}}</button></h3>
+        <div class="ch-overview-body" id="ov-btn-body"><div class="ch-overview-row">{{i laptop}}<span class="ch-overview-name">本机</span></div></div>
+      </section>
+      <section class="ch-overview-card" aria-labelledby="ov-btn-h2"><h3 id="ov-btn-h2"><button type="button" class="ch-overview-head" aria-expanded="false">后台任务{{i chevron-down 14 ch-overview-chev}}<span class="ch-overview-summary">2 个在跑</span></button></h3></section>
+    </div>
+  </div>
+</demo>

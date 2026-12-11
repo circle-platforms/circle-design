@@ -27,13 +27,15 @@
 /* Failed: one line with the cause in the failure colour; opened, what the endpoint said and what to do next. */
 .ch-stream[data-state="error"] { flex-direction: row; align-items: flex-start; gap: 4px; }
 .ch-stream-fail { flex: 1; min-width: 0; }
-.ch-stream-fail > summary { display: flex; align-items: center; gap: 7px; width: fit-content; max-width: 100%; min-height: 28px; padding: 0 6px; margin-left: -6px; border-radius: var(--radius-sm); list-style: none; cursor: pointer; transition: background-color var(--dur-fast) var(--ease-standard); }
+.ch-stream-fail > :is(summary, .ch-stream-fail-head) { display: flex; align-items: center; gap: 7px; width: fit-content; max-width: 100%; min-height: 28px; padding: 0 6px; margin-left: -6px; border-radius: var(--radius-sm); list-style: none; cursor: pointer; transition: background-color var(--dur-fast) var(--ease-standard); }
 .ch-stream-fail > summary::-webkit-details-marker { display: none; }
-.ch-stream-fail > summary:hover { background: var(--surface-hover); }
-.ch-stream-fail > summary:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 1px; }
+/* The head can be a button when the product opens the failure itself: the same line, its arrow turned by aria-expanded. */
+.ch-stream-fail-head { border: 0; background: transparent; font: inherit; text-align: start; color: inherit; }
+.ch-stream-fail > :is(summary, .ch-stream-fail-head):hover { background: var(--surface-hover); }
+.ch-stream-fail > :is(summary, .ch-stream-fail-head):focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 1px; }
 .ch-stream-cause { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--status-fail-text); font: var(--t-small); }
 .ch-stream-chev { flex: none; width: 13px; height: 13px; color: var(--text-tertiary); transition: rotate var(--dur-base) var(--ease-standard); }
-.ch-stream-fail[open] .ch-stream-chev { rotate: 90deg; }
+.ch-stream-fail:is([open], :has(> .ch-stream-fail-head[aria-expanded="true"])) .ch-stream-chev { rotate: 90deg; }
 .ch-stream-fail::details-content { interpolate-size: allow-keywords; overflow: clip; transition: block-size var(--dur-slow) var(--ease-standard), content-visibility var(--dur-slow); transition-behavior: allow-discrete; }
 /* Opening shows the content at once (a transition would keep it hidden until the next frame); only closing keeps it
    visible while the height runs out. */

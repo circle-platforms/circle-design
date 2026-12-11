@@ -12,4 +12,8 @@
 }
 .ch-mention-path { flex: 0 1 auto; min-width: 140px; font: 400 calc(12px + var(--type-shift))/calc(18px + var(--type-shift)) var(--font-sans); color: var(--text-primary); }
 .ch-mention-lang { flex: none; margin-left: 6px; white-space: nowrap; font: var(--t-caption); color: var(--text-tertiary); }
-.ch-mention :is(:hover, .is-active) > .ch-mention-lang { color: var(--text-secondary); }
+.ch-mention :is(:hover, .is-active, [aria-selected="true"]) > .ch-mention-lang { color: var(--text-secondary); }
+/* aria-selected marks the option the keys are on, as in the slash commands' list: the same tint, no check column. */
+.ch-mention > .ch-menu-item[aria-selected="true"] { background: var(--surface-pressed); }
+.ch-mention > .ch-menu-item[aria-selected]::before { content: none; }
+.ch-mention > .ch-menu-item[aria-selected] > .ch-i { margin-left: 0; }

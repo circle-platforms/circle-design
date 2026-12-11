@@ -6,11 +6,13 @@
   min-height: var(--control-height-xs);
   font: var(--t-small);
   color: var(--text-secondary);
+  max-width: 100%;
   white-space: nowrap;
 }
 .ch-wait-mark { display: inline-grid; place-items: center; flex: none; width: 16px; height: 16px; color: var(--text-tertiary); }
 .ch-wait-mark > .ch-i { width: 14px; height: 14px; }
-.ch-wait-text { color: var(--text-secondary); }
+/* A long "what" (a command) is cut short inside its row rather than pushing out of it. */
+.ch-wait-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; color: var(--text-secondary); }
 .ch-wait-elapsed { --dur-count: var(--dur-slow); font: var(--t-num-small); font-variant-numeric: tabular-nums; color: var(--text-tertiary); }
 .ch-wait-roll { display: inline-flex; align-items: baseline; gap: .25em; white-space: nowrap; }
 .ch-wait-n { display: inline-flex; }

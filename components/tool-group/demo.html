@@ -82,3 +82,15 @@
     <div class="ch-toolgroup-list"><div class="ch-toolcalls ch-toolcalls--stack" data-g-tool-group-list></div></div>
   </details>
 </demo>
+
+<demo title="按钮开合" note="产品自己开合、只在打开时画出调用时，组的头是一个按钮：样子不变，箭头跟着 aria-expanded 转" layout="stack">
+  <div class="g-col g-tool-group-col">
+    <div class="ch-toolgroup" data-state="done"><button type="button" class="ch-toolgroup-head" aria-expanded="true" aria-controls="tg-btn-list"><span class="ch-toolgroup-sum">运行了 1 条命令，读取了 2 个文件</span>{{i chevron-right 14 ch-toolgroup-chev}}</button>
+      <div class="ch-toolgroup-list" id="tg-btn-list"><div class="ch-toolcalls ch-toolcalls--stack">
+        <div class="ch-toolcall" data-state="done"><div class="ch-toolcall-row">{{i terminal 14 ch-toolcall-icon}}<span class="ch-toolcall-verb">execute</span><span class="ch-toolcall-obj">运行认证相关的测试</span><span class="ch-toolcall-end"><span class="ch-toolcall-time">12.8 秒</span>{{i check 13 ch-toolcall-done}}</span></div></div>
+        <div class="ch-toolcall" data-state="done"><div class="ch-toolcall-row">{{i file-text 14 ch-toolcall-icon}}<span class="ch-toolcall-verb">read_file</span><span class="ch-toolcall-obj">src/auth/refresh.ts</span><span class="ch-toolcall-end"><span class="ch-toolcall-time">0.4 秒</span>{{i check 13 ch-toolcall-done}}</span></div></div>
+      </div></div>
+    </div>
+    <div class="ch-toolgroup" data-state="done"><button type="button" class="ch-toolgroup-head" aria-expanded="false"><span class="ch-toolgroup-sum">编辑了 errors.ts</span><span class="ch-toolgroup-diff"><span class="is-add">+6</span><span class="is-del">−2</span></span>{{i chevron-right 14 ch-toolgroup-chev}}</button></div>
+  </div>
+</demo>

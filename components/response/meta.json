@@ -9,7 +9,7 @@
     "fade"
   ],
   "classes": [
-    "ch-reply"
+    "ch-reply", "ch-prose"
   ],
   "rules": [
     "回复不加框、不加底色、不加署名行，和用户消息的块形成对比。",

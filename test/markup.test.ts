@@ -299,3 +299,27 @@ test('class functions for the workbench\'s own elements', async () => {
     for (const name of Object.values(parts)) assert.match(css, new RegExp(`\\.${name}\\b`), `${id}: ${name}`);
   }
 });
+
+test('the conversation, composer and overview helpers name classes their style sheets draw', async () => {
+  const { readFileSync } = await import('node:fs');
+  const m = async (id: string) => import(`../components/${id}/markup.ts`);
+  const call = await m('tool-call');
+  assert.equal(call.toolCallClass(), 'ch-toolcall');
+  assert.equal(call.toolCallsClass({ stack: true }), 'ch-toolcalls ch-toolcalls--stack');
+  assert.equal((await m('response')).replyClass({ interim: true }), 'ch-reply is-interim');
+  assert.equal((await m('response')).PROSE, 'ch-prose');
+  assert.equal((await m('user-message')).msgClass({ shell: true }), 'ch-msg ch-msg--shell');
+  assert.equal((await m('model-picker')).modelMenuClass({ effort: true }), 'ch-model-menu ch-model-menu--effort');
+  assert.equal((await m('question-card')).askClass({ multi: true }), 'ch-ask ch-ask--multi');
+  assert.equal((await m('time')).whenClass({ mono: true }), 'ch-when ch-when--mono');
+  assert.equal((await m('waiting')).waitClass({ block: true }), 'ch-wait ch-wait--block');
+  assert.equal((await m('context-meter')).ctxMeterClass({ lg: true }), 'ch-ctx-meter ch-ctx-meter--lg');
+  assert.equal((await m('file-changes')).changesStateClass('fail'), 'ch-changes-state--fail');
+  const sets: [string, string][] = [['tool-call', 'TOOLCALL_PARTS'], ['tool-group', 'TOOLGROUP_PARTS'], ['streaming', 'STREAM_PARTS'], ['composer', 'COMPOSER_PARTS'], ['overview-panel', 'OVERVIEW_PARTS'], ['response', 'REPLY_PARTS'], ['user-message', 'MSG_PARTS'], ['slash-menu', 'SLASH_PARTS'], ['mention-picker', 'MENTION_PARTS'], ['plan', 'PLAN_PARTS'], ['model-picker', 'MODEL_PARTS'], ['permission-request', 'REQUEST_PARTS'], ['question-card', 'ASK_PARTS'], ['agent-tree', 'AGENTS_PARTS'], ['waiting', 'WAIT_PARTS'], ['context-meter', 'CTX_PARTS'], ['file-changes', 'CHANGES_PARTS']];
+  for (const [id, name] of sets) {
+    const parts = (await m(id))[name] as Record<string, string>;
+    assert.ok(parts && Object.keys(parts).length, `${id}: ${name}`);
+    const css = readFileSync(new URL(`../components/${id}/style.css`, import.meta.url), 'utf8');
+    for (const value of Object.values(parts)) assert.match(css, new RegExp(`\\.${value}\\b`), `${id}: ${value}`);
+  }
+});

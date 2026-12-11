@@ -30,3 +30,12 @@
     <span class="ch-stream-copy"><button type="button" class="ch-copy" aria-label="复制错误详情"><span class="ch-copy-marks">{{i copy 14 ch-copy-idle}}{{i check 14 ch-copy-done}}</span></button></span>
   </div>
 </demo>
+
+<demo title="按钮开合的失败行" note="产品自己开合时，失败行的头是按钮：样子不变，箭头跟着 aria-expanded 转" layout="stack">
+  <div class="ch-stream" data-state="error">
+    <div class="ch-stream-fail" role="alert" aria-label="操作失败">
+      <button type="button" class="ch-stream-fail-head" aria-expanded="true" aria-controls="sf-btn-body"><span class="ch-stream-cause">✖ 无法连接到模型端点</span>{{i chevron-right 13 ch-stream-chev}}</button>
+      <div class="ch-stream-fail-body" id="sf-btn-body"><pre class="ch-stream-detail">fetch failed: ECONNRESET</pre></div>
+    </div>
+  </div>
+</demo>

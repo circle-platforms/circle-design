@@ -69,6 +69,8 @@
 .ch-plan-card-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; }
 .ch-plan-card-head > .ch-i { flex: none; align-self: center; width: 14px; height: 14px; color: var(--area-workflow); }
 .ch-plan-card-head > strong { font: var(--t-body-strong); color: var(--text-primary); }
+/* Who asks, when a subagent wrote the plan: after the question, like the question card's. */
+.ch-plan-card-from { font: var(--t-caption); color: var(--text-tertiary); overflow-wrap: anywhere; }
 .ch-plan-file { align-self: flex-start; color: var(--text-secondary); font: var(--t-small); text-decoration: none; }
 .ch-plan-file:hover { color: var(--text-primary); text-decoration: underline; text-underline-offset: 2px; }
 .ch-plan-words[hidden] { display: none; }

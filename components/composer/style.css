@@ -120,8 +120,8 @@
 .ch-composer-send { background: var(--inverse-surface); color: var(--text-inverse); }
 .ch-composer-send > .ch-i { width: 16px; height: 16px; stroke-width: 2.25; }
 .ch-composer-send:hover { background: color-mix(in srgb, var(--inverse-surface) 86%, var(--surface-1)); }
-.ch-composer-send:active:not([aria-disabled="true"]), .ch-composer-pause:active { scale: .92; }
-.ch-composer-send[aria-disabled="true"] { background: var(--surface-pressed); color: var(--text-tertiary); cursor: not-allowed; }
+.ch-composer-send:active:not([aria-disabled="true"], :disabled), .ch-composer-pause:active { scale: .92; }
+.ch-composer-send:is([aria-disabled="true"], :disabled) { background: var(--surface-pressed); color: var(--text-tertiary); cursor: not-allowed; }
 .ch-composer-send:focus-visible, .ch-composer-pause:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 /* Pause is a quiet disc with a small rounded square, so the ring stays the one thing moving; paused, it shows play. */
 .ch-composer-pause { display: none; background: var(--surface-pressed); color: var(--text-primary); box-shadow: inset 0 0 0 1px var(--line-hairline); }
@@ -159,12 +159,14 @@
 .ch-composer-pending::before { content: ""; flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--status-warn); }
 
 .ch-composer-queue { margin-bottom: 10px; border-radius: 12px; box-shadow: inset 0 0 0 1px var(--line-hairline); overflow: hidden; }
-.ch-composer-queue > summary { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 7px 12px; list-style: none; color: var(--text-secondary); font: var(--t-caption); cursor: pointer; }
+.ch-composer-queue > :is(summary, .ch-composer-queue-head) { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 7px 12px; list-style: none; color: var(--text-secondary); font: var(--t-caption); cursor: pointer; }
 .ch-composer-queue > summary::-webkit-details-marker { display: none; }
-.ch-composer-queue > summary:hover { color: var(--text-primary); }
-.ch-composer-queue > summary:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -2px; border-radius: 12px; }
-.ch-composer-queue > summary > .ch-i { width: 15px; height: 15px; color: var(--text-tertiary); transition: rotate var(--dur-base) var(--ease-standard); }
-.ch-composer-queue[open] > summary > .ch-i { rotate: 180deg; }
+/* The head can be a button when the product opens the queue itself: the same line, its arrow turned by aria-expanded. */
+.ch-composer-queue-head { width: 100%; border: 0; background: transparent; font: inherit; text-align: start; }
+.ch-composer-queue > :is(summary, .ch-composer-queue-head):hover { color: var(--text-primary); }
+.ch-composer-queue > :is(summary, .ch-composer-queue-head):focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -2px; border-radius: 12px; }
+.ch-composer-queue > :is(summary, .ch-composer-queue-head) > .ch-i { width: 15px; height: 15px; color: var(--text-tertiary); transition: rotate var(--dur-base) var(--ease-standard); }
+.ch-composer-queue[open] > summary > .ch-i, .ch-composer-queue-head[aria-expanded="true"] > .ch-i { rotate: 180deg; }
 .ch-composer-queue::details-content { interpolate-size: allow-keywords; overflow: clip; transition: block-size var(--dur-slow) var(--ease-standard), content-visibility var(--dur-slow); transition-behavior: allow-discrete; }
 /* Opening shows the content at once (a transition would keep it hidden until the next frame); only closing keeps it
    visible while the height runs out. */

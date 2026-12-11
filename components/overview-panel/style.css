@@ -17,8 +17,12 @@
 .ch-overview-head { display: flex; align-items: center; gap: 6px; min-height: 26px; list-style: none; cursor: pointer; user-select: none; font: var(--t-body-strong); }
 .ch-overview-head::-webkit-details-marker { display: none; }
 .ch-overview-head:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; border-radius: var(--radius-xs); }
+/* The head can be a button, inside the card's heading, when the product opens the card itself: the same title row,
+   its arrow turned by aria-expanded; the heading adds nothing of its own. */
+.ch-overview-card > :is(h2, h3, h4) { margin: 0; font: inherit; }
+button.ch-overview-head { width: 100%; padding: 0; border: 0; background: transparent; color: inherit; text-align: start; }
 .ch-overview-chev { width: 14px; height: 14px; color: var(--text-tertiary); rotate: -90deg; transition: rotate var(--dur-base) var(--ease-standard); }
-.ch-overview-card[open] .ch-overview-chev { rotate: 0deg; }
+.ch-overview-card[open] .ch-overview-chev, .ch-overview-head[aria-expanded="true"] .ch-overview-chev { rotate: 0deg; }
 .ch-overview-card.is-link .ch-overview-chev { rotate: 0deg; }
 .ch-overview-summary { display: flex; align-items: center; gap: 8px; min-width: 0; margin-left: auto; overflow: hidden; color: var(--text-tertiary); font: var(--t-small); white-space: nowrap; text-overflow: ellipsis; }
 .ch-overview-card::details-content { interpolate-size: allow-keywords; overflow: clip; contain: layout; transition: block-size var(--dur-slow) var(--ease-standard), content-visibility var(--dur-slow); transition-behavior: allow-discrete; }

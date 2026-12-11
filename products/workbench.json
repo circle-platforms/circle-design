@@ -38,6 +38,25 @@
     "progress",
     "meter",
     "spinner",
-    "dropdown-menu"
+    "dropdown-menu",
+    "tool-call",
+    "tool-group",
+    "streaming",
+    "response",
+    "user-message",
+    "overview-panel",
+    "context-meter",
+    "background-tasks",
+    "file-changes",
+    "agent-tree",
+    "composer",
+    "model-picker",
+    "slash-menu",
+    "mention-picker",
+    "permission-request",
+    "question-card",
+    "plan",
+    "waiting",
+    "time"
   ]
 }
