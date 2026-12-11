@@ -43,6 +43,10 @@ dialog.ch-dialog[open]::backdrop { opacity: 1; backdrop-filter: blur(var(--swap-
 .ch-dialog-body > p { margin: 0; }
 .ch-dialog--long .ch-dialog-head { padding-bottom: 12px; box-shadow: inset 0 -1px 0 var(--line-hairline); }
 .ch-dialog--long .ch-dialog-body { padding-top: 14px; }
+/* A dialog's own index at the start of its body (settings: a search over its groups and sections, the one shown pressed),
+   beside the page it shows: a hairline at the index's end; under 721 px it stands over the page, a hairline under it. */
+.ch-dialog-index { display: flex; flex-direction: column; gap: 10px; min-width: 0; min-height: 0; padding: 14px 10px 10px; box-shadow: inset -1px 0 0 var(--line-hairline); }
+@media (max-width: 720px) { .ch-dialog-index { box-shadow: inset 0 -1px 0 var(--line-hairline); } }
 .ch-dialog-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; flex: none; padding: 14px 22px; box-shadow: inset 0 1px 0 var(--line-hairline); }
 .ch-dialog-note { margin-right: auto; font: var(--t-caption); color: var(--text-tertiary); }
 /* A picture shown large (a screenshot): whole, centred, within the window's height. */

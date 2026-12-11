@@ -94,3 +94,21 @@
   {{case dialog/opener}}
   {{case dialog/console}}
 </demo>
+
+<demo title="带索引的对话框" note="工作台的设置：标题下面一条细线（ch-dialog--long）；正文左边是对话框自己的索引（ch-dialog-index），右边是选中的那一页；窗口窄于 720 像素时索引排到上面，下面一条细线" layout="center" surface="0">
+  <div class="ch-dialog ch-dialog--long g-dialog-indexed" role="dialog" aria-labelledby="g-dlg-idx-title">
+    <div class="ch-dialog-head"><div class="ch-dialog-titles"><h2 class="ch-dialog-title" id="g-dlg-idx-title">设置</h2></div><button type="button" class="ch-icon-btn ch-icon-btn--sm" aria-label="关闭">{{i x 14}}</button></div>
+    <div class="ch-dialog-body g-dialog-indexed-body">
+      <nav class="ch-dialog-index" aria-label="设置的各页">
+        <label class="ch-input ch-search ch-input--sm">{{i search 14}}<input type="search" aria-label="搜索设置" placeholder="搜索…"></label>
+        <p class="ch-wb-side-label">通用</p>
+        <button type="button" class="ch-wb-sitem" aria-current="page">外观</button>
+        <button type="button" class="ch-wb-sitem">会话</button>
+        <button type="button" class="ch-wb-sitem">快捷键</button>
+      </nav>
+      <div class="g-dialog-indexed-page">
+        <header class="ch-page-head"><div class="ch-page-head-top"><div class="ch-page-head-main"><h1 class="ch-page-head-title">外观</h1><p class="ch-page-head-facts"><span>此窗口的主题、文字大小和语言。</span></p></div></div></header>
+      </div>
+    </div>
+  </div>
+</demo>
