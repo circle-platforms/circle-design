@@ -215,6 +215,7 @@
   <div class="g-change"><span class="g-change-was">新会话的欢迎是工作台自己画的：欢迎语的字号和字距、项目名下面的线、写着信任状态和文件夹的那个描边的圆角按钮、“我的机器人”、下面一行说明文件的小字按钮</span><span class="g-change-now">框架补上新会话的欢迎（0.17.0）：欢迎语 ch-wb-greet（24 像素，500），项目名 ch-wb-greet-name 下面一条线；文件夹和“我的机器人”用顶栏同样的小标签 ch-wb-where（信任状态、文件夹名、从开头省略的辅助色路径）；说明文件是一行辅助小字里的次要链接。WB_PARTS 补上 greet、greetName，测试核对它的每个类名都画在样式里</span></div>
   <div class="g-change"><span class="g-change-was">表格的空行（ch-table-empty）有样式却没有示例和类名常量，悬停时和别的行一样变色；工作台的变量表自己写了这一行的居中、字体和不变色</span><span class="g-change-now">TABLE_PARTS 补上 empty（0.17.0），空行悬停不变色，展示站补上留着表头的空表；工作台设置里的变量和机密没有内容时用它</span></div>
   <div class="g-change"><span class="g-change-was">列表行只有标题是链接或按钮的写法；整行是一个按钮时（工作台的命令、模型、搜索结果、会话树）按钮的文字照浏览器默认居中，工作台在四处自己写了宽度和左对齐，设置 › 帮助 的命令列表漏了，命令名居中在行的中间</span><span class="g-change-now">补上整行是按钮的行（0.17.0，button.ch-row）：和列表一样宽，文字从行首开始，聚焦时整行一圈焦点环；展示站补上示例</span></div>
+  <div class="g-change"><span class="g-change-was">新会话欢迎的示例里，文件夹标签最宽 360 像素，在 375 像素宽的展示站上比示例框宽，伸出 12 像素（产品里同样的标签遇到长路径也会伸出窄窗口）</span><span class="g-change-now">示例里的文件夹标签不超过示例框的宽度，长路径从开头省略（0.17.0）；工作台给自己的文件夹标签加了同样的上限</span></div>
   <div class="g-change"><span class="g-change-was">字体用系统自带的：SF Pro 与苹方、Segoe UI 与微软雅黑，中文由 Circle CJK 缩到 92%，不带字体文件，各平台长得不一样</span><span class="g-change-now">字体是 IBM Plex Sans、IBM Plex Sans SC 和 IBM Plex Mono（所有者 2026-12-09 定，0.9.0）：文件随包发布，按字符范围分片，页面用到哪片才下载哪片；中文同样缩到 92%；系统字体留作下载完之前的后备</span></div>
   <div class="g-change"><span class="g-change-was">文字规则在旧规范的“文字”一节</span><span class="g-change-now">搬成基础里的“用语”一页，规范只在这里改</span></div>
 </div>

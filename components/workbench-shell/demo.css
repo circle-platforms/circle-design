@@ -4,7 +4,7 @@
 .g-wbs-app { position: absolute; top: 0; left: 0; transform-origin: 0 0; }
 .g-wbs-thumb-view { position: relative; width: 238px; height: 126px; overflow: hidden; border-radius: 8px; box-shadow: 0 0 0 1px var(--line-hairline); }
 .g-wbs-thumb { --wb-h: 760px; position: absolute; top: 0; left: 0; width: 1440px; height: 760px; transform: scale(.1653); transform-origin: 0 0; }
-.g-wbs-welcome { display: flex; flex-direction: column; align-items: center; gap: 19px; padding: 40px 10px; text-align: center; }
-.g-wbs-folder { max-width: 360px; }
+.g-wbs-welcome { display: flex; flex-direction: column; align-items: center; gap: 19px; width: 100%; min-width: 0; padding: 40px 10px; text-align: center; }
+.g-wbs-folder { max-width: min(360px, 100%); }
 .g-wbs-path { min-width: 0; overflow: hidden; text-overflow: ellipsis; direction: rtl; text-align: left; }
 .g-wbs-files { display: flex; gap: 10px; }
