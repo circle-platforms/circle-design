@@ -2,6 +2,8 @@
 CH.init('.ch-seg', (seg) => {
   const options = () => [...seg.querySelectorAll(':scope > [role="radio"]')];
   const usable = () => options().filter((o) => o.getAttribute('aria-disabled') !== 'true');
+  /* A toggle group (buttons with aria-pressed) has no radios to glide between: its pressed option keeps its own block. */
+  if (!options().length) return;
 
   const measure = (instant) => {
     const on = options().find((o) => o.getAttribute('aria-checked') === 'true');
