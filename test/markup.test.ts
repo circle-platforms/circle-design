@@ -244,6 +244,18 @@ test('section: the heading line with its count and actions, a text under it; nam
   assert.equal(toHtml(section({ block: true, children: 'x' })), '<section class="ch-section ch-section--block">x</section>');
 });
 
+test('meter: drawn without style, the amount and the reminder line as the SVG rectangles\' own geometry', async () => {
+  const { meter } = await import('../components/meter/markup.ts');
+  assert.equal(toHtml(meter({ label: '私人空间容量', value: '已用 3.2 GB / 上限 5.0 GB', used: 3.2, max: 5, mark: 0.8, valueText: '已用 3.2 GB，上限 5.0 GB', note: '剩余 1.8 GB' })),
+    '<div class="ch-meter"><div class="ch-meter-head"><span class="ch-meter-label">私人空间容量</span><span class="ch-meter-value">已用 3.2 GB / 上限 5.0 GB</span></div><div class="ch-meter-track" role="meter" aria-label="私人空间容量" aria-valuemin="0" aria-valuemax="5" aria-valuenow="3.2" aria-valuetext="已用 3.2 GB，上限 5.0 GB"><svg class="ch-meter-bar" aria-hidden="true" focusable="false"><rect class="ch-meter-bar-fill" width="64%" height="100%" rx="4"></rect><rect class="ch-meter-bar-limit" x="80%" width="2" height="100%"></rect></svg></div><span class="ch-meter-note">剩余 1.8 GB</span></div>');
+  // Past the limit: full, the value read out stays at the limit; the state and the thin track on the meter.
+  const over = toHtml(meter({ label: raw('<b>L</b>'), name: 'L', used: 5.6, max: 5, state: 'over', thin: true, valueText: 'v' }));
+  assert.match(over, /^<div class="ch-meter ch-meter--thin" data-state="over"><div class="ch-meter-head"><span class="ch-meter-label"><b>L<\/b><\/span><\/div><div class="ch-meter-track" role="meter" aria-label="L" aria-valuemin="0" aria-valuemax="5" aria-valuenow="5" aria-valuetext="v"><svg class="ch-meter-bar" aria-hidden="true" focusable="false"><rect class="ch-meter-bar-fill" width="100%" height="100%" rx="2"><\/rect><\/svg><\/div><\/div>$/);
+  // A little used still shows; nothing used draws no fill. No style attribute anywhere.
+  assert.match(toHtml(meter({ label: 'x', used: 1, max: 100000, valueText: 'v' })), /width="1%"/);
+  assert.doesNotMatch(toHtml(meter({ label: 'x', used: 0, max: 10, valueText: 'v' })), /ch-meter-bar-fill|style=/);
+});
+
 test('every gallery case renders', async () => {
   const { readdirSync, existsSync } = await import('node:fs');
   let count = 0;

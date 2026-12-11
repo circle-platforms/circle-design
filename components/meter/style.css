@@ -17,6 +17,15 @@
 .ch-meter[data-state="over"] .ch-meter-value b { color: var(--status-fail-text); }
 .ch-meter--thin .ch-meter-track { height: 4px; border-radius: 2px; }
 .ch-meter--thin .ch-meter-fill { border-radius: 2px; }
+/* Drawn by markup alone (meter()), for pages whose content security policy refuses style attributes: an SVG fills the
+   track and its rectangles carry the amount and the reminder line as their own width and x. The state colours it the
+   same way; the reminder line is a gap in the ground colour. */
+.ch-meter-bar { display: block; flex: 1; width: 100%; height: 100%; overflow: hidden; }
+.ch-meter-bar-fill { fill: var(--s, var(--area-chart)); transition: fill var(--dur-base) var(--ease-standard); }
+.ch-meter[data-state="near"] .ch-meter-bar-fill { --s: var(--status-warn); }
+.ch-meter[data-state="over"] .ch-meter-bar-fill { --s: var(--status-fail); }
+.ch-meter-bar-limit { fill: var(--chart-ground, var(--surface-1)); }
+
 /* Parts of the used amount: categorical segments in fixed order, the rest of the track stays grey. */
 .ch-meter-track.has-parts .ch-meter-fill { border-radius: 1px; }
 .ch-meter-track.has-parts .ch-meter-fill:first-child { border-radius: 4px 1px 1px 4px; }
@@ -24,8 +33,10 @@
 @media (forced-colors: active) {
   .ch-meter-track { border: 1px solid CanvasText; }
   .ch-meter-fill { background: CanvasText; }
+  .ch-meter-bar-fill { fill: CanvasText; }
 }
 
 /* First sight: the fill stretches from the start of the track. */
 .ch-meter.is-armed .ch-meter-fill { transform-origin: 0 50%; animation: ch-grow-x var(--dur-grow) var(--ease-enter) both paused; animation-delay: calc(var(--i, 0) * var(--stagger)); }
-.ch-meter.is-seen .ch-meter-fill { animation-play-state: running; }
+.ch-meter.is-armed .ch-meter-bar-fill { transform-box: view-box; transform-origin: 0 50%; animation: ch-grow-x var(--dur-grow) var(--ease-enter) both paused; }
+.ch-meter.is-seen :is(.ch-meter-fill, .ch-meter-bar-fill) { animation-play-state: running; }
