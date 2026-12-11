@@ -103,6 +103,17 @@
   </div>
 </demo>
 
+<demo title="留着表头的空表（工作台）" note="工作台设置里的变量照 Windows 列环境变量的样子：没有变量时仍画表头和外框，表体一行横跨各列的辅助色说明，悬停不变色、不能选；新建、编辑、删除在表下面" layout="stack">
+  <div class="ch-table-wrap ch-table-wrap--fixed g-table-vars">
+    <div class="ch-table-scroll">
+      <table class="ch-table">
+        <thead><tr><th>变量</th><th>值</th></tr></thead>
+        <tbody><tr class="ch-table-empty"><td colspan="2">还没有变量</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+</demo>
+
 <demo title="加载" note="左：异步加载的表第一次用占位行保留布局（组件库准备的，控制台由服务器出页，没有占位行）。右：换页或刷新时保留原内容并变淡，新内容到了再替换" layout="fill" replay>
   <div class="g-table-pair">
     <div class="ch-table-wrap" aria-busy="true" data-g-table-first>
