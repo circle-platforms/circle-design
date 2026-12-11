@@ -62,3 +62,16 @@ test('a card\'s flush body: a table, a list and an empty state each in their own
   assert.match(css, /\.ch-list--flush > \.ch-row \{ padding: 12px 20px; border-radius: 0; \}/);
   assert.match(css, /\.ch-empty--card \{ padding: var\(--space-5\); \}/);
 });
+
+test('a page nobody is signed in to: one panel, the brand, the head, the body and the foot, wide when asked', async () => {
+  const { signInShell } = await import('../components/app-shell/markup.ts');
+  assert.equal(toHtml(signInShell({ brand: h('div', { class: 'ch-brand' }), head: h('header', null, 'H'), body: h('form', null, 'F'), bodyAttrs: { 'data-sign-in-content': true }, foot: 'T', wide: true, attrs: { 'data-sign-in': true } })),
+    '<main class="ch-app-signin ch-app-signin--wide" data-sign-in><div class="ch-brand"></div><header>H</header><div class="ch-app-signin-body" data-sign-in-content><form>F</form></div><footer class="ch-app-signin-foot">T</footer></main>');
+  assert.equal(toHtml(signInShell({ brand: 'B', body: 'C' })), '<main class="ch-app-signin">B<div class="ch-app-signin-body">C</div></main>');
+  const { cssFor } = await import('../lib/render.mjs');
+  const css = cssFor(['app-shell', 'text-field', 'error-state']);
+  assert.match(css, /body:has\(> \.ch-app-signin\) \{ display: flex; min-height: 100vh;/);
+  assert.match(css, /\.ch-app-signin-body form \{ display: flex; flex-direction: column; gap: var\(--space-4\); margin: 0; \}/);
+  assert.match(css, /\.ch-field-error \{[^}]*overflow-wrap: anywhere; \}/);
+  assert.match(css, /\.ch-error-title \{[^}]*overflow-wrap: anywhere; \}/);
+});

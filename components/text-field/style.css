@@ -5,7 +5,8 @@
 .ch-field-opt { margin-left: 2px; font: var(--t-caption); color: var(--text-tertiary); font-weight: 400; }
 .ch-field-foot { display: flex; align-items: flex-start; gap: 12px; min-width: 0; }
 .ch-field-hint { margin: 0; font: var(--t-caption); color: var(--text-tertiary); text-wrap: pretty; }
-.ch-field-error { display: flex; align-items: flex-start; gap: 6px; margin: 0; font: var(--t-caption); color: var(--status-fail-text); text-wrap: pretty; }
+/* An error's long word (a path, a name with no spaces) breaks anywhere rather than widening a narrow panel. */
+.ch-field-error { display: flex; align-items: flex-start; gap: 6px; margin: 0; font: var(--t-caption); color: var(--status-fail-text); text-wrap: pretty; overflow-wrap: anywhere; }
 .ch-field-error > .ch-i { width: 13px; height: 13px; margin-top: 2.5px; }
 .ch-field-count { margin-left: auto; flex: none; font: var(--t-num-small); font-variant-numeric: tabular-nums; color: var(--text-tertiary); }
 .ch-field-count.is-near { color: var(--status-warn-text); }

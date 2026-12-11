@@ -3,7 +3,11 @@ import { h } from '../../lib/markup.ts';
 import { inspector } from '../inspector/markup.ts';
 import { table } from '../data-table/markup.ts';
 import { dialogLink, fragmentDialog } from '../dialog/markup.ts';
-import { appShell } from './markup.ts';
+import { pageHead } from '../page-header/markup.ts';
+import { hubMark } from '../sidebar/markup.ts';
+import { field } from '../text-field/markup.ts';
+import { button } from '../button/markup.ts';
+import { appShell, signInShell } from './markup.ts';
 
 const nav = () => h('nav', { class: 'ch-nav', 'aria-label': '主导航' },
   h('div', { class: 'ch-nav-head' }, h('a', { class: 'ch-nav-brand', href: '#' }, h('span', { class: 'ch-nav-word' }, 'circle-hub'))),
@@ -37,6 +41,19 @@ export const cases = {
       fragmentDialog({ id: 'demo-shell-dialog', title: '知识版本记录', body: h('p', null, '这个对话框写在详情栏里，打开时盖住整页。'), close: '关闭' }),
     ] }) },
   }))),
+  // 登录：没有导航，页面中间一块面板；标志、页头、表单（字段和按钮和面板一样宽），底部右边是主题切换。
+  signin: () => h('div', { class: 'g-shell-ground' }, signInShell({
+    brand: h('div', { class: 'ch-brand' }, hubMark(22), h('span', { class: 'ch-brand-word' }, 'circle-hub')),
+    head: pageHead({ title: '登录' }),
+    body: h('form', { method: 'post', action: '#' },
+      field({ label: '用户名', control: h('div', { class: 'ch-input' }, h('input', { name: 'username', autocomplete: 'username' })) }),
+      field({ label: '密码', control: h('div', { class: 'ch-input' }, h('input', { type: 'password', name: 'password', autocomplete: 'current-password' })) }),
+      button({ type: 'submit', variant: 'primary', children: '登录' })),
+    foot: h('div', { class: 'ch-seg', role: 'radiogroup', 'aria-label': '主题' },
+      h('button', { type: 'button', role: 'radio', 'aria-checked': 'true', tabindex: '0' }, '跟随系统'),
+      h('button', { type: 'button', role: 'radio', 'aria-checked': 'false', tabindex: '-1' }, '浅色'),
+      h('button', { type: 'button', role: 'radio', 'aria-checked': 'false', tabindex: '-1' }, '深色')),
+  })),
   // 总览：没有详情栏，主区占满导航右边。
   wide: () => h('div', { class: 'g-shell-case' }, appShell({
     nav: nav(),

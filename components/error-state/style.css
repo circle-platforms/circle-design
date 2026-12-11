@@ -18,7 +18,8 @@
 .ch-error--inline .ch-error-actions { margin-top: var(--space-2); }
 
 .ch-error-art { display: flex; margin-bottom: var(--space-3); }
-.ch-error-title { margin: 0; display: flex; align-items: center; gap: 8px; font: var(--t-section-title); color: var(--text-primary); text-wrap: balance; }
+/* A title's long word (a path, a name with no spaces) breaks anywhere rather than widening a narrow panel. */
+.ch-error-title { margin: 0; display: flex; align-items: center; gap: 8px; font: var(--t-section-title); color: var(--text-primary); text-wrap: balance; overflow-wrap: anywhere; }
 .ch-error-title > .ch-i { color: var(--status-fail); }
 .ch-error-text { margin: 0; max-width: 52ch; font: var(--t-small); color: var(--text-secondary); text-wrap: pretty; }
 .ch-error-fix { margin: 0; max-width: 52ch; font: 500 calc(13px + var(--type-shift))/calc(20px + var(--type-shift)) var(--font-sans); color: var(--text-primary); text-wrap: pretty; }
