@@ -29,9 +29,12 @@ export interface FigureText {
   tableLabel: string;
   /** Every mark keeps 3:1 against the ground while others are pointed at or the figure reloads (ch-figure--legible). */
   legible?: boolean;
+  /** The figure shows no title of its own: the head of the card it fills already names it. The title stays for assistive
+   *  technology (ch-figure--untitled). */
+  untitled?: boolean;
 }
 
-const figureClass = (text: FigureText) => cx('ch-figure', text.legible && 'ch-figure--legible');
+const figureClass = (text: FigureText) => cx('ch-figure', text.legible && 'ch-figure--legible', text.untitled && 'ch-figure--untitled');
 
 // Drawn at its own size at most (the text stays the size it was drawn at); narrower where the plot is narrower.
 const svgAttrs = (width: number, height: number, label: string, role = 'img') => ({ class: 'ch-figure-svg', width, height, viewBox: `0 0 ${width} ${height}`, role, 'aria-label': label });

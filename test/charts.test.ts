@@ -94,3 +94,13 @@ test('a legible figure: every kind writes its modifier, which keeps the dimmed a
   assert.match(css, /\.ch-bars\.is-dim \.ch-bars-col:not\(\.is-hot\) \{ opacity: var\(--chart-dim, \.45\); \}/);
   assert.match(css, /\.ch-figure\.is-loading \.ch-figure-plot \{ opacity: var\(--chart-loading, \.5\); \}/);
 });
+
+test('an untitled figure: its card names it, the title is read and not shown', async () => {
+  const out = toHtml(chart({ ...words, kind: 'bar', title: '每日运行次数', level: 3, untitled: true, legible: true, points: [{ label: 'a', values: [1] }], series: [{ name: 'n' }] }));
+  assert.match(out, /^<figure class="ch-figure ch-figure--legible ch-figure--untitled" data-chart=""><figcaption class="ch-figure-head"><h3 class="ch-figure-title">每日运行次数<\/h3>/);
+  assert.match(toHtml(parts({ title: 'P', tableLabel: '以表格查看', format: fmt, head: ['状态', '数量'], untitled: true, rows: [{ name: 'a', value: 1, s: 'pass' }] })), /^<figure class="ch-figure ch-figure--untitled">/);
+  const { cssFor } = await import('../lib/render.mjs');
+  const css = cssFor(['chart-parts']);
+  assert.match(css, /\.ch-figure--untitled \.ch-figure-title \{ position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset\(50%\); white-space: nowrap; \}/);
+  assert.match(css, /\.ch-figure--untitled \.ch-figure-head \{ min-height: 0; \}/);
+});

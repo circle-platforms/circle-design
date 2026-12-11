@@ -23,6 +23,10 @@
 .ch-figure-title { margin: 0; font: 600 calc(13px + var(--type-shift))/calc(20px + var(--type-shift)) var(--font-sans); color: var(--text-primary); }
 .ch-figure-note { font: var(--t-caption); color: var(--text-tertiary); }
 .ch-figure-head > .ch-legend, .ch-legend--end { margin-left: auto; }
+/* Untitled: the head of the card the figure fills already names it, so its own title is read, not shown, and its head
+   keeps no room for it. */
+.ch-figure--untitled .ch-figure-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.ch-figure--untitled .ch-figure-head { min-height: 0; }
 .ch-figure-plot { position: relative; min-width: 0; border-radius: var(--radius-sm); transition: opacity var(--dur-base) var(--ease-standard); }
 .ch-figure-plot:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 4px; }
 .ch-figure.is-loading .ch-figure-plot { opacity: var(--chart-loading, .5); }
