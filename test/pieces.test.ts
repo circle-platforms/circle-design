@@ -217,3 +217,8 @@ test('what an opened row says first reads as one statement: body text, primary c
   assert.equal(ROW_PARTS.moreText, 'ch-row-more-text');
   assert.match(cssFor(['list-row']), /\.ch-row-more-text \{ margin: 0; max-width: 62ch; font: var\(--t-body\); color: var\(--text-primary\); \}/);
 });
+
+test('words kept on one line outside a table: a number with its unit, a count, a version\'s name (ch-nowrap)', async () => {
+  const { cssFor } = await import('../lib/render.mjs');
+  assert.match(cssFor([]), /\n\.ch-nowrap \{ white-space: nowrap; \}/);
+});
