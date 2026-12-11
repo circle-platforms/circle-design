@@ -52,6 +52,10 @@
 .ch-source-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font: var(--t-caption); color: var(--text-tertiary); }
 .ch-source-open { display: inline-flex; align-items: center; gap: 3px; margin-left: auto; color: var(--text-link); font: 500 calc(12px + var(--type-shift))/calc(18px + var(--type-shift)) var(--font-sans); white-space: nowrap; }
 .ch-source-open > .ch-i { width: 12px; height: 12px; }
+/* The workbench opens the original from a button (the desktop opens it): the link's look, its underline on hover. */
+button.ch-source-open { padding: 0; border: 0; background: none; cursor: pointer; }
+button.ch-source-open:hover { text-decoration: underline; text-underline-offset: 2px; }
+button.ch-source-open:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; border-radius: var(--radius-xs); }
 .ch-source-state + .ch-source-open { margin-left: 0; }
 .ch-source-head > .ch-source-at:last-child { margin-left: auto; }
 

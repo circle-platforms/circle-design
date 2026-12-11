@@ -66,6 +66,7 @@
     "popover",
     "file-icon",
     "knowledge-row",
-    "memory-item"
+    "memory-item",
+    "source-block"
   ]
 }
