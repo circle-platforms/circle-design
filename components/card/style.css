@@ -22,8 +22,9 @@
 .ch-card-titles { display: flex; flex: 1 1 190px; flex-direction: column; align-items: flex-start; gap: 5px; min-width: 0; }
 .ch-card-titles > .ch-card-title { font: var(--t-body-strong); }
 .ch-card-titles > .ch-card-meta { margin: 0; }
-.ch-card-body--stack { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
-.ch-card-body--stack > * { max-width: 100%; }
+.ch-card-body--stack { display: flex; flex-direction: column; gap: 12px; }
+/* Blocks (a banner, a form, a row of actions) take the body's width; a lone button or link keeps its own. */
+.ch-card-body--stack > :is(a, button) { align-self: flex-start; max-width: 100%; }
 
 /* Rows of a flush body: one link a row, the thing's name as text, what it owes at the end. */
 .ch-card-list { display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; }
