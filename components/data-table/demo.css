@@ -9,3 +9,4 @@
 .g-table-pair .g-col > :first-child { width: 100%; }
 .g-table-narrow { max-width: 360px !important; }
 .g-table-card { width: 100%; max-width: 270px; zoom: .9; }
+.g-table-tight { width: 100%; max-width: 520px; }

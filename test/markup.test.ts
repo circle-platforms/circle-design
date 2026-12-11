@@ -143,6 +143,27 @@ test('table: the frame clips, the named region inside it scrolls, the caption na
   assert.ok(!named.includes('表格'));
 });
 
+test('table columns: the selection cell, a column of numbers, one kept to a line, the least width, the main cell', () => {
+  const t = toHtml(table({ label: 'K', columns: [{ head: '选择', check: true }, { head: '陈述', primary: true, min: 'md' }, { head: '类型', nowrap: true }, { head: '被引用', num: true }],
+    rows: [{ cells: [{ value: raw('<input type="checkbox" class="ch-table-checkbox">') }, { value: 'S' }, { value: '行为' }, { value: '38' }] }, { cells: [{ value: '' }, { value: 'T' }, { value: '定义' }, { value: '未记录', num: false }] }] }));
+  assert.match(t, /<thead><tr><th scope="col" class="ch-table-check">选择<\/th><th scope="col" class="is-min-md">陈述<\/th><th scope="col">类型<\/th><th scope="col" class="is-num">被引用<\/th><\/tr><\/thead>/);
+  assert.match(t, /<tr><td class="ch-table-check"><input type="checkbox" class="ch-table-checkbox"><\/td><td class="is-primary">S<\/td><td class="is-nowrap">行为<\/td><td class="is-num">38<\/td><\/tr>/);
+  // A cell's own num: false keeps one text cell of a number column as text.
+  assert.match(t, /<td class="is-nowrap">定义<\/td><td>未记录<\/td><\/tr>/);
+  assert.match(t, /^<div class="ch-table-wrap"><div class="ch-table-scroll"/);
+});
+
+test('table layouts: columns as wide as their text, folding rows with their labels, many columns pad less', () => {
+  const folded = toHtml(table({ label: 'F', fold: true, columns: [{ head: '选择', check: true }, { head: '陈述', primary: true }, { head: '类型' }, { head: raw('<span title="x">状态</span>'), label: '状态' }, { head: raw('<b>未命名</b>') }],
+    rows: [{ cells: [{ value: '' }, { value: 'S' }, { value: '行为' }, { value: '已验证' }, { value: 'v' }] }] }));
+  assert.match(folded, /^<div class="ch-table-wrap ch-table-wrap--fold">/);
+  // Only the cells read as "label value" carry a label: not the selection cell, not the main cell, not a head that is not text.
+  assert.match(folded, /<tbody><tr><td class="ch-table-check"><\/td><td class="is-primary">S<\/td><td data-label="类型">行为<\/td><td data-label="状态">已验证<\/td><td>v<\/td><\/tr><\/tbody>/);
+  assert.match(toHtml(table({ label: 'M', width: 'content', tight: true, columns: [], rows: [] })), /^<div class="ch-table-wrap ch-table-wrap--content ch-table-wrap--tight">/);
+  // The names of tables still reach those in a frame with modifiers.
+  assert.ok(nameTables(toHtml(table({ label: '表格', fold: true, view: 'v', columns: [], rows: [] })), '知识', '表格').includes('aria-label="知识"><table class="ch-table" data-view="v"><caption class="ch-visually-hidden">知识</caption>'));
+});
+
 test('crumbs: levels as links, the page as a link to itself; data-collapse only when asked', () => {
   assert.equal(toHtml(crumbs({ label: '位置', above: [{ href: '/a?x=1&y=2', label: '任务' }], current: '生成 <用例>' })),
     '<nav class="ch-crumbs" aria-label="位置"><ol class="ch-crumbs-list"><li class="ch-crumbs-item"><a class="ch-crumbs-link" href="/a?x=1&amp;y=2">任务</a></li><li class="ch-crumbs-item"><a class="ch-crumbs-current" href="" aria-current="page">生成 &lt;用例&gt;</a></li></ol></nav>');
@@ -287,6 +308,7 @@ test('class functions for the workbench\'s own elements', async () => {
   assert.equal(codeClass({ plain: true, wrap: true }), 'ch-code ch-code--plain ch-code--wrap');
   const { tableWrapClass, tableClass, TABLE_PARTS } = await import('../components/data-table/markup.ts');
   assert.equal(tableWrapClass({ flush: true, fixed: true }), 'ch-table-wrap ch-table-wrap--flush ch-table-wrap--fixed');
+  assert.equal(tableWrapClass({ content: true, fold: true, tight: true }), 'ch-table-wrap ch-table-wrap--content ch-table-wrap--fold ch-table-wrap--tight');
   assert.equal(tableClass(), 'ch-table');
   assert.equal(TABLE_PARTS.scroll, 'ch-table-scroll');
   const { techClass, TECH_PARTS } = await import('../components/tech-details/markup.ts');
@@ -314,7 +336,7 @@ test('class functions for the workbench\'s own elements', async () => {
   assert.equal(countClass({ pill: true }), 'ch-count ch-count--pill');
   const { meterClass, METER_PARTS } = await import('../components/meter/markup.ts');
   assert.equal(meterClass({ thin: true }), 'ch-meter ch-meter--thin');
-  for (const [id, parts] of [['banner', BANNER_PARTS], ['error-state', ERROR_PARTS], ['meter', METER_PARTS], ['text-field', FIELD_PARTS], ['section', SECTION_PARTS], ['section', SETTING_PARTS], ['code-block', CODE_PARTS], ['code-block', CODE_TOKENS], ['tech-details', TECH_PARTS], ['toolbar', TOOLBAR_PARTS], ['list-row', ROW_PARTS], ['radio', RADIO_PARTS], ['checkbox', CHECK_PARTS], ['tree-view', TREE_PARTS], ['drawer', DRAWER_PARTS], ['thinking', THINK_PARTS], ['diff', Object.fromEntries(Object.entries(DIFF_PARTS).filter(([key]) => key !== 'add' && key !== 'del'))]] as const) {
+  for (const [id, parts] of [['banner', BANNER_PARTS], ['error-state', ERROR_PARTS], ['meter', METER_PARTS], ['text-field', FIELD_PARTS], ['section', SECTION_PARTS], ['section', SETTING_PARTS], ['code-block', CODE_PARTS], ['code-block', CODE_TOKENS], ['tech-details', TECH_PARTS], ['toolbar', TOOLBAR_PARTS], ['data-table', TABLE_PARTS], ['list-row', ROW_PARTS], ['radio', RADIO_PARTS], ['checkbox', CHECK_PARTS], ['tree-view', TREE_PARTS], ['drawer', DRAWER_PARTS], ['thinking', THINK_PARTS], ['diff', Object.fromEntries(Object.entries(DIFF_PARTS).filter(([key]) => key !== 'add' && key !== 'del'))]] as const) {
     const css = readFileSync(new URL(`../components/${id}/style.css`, import.meta.url), 'utf8');
     for (const name of Object.values(parts)) assert.match(css, new RegExp(`\\.${name}\\b`), `${id}: ${name}`);
   }

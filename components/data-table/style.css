@@ -9,7 +9,7 @@
   overflow: clip;
 }
 .ch-table-wrap--on2 { --table-bg: var(--surface-2); }
-.ch-table-wrap--fold { container-type: inline-size; }
+.ch-table-wrap:is(.ch-table-wrap--fold, .ch-table-wrap--tight) { container-type: inline-size; }
 /* A table that is the whole body of a card: the card already frames it. */
 .ch-table-wrap--flush { --table-bg: transparent; border-radius: 0; box-shadow: none; }
 .ch-table-scroll { overflow: auto; overscroll-behavior-x: contain; }
@@ -20,6 +20,10 @@
 .ch-table-wrap--fixed .ch-table-scroll { max-height: var(--table-max, 320px); }
 
 .ch-table { width: 100%; border-collapse: separate; border-spacing: 0; font: var(--t-small); color: var(--text-primary); }
+/* Columns as wide as their text (ch-table-wrap--content): the table is at least as wide as its region and scrolls inside
+   it when wider; a long cell wraps at about 40 characters, anywhere if it has to (a digest); one kept to a line does not. */
+.ch-table-wrap--content .ch-table { width: max-content; min-width: 100%; }
+.ch-table-wrap--content .ch-table td:not(.is-nowrap, .is-num) { max-width: 40em; overflow-wrap: anywhere; }
 .ch-table caption { text-align: left; }
 .ch-table th {
   position: sticky;
@@ -46,13 +50,24 @@
 /* The chosen row (the one open in the inspector) and checked rows share the area's tint. */
 .ch-table tbody tr:is(.is-selected, .is-checked) td { background: color-mix(in srgb, var(--area) 8%, transparent); }
 .ch-table tbody tr:is(.is-selected, .is-checked):hover td { background: color-mix(in srgb, var(--area) 12%, transparent); }
+/* A row whose checkbox is checked takes the tint without script too. */
+.ch-table tbody tr:has(> .ch-table-check > .ch-table-checkbox:checked) td { background: color-mix(in srgb, var(--area) 8%, transparent); }
+.ch-table tbody tr:has(> .ch-table-check > .ch-table-checkbox:checked):hover td { background: color-mix(in srgb, var(--area) 12%, transparent); }
 .ch-table[data-table-select] tbody tr { cursor: pointer; }
 .ch-table .is-num { text-align: right; font: var(--t-num); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .ch-table th.is-num { font: var(--t-label); letter-spacing: var(--t-label-ls); }
-.ch-table .is-nowrap { white-space: nowrap; }
+.ch-table .is-nowrap { white-space: nowrap; max-width: none; }
 .ch-table .is-muted { color: var(--text-tertiary); }
 .ch-table-title { display: block; max-width: 36ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-primary); font-weight: 500; }
 a.ch-table-title:hover { color: var(--text-link); text-decoration: none; }
+/* The row's main cell (its name, its statement): a plain link in it reads as the row's words, since the whole row leads
+   there; pointing at it or focusing it brings the link colour and the line. */
+.ch-table td.is-primary a:not([class]) { color: var(--text-primary); text-decoration: none; text-underline-offset: 3px; }
+.ch-table td.is-primary a:not([class]):is(:hover, :focus-visible) { color: var(--text-link); text-decoration: underline; }
+/* A column of long text keeps a readable width however the table is squeezed: set on its head, the column follows. */
+.ch-table .is-min-sm { min-width: calc(192px + var(--type-shift) * 15); }
+.ch-table .is-min-md { min-width: calc(224px + var(--type-shift) * 17); }
+.ch-table .is-min-lg { min-width: calc(288px + var(--type-shift) * 22); }
 .ch-table-sub { display: block; font: var(--t-caption); color: var(--text-tertiary); }
 /* A tool's own name, an error code: as the console writes them, in code type. */
 .ch-table-code { font: var(--t-code-small); color: var(--text-tertiary); }
@@ -96,20 +111,32 @@ a.ch-table-title:hover { color: var(--text-link); text-decoration: none; }
 @container (width < 560px) {
   .ch-table-wrap--fold .ch-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .ch-table-wrap--fold .ch-table, .ch-table-wrap--fold .ch-table tbody, .ch-table-wrap--fold .ch-table tr { display: block; }
+  .ch-table-wrap--fold .ch-table { width: 100%; min-width: 0; }
   .ch-table-wrap--fold .ch-table tbody tr { position: relative; padding: 10px 14px; }
   .ch-table-wrap--fold .ch-table tbody tr + tr { box-shadow: inset 0 1px 0 var(--line-hairline); }
   .ch-table-wrap--fold .ch-table tbody tr + tr td, .ch-table-wrap--fold .ch-table td { box-shadow: none; }
   .ch-table-wrap--fold .ch-table tbody tr:hover td, .ch-table-wrap--fold .ch-table tbody tr:is(.is-selected, .is-checked) td { background: transparent; }
   .ch-table-wrap--fold .ch-table tbody tr:hover { background: var(--surface-hover); }
   .ch-table-wrap--fold .ch-table tbody tr:is(.is-selected, .is-checked) { background: color-mix(in srgb, var(--area) 8%, transparent); }
+  .ch-table-wrap--fold .ch-table tbody tr:has(> .ch-table-check > .ch-table-checkbox:checked) td { background: transparent; }
+  .ch-table-wrap--fold .ch-table tbody tr:has(> .ch-table-check > .ch-table-checkbox:checked) { background: color-mix(in srgb, var(--area) 8%, transparent); }
   .ch-table-wrap--fold .ch-table td { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 3px 0; text-align: right; }
   .ch-table-wrap--fold .ch-table td[data-label]::before { content: attr(data-label); flex: none; font: var(--t-caption); color: var(--text-tertiary); text-align: left; }
+  .ch-table-wrap--fold .ch-table td.is-nowrap { white-space: normal; }
   .ch-table-wrap--fold .ch-table td.is-primary { display: block; padding: 0 32px 6px 0; text-align: left; }
   .ch-table-wrap--fold .ch-table td.is-primary::before { content: none; }
   .ch-table-wrap--fold .ch-table td.ch-table-check { position: absolute; top: 12px; right: 14px; width: auto; padding: 0; }
   .ch-table-wrap--fold .ch-table-title { max-width: none; white-space: normal; }
 }
 
+/* Many columns (ch-table-wrap--tight): below 640 px of region the table fits its region before it scrolls, even one whose
+   columns are as wide as their text: the cells pad less and the heads wrap. */
+@container (width < 640px) {
+  .ch-table-wrap--tight:not(.ch-table-wrap--fold) .ch-table { width: 100%; }
+  .ch-table-wrap--tight:not(.ch-table-wrap--fold) .ch-table :is(th, td) { padding-left: 8px; padding-right: 8px; }
+  .ch-table-wrap--tight:not(.ch-table-wrap--fold) .ch-table thead th { white-space: normal; text-wrap: balance; vertical-align: bottom; }
+}
+
 @media (forced-colors: active) {
-  .ch-table tbody tr:is(.is-selected, .is-checked) td { outline: 1px solid Highlight; }
+  .ch-table tbody tr:is(.is-selected, .is-checked) td, .ch-table tbody tr:has(> .ch-table-check > .ch-table-checkbox:checked) td { outline: 1px solid Highlight; }
 }
