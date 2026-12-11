@@ -94,6 +94,19 @@
   </div>
 </demo>
 
+<demo title="改动模式的列表" note="改过的文件列表（ch-drawer-list）在差异上面，下面一条细线；模式宽到 560 像素时列表在左、差异在右，线在列表右边。左边是窄的模式，右边是宽的" layout="fill">
+  <div class="g-drawer-lists">
+    <section class="g-drawer-changes g-drawer-changes--narrow" aria-label="改动">
+      <ul class="ch-tree ch-drawer-list g-drawer-changes-list" aria-label="改过的文件"><li><button type="button" class="ch-tree-row ch-tree-item" data-change="M" aria-current="true"><span class="ch-tree-change">M</span><span class="ch-tree-name">refresh.ts</span></button></li><li><button type="button" class="ch-tree-row ch-tree-item" data-change="A"><span class="ch-tree-change">A</span><span class="ch-tree-name">refresh.test.ts</span></button></li></ul>
+      <p class="g-drawer-changes-diff">src/auth/refresh.ts 的差异</p>
+    </section>
+    <section class="g-drawer-changes g-drawer-changes--wide" aria-label="改动">
+      <ul class="ch-tree ch-drawer-list g-drawer-changes-list" aria-label="改过的文件"><li><button type="button" class="ch-tree-row ch-tree-item" data-change="M" aria-current="true"><span class="ch-tree-change">M</span><span class="ch-tree-name">refresh.ts</span></button></li><li><button type="button" class="ch-tree-row ch-tree-item" data-change="A"><span class="ch-tree-change">A</span><span class="ch-tree-name">refresh.test.ts</span></button></li></ul>
+      <p class="g-drawer-changes-diff">src/auth/refresh.ts 的差异</p>
+    </section>
+  </div>
+</demo>
+
 <demo title="打开的文件" note="文件模式里打开一个文件：头一行是文件名和它的状态，下面一行小字写它在哪个文件夹、属于哪个工作区或子代理，只读时加一个柔和的“只读”标签，右端是模式的按钮；第二行是查看方式、是否已保存和保存；保存不了时整宽一条失败提示条；最下面一行写语言和行数。文档可以按页面阅读，图片完整地画在凹下的底上" layout="stack" surface="1">
   <div class="g-drawer-files-open">
     <section class="ch-drawer-file g-drawer-file" aria-label="refresh.ts">

@@ -139,3 +139,10 @@
     <button type="button" class="ch-row"><span class="ch-row-body"><span class="ch-row-title">/init</span><span class="ch-row-meta"><span>分析仓库并写出 AGENTS.md</span></span></span><span class="ch-row-side">{{i chevron-right 13}}</span></button>
   </div>
 </demo>
+
+<demo title="已经选着的一项" note="选一项时，已经选着的那一行是选中的底，行尾一个勾；它的标题不能再点，但不变淡（工作台“继续在工作树中”）" layout="stack" surface="3">
+  <ul class="ch-list ch-list--dense" aria-label="工作树">
+    <li class="ch-row is-selected"><span class="ch-row-lead">{{i git-branch 14}}</span><div class="ch-row-body"><button type="button" class="ch-row-title" aria-current="true" disabled>feature/login</button></div><div class="ch-row-side">{{i check 14}}</div></li>
+    <li class="ch-row"><span class="ch-row-lead">{{i git-branch 14}}</span><div class="ch-row-body"><button type="button" class="ch-row-title">fix/reconnect</button></div></li>
+  </ul>
+</demo>

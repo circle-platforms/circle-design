@@ -54,3 +54,33 @@
     </div>
   </div>
 </demo>
+
+<demo title="不在网格里的分隔线" note="工作台的分隔线不在分栏的网格里：概览与抽屉之间那条站在一行里，只占 1 像素（ch-split-handle--free）；文件索引的那条贴在索引的左边，画出它的边（ch-split-handle--edge），索引是抬起的底色（ch-split-side）。指针移上去看 2 像素的焦点色线和握把" layout="fill" pad="none">
+  <div class="g-split-row g-split-frame">
+    <div class="g-split-overview g-split-flat">
+      <p class="g-split-label">概览</p>
+      <div class="g-split-tile"><span>上下文</span><span class="g-split-dim">38%</span></div>
+      <div class="g-split-tile"><span>改动</span><span class="g-split-dim">2 个文件</span></div>
+    </div>
+    <div class="ch-split-handle ch-split-handle--free" role="separator" aria-orientation="vertical" aria-label="调整抽屉宽度" aria-valuenow="420" aria-valuemin="290" aria-valuemax="760" tabindex="0"></div>
+    <div class="g-split-doc">
+      <div class="g-split-file">
+        <p class="g-split-label">src/auth/refresh.ts</p>
+        <pre class="g-split-code">export function refresh(token) {
+  if (isExpired(token)) {
+    return unauthorized('刷新令牌已过期，请重新登录')
+  }
+}</pre>
+      </div>
+      <aside class="ch-split-side g-split-side" aria-label="文件">
+        <div class="ch-split-handle ch-split-handle--edge" role="separator" aria-orientation="vertical" aria-label="调整上下文索引宽度" aria-valuenow="200" aria-valuemin="180" aria-valuemax="420" tabindex="0"></div>
+        <ul class="g-split-tree" aria-label="文件">
+          <li>{{i folder-open 14}}src</li>
+          <li class="g-split-tree-in is-current">{{i file-code 14}}refresh.ts</li>
+          <li class="g-split-tree-in">{{i file-code 14}}session.ts</li>
+          <li>{{i file-text 14}}README.md</li>
+        </ul>
+      </aside>
+    </div>
+  </div>
+</demo>

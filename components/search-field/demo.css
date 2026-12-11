@@ -13,3 +13,5 @@
 .g-search-screen { display: block; padding: 46px 14px 10px; font: 400 calc(12px + var(--type-shift))/calc(18px + var(--type-shift)) var(--font-mono); color: var(--text-secondary); }
 .g-search-find-at { position: absolute; top: 8px; right: 12px; width: min(300px, calc(100% - 24px)); }
 .g-search-find-alone { width: 300px; }
+.g-search-convo { display: flex; flex-direction: column; min-height: 240px; background: var(--surface-1); }
+.g-search-thread { display: flex; flex-direction: column; gap: 18px; padding: 18px 28px; }

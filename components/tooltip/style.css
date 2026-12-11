@@ -35,6 +35,12 @@
 /* Placed by script where anchor positioning is missing: the side decides the origin. */
 .ch-tooltip[data-side="bottom"] { --origin: top center; }
 
+/* A tooltip of a few short lines, one under another (in the workbench's sidebar, a session's project, state and when):
+   each line on its own, closer together than a paragraph's. */
+.ch-tooltip--lines { line-height: calc(16px + var(--type-shift)); }
+.ch-tooltip--lines > * { display: block; }
+.ch-tooltip--lines > * + * { margin-top: 2px; }
+
 /* A toggletip holds a short paragraph and stays until dismissed. */
 .ch-toggletip { max-width: 300px; padding: 10px 12px; color: var(--text-primary); font: var(--t-small); }
 

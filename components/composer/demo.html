@@ -44,3 +44,13 @@
 <demo title="按钮开合的排队" note="产品自己开合时，排队的头是按钮：样子不变，箭头跟着 aria-expanded 转" layout="stack">
   <div class="ch-composer-queue" aria-label="排队消息"><button type="button" class="ch-composer-queue-head" aria-expanded="true" aria-controls="cq-btn-list">1 条消息排队中{{i chevron-down 15}}</button><ul class="ch-composer-queue-list" id="cq-btn-list"><li><p>顺便把错误码写进注释</p></li></ul></div>
 </demo>
+
+<demo title="带勾选框的小标签" note="新会话页输入区下面一行：勾上“工作树”就在新的工作树里开始，后面浅一点的小字是它从哪个分支开出来；不能勾时整个标签变浅，指针移上去也不出底色" layout="stack" surface="1">
+  <div class="ch-composer-bar">
+    <div>
+      <button type="button" class="ch-composer-chip">{{i folder 13}}<span>circle-auth</span>{{i chevron-down 11}}</button>
+      <label class="ch-composer-chip"><span class="ch-check-box"><input type="checkbox" aria-label="工作树" checked><svg viewBox="0 0 16 16" aria-hidden="true"><path class="ch-check-tick" d="M4 8.5 7 11.5 12 5"/></svg></span><span>工作树</span><small>main</small></label>
+      <label class="ch-composer-chip"><span class="ch-check-box"><input type="checkbox" aria-label="工作树" disabled><svg viewBox="0 0 16 16" aria-hidden="true"><path class="ch-check-tick" d="M4 8.5 7 11.5 12 5"/></svg></span><span>工作树</span></label>
+    </div>
+  </div>
+</demo>

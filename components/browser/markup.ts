@@ -9,5 +9,8 @@ export function securityClass({ warn }: { warn?: boolean } = {}): string {
 
 /** The browser's own parts: the field inside the address box and the page's address drawn over it, the menu's zoom
  *  row with its name and its percentage, the code a page that could not be reached gave, the picture one points at
- *  with the ring and the hint, a line that asks for what the page asks, and the list of downloads with a file's name. */
-export const BROWSER_PARTS = { url: 'ch-browser-url', urlDisplay: 'ch-browser-url-display', security: 'ch-browser-security', zoom: 'ch-browser-zoom', zoomLabel: 'ch-browser-zoom-label', zoomValue: 'ch-browser-zoom-value', errorCode: 'ch-browser-error-code', pick: 'ch-browser-pick', pickBox: 'ch-browser-pick-box', pickHint: 'ch-browser-pick-hint', ask: 'ch-browser-ask', downloads: 'ch-browser-downloads', downloadName: 'ch-browser-download-name' } as const;
+ *  with the ring and the hint, a line that asks for what the page asks, the list of downloads with a file's name, the
+ *  row of tabs over the toolbar, and a page held under its own dialog (held, its picture held-screen) with the arrow
+ *  Circle points with while it answers (pointer, moved with the translate property, is-pressed as it
+ *  presses). */
+export const BROWSER_PARTS = { url: 'ch-browser-url', urlDisplay: 'ch-browser-url-display', security: 'ch-browser-security', zoom: 'ch-browser-zoom', zoomLabel: 'ch-browser-zoom-label', zoomValue: 'ch-browser-zoom-value', errorCode: 'ch-browser-error-code', pick: 'ch-browser-pick', pickBox: 'ch-browser-pick-box', pickHint: 'ch-browser-pick-hint', ask: 'ch-browser-ask', downloads: 'ch-browser-downloads', downloadName: 'ch-browser-download-name', tabs: 'ch-browser-tabs', held: 'ch-browser-held', heldScreen: 'ch-browser-held-screen', pointer: 'ch-browser-pointer' } as const;

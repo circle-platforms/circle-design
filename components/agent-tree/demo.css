@@ -1,2 +1,5 @@
 .g-agent-tree-card { width: 100%; max-width: 250px; }
 .g-agent-tree-live { display: flex; flex-direction: column; gap: 12px; }
+.g-agent-tree-open { flex-direction: row; min-height: 220px; }
+.g-agent-tree-open-detail { flex: 1; min-width: 0; }
+.g-agent-tree-open-list { flex: none; width: 220px; }

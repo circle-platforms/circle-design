@@ -1,6 +1,6 @@
 <demo title="抽屉里的网页" note="有两个以上标签页时上面一排标签；第一行是抽屉的工具栏：后退、前进、重新加载、地址栏、接管、菜单。地址栏前面是连接方式，不在输入时主机名用正文色、其余用浅色；Circle 在操作时网页框描蓝色" layout="stack" surface="1">
   <div class="g-browser-mode">
-    <div class="ch-drawer-tabs g-browser-tabs" role="tablist" aria-label="标签页">
+    <div class="ch-drawer-tabs ch-browser-tabs" role="tablist" aria-label="标签页">
       <div class="ch-drawer-tab"><button type="button" role="tab" aria-selected="true" tabindex="0" title="接口规范 › 认证"><span class="ch-drawer-tab-icon" aria-hidden="true">{{i globe 13}}</span><span class="ch-drawer-tab-name">接口规范 › 认证</span></button><button type="button" class="ch-drawer-tab-close" aria-label="关闭标签页">{{i x 12}}</button></div>
       <div class="ch-drawer-tab"><button type="button" role="tab" aria-selected="false" tabindex="-1" title="developer.example.com"><span class="ch-dot ch-dot--warn"></span><span class="ch-drawer-tab-icon" aria-hidden="true">{{i loader-circle 13 ch-spinning}}</span><span class="ch-drawer-tab-name">developer.example.com</span></button><button type="button" class="ch-drawer-tab-close" aria-label="关闭标签页">{{i x 12}}</button></div>
       <button type="button" class="ch-icon-btn ch-icon-btn--sm" aria-label="新标签页">{{i plus 14}}</button>
@@ -70,6 +70,20 @@
         <li>{{i download 13}}<span class="ch-browser-download-name">refresh-token-sequence.png</span><span>等待批准中</span><button type="button" class="ch-btn ch-btn--secondary ch-btn--sm">丢弃</button><button type="button" class="ch-btn ch-btn--secondary ch-btn--sm">保留</button></li>
         <li>{{i download 13}}<span class="ch-browser-download-name">产品手册 apv 10.5.pdf</span><span>3.1 MB</span><button type="button" class="ch-icon-btn ch-icon-btn--sm" aria-label="在文件夹中显示">{{i folder-open 13}}</button></li>
       </ul>
+    </div>
+  </div>
+</demo>
+
+<demo title="网页自己的对话框" note="网页弹出提示、确认或输入时：标签页里是网页停下时的图，变淡，底下是抬起的底色，对话框的小卡片在上面；Circle 回答它时，箭头滑到要点的按钮上，按下时缩小一点" layout="stack" surface="1">
+  <div class="g-browser-held-stage">
+    <div class="ch-browser-held">
+      <div class="ch-browser-held-screen g-browser-page" aria-hidden="true"><b>刷新令牌</b><span></span><span></span><span class="g-browser-short"></span></div>
+      <div class="ch-dialog ch-dialog--sm g-browser-held-card" role="dialog" aria-labelledby="g-bh-title">
+        <div class="ch-dialog-head"><div class="ch-dialog-titles"><h2 class="ch-dialog-title" id="g-bh-title">developer.example.com 显示</h2></div></div>
+        <div class="ch-dialog-body"><p>确定要退出登录吗？</p></div>
+        <div class="ch-dialog-foot"><button type="button" class="ch-btn ch-btn--secondary ch-btn--sm">取消</button><button type="button" class="ch-btn ch-btn--primary ch-btn--sm">确定</button></div>
+      </div>
+      <svg class="ch-browser-pointer is-pressed g-browser-pointer" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4.037 4.688a.495.495 0 0 1 .651-.651l16 6.5a.5.5 0 0 1-.063.947l-6.124 1.58a2 2 0 0 0-1.438 1.435l-1.579 6.126a.5.5 0 0 1-.947.063z"/></svg>
     </div>
   </div>
 </demo>

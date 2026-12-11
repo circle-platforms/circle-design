@@ -73,6 +73,7 @@
     "version-history",
     "sync-conflict",
     "terminal",
-    "browser"
+    "browser",
+    "split-pane"
   ]
 }

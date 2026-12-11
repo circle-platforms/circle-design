@@ -16,4 +16,6 @@ export function searchClearClass(): string {
 export function findBarClass(): string {
   return 'ch-search-find';
 }
-export const SEARCH_PARTS = { find: 'ch-search-find', count: 'ch-search-find-count' } as const;
+/** A find bar's parts: the floating bar and its count; band, find in a conversation as a band across its top (the search
+ *  box, the count and the buttons inside it); match, the item the find is on. */
+export const SEARCH_PARTS = { find: 'ch-search-find', count: 'ch-search-find-count', band: 'ch-search-band', match: 'ch-search-match' } as const;

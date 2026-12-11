@@ -32,6 +32,8 @@
 .ch-session--nav > .ch-session-more { opacity: 0; transition: opacity var(--dur-fast) var(--ease-standard), background-color var(--dur-fast) var(--ease-standard), color var(--dur-fast) var(--ease-standard); }
 .ch-session--nav:is(:hover, :focus-within) > .ch-session-more, .ch-session--nav:has(> [popover="auto"]:popover-open) > .ch-session-more { opacity: 1; }
 .ch-session--nav.is-renaming > .ch-session-more { visibility: hidden; }
+/* With the keyboard on it the ⋯ rings inside its own edge, which the row's would cut otherwise. */
+.ch-session--nav > .ch-session-more:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -2px; }
 
 /* Dots: 7 px for an answer awaited, 6 px running (it pulses), a task's state on a task row. */
 .ch-session-dot { position: relative; flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--status-muted); }

@@ -74,5 +74,6 @@ export function dialogClass({ size, long }: { size?: 'sm' | 'lg'; long?: boolean
 
 /** A dialog's parts: the head with its titles (the title and a line under it) and its close button; the body, which alone
  *  scrolls; the foot with the actions and, at its left, a note; a picture shown large in the body. A form may wrap the body and the foot.
+ *  index: the dialog's own index at the start of its body, beside the page it shows (settings).
  *  scrim: the element a product puts under its dialog in place of the native backdrop. */
-export const DIALOG_PARTS = { head: 'ch-dialog-head', titles: 'ch-dialog-titles', title: 'ch-dialog-title', sub: 'ch-dialog-sub', body: 'ch-dialog-body', foot: 'ch-dialog-foot', note: 'ch-dialog-note', image: 'ch-dialog-image', scrim: 'ch-dialog-scrim' } as const;
+export const DIALOG_PARTS = { head: 'ch-dialog-head', titles: 'ch-dialog-titles', title: 'ch-dialog-title', sub: 'ch-dialog-sub', body: 'ch-dialog-body', foot: 'ch-dialog-foot', note: 'ch-dialog-note', image: 'ch-dialog-image', index: 'ch-dialog-index', scrim: 'ch-dialog-scrim' } as const;

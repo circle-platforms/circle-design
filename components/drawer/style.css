@@ -84,6 +84,12 @@ dialog.ch-drawer[open]::backdrop { opacity: 1; backdrop-filter: blur(var(--rise-
 .ch-drawer-bar-end { display: flex; flex: none; align-items: center; gap: 2px; margin-left: auto; }
 .ch-drawer-bar--tight > .ch-drawer-bar-end { padding-left: 6px; }
 
+/* A mode's list over what it opens (the changes mode's files over the difference): a hairline under it. Where the mode is
+   560 pixels wide or more, the list stands at its start and the hairline at the list's end. The mode is the container
+   the width is measured on. */
+.ch-drawer-list { box-shadow: inset 0 -1px 0 var(--line-hairline); }
+@container (width >= 560px) { .ch-drawer-list { box-shadow: inset -1px 0 0 var(--line-hairline); } }
+
 /* A frame round what Circle can work in, a terminal or a page: ringed in the working blue while Circle works in it, in
    the task orange while it waits for the person (data-state run, wait). The ring's room is kept when there is none, so
    what is inside never changes size; the ring changes at once, so what it says is never between two states. A page's
