@@ -343,6 +343,7 @@ test('class functions for the workbench\'s own elements', async () => {
   assert.equal(bannerClass({ tone: 'neutral', page: true }), 'ch-banner ch-banner--page');
   assert.equal(linkClass({ quiet: true, size: 'sm' }), 'ch-link ch-link--quiet ch-link--sm');
   assert.equal(searchClass(), 'ch-input ch-search');
+  assert.equal(searchClass({ size: 'sm' }), 'ch-input ch-search ch-input--sm');
   assert.equal(tagClass({ mono: true }), 'ch-tag ch-tag--mono');
   assert.equal(fileClass({ narrow: true }), 'ch-file ch-file--narrow');
   assert.equal(fileClass({ size: 'sm' }), 'ch-file ch-file--sm');
