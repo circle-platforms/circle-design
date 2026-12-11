@@ -391,7 +391,9 @@ test('class functions for the workbench\'s own elements', async () => {
   assert.equal(checkGroupClass(), 'ch-check-group');
   const { treeClass, TREE_PARTS } = await import('../components/tree-view/markup.ts');
   assert.equal(treeClass(), 'ch-tree');
-  const { DRAWER_PARTS } = await import('../components/drawer/markup.ts');
+  const { DRAWER_PARTS, drawerBarClass, drawerFrameClass } = await import('../components/drawer/markup.ts');
+  assert.equal(drawerBarClass({ tight: true }), 'ch-drawer-bar ch-drawer-bar--tight');
+  assert.equal(drawerFrameClass({ page: true }), 'ch-drawer-frame ch-drawer-frame--page');
   const { countClass } = await import('../components/count/markup.ts');
   const { thinkClass, THINK_PARTS } = await import('../components/thinking/markup.ts');
   assert.equal(thinkClass(), 'ch-think');

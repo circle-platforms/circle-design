@@ -72,3 +72,27 @@
     <div class="ch-drawer-tab"><button type="button" role="tab" aria-selected="false" tabindex="-1"><span class="ch-drawer-tab-name">dev server · 5173</span></button></div>
   </div>
 </demo>
+
+<demo title="模式的工具栏" note="抽屉里每个模式的第一行一样高：模式名、标签、筛选或地址，按钮在右端，下面一条细线；名字和筛选从 16 像素处开始，标签和按钮从 8 像素处开始（tight）" layout="stack" surface="1">
+  <div class="g-drawer-modes">
+    <div class="ch-drawer-bar"><span class="ch-drawer-bar-title">后台任务</span><span class="ch-drawer-bar-end"><button type="button" class="ch-icon-btn ch-icon-btn--sm" aria-label="完整视图">{{i maximize-2 14}}</button></span></div>
+    <div class="ch-drawer-bar"><label class="ch-input ch-input--sm ch-search g-drawer-filter">{{i search 14}}<input type="search" placeholder="查找文件…" aria-label="查找文件"></label></div>
+    <div class="ch-drawer-bar ch-drawer-bar--tight">
+      <div class="ch-drawer-tabs" role="tablist" aria-label="终端标签页">
+        <div class="ch-drawer-tab"><button type="button" role="tab" aria-selected="true" tabindex="0"><span class="ch-dot ch-dot--info"></span><span class="ch-drawer-tab-name">npm run dev</span></button><button type="button" class="ch-drawer-tab-close" aria-label="关闭终端">{{i x 12}}</button></div>
+        <div class="ch-drawer-tab"><button type="button" role="tab" aria-selected="false" tabindex="-1"><span class="ch-drawer-tab-name">终端 2</span></button><button type="button" class="ch-drawer-tab-close" aria-label="关闭终端">{{i x 12}}</button></div>
+      </div>
+      <button type="button" class="ch-icon-btn ch-icon-btn--sm" aria-label="新建终端或连接设备">{{i plus 15}}</button>
+      <span class="ch-drawer-bar-end"><button type="button" class="ch-btn ch-btn--secondary ch-btn--xs">接管</button><button type="button" class="ch-icon-btn ch-icon-btn--sm" aria-label="终端菜单">{{i ellipsis 14}}</button><button type="button" class="ch-icon-btn ch-icon-btn--sm" aria-label="在单独窗口打开">{{i picture-in-picture-2 14}}</button><button type="button" class="ch-icon-btn ch-icon-btn--sm" aria-label="完整视图">{{i maximize-2 14}}</button></span>
+    </div>
+  </div>
+</demo>
+
+<demo title="Circle 在里面工作时的框" note="终端和网页外面一圈框：Circle 在里面操作时是蓝色，等人回应时是橙色；没有颜色时也留着这圈的位置，里面的内容不变大小。网页的框平时是一条细线，颜色圈宽 4 像素" layout="row" surface="1">
+  <div class="g-grid g-drawer-frames">
+    <div class="g-ex"><div class="ch-drawer-frame g-drawer-frame-in" data-state="run"><span class="g-drawer-screen">$ npm test -- auth<br>✔ 登录成功后返回令牌</span></div><span class="g-ex-label">run</span></div>
+    <div class="g-ex"><div class="ch-drawer-frame g-drawer-frame-in" data-state="wait"><span class="g-drawer-screen">刷新令牌过期后要求重新登录？(y/n)</span></div><span class="g-ex-label">wait</span></div>
+    <div class="g-ex"><div class="ch-drawer-frame ch-drawer-frame--page g-drawer-frame-in"><span class="g-drawer-page"></span></div><span class="g-ex-label">page</span></div>
+    <div class="g-ex"><div class="ch-drawer-frame ch-drawer-frame--page g-drawer-frame-in" data-state="run"><span class="g-drawer-page"></span></div><span class="g-ex-label">page · run</span></div>
+  </div>
+</demo>
