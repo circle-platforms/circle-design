@@ -59,5 +59,6 @@
 
 @media (forced-colors: active) {
   .ch-seg.is-ready::before { background: Highlight; }
-  .ch-seg > button:is([aria-checked="true"], [aria-pressed="true"]) { color: HighlightText; }
+  /* The chosen option's ground is a box-shadow and a colour, both removed here: it keeps a line of its own. */
+  .ch-seg > button:is([aria-checked="true"], [aria-pressed="true"]) { color: HighlightText; outline: 1px solid Highlight; outline-offset: -1px; }
 }

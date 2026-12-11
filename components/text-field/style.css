@@ -139,5 +139,5 @@ textarea.ch-control--sm { padding: 5px 8px; }
 
 @media (forced-colors: active) {
   .ch-input { border: 1px solid ButtonText; }
-  .ch-input:focus-within { outline: 2px solid Highlight; }
+  .ch-input:focus-within { outline: 2px solid Highlight; outline-offset: 1px; }
 }

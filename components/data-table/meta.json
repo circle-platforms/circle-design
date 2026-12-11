@@ -34,7 +34,8 @@
     "选中的行 aria-selected=\"true\"；用 ↑ ↓ 换行后焦点在新行的链接上，读屏播报“已选中 …”。",
     "排序按钮放在 th 里，aria-sort 只写在当前排序的列上；排序后播报“已按 名称 从 A 到 Z排序”。",
     "每行勾选框的名字带上这一行的标题；不能勾的用 aria-disabled，仍能聚焦读到原因。有全选时，部分勾选是 indeterminate。",
-    "加载中给表格区域 aria-busy=\"true\"，占位行 aria-hidden。"
+    "加载中给表格区域 aria-busy=\"true\"，占位行 aria-hidden。",
+    "滚动区域自己是定位的容器：链接里只给读屏的文字（visually hidden）留在区域里，不会站到最右一列以外把页面撑宽。"
   ],
   "states": [
     [

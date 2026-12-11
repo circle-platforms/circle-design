@@ -14,7 +14,9 @@
 /* A table that is the whole body of a card: the card already frames it, and the first and last cells keep the card's
    inset, so the table's text lines up with the card's title. */
 .ch-table-wrap--flush { --table-bg: transparent; --table-edge: 20px; border-radius: 0; box-shadow: none; }
-.ch-table-scroll { overflow: auto; overscroll-behavior-x: contain; }
+/* The region holds what is placed out of the flow inside it (the words a link keeps for screen readers), which would
+   otherwise stand where the far column is and widen the page. */
+.ch-table-scroll { position: relative; overflow: auto; overscroll-behavior-x: contain; }
 /* The region takes focus so a keyboard can scroll it; the frame draws the ring, which the frame's clip would cut off the
    region itself. */
 .ch-table-scroll:focus-visible { outline: none; }

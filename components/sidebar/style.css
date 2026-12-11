@@ -115,3 +115,8 @@ label.ch-nav-menu { cursor: pointer; }
   .ch-nav-toggle:checked ~ .ch-nav-find, .ch-nav-toggle:checked ~ .ch-nav-foot { display: flex; }
   .ch-nav-toggle:checked ~ .ch-nav-scroll { display: block; flex: none; overflow: visible; }
 }
+
+/* Forced colours remove the current place's ground: it keeps a line of its own. */
+@media (forced-colors: active) {
+  .ch-nav-item[aria-current] { outline: 1px solid Highlight; outline-offset: -1px; }
+}

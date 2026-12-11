@@ -17,7 +17,8 @@
   "a11y": [
     "role=\"radiogroup\" 加 aria-label；每个选项 role=\"radio\" 与 aria-checked。",
     "整组只占一个 Tab 位置（选中项）；← → ↑ ↓ 在选项间移动并立即选中，Home / End 到首尾。",
-    "选中后触发 ch-change 事件，detail.value 是选项的 data-value。"
+    "选中后触发 ch-change 事件，detail.value 是选项的 data-value。",
+    "强制颜色模式下选中的一项除了 HighlightText 的字，另有一条 1 像素的 Highlight 线。"
   ],
   "states": [
     ["选中", "surface-2 底、细线、主文字色"],

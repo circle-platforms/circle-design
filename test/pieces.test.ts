@@ -75,3 +75,13 @@ test('a page nobody is signed in to: one panel, the brand, the head, the body an
   assert.match(css, /\.ch-field-error \{[^}]*overflow-wrap: anywhere; \}/);
   assert.match(css, /\.ch-error-title \{[^}]*overflow-wrap: anywhere; \}/);
 });
+
+test('accessibility in the components: values break anywhere, the scroll region holds its hidden words, forced colours keep lines', async () => {
+  const { cssFor } = await import('../lib/render.mjs');
+  const css = cssFor(['description-list', 'data-table', 'text-field', 'segmented', 'sidebar']);
+  assert.match(css, /\.ch-kv dd \{[^}]*overflow-wrap: anywhere; \}/);
+  assert.match(css, /\.ch-table-scroll \{ position: relative; overflow: auto;/);
+  assert.match(css, /\.ch-input:focus-within \{ outline: 2px solid Highlight; outline-offset: 1px; \}/);
+  assert.match(css, /\.ch-seg > button:is\(\[aria-checked="true"\], \[aria-pressed="true"\]\) \{ color: HighlightText; outline: 1px solid Highlight; outline-offset: -1px; \}/);
+  assert.match(css, /\.ch-nav-item\[aria-current\] \{ outline: 1px solid Highlight; outline-offset: -1px; \}/);
+});
