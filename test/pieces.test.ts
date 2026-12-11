@@ -42,3 +42,23 @@ test('the bar of checked rows without script: the count, the actions at its end,
   const { cssFor } = await import('../lib/render.mjs');
   assert.match(cssFor(['bulk-bar']), /:not\(:has\(input\[type="checkbox"\]:checked\)\) > \.ch-bulkbar--auto \{ display: none; \}/);
 });
+
+test('a card\'s flush body: a table, a list and an empty state each in their own flush form, lined up with the card', async () => {
+  const { table, tableWrapClass } = await import('../components/data-table/markup.ts');
+  const { list, listClass } = await import('../components/list-row/markup.ts');
+  const { emptyState, emptyClass } = await import('../components/empty-state/markup.ts');
+  assert.match(toHtml(table({ label: 'T', flush: true, width: 'content', columns: [{ head: 'A', primary: true }], rows: [{ cells: [{ value: 'a' }] }] })),
+    /^<div class="ch-table-wrap ch-table-wrap--flush ch-table-wrap--content"><div class="ch-table-scroll"[^>]*><table class="ch-table"><caption class="ch-visually-hidden">T<\/caption><thead><tr><th scope="col">A<\/th><\/tr><\/thead><tbody><tr><td class="is-primary">a<\/td>/);
+  assert.equal(tableWrapClass({ flush: true, fold: true }), 'ch-table-wrap ch-table-wrap--flush ch-table-wrap--fold');
+  assert.equal(toHtml(list({ lined: true, wrap: true, flush: true, children: [] })), '<ul class="ch-list ch-list--lined ch-list--wrap ch-list--flush"></ul>');
+  assert.equal(listClass({ flush: true }), 'ch-list ch-list--flush');
+  assert.equal(toHtml(emptyState({ card: true, title: '尚无' })), '<div class="ch-empty ch-empty--card"><p class="ch-empty-title">尚无</p></div>');
+  assert.equal(emptyClass({ compact: true, card: true }), 'ch-empty ch-empty--compact ch-empty--card');
+  // The first and last cells stand off the edge by the frame's edge: 14 px, and the card's 20 px in a flush table.
+  const { cssFor } = await import('../lib/render.mjs');
+  const css = cssFor(['data-table', 'list-row', 'empty-state']);
+  assert.match(css, /\.ch-table-wrap--flush \{ --table-bg: transparent; --table-edge: 20px;/);
+  assert.match(css, /\.ch-table :is\(th, td\):first-child \{ padding-left: var\(--table-edge, 14px\); \}/);
+  assert.match(css, /\.ch-list--flush > \.ch-row \{ padding: 12px 20px; border-radius: 0; \}/);
+  assert.match(css, /\.ch-empty--card \{ padding: var\(--space-5\); \}/);
+});

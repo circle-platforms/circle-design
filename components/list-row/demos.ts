@@ -1,6 +1,7 @@
 // 控制台写出的列表行，由 markup.ts 生成：标题是链接时整行可点，事实一项一个元素，状态和时间在行尾；标题太长时折行，不截断。
 import { h } from '../../lib/markup.ts';
 import { badge, dot } from '../badge/markup.ts';
+import { CARD_PARTS, cardClass } from '../card/markup.ts';
 import { descriptionList } from '../description-list/markup.ts';
 import { foldRow, list, listRow, rowChev } from './markup.ts';
 
@@ -26,6 +27,14 @@ export const cases = {
     listRow({ lead: dot({ tone: 'fail' }), href: '#event-2', title: ['异常退出 · 未处理的错误', rowChev()], facts: ['运行 6 天 3 小时'], time: '12-04 22:10' }),
     listRow({ lead: dot({ tone: 'pass' }), title: '启动', time: '12-04 22:11' }),
   ] }),
+  // 总览的“Hub 状态”：列表是卡片贴边的正文，行伸到卡片两边，文字和卡片标题对齐，细线从文字开始的地方画起。
+  flush: () => h('section', { class: cardClass() },
+    h('div', { class: CARD_PARTS.head }, h('h2', { class: CARD_PARTS.title }, 'Hub 状态')),
+    h('div', { class: CARD_PARTS.body, 'data-flush': true }, list({ lined: true, wrap: true, flush: true, children: [
+      listRow({ lead: dot({ tone: 'pass' }), title: '服务', facts: ['运行中'] }),
+      listRow({ lead: dot({ tone: 'pending' }), title: '证书', facts: ['未启用 HTTPS'] }),
+      listRow({ lead: dot({ tone: 'pass' }), title: '数据库', facts: ['仅服务器本地连接 · 10.6 MB'] }),
+    ] }))),
   // 知识原文页：只有这一行，就是这一页讲的原文。
   selected: () => list({ wrap: true, children: listRow({ selected: true, href: '#original', title: '错误码对照表（2026 年 11 月修订版）.xlsx', facts: ['48.2 KB · 采集'] }) }),
 };

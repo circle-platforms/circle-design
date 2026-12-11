@@ -75,16 +75,18 @@ export function foldRow(p: Omit<ListRowItem, 'href'> & { more: Child; open?: boo
 
 /**
  * A list of rows. lined: hairlines between the rows instead of gaps, for a long list or a list that fills a card. wrap: a
- * long title wraps onto more lines instead of being cut off with an ellipsis (the console's titles are never cut).
+ * long title wraps onto more lines instead of being cut off with an ellipsis (the console's titles are never cut). flush:
+ * the list is the whole body of a card (the card's flush body): its rows reach the card's edges, their text at the
+ * card's inset, lined up with the card's title.
  */
-export function list(p: { label?: string; lined?: boolean; wrap?: boolean; className?: string; id?: string; children: Child }): El {
-  return h('ul', { class: cx('ch-list', p.lined && 'ch-list--lined', p.wrap && 'ch-list--wrap', p.className), id: p.id, 'aria-label': p.label }, p.children);
+export function list(p: { label?: string; lined?: boolean; wrap?: boolean; flush?: boolean; className?: string; id?: string; children: Child }): El {
+  return h('ul', { class: cx('ch-list', p.lined && 'ch-list--lined', p.wrap && 'ch-list--wrap', p.flush && 'ch-list--flush', p.className), id: p.id, 'aria-label': p.label }, p.children);
 }
 
 /** The class of a list for products that write their own rows. lined: hairlines between rows; wrap: titles wrap; dense:
- *  one line a row. */
-export function listClass({ lined, wrap, dense }: { lined?: boolean; wrap?: boolean; dense?: boolean } = {}): string {
-  return cx('ch-list', lined && 'ch-list--lined', wrap && 'ch-list--wrap', dense && 'ch-list--dense');
+ *  one line a row; flush: the whole body of a card, the rows at the card's inset. */
+export function listClass({ lined, wrap, dense, flush }: { lined?: boolean; wrap?: boolean; dense?: boolean; flush?: boolean } = {}): string {
+  return cx('ch-list', lined && 'ch-list--lined', wrap && 'ch-list--wrap', dense && 'ch-list--dense', flush && 'ch-list--flush');
 }
 
 /** The class of a row. selected: the row the page is about. */

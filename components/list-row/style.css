@@ -95,6 +95,17 @@ button.ch-row-title:focus-visible { outline: none; }
 .ch-list--lined > .ch-row + .ch-row::before { content: ""; position: absolute; top: 0; left: 12px; right: 12px; height: 1px; background: var(--line-hairline); }
 .ch-list--lined > .ch-row:hover::before, .ch-list--lined > .ch-row:hover + .ch-row::before, .ch-list--lined > .ch-row.is-selected::before, .ch-list--lined > .ch-row.is-selected + .ch-row::before { opacity: 0; }
 
+/* The whole body of a card (the card's flush body): the rows reach the card's edges, square, their text at the card's
+   inset (20 px) and lined up with the card's title; the hairlines of a lined list stop where the text starts. A row
+   that opens in place does the same with its summary and what opens. */
+.ch-list--flush > .ch-row { padding: 12px 20px; border-radius: 0; }
+.ch-list--flush.ch-list--lined > .ch-row + .ch-row::before { left: 20px; right: 20px; }
+.ch-list--flush > .ch-row:has(> .ch-row-fold) { padding: 0; }
+.ch-list--flush > .ch-row > .ch-row-fold > summary { padding: 12px 20px; border-radius: 0; }
+.ch-list--flush > .ch-row > .ch-row-fold > .ch-row-more { padding-inline: 20px; }
+.ch-list--flush > .ch-row > .ch-row-fold:has(> summary > .ch-row-lead) > .ch-row-more { padding-left: 46px; }
+@media (max-width: 760px) { .ch-list--flush > .ch-row > .ch-row-fold:has(> summary > .ch-row-lead) > .ch-row-more { padding-left: 20px; } }
+
 @media (forced-colors: active) {
   .ch-row.is-selected { outline: 2px solid Highlight; }
 }

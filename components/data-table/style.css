@@ -2,6 +2,7 @@
    (.ch-table-wrap--fold, its cells carrying data-label) is the container its narrow layout responds to. */
 .ch-table-wrap {
   --table-bg: var(--surface-1);
+  --table-edge: 14px;
   position: relative;
   border-radius: var(--radius-lg);
   background: var(--table-bg);
@@ -10,8 +11,9 @@
 }
 .ch-table-wrap--on2 { --table-bg: var(--surface-2); }
 .ch-table-wrap:is(.ch-table-wrap--fold, .ch-table-wrap--tight) { container-type: inline-size; }
-/* A table that is the whole body of a card: the card already frames it. */
-.ch-table-wrap--flush { --table-bg: transparent; border-radius: 0; box-shadow: none; }
+/* A table that is the whole body of a card: the card already frames it, and the first and last cells keep the card's
+   inset, so the table's text lines up with the card's title. */
+.ch-table-wrap--flush { --table-bg: transparent; --table-edge: 20px; border-radius: 0; box-shadow: none; }
 .ch-table-scroll { overflow: auto; overscroll-behavior-x: contain; }
 /* The region takes focus so a keyboard can scroll it; the frame draws the ring, which the frame's clip would cut off the
    region itself. */
@@ -44,6 +46,9 @@
 /* A row's own header cell (th scope="row") names the row: it reads as a cell, a little stronger, not as a column head. */
 .ch-table tbody th { position: static; z-index: auto; padding: 10px 14px; background: none; box-shadow: none; font: 500 calc(13px + var(--type-shift))/calc(20px + var(--type-shift)) var(--font-sans); letter-spacing: 0; color: var(--text-primary); white-space: normal; vertical-align: baseline; transition: background-color var(--dur-fast) var(--ease-standard); }
 .ch-table tbody tr + tr th { box-shadow: inset 0 1px 0 var(--line-hairline); }
+/* The first and last cells of a row stand off the frame's edge (14 px; a flush table, the card's 20 px). */
+.ch-table :is(th, td):first-child { padding-left: var(--table-edge, 14px); }
+.ch-table :is(th, td):last-child { padding-right: var(--table-edge, 14px); }
 .ch-table tbody tr:hover :is(td, th) { background: var(--surface-hover); }
 /* A row that just arrived rises into focus and flashes. */
 .ch-table tbody tr.is-new { animation: ch-rise var(--dur-slow) var(--ease-enter) both, ch-flash var(--dur-flash) var(--ease-standard); }
@@ -114,7 +119,7 @@ a.ch-table-title:hover { color: var(--text-link); text-decoration: none; }
   .ch-table-wrap--fold .ch-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .ch-table-wrap--fold .ch-table, .ch-table-wrap--fold .ch-table tbody, .ch-table-wrap--fold .ch-table tr { display: block; }
   .ch-table-wrap--fold .ch-table { width: 100%; min-width: 0; }
-  .ch-table-wrap--fold .ch-table tbody tr { position: relative; padding: 10px 14px; }
+  .ch-table-wrap--fold .ch-table tbody tr { position: relative; padding: 10px var(--table-edge, 14px); }
   .ch-table-wrap--fold .ch-table tbody tr + tr { box-shadow: inset 0 1px 0 var(--line-hairline); }
   .ch-table-wrap--fold .ch-table tbody tr + tr td, .ch-table-wrap--fold .ch-table td { box-shadow: none; }
   .ch-table-wrap--fold .ch-table tbody tr:hover td, .ch-table-wrap--fold .ch-table tbody tr:is(.is-selected, .is-checked) td { background: transparent; }
@@ -127,7 +132,7 @@ a.ch-table-title:hover { color: var(--text-link); text-decoration: none; }
   .ch-table-wrap--fold .ch-table td.is-nowrap { white-space: normal; }
   .ch-table-wrap--fold .ch-table td.is-primary { display: block; padding: 0 32px 6px 0; text-align: left; }
   .ch-table-wrap--fold .ch-table td.is-primary::before { content: none; }
-  .ch-table-wrap--fold .ch-table td.ch-table-check { position: absolute; top: 12px; right: 14px; width: auto; padding: 0; }
+  .ch-table-wrap--fold .ch-table td.ch-table-check { position: absolute; top: 12px; right: var(--table-edge, 14px); width: auto; padding: 0; }
   .ch-table-wrap--fold .ch-table-title { max-width: none; white-space: normal; }
 }
 
