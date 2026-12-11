@@ -56,6 +56,20 @@ dialog.ch-drawer[open]::backdrop { opacity: 1; backdrop-filter: blur(var(--rise-
 .ch-drawer-icons [role="tab"][aria-selected="true"] { background: var(--surface-pressed); color: var(--text-primary); }
 .ch-drawer-icons > [role="tablist"] { display: flex; gap: 2px; }
 .ch-drawer-icons > .ch-drawer-close { margin-left: auto; }
+/* A drawer's own tabs, several terminals or pages side by side: text tabs that can close, the chosen one pressed. The
+   product keeps the order (dragging) and the menu of tabs that do not fit. */
+.ch-drawer-tabs { display: flex; flex: 0 1 auto; align-items: center; gap: 2px; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+.ch-drawer-tabs::-webkit-scrollbar { display: none; }
+.ch-drawer-tab { display: flex; flex: none; align-items: center; max-width: 190px; height: 28px; border-radius: var(--radius-sm); color: var(--text-secondary); font: var(--t-small); white-space: nowrap; transition: background-color var(--dur-fast) var(--ease-standard), color var(--dur-fast) var(--ease-standard); }
+.ch-drawer-tab:hover { background: var(--surface-hover); }
+.ch-drawer-tab:has(> [role="tab"][aria-selected="true"]) { background: var(--surface-pressed); color: var(--text-primary); }
+.ch-drawer-tab > [role="tab"] { display: flex; flex: 1; align-items: center; gap: 6px; min-width: 0; height: 100%; margin: 0; padding: 0 10px; border: 0; border-radius: inherit; background: none; color: inherit; font: inherit; cursor: pointer; }
+.ch-drawer-tab > [role="tab"]:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -2px; }
+.ch-drawer-tab:has(> .ch-drawer-tab-close) { padding-right: 3px; }
+.ch-drawer-tab:has(> .ch-drawer-tab-close) > [role="tab"] { padding-right: 4px; }
+.ch-drawer-tab-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.ch-drawer-tab-close { display: grid; place-items: center; flex: none; width: 20px; height: 20px; margin: 0; padding: 0; border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--text-tertiary); cursor: pointer; }
+.ch-drawer-tab-close:hover { background: var(--surface-hover); color: var(--text-primary); }
 .ch-drawer-panel { flex: 1; min-height: 0; overflow-y: auto; padding: 12px; font: var(--t-small); color: var(--text-secondary); }
 .ch-drawer-panel[hidden] { display: none; }
 .ch-drawer-panel.is-entering { animation: ch-swap-in var(--dur-base) var(--ease-enter) both; }

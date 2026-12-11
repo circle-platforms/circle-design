@@ -35,6 +35,9 @@
 .ch-stream-chev { flex: none; width: 13px; height: 13px; color: var(--text-tertiary); transition: rotate var(--dur-base) var(--ease-standard); }
 .ch-stream-fail[open] .ch-stream-chev { rotate: 90deg; }
 .ch-stream-fail::details-content { interpolate-size: allow-keywords; overflow: clip; transition: block-size var(--dur-slow) var(--ease-standard), content-visibility var(--dur-slow); transition-behavior: allow-discrete; }
+/* Opening shows the content at once (a transition would keep it hidden until the next frame); only closing keeps it
+   visible while the height runs out. */
+.ch-stream-fail[open]::details-content { transition-property: block-size; }
 .ch-stream-fail:not([open])::details-content { block-size: 0; }
 .ch-stream-fail-body { display: flex; flex-direction: column; gap: 8px; padding: 6px 0 4px; }
 .ch-stream-detail { margin: 0; padding: 8px 10px; border-radius: var(--radius-sm); background: var(--surface-sunken); color: var(--text-secondary); font: var(--t-code-small); white-space: pre-wrap; overflow-wrap: anywhere; }

@@ -48,3 +48,13 @@
     <figcaption class="ch-diff-head">{{i file-minus 14}}<span class="ch-diff-path"><span class="ch-diff-dir">src/auth/</span>legacy-refresh.ts</span><span class="ch-diff-tag">已删除，28 行</span></figcaption>
   </figure>
 </demo>
+
+<demo title="照原样复制" note="工作台的差异：复制时每行带着符号和行号、一行一条；行号和符号写在同一个槽里，原样保留空格；长行就地折行" layout="stack">
+  <figure class="ch-diff ch-diff--copy">
+    <figcaption class="ch-diff-head">{{i file-diff 14}}<code class="ch-diff-path">notes/long-lines.md</code><span class="ch-diff-stat"><span class="is-add">+3</span><span class="is-del">−0</span></span></figcaption>
+    <pre class="ch-diff-body ch-diff-rows"><span class="ch-diff-hunk">@@ -0,0 +1,3 @@</span>
+<span class="ch-diff-row is-add"><span class="ch-diff-gutter">+  1  </span><span class="ch-diff-code"># 合成任务：长行的差异</span></span>
+<span class="ch-diff-row is-add"><span class="ch-diff-gutter">+  2  </span><span class="ch-diff-code"></span></span>
+<span class="ch-diff-row is-add"><span class="ch-diff-gutter">+  3  </span><span class="ch-diff-code">一行很长的说明文字，长到放不下一行时就地折行，接着写在自己的文字下面，符号和行号留在原处，什么都不横向滚动。</span></span></pre>
+  </figure>
+</demo>

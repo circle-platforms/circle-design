@@ -36,3 +36,23 @@ export function section({ head, text, block = false, attrs, children }: { head?:
     text === undefined || text === null ? null : h('p', { class: 'ch-section-text' }, text),
     children);
 }
+
+/** The class of a section, for products that write their own element. block: on its own ground. */
+export function sectionClass({ block }: { block?: boolean } = {}): string {
+  return cx('ch-section', block && 'ch-section--block');
+}
+
+/** The class of a column of sections. panel: the closer spacing of a detail pane. */
+export function sectionsClass({ panel }: { panel?: boolean } = {}): string {
+  return cx('ch-sections', panel && 'ch-sections--panel');
+}
+
+/** The classes of a section's parts: the heading line and its title or label, count and actions, a text under it. */
+export const SECTION_PARTS = { head: 'ch-section-head', title: 'ch-section-title', label: 'ch-section-label', count: 'ch-section-count', actions: 'ch-section-actions', link: 'ch-section-link', text: 'ch-section-text' } as const;
+
+/** The class of a settings row (name and hint at the start, control at the end) and its parts. */
+export function settingClass(): string {
+  return 'ch-setting';
+}
+
+export const SETTING_PARTS = { text: 'ch-setting-text', hint: 'ch-setting-hint', control: 'ch-setting-control' } as const;

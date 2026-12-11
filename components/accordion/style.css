@@ -31,6 +31,9 @@
   transition: block-size var(--dur-slow) var(--ease-standard), content-visibility var(--dur-slow);
   transition-behavior: allow-discrete;
 }
+/* Opening shows the content at once (a transition would keep it hidden until the next frame); only closing keeps it
+   visible while the height runs out. */
+.ch-accordion-item[open]::details-content { transition-property: block-size; }
 .ch-accordion-item:not([open])::details-content { block-size: 0; }
 .ch-accordion-body { display: flex; flex-direction: column; gap: 10px; padding: 0 4px 16px 26px; color: var(--text-secondary); font: var(--t-small); line-height: 1.7; text-wrap: pretty; }
 .ch-accordion-body p { margin: 0; }

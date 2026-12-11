@@ -39,6 +39,16 @@ a.ch-diff-path:focus-visible { outline: 2px solid var(--focus-ring); outline-off
 /* The small one, under a tool call and in the changes panel. */
 .ch-diff--compact .ch-diff-body { max-height: 220px; }
 
+/* Copied as it was: a product whose copy must give each row with its sign and number, one row a line. The body is a pre
+   whose rows are spans with a newline between them (the newlines take no room), and one gutter holds the sign and the
+   number as the tool wrote them. */
+pre.ch-diff-body { margin: 0; white-space: normal; }
+.ch-diff--copy .ch-diff-row { grid-template-columns: max-content minmax(0, 1fr); }
+.ch-diff-gutter { white-space: pre; color: var(--text-tertiary); font-variant-numeric: tabular-nums; }
+.ch-diff-row.is-add .ch-diff-gutter { color: var(--status-pass-text); }
+.ch-diff-row.is-del .ch-diff-gutter { color: var(--status-fail-text); }
+span.ch-diff-hunk { display: block; }
+
 /* Older pages fold unchanged lines behind a button; the product shows the change as the tool gave it. */
 .ch-diff-gap { display: flex; align-items: center; gap: 6px; width: 100%; min-height: 28px; margin: 2px 0; padding: 0 12px; border: 0; background: var(--surface-hover); color: var(--text-tertiary); font: var(--t-caption); text-align: left; transition: background-color var(--dur-fast), color var(--dur-fast); }
 .ch-diff-gap:hover { background: var(--surface-pressed); color: var(--text-secondary); }

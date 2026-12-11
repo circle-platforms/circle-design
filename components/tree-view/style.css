@@ -44,6 +44,14 @@
 /* A folder with a change somewhere beneath it carries a small dot. */
 .ch-tree-dirty { flex: none; width: 5px; height: 5px; margin-inline: 4px; border-radius: 50%; background: var(--status-warn); }
 
+/* A long tree drawn as a virtual list: flat rows the product places itself, each row the item (it carries the level as
+   --lvl or aria-level, the state and the change). */
+.ch-tree-row.ch-tree-item[aria-selected="true"] { background: var(--surface-pressed); color: var(--text-primary); }
+.ch-tree:focus-visible .ch-tree-row.ch-tree-item.is-active { outline: 2px solid var(--focus-ring); outline-offset: -2px; }
+.ch-tree-row.ch-tree-item[aria-expanded="true"] > .ch-tree-chev { rotate: 90deg; }
+.ch-tree-row.ch-tree-item[data-change="M"] > :is(.ch-tree-name, .ch-tree-change) { color: var(--status-warn-text); }
+.ch-tree-row.ch-tree-item[data-change="A"] > :is(.ch-tree-name, .ch-tree-change) { color: var(--status-pass-text); }
+
 /* Children: a grid row that closes to nothing; hidden from readers once closed. */
 .ch-tree-group {
   display: grid;

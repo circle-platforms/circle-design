@@ -93,3 +93,15 @@
 <demo title="控制台现在的写法" note="由 markup.ts 生成，控制台的 field() 输出的就是这些：整个字段是一个 label；多行文本框不用另加类，rows 写 2 是短的，4 及以上是长的；出错的字段描一圈失败色" layout="stack">
   {{case text-field/console}}
 </demo>
+
+<demo title="不带框的控件" note="产品自己写 input 和 textarea、外面没有框时：同样的凹槽、控制线、焦点环；出错一条失败色的线，只读没有底色，停用变淡" layout="stack">
+  <div class="g-control-grid">
+    <label class="ch-field"><span class="ch-field-label">名称</span><input class="ch-control ch-control--block" value="build logs"></label>
+    <label class="ch-field"><span class="ch-field-label">地址</span><input class="ch-control ch-control--block" placeholder="https://hub.example.com/mcp"></label>
+    <label class="ch-field"><span class="ch-field-label">端口</span><input class="ch-control ch-control--block" value="80a" aria-invalid="true"><span class="ch-field-error">端口只能是数字</span></label>
+    <label class="ch-field"><span class="ch-field-label">工作区</span><input class="ch-control ch-control--block" value="/Users/zhang/circle" readonly></label>
+    <label class="ch-field"><span class="ch-field-label">令牌</span><input class="ch-control ch-control--block" value="由管理员设置" disabled></label>
+    <label class="ch-field"><span class="ch-field-label">说明</span><textarea class="ch-control ch-control--block" rows="3">先在测试环境跑一遍，再合并。</textarea></label>
+    <label class="ch-field"><span class="ch-field-label">小号</span><input class="ch-control ch-control--sm" value="12"></label>
+  </div>
+</demo>

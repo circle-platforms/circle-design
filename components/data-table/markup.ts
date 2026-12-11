@@ -1,7 +1,7 @@
 // 数据表格, as the console writes it today: a frame holding a named scroll region, the table named again by its caption,
 // numeric columns marked, a selected row and row links carried as attributes. Text comes from the caller; this file
 // holds no wording.
-import { h, escapeHtml, type Child, type El } from '../../lib/markup.ts';
+import { cx, h, escapeHtml, type Child, type El } from '../../lib/markup.ts';
 
 export interface Column { head: Child; num?: boolean }
 export interface Cell { value: Child; num?: boolean }
@@ -40,3 +40,17 @@ export function nameTables(markup: string, name: string, placeholder: string): s
 function escapeRegExp(text: string): string {
   return text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
+
+/** The classes of a table for products that write their own: the frame (flush: the whole body of a card; on2: on the
+ *  second surface; fixed: a capped height that scrolls), the scroll region in it, then the table. */
+export function tableWrapClass({ flush, on2, fixed }: { flush?: boolean; on2?: boolean; fixed?: boolean } = {}): string {
+  return cx('ch-table-wrap', flush && 'ch-table-wrap--flush', on2 && 'ch-table-wrap--on2', fixed && 'ch-table-wrap--fixed');
+}
+
+export function tableClass(): string {
+  return 'ch-table';
+}
+
+/** The classes of a table's parts and cells: the scroll region, a header's sort button, a number column (is-num), a cell
+ *  that keeps to one line, a quiet one, a row's title and the line under it, a code, the selected row. */
+export const TABLE_PARTS = { scroll: 'ch-table-scroll', sort: 'ch-table-sort', num: 'is-num', nowrap: 'is-nowrap', muted: 'is-muted', title: 'ch-table-title', sub: 'ch-table-sub', code: 'ch-table-code', inline: 'ch-table-inline', selected: 'is-selected' } as const;

@@ -61,6 +61,11 @@ a.ch-card-row:focus-visible { outline: 2px solid var(--focus-ring); outline-offs
 .ch-card-split > div + div { box-shadow: inset 1px 0 0 var(--line-hairline); }
 .ch-card-split h2, .ch-card-split h3 { margin: 0; font: var(--t-section-title); color: var(--text-primary); }
 .ch-card-split p { margin: 0; font: var(--t-small); color: var(--text-secondary); }
+/* What still waits, in the second half: one line an item, its count first on a notice ground. */
+.ch-card-owed { display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 0; list-style: none; font: var(--t-small); color: var(--text-secondary); }
+.ch-card-owed > li { display: flex; align-items: baseline; gap: 12px; min-width: 0; }
+.ch-card-owed b { font-weight: 500; color: var(--text-primary); overflow-wrap: anywhere; }
+.ch-card-owed-count { flex: none; min-width: 48px; padding: 0 8px; border-radius: var(--radius-sm); background: var(--status-warn-bg); color: var(--status-warn-text); font: 600 calc(13px + var(--type-shift))/calc(24px + var(--type-shift)) var(--font-sans); font-variant-numeric: tabular-nums; text-align: center; }
 
 @container ch-app (width < 1180px) {
   .ch-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }

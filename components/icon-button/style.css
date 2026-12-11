@@ -27,3 +27,12 @@
 .ch-icon-btn-dot { position: absolute; top: 5px; right: 5px; width: 7px; height: 7px; border-radius: 50%; background: var(--status-info); box-shadow: 0 0 0 2px var(--ground); pointer-events: none; }
 .ch-icon-btn-dot--alert { background: var(--status-fail); }
 .ch-icon-btn--sm .ch-icon-btn-dot { top: 3px; right: 3px; width: 6px; height: 6px; }
+
+/* "This many at work here": a count inside the button sits on the icon's top-right, filled in the information colour
+   and cut out of the button like the dot. A number belongs in a count, never in the dot. */
+.ch-icon-btn > .ch-count { position: absolute; top: 1px; right: 0; min-width: calc(13px + var(--type-shift)); height: calc(13px + var(--type-shift)); padding: 0 3px; border-radius: var(--radius-pill); background: var(--status-info); color: var(--ground); font: 600 calc(9px + var(--type-shift))/calc(13px + var(--type-shift)) var(--font-sans); font-variant-numeric: tabular-nums; box-shadow: 0 0 0 2px var(--ground); pointer-events: none; }
+.ch-icon-btn > .ch-count--alert { background: var(--status-fail); }
+.ch-icon-btn--sm > .ch-count { top: 0; right: -2px; }
+@media (forced-colors: active) {
+  .ch-icon-btn > .ch-count { border: 1px solid CanvasText; }
+}

@@ -251,9 +251,45 @@ test('class functions for the workbench\'s own elements', async () => {
   // Every part class a banner or an error state hands out is one its style sheet draws.
   const { BANNER_PARTS } = await import('../components/banner/markup.ts');
   const { readFileSync } = await import('node:fs');
+  const { controlClass, inputClass, FIELD_PARTS } = await import('../components/text-field/markup.ts');
+  const { selectClass } = await import('../components/select/markup.ts');
+  assert.equal(controlClass({ size: 'sm', block: true }), 'ch-control ch-control--sm ch-control--block');
+  assert.equal(inputClass({ size: 'sm' }), 'ch-input ch-input--sm');
+  assert.equal(selectClass({ block: true }), 'ch-select ch-select--block');
+  const { sectionClass, sectionsClass, SECTION_PARTS, settingClass, SETTING_PARTS } = await import('../components/section/markup.ts');
+  assert.equal(sectionClass({ block: true }), 'ch-section ch-section--block');
+  assert.equal(sectionsClass({ panel: true }), 'ch-sections ch-sections--panel');
+  assert.equal(settingClass(), 'ch-setting');
+  const { codeClass, CODE_PARTS, CODE_TOKENS } = await import('../components/code-block/markup.ts');
+  assert.equal(codeClass({ plain: true, wrap: true }), 'ch-code ch-code--plain ch-code--wrap');
+  const { tableWrapClass, tableClass, TABLE_PARTS } = await import('../components/data-table/markup.ts');
+  assert.equal(tableWrapClass({ flush: true, fixed: true }), 'ch-table-wrap ch-table-wrap--flush ch-table-wrap--fixed');
+  assert.equal(tableClass(), 'ch-table');
+  assert.equal(TABLE_PARTS.scroll, 'ch-table-scroll');
+  const { techClass, TECH_PARTS } = await import('../components/tech-details/markup.ts');
+  assert.equal(techClass(), 'ch-tech');
+  const { toolbarClass, TOOLBAR_PARTS } = await import('../components/toolbar/markup.ts');
+  assert.equal(toolbarClass(), 'ch-toolbar');
+  const { listClass, rowClass, ROW_PARTS } = await import('../components/list-row/markup.ts');
+  assert.equal(listClass({ lined: true }), 'ch-list ch-list--lined');
+  assert.equal(rowClass({ selected: true }), 'ch-row is-selected');
+  const { radioClass, radioGroupClass, RADIO_PARTS } = await import('../components/radio/markup.ts');
+  const { checkClass, checkGroupClass, CHECK_PARTS } = await import('../components/checkbox/markup.ts');
+  assert.equal(radioClass({ card: true }), 'ch-radio ch-radio--card');
+  assert.equal(radioGroupClass(), 'ch-radio-group');
+  assert.equal(checkClass(), 'ch-check');
+  assert.equal(checkGroupClass(), 'ch-check-group');
+  const { treeClass, TREE_PARTS } = await import('../components/tree-view/markup.ts');
+  assert.equal(treeClass(), 'ch-tree');
+  const { DRAWER_PARTS } = await import('../components/drawer/markup.ts');
+  const { countClass } = await import('../components/count/markup.ts');
+  const { diffClass, DIFF_PARTS } = await import('../components/diff/markup.ts');
+  assert.equal(diffClass({ compact: true, copy: true }), 'ch-diff ch-diff--compact ch-diff--copy');
+  assert.equal(countClass({ tone: 'new' }), 'ch-count ch-count--new');
+  assert.equal(countClass({ pill: true }), 'ch-count ch-count--pill');
   const { meterClass, METER_PARTS } = await import('../components/meter/markup.ts');
   assert.equal(meterClass({ thin: true }), 'ch-meter ch-meter--thin');
-  for (const [id, parts] of [['banner', BANNER_PARTS], ['error-state', ERROR_PARTS], ['meter', METER_PARTS]] as const) {
+  for (const [id, parts] of [['banner', BANNER_PARTS], ['error-state', ERROR_PARTS], ['meter', METER_PARTS], ['text-field', FIELD_PARTS], ['section', SECTION_PARTS], ['section', SETTING_PARTS], ['code-block', CODE_PARTS], ['code-block', CODE_TOKENS], ['tech-details', TECH_PARTS], ['toolbar', TOOLBAR_PARTS], ['list-row', ROW_PARTS], ['radio', RADIO_PARTS], ['checkbox', CHECK_PARTS], ['tree-view', TREE_PARTS], ['drawer', DRAWER_PARTS], ['diff', Object.fromEntries(Object.entries(DIFF_PARTS).filter(([key]) => key !== 'add' && key !== 'del'))]] as const) {
     const css = readFileSync(new URL(`../components/${id}/style.css`, import.meta.url), 'utf8');
     for (const name of Object.values(parts)) assert.match(css, new RegExp(`\\.${name}\\b`), `${id}: ${name}`);
   }

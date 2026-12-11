@@ -88,6 +88,39 @@
 .ch-input > :disabled { cursor: not-allowed; }
 
 .ch-input--sm { --input-h: var(--control-height-sm); padding: 0 8px; gap: 6px; }
+
+/* The well on the control itself, for products that write a bare input or textarea with no box around it (the
+   workbench's React forms): the same ground, control line, focus ring, invalid line, read-only and unavailable states as
+   the box. A textarea keeps the height it is given and can be dragged taller. */
+.ch-control {
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: var(--control-height);
+  margin: 0;
+  padding: 0 10px;
+  border: 0;
+  border-radius: var(--radius-md);
+  outline: 0;
+  background: var(--surface-sunken);
+  box-shadow: inset 0 0 0 1px var(--line-control);
+  color: var(--text-primary);
+  font: var(--t-small);
+  font-variant-numeric: tabular-nums;
+  transition: box-shadow var(--dur-base) var(--ease-enter), background-color var(--dur-fast) var(--ease-standard), opacity var(--dur-fast);
+}
+.ch-control::placeholder { color: var(--text-tertiary); opacity: 1; }
+.ch-control:hover { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--line-control) 55%, var(--text-secondary)); }
+.ch-control:focus { box-shadow: inset 0 0 0 1px var(--focus-ring), 0 0 0 3px color-mix(in srgb, var(--focus-ring) 22%, transparent); }
+textarea.ch-control { padding: 7px 10px; line-height: 20px; resize: vertical; overflow-wrap: anywhere; }
+.ch-control:is([aria-invalid="true"], :user-invalid) { box-shadow: inset 0 0 0 1px var(--status-fail); }
+.ch-control:is([aria-invalid="true"], :user-invalid):focus { box-shadow: inset 0 0 0 1px var(--status-fail), 0 0 0 3px color-mix(in srgb, var(--status-fail) 20%, transparent); }
+.ch-control[readonly] { background: transparent; box-shadow: inset 0 0 0 1px var(--line-hairline); }
+.ch-control[readonly]:focus { box-shadow: inset 0 0 0 1px var(--focus-ring); }
+.ch-control:disabled { opacity: .45; cursor: not-allowed; }
+.ch-control:disabled:hover { box-shadow: inset 0 0 0 1px var(--line-control); }
+.ch-control--sm { min-height: var(--control-height-sm); padding: 0 8px; }
+textarea.ch-control--sm { padding: 5px 8px; }
+.ch-control--block { width: 100%; }
 .ch-input--sm > input, .ch-input--sm > select { font: var(--t-caption); font-size: calc(12px + var(--type-shift)); }
 
 /* A native select inside the box: the chevron is drawn by an icon that lets clicks through. */

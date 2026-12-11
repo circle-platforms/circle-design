@@ -33,6 +33,11 @@ a.ch-row-title:hover { text-decoration: none; }
 a.ch-row-title::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
 a.ch-row-title:focus-visible { outline: none; }
 .ch-row:has(> .ch-row-body > a.ch-row-title:focus-visible) { outline: 2px solid var(--focus-ring); outline-offset: -2px; }
+/* A title that acts in place (chooses the row, opens it in a pane) is a button and covers the row the same way. */
+button.ch-row-title { display: block; max-width: 100%; padding: 0; border: 0; background: none; text-align: start; cursor: pointer; }
+button.ch-row-title::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+button.ch-row-title:focus-visible { outline: none; }
+.ch-row:has(> .ch-row-body > button.ch-row-title:focus-visible) { outline: 2px solid var(--focus-ring); outline-offset: -2px; }
 .ch-row.is-selected .ch-row-title { font-weight: 600; }
 
 .ch-row-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 12px; min-width: 0; font: var(--t-caption); color: var(--text-tertiary); transition: color var(--dur-fast) var(--ease-standard); }
@@ -51,6 +56,8 @@ a.ch-row-title:focus-visible { outline: none; }
 .ch-row-time { font: var(--t-num-small); font-variant-numeric: tabular-nums; color: var(--text-tertiary); white-space: nowrap; transition: opacity var(--dur-fast) var(--ease-standard); }
 .ch-row-actions { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 2px; opacity: 0; visibility: hidden; transition: opacity var(--dur-fast) var(--ease-standard), visibility var(--dur-fast); }
 .ch-row:hover .ch-row-actions, .ch-row:focus-within .ch-row-actions { opacity: 1; visibility: visible; }
+/* Actions that stay in view: a switch, a toggle whose state is information, a list where every row is worked on. */
+.ch-row-actions--shown { opacity: 1; visibility: visible; }
 .ch-row:hover .ch-row-swap:has(.ch-row-actions) > .ch-row-time, .ch-row:focus-within .ch-row-swap:has(.ch-row-actions) > .ch-row-time { opacity: 0; }
 
 /* Wrapping: a long title takes more lines instead of an ellipsis (the console never cuts a title). */

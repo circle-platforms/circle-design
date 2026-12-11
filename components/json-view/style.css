@@ -35,6 +35,9 @@
 
 .ch-json-children { margin-left: 7px; padding-left: 11px; box-shadow: inset 1px 0 0 var(--line-hairline); }
 .ch-json-node::details-content { interpolate-size: allow-keywords; overflow: clip; contain: layout; transition: block-size var(--dur-base) var(--ease-standard), content-visibility var(--dur-base); transition-behavior: allow-discrete; }
+/* Opening shows the content at once (a transition would keep it hidden until the next frame); only closing keeps it
+   visible while the height runs out. */
+.ch-json-node[open]::details-content { transition-property: block-size; }
 .ch-json-node:not([open])::details-content { block-size: 0; }
 
 /* Row actions: copy the value, copy the path, at the row's right end (all rows end at the same edge). */

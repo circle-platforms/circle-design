@@ -58,3 +58,18 @@ export function listRow(p: ListRowItem): El {
 export function list(p: { label?: string; lined?: boolean; wrap?: boolean; className?: string; id?: string; children: Child }): El {
   return h('ul', { class: cx('ch-list', p.lined && 'ch-list--lined', p.wrap && 'ch-list--wrap', p.className), id: p.id, 'aria-label': p.label }, p.children);
 }
+
+/** The class of a list for products that write their own rows. lined: hairlines between rows; wrap: titles wrap; dense:
+ *  one line a row. */
+export function listClass({ lined, wrap, dense }: { lined?: boolean; wrap?: boolean; dense?: boolean } = {}): string {
+  return cx('ch-list', lined && 'ch-list--lined', wrap && 'ch-list--wrap', dense && 'ch-list--dense');
+}
+
+/** The class of a row. selected: the row the page is about. */
+export function rowClass({ selected }: { selected?: boolean } = {}): string {
+  return cx('ch-row', selected && 'is-selected');
+}
+
+/** The classes of a row's parts: the lead, the body with its title (a link, a button or text) and facts, the end with
+ *  the state, what is owed, the time and the actions that take the time's place on hover. */
+export const ROW_PARTS = { lead: 'ch-row-lead', check: 'ch-row-check', body: 'ch-row-body', title: 'ch-row-title', meta: 'ch-row-meta', side: 'ch-row-side', state: 'ch-row-state', owed: 'ch-row-owed', swap: 'ch-row-swap', time: 'ch-row-time', actions: 'ch-row-actions', shown: 'ch-row-actions--shown' } as const;

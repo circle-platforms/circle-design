@@ -64,3 +64,11 @@
     </aside>
   </div>
 </demo>
+
+<demo title="抽屉自己的标签" note="几个终端或几个网页并排：文字标签，选中的按下去，能关的在右边有 ×；拖动排序和放不下时的菜单由产品做" layout="stack" surface="2">
+  <div class="ch-drawer-tabs" role="tablist" aria-label="终端">
+    <div class="ch-drawer-tab"><button type="button" role="tab" aria-selected="false" tabindex="-1"><span class="ch-dot ch-dot--pass"></span><span class="ch-drawer-tab-name">build logs</span></button><button type="button" class="ch-drawer-tab-close" aria-label="关闭 build logs">{{i x 12}}</button></div>
+    <div class="ch-drawer-tab"><button type="button" role="tab" aria-selected="true" tabindex="0"><span class="ch-drawer-tab-name">终端 2</span></button><button type="button" class="ch-drawer-tab-close" aria-label="关闭 终端 2">{{i x 12}}</button></div>
+    <div class="ch-drawer-tab"><button type="button" role="tab" aria-selected="false" tabindex="-1"><span class="ch-drawer-tab-name">dev server · 5173</span></button></div>
+  </div>
+</demo>

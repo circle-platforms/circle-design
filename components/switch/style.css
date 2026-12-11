@@ -7,9 +7,12 @@
   appearance: none;
   position: relative;
   flex: none;
+  box-sizing: border-box;
   width: var(--sw-w);
   height: var(--sw-h);
   margin: 0;
+  padding: 0;
+  border: 0;
   border-radius: var(--radius-pill);
   /* The "on" colour is a fill that sweeps in from the left as the thumb travels. */
   background: linear-gradient(var(--inverse-surface), var(--inverse-surface)) 0 0 / 0% 100% no-repeat, var(--surface-sunken);

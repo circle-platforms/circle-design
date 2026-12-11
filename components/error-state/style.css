@@ -48,12 +48,15 @@
 .ch-error-more > summary > .ch-i { width: 12px; height: 12px; transition: rotate var(--dur-base) var(--ease-standard); }
 .ch-error-more[open] > summary > .ch-i { rotate: 90deg; }
 .ch-error-more::details-content { interpolate-size: allow-keywords; overflow: clip; contain: layout; transition: block-size var(--dur-slow) var(--ease-standard), content-visibility var(--dur-slow); transition-behavior: allow-discrete; }
+/* Opening shows the content at once (a transition would keep it hidden until the next frame); only closing keeps it
+   visible while the height runs out. */
+.ch-error-more[open]::details-content { transition-property: block-size; }
 .ch-error-more:not([open])::details-content { block-size: 0; }
 .ch-error-more dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 4px 14px; margin: 8px 0 0; padding: 10px 12px; border-radius: var(--radius-md); background: var(--surface-sunken); text-align: start; user-select: text; }
 .ch-error-more dt { font: var(--t-caption); color: var(--text-tertiary); }
 .ch-error-more dd { margin: 0; font: var(--t-num-small); color: var(--text-secondary); overflow-wrap: anywhere; }
-/* A stack or a log, word for word: monospace, kept to a few lines' height, selectable. */
-.ch-error-more pre { margin: 8px 0 0; max-height: 180px; overflow: auto; padding: 10px 12px; border-radius: var(--radius-md); background: var(--surface-sunken); font: var(--t-code-small); color: var(--text-secondary); white-space: pre-wrap; overflow-wrap: anywhere; text-align: start; user-select: text; }
+/* A stack or a log, word for word: monospace, kept to a few lines' height, selectable. A code block inside keeps its own. */
+.ch-error-more > pre { margin: 8px 0 0; max-height: 180px; overflow: auto; padding: 10px 12px; border-radius: var(--radius-md); background: var(--surface-sunken); font: var(--t-code-small); color: var(--text-secondary); white-space: pre-wrap; overflow-wrap: anywhere; text-align: start; user-select: text; }
 
 /* Failing again after a retry: the block gives a short shake, so the repeat is noticed. */
 .ch-error.is-again { animation: ch-error-nudge var(--dur-emph) var(--ease-standard); }

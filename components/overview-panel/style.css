@@ -22,6 +22,9 @@
 .ch-overview-card.is-link .ch-overview-chev { rotate: 0deg; }
 .ch-overview-summary { display: flex; align-items: center; gap: 8px; min-width: 0; margin-left: auto; overflow: hidden; color: var(--text-tertiary); font: var(--t-small); white-space: nowrap; text-overflow: ellipsis; }
 .ch-overview-card::details-content { interpolate-size: allow-keywords; overflow: clip; contain: layout; transition: block-size var(--dur-slow) var(--ease-standard), content-visibility var(--dur-slow); transition-behavior: allow-discrete; }
+/* Opening shows the content at once (a transition would keep it hidden until the next frame); only closing keeps it
+   visible while the height runs out. */
+.ch-overview-card[open]::details-content { transition-property: block-size; }
 .ch-overview-card:not([open])::details-content { block-size: 0; }
 .ch-overview-body { display: flex; flex-direction: column; margin-top: 2px; }
 

@@ -6,6 +6,10 @@
 .ch-code-lang { flex: none; font: var(--t-caption); color: var(--text-tertiary); }
 .ch-code-tools { margin-left: auto; display: inline-flex; gap: 2px; flex: none; }
 .ch-code-tools .ch-i { width: 14px; height: 14px; }
+/* No head: the tools sit in the block's top right corner and the lines keep clear of them. */
+.ch-code:has(> .ch-code-tools) { position: relative; }
+.ch-code > .ch-code-tools { position: absolute; top: 5px; right: 5px; z-index: 1; }
+.ch-code:has(> .ch-code-tools) .ch-code-line { padding-right: 40px; }
 .ch-code-copy .is-done { display: none; color: var(--status-pass); }
 .ch-code-copy.is-copied .is-idle { display: none; }
 .ch-code-copy.is-copied .is-done { display: block; }

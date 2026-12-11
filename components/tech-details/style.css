@@ -19,6 +19,9 @@
 .ch-tech[open] > summary .ch-tech-chev { rotate: 90deg; }
 
 .ch-tech::details-content { interpolate-size: allow-keywords; overflow: clip; contain: layout; transition: block-size var(--dur-slow) var(--ease-standard), content-visibility var(--dur-slow); transition-behavior: allow-discrete; }
+/* Opening shows the content at once (a transition would keep it hidden until the next frame); only closing keeps it
+   visible while the height runs out. */
+.ch-tech[open]::details-content { transition-property: block-size; }
 .ch-tech:not([open])::details-content { block-size: 0; }
 
 .ch-tech-body { margin-top: 6px; padding: 8px 4px 8px 12px; border-radius: var(--radius-md); background: var(--surface-sunken); box-shadow: inset 0 0 0 1px var(--line-hairline); }
