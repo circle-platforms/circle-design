@@ -57,6 +57,13 @@
     "question-card",
     "plan",
     "waiting",
-    "time"
+    "time",
+    "session-row",
+    "workbench-shell",
+    "accordion",
+    "confirm-dialog",
+    "copy-button",
+    "popover",
+    "file-icon"
   ]
 }

@@ -27,13 +27,17 @@
 .ch-wb-group-actions { display: inline-flex; gap: 2px; opacity: 0; transition: opacity var(--dur-fast) var(--ease-standard); }
 .ch-wb-group:is(:hover, :focus-within) > .ch-wb-group-actions { opacity: 1; }
 /* The knowledge sync line under the wordmark, only while a sync server is bound. */
-.ch-wb-sync { display: flex; align-items: center; gap: 8px; height: 24px; margin-top: -6px; padding: 0 8px; border: 0; border-radius: var(--radius-sm); background: none; color: var(--text-tertiary); font: var(--t-caption); text-align: left; cursor: pointer; }
+.ch-wb-sync { display: flex; min-width: 0; max-width: 100%; align-items: center; gap: 8px; height: 24px; margin-top: -6px; padding: 0 8px; border: 0; border-radius: var(--radius-sm); background: none; color: var(--text-tertiary); font: var(--t-caption); text-align: left; cursor: pointer; }
+/* A long server name ends in an ellipsis; the dot stays. */
+.ch-wb-sync > :last-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ch-wb-sync:hover { color: var(--text-primary); background: var(--surface-hover); }
 .ch-wb-sync:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -2px; }
 .ch-wb-session { display: flex; align-items: center; gap: 8px; height: 30px; padding: 0 10px 0 22px; border-radius: var(--radius-md); color: var(--text-primary); font: var(--t-small); text-decoration: none; transition: background-color var(--dur-fast); }
 .ch-wb-session-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ch-wb-session-state { display: inline-flex; flex: none; align-items: center; }
 .ch-wb-session[aria-current] { background: var(--surface-pressed); font-weight: 500; }
+/* The page the sidebar's item opens is the one on screen: pressed, as the current session is. */
+.ch-wb-sitem[aria-current] { background: var(--surface-pressed); }
 .ch-wb-more { align-self: flex-start; height: 26px; padding: 0 10px 0 22px; border: 0; background: none; color: var(--text-tertiary); font: var(--t-caption); cursor: pointer; }
 .ch-wb-more:hover { color: var(--text-secondary); }
 .ch-wb-sitem:focus-visible, .ch-wb-session:focus-visible, .ch-wb-more:focus-visible, .ch-wb-update:focus-visible, .ch-wb-title:focus-visible, .ch-wb-where:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -2px; }

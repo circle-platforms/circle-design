@@ -1,6 +1,6 @@
 // 对话框, the form that needs no script: a layer over the page that opens on its fragment (:target) and closes on another,
 // holding the same card as every dialog. Text comes from the caller; this file holds no wording.
-import { h, type Child, type El } from '../../lib/markup.ts';
+import { cx, h, type Child, type El } from '../../lib/markup.ts';
 import { linkButton } from '../button/markup.ts';
 
 /**
@@ -38,3 +38,13 @@ export function fragmentDialog(p: {
 export function dialogLink(p: { target: string; className?: string; children?: Child }): El {
   return linkButton({ href: `#${p.target}`, className: p.className, children: p.children });
 }
+
+/** The class of a dialog card: sm for a short confirmation (420), lg for one with much in it (840); long when the body runs
+ *  long enough that a hairline closes the head. */
+export function dialogClass({ size, long }: { size?: 'sm' | 'lg'; long?: boolean } = {}): string {
+  return cx('ch-dialog', size && `ch-dialog--${size}`, long && 'ch-dialog--long');
+}
+
+/** A dialog's parts: the head with its titles (the title and a line under it) and its close button; the body, which alone
+ *  scrolls; the foot with the actions and, at its left, a note. A form may wrap the body and the foot. */
+export const DIALOG_PARTS = { head: 'ch-dialog-head', titles: 'ch-dialog-titles', title: 'ch-dialog-title', sub: 'ch-dialog-sub', body: 'ch-dialog-body', foot: 'ch-dialog-foot', note: 'ch-dialog-note' } as const;

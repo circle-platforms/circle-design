@@ -4,6 +4,8 @@
 .ch-popover[popover] { margin: 6px 0; position-area: block-end span-inline-end; position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline; max-height: calc(100dvh - 32px); overflow: auto; overscroll-behavior: contain; }
 .ch-popover--wide { width: 380px; }
 .ch-popover:not([popover]), .ch-popover:popover-open { display: flex; flex-direction: column; }
+/* A form may wrap the head, the body and the foot: it lays out as if it were not there. */
+.ch-popover > form { display: contents; }
 .ch-popover-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 8px 2px 14px; }
 .ch-popover-title { margin: 0; font: var(--t-section-title); font-size: calc(14px + var(--type-shift)); }
 .ch-popover-body { display: flex; flex-direction: column; gap: 14px; padding: 8px 14px 14px; font: var(--t-small); color: var(--text-secondary); text-wrap: pretty; }

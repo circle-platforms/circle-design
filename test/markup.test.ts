@@ -323,3 +323,14 @@ test('the conversation, composer and overview helpers name classes their style s
     for (const value of Object.values(parts)) assert.match(css, new RegExp(`\\.${value}\\b`), `${id}: ${value}`);
   }
 });
+
+test('file types: the class helper reads the same table as the gallery script', async () => {
+  const { FILE_EXTENSIONS, FILE_KIND_ICON, fileKind } = await import('../components/file-icon/markup.ts');
+  const script = (await import('node:fs')).readFileSync(new URL('../components/file-icon/script.js', import.meta.url), 'utf8');
+  const table = (name: string) => Function(`return (${script.match(new RegExp(`const ${name} = (\\{[\\s\\S]*?\\});`))![1]})`)();
+  assert.deepEqual(FILE_EXTENSIONS, table('EXT'));
+  assert.deepEqual(FILE_KIND_ICON, Object.fromEntries(Object.entries(table('KIND') as Record<string, string[]>).map(([k, v]) => [k, v[0]])));
+  assert.deepEqual(fileKind('src/App.tsx'), { kind: 'code', ext: 'tsx' });
+  assert.deepEqual(fileKind('docs/'), { kind: 'folder', ext: '' });
+  assert.deepEqual(fileKind('Makefile'), { kind: 'other', ext: '' });
+});
