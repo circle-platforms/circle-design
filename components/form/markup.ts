@@ -1,15 +1,16 @@
 // 表单, the parts a form without script lays its fields out with: fields two to a row, a field across the row, a part most
 // people skip folded away. The fields themselves are the text field's field(). Words come from the caller; this file
 // holds no wording.
-import { h, icon, type Attrs, type Child, type El } from '../../lib/markup.ts';
+import { cx, h, icon, type Attrs, type Child, type El } from '../../lib/markup.ts';
 
 /** The classes of a form's parts, for products that write their own: the sectioned form's head, error summary, sections,
  *  fields and row, the action row and its note; the grid of fields two to a row, a field across it, and the fold. */
 export const FORM_PARTS = { form: 'ch-form', head: 'ch-form-head', title: 'ch-form-title', desc: 'ch-form-desc', summary: 'ch-form-summary', section: 'ch-form-section', sectionHead: 'ch-form-section-head', fields: 'ch-form-fields', row: 'ch-form-row', actions: 'ch-form-actions', note: 'ch-form-note', grid: 'ch-form-grid', wide: 'ch-form-wide', fold: 'ch-form-fold', foldChev: 'ch-form-fold-chev', foldTitle: 'ch-form-fold-title', foldHint: 'ch-form-fold-hint', foldBody: 'ch-form-fold-body' } as const;
 
-/** Fields two to a row (ch-form-grid); they stack where two columns of 240 px do not fit. attrs: the product's own. */
-export function formGrid(p: { children: Child; attrs?: Attrs }): El {
-  return h('div', { class: 'ch-form-grid', ...p.attrs }, p.children);
+/** Fields two to a row (ch-form-grid); they stack where two columns of 240 px do not fit. single: one field to a row
+ *  whatever the width (an editor that reads top to bottom). attrs: the product's own. */
+export function formGrid(p: { children: Child; single?: boolean; attrs?: Attrs }): El {
+  return h('div', { class: cx('ch-form-grid', p.single && 'ch-form-grid--single'), ...p.attrs }, p.children);
 }
 
 /** A field (or anything) that takes the whole row of the grid: a statement, a reference, a fold. */

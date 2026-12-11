@@ -292,6 +292,7 @@ test('form without sections: fields two to a row, one across it, a part folded a
   assert.match(toHtml(formFold({ title: '结构化数据与适用条件', hint: '都可以留空', attrs: { 'data-editor-advanced': true }, children: 'F' })),
     /^<details class="ch-form-fold" data-editor-advanced><summary><svg class="ch-i ch-form-fold-chev" width="14" height="14"[^>]*><path d="m9 18 6-6-6-6"\/><\/svg><span class="ch-form-fold-title">结构化数据与适用条件<\/span><span class="ch-form-fold-hint">都可以留空<\/span><\/summary><div class="ch-form-fold-body">F<\/div><\/details>$/);
   assert.match(toHtml(formFold({ title: 'T', open: true, children: '' })), /^<details class="ch-form-fold" open><summary>/);
+  assert.equal(toHtml(formGrid({ single: true, children: '' })), '<div class="ch-form-grid ch-form-grid--single"></div>');
 });
 
 test('who it is shared with, without script: radio choices, the one asking for a member opens its field', async () => {
