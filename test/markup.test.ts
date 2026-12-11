@@ -442,3 +442,22 @@ test('file types: the class helper reads the same table as the gallery script', 
   assert.deepEqual(fileKind('docs/'), { kind: 'folder', ext: '' });
   assert.deepEqual(fileKind('Makefile'), { kind: 'other', ext: '' });
 });
+
+test('the workbench knowledge page\'s class helpers name classes their style sheets draw', async () => {
+  const { readFileSync } = await import('node:fs');
+  const m = async (id: string) => import(`../components/${id}/markup.ts`);
+  const entry = await m('knowledge-row');
+  assert.equal(entry.entriesClass(), 'ch-entries');
+  assert.equal(entry.entryClass({ compact: true, selected: true }), 'ch-entry ch-entry--compact is-selected');
+  assert.equal(entry.entryStateClass('pending'), 'ch-entry-state ch-entry-state--pending');
+  assert.equal(entry.entryStateClass(), 'ch-entry-state');
+  const sets: [string, string][] = [
+    ['knowledge-row', 'ENTRY_PARTS'],
+  ];
+  for (const [id, name] of sets) {
+    const parts = (await m(id))[name] as Record<string, string>;
+    assert.ok(parts && Object.keys(parts).length, `${id}: ${name}`);
+    const css = readFileSync(new URL(`../components/${id}/style.css`, import.meta.url), 'utf8');
+    for (const value of Object.values(parts)) assert.match(css, new RegExp(`\\.${value}\\b`), `${id}: ${value}`);
+  }
+});

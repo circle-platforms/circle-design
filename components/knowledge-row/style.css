@@ -11,7 +11,12 @@
   transition: background-color var(--dur-fast) var(--ease-standard), box-shadow var(--dur-fast) var(--ease-standard);
 }
 .ch-entry:hover { background: var(--surface-hover); }
-.ch-entry.is-selected { background: color-mix(in srgb, var(--area) 9%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--area) 28%, transparent); }
+.ch-entry:is(.is-selected, [aria-selected="true"]) { background: color-mix(in srgb, var(--area) 9%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--area) 28%, transparent); }
+
+/* The workbench's list is a listbox: each entry is an option button, the whole row the target, selected by
+   aria-selected and focused as a whole. */
+button.ch-entry { width: 100%; margin: 0; border: 0; background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+button.ch-entry:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -2px; }
 
 /* The workbench's leading mark: a dot in the state's colour for knowledge and memory, an icon for a folder or a source. */
 .ch-entry-mark { flex: none; display: grid; place-items: center; width: 16px; height: 22px; color: var(--text-tertiary); }
@@ -20,7 +25,7 @@
 .ch-entry-title { color: var(--text-primary); font: 500 calc(14px + var(--type-shift))/calc(22px + var(--type-shift)) var(--font-sans); text-wrap: pretty; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
 .ch-entry-title:hover { text-decoration: none; }
 .ch-entry-title:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; border-radius: 2px; }
-.ch-entry.is-selected .ch-entry-title { font-weight: 600; }
+.ch-entry:is(.is-selected, [aria-selected="true"]) .ch-entry-title { font-weight: 600; }
 .ch-entry-path { font: var(--t-caption); color: var(--text-tertiary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 /* Facts: separated by a middle dot, never wrapping inside one fact. */
@@ -28,7 +33,9 @@
 .ch-entry-meta > * { white-space: nowrap; }
 .ch-entry-meta > * + *::before { content: "·"; margin: 0 7px; color: var(--text-tertiary); }
 .ch-entry-meta a { color: var(--text-link); }
-.ch-entry:hover .ch-entry-meta, .ch-entry.is-selected .ch-entry-meta, .ch-entry:hover .ch-entry-path, .ch-entry.is-selected .ch-entry-path { color: var(--text-secondary); }
+.ch-entry:is(:hover, .is-selected, [aria-selected="true"]) :is(.ch-entry-meta, .ch-entry-path) { color: var(--text-secondary); }
+/* The place as the last fact of the line (the workbench): cut short at its end rather than widen the row. */
+.ch-entry-meta > .ch-entry-path { min-width: 0; max-width: 100%; color: inherit; }
 .ch-entry-state { display: inline-flex; align-items: center; gap: 6px; }
 .ch-entry-state > .ch-dot { flex: none; }
 .ch-entry-swap { display: inline-block; }
@@ -45,7 +52,7 @@
 
 /* Row actions: there for hover and keyboard focus, out of the way otherwise. */
 .ch-entry-actions { display: flex; gap: 2px; flex: none; opacity: 0; transition: opacity var(--dur-fast) var(--ease-standard); }
-.ch-entry:hover .ch-entry-actions, .ch-entry:focus-within .ch-entry-actions, .ch-entry.is-selected .ch-entry-actions { opacity: 1; }
+.ch-entry:is(:hover, :focus-within, .is-selected, [aria-selected="true"]) .ch-entry-actions { opacity: 1; }
 .ch-entry-time { flex: none; align-self: flex-start; margin-top: 3px; font: var(--t-num-small); font-variant-numeric: tabular-nums; color: var(--text-tertiary); white-space: nowrap; }
 
 /* Compact: the Circle workbench drawer. One line, the session's load state on the right. */
@@ -57,3 +64,26 @@
 .ch-entry-load[data-load="full"] > .ch-dot { background: var(--status-info); }
 .ch-entry-load:is([data-load="part"], [data-load="earlier"]) > .ch-dot { background: linear-gradient(90deg, var(--status-info) 50%, transparent 50%); box-shadow: inset 0 0 0 1.5px var(--status-info); }
 .ch-entry-load[data-load="none"] > .ch-dot { background: transparent; box-shadow: inset 0 0 0 1.5px var(--status-muted); }
+
+/* The workbench's detail of the chosen entry, in the knowledge page's right column (the column is the page's), drawn as
+   the memory page draws a memory's: its type and state, the title, where and when, the body, its sections (sources, files,
+   at most three versions) under their labels, the actions at the foot; one quiet line while nothing is chosen. */
+.ch-entry-detail { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.ch-entry-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 0; font: var(--t-caption); color: var(--text-secondary); }
+.ch-entry-heading { margin: 0; font: var(--t-panel-title); color: var(--text-primary); text-wrap: balance; overflow-wrap: anywhere; }
+.ch-entry-where { margin: 0; font: var(--t-caption); color: var(--text-secondary); overflow-wrap: anywhere; }
+.ch-entry-section { display: flex; flex-direction: column; gap: 4px; margin-top: 8px; min-width: 0; }
+.ch-entry-section > p { margin: 0; font: var(--t-small); color: var(--text-secondary); }
+.ch-entry-label { margin: 0 0 4px; font: var(--t-label); letter-spacing: var(--t-label-ls); color: var(--text-tertiary); }
+.ch-entry-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; margin-top: 8px; padding-top: 12px; box-shadow: inset 0 1px 0 var(--line-hairline); }
+.ch-entry-none { margin: 0; padding: 24px 0; font: var(--t-small); color: var(--text-tertiary); text-align: center; }
+
+/* The dialog that changes an entry: the fields, then after 检查更改 the preview of what will be saved, swapping in where
+   the fields were. */
+.ch-entry-fields { display: flex; flex-direction: column; gap: 14px; }
+.ch-entry-fields[hidden], .ch-entry-preview[hidden] { display: none; }
+.ch-entry-preview { display: flex; flex-direction: column; gap: 10px; }
+.ch-entry-preview:not([hidden]) { animation: ch-swap-in var(--dur-slow) var(--ease-enter) both; }
+.ch-entry-preview > :is(p, ul) { margin: 0; }
+.ch-entry-preview-title { font: var(--t-body-strong); color: var(--text-primary); overflow-wrap: anywhere; }
+.ch-entry-preview-text { margin: 0; max-height: 40vh; overflow: auto; padding: 10px 12px; border-radius: var(--radius-md); background: var(--surface-sunken); color: var(--text-primary); font: var(--t-small); white-space: pre-wrap; overflow-wrap: anywhere; }
