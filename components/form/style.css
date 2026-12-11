@@ -28,6 +28,7 @@
 /* Fields two to a row (ch-form-grid), for a form without sections: a field that needs the whole row spans it
    (ch-form-wide, a fold); where two columns of 240 px do not fit, the fields stack. */
 .ch-form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, max(240px, calc((100% - 20px) / 2))), 1fr)); gap: 20px; min-width: 0; }
+.ch-form-grid--single { grid-template-columns: minmax(0, 1fr); }
 .ch-form-grid > * { min-width: 0; }
 .ch-form-grid > :is(.ch-form-wide, .ch-form-fold) { grid-column: 1 / -1; }
 
