@@ -5,3 +5,6 @@
 .g-shell-thumb-view { width: 238px; height: 132px; overflow: hidden; border-radius: 8px; box-shadow: 0 0 0 1px var(--line-hairline); position: relative; }
 .g-shell-thumb { --app-h: 800px; position: absolute; top: 0; left: 0; width: 1440px; height: 800px; transform: scale(.1653); transform-origin: 0 0; }
 .g-shell-field { flex: 1; min-width: 0; height: 1em; }
+
+/* The console cases: a frame of fixed height, so its columns stay in the preview. */
+.g-shell-case { --app-h: 360px; height: 360px; overflow: hidden; border-radius: 12px; box-shadow: 0 0 0 1px var(--line-hairline); }

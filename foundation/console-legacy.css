@@ -55,20 +55,9 @@ a:hover { text-decoration: underline; }
 .ch-nav-foot { margin-top: auto; display: flex; align-items: center; gap: 10px; padding: 10px 8px 0; box-shadow: inset 0 1px 0 var(--line-hairline); }
 .ch-avatar { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: color-mix(in srgb, var(--area-knowledge) 18%, var(--surface-1)); color: var(--text-link); font-size: 12px; font-weight: 600; flex: none; }
 
-/* App shell: navigation · list · detail */
-.ch-app { display: grid; grid-template-columns: var(--nav-width) minmax(0, 1fr) var(--inspector-width); min-height: 100vh; background: var(--surface-0); }
-.ch-pane { background: var(--surface-1); box-shadow: inset 1px 0 0 var(--line-hairline); padding: 22px var(--pane-padding) 28px; display: flex; flex-direction: column; gap: var(--space-4); min-width: 0; }
-.ch-inspector { background: var(--surface-2); box-shadow: inset 1px 0 0 var(--line-hairline); padding: 22px var(--space-6) 28px; display: flex; flex-direction: column; gap: 22px; min-width: 0; }
-@media (max-width: 1180px) {
-  .ch-app { grid-template-columns: var(--nav-width) minmax(0, 1fr); }
-  .ch-app > .ch-inspector { display: none; }
-  .ch-app.is-detail > .ch-pane { display: none; }
-  .ch-app.is-detail > .ch-inspector { display: flex; }
-}
+/* The navigation narrower than 760 px: one row at the top. The frame around it is the app shell's. */
 @media (max-width: 760px) {
-  .ch-app { grid-template-columns: minmax(0, 1fr); }
-  .ch-app > .ch-nav { flex-direction: row; flex-wrap: wrap; gap: 8px; padding: 12px 16px; }
-  .ch-pane, .ch-inspector { padding-left: 16px; padding-right: 16px; }
+  .ch-app-nav > .ch-nav { flex-direction: row; flex-wrap: wrap; gap: 8px; padding: 12px 16px; }
 }
 
 /* Page header */

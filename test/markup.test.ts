@@ -20,6 +20,8 @@ import { section, sectionHead } from '../components/section/markup.ts';
 import { list, listRow, rowParts } from '../components/list-row/markup.ts';
 import { source, sources } from '../components/source-block/markup.ts';
 import { feed } from '../components/activity-feed/markup.ts';
+import { appShell } from '../components/app-shell/markup.ts';
+import { inspector } from '../components/inspector/markup.ts';
 
 test('text and attribute values are escaped with the five entities', () => {
   assert.equal(toHtml(h('a', { href: `?a=1&b="x"'` }, '<b> & \'q\'')), '<a href="?a=1&amp;b=&quot;x&quot;&#39;">&lt;b&gt; &amp; &#39;q&#39;</a>');
@@ -159,6 +161,14 @@ test('source: the name and place, the way there with the name for assistive tech
 test('feed: one sentence a line, a second line only when given, the time at the end', () => {
   assert.equal(toHtml(feed({ compact: true, attrs: { 'data-v': '' }, items: [{ text: 'A <1>', time: 't' }, { text: 'B', detail: 'd' }] })),
     '<div class="ch-feed ch-feed--compact" data-v=""><ol class="ch-feed-list"><li class="ch-feed-item"><div class="ch-feed-body"><p class="ch-feed-text">A &lt;1&gt;</p></div><span class="ch-feed-time">t</span></li><li class="ch-feed-item"><div class="ch-feed-body"><p class="ch-feed-text">B</p><p class="ch-feed-detail">d</p></div></li></ol></div>');
+});
+
+test('app shell: the navigation, the main area and the detail column; without a detail column the main area takes the rest', () => {
+  assert.equal(toHtml(appShell({ area: 'area-knowledge', detail: true, nav: raw('<nav class="ch-nav"></nav>'), main: 'M', mainAttrs: { id: 'console-main', tabindex: '-1' }, side: { label: '详情', content: inspector({ children: 'I' }) } })),
+    '<div class="ch-app area-knowledge is-detail"><div class="ch-app-layout"><div class="ch-app-nav"><nav class="ch-nav"></nav></div><main class="ch-app-pane" id="console-main" tabindex="-1">M</main><aside class="ch-app-side" aria-label="详情"><div class="ch-inspector">I</div></aside></div></div>');
+  // No detail column: no aside, data-without-inspector, and is-detail has nothing to take the page.
+  assert.equal(toHtml(appShell({ detail: true, nav: 'N', main: 'M' })),
+    '<div class="ch-app" data-without-inspector><div class="ch-app-layout"><div class="ch-app-nav">N</div><main class="ch-app-pane">M</main></div></div>');
 });
 
 test('section: the heading line with its count and actions, a text under it; named by the heading when it has an id', () => {

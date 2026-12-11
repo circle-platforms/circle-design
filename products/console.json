@@ -19,6 +19,8 @@
     "section",
     "list-row",
     "activity-feed",
-    "source-block"
+    "source-block",
+    "app-shell",
+    "inspector"
   ]
 }

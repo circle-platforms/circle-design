@@ -1,6 +1,6 @@
 /* The console's frame: navigation · main · detail, or navigation · main where a page has no detail column. It answers to its own width, so the same rules hold in a page
    and in a scaled preview. Components inside follow the container named ch-app (see sidebar and inspector). */
-.ch-app { container: ch-app / inline-size; --app-h: 100vh; min-width: 0; background: var(--surface-0); color: var(--text-primary); font: var(--t-body); }
+.ch-app { container: ch-app / inline-size; --app-h: 100dvh; min-width: 0; background: var(--surface-0); color: var(--text-primary); font: var(--t-body); }
 .ch-app-layout { display: grid; grid-template-columns: var(--nav-width) minmax(0, 1fr) var(--inspector-width); min-height: var(--app-h); }
 /* Pages without a detail column (the overview, a task, search) give the main area the whole width. */
 .ch-app[data-without-inspector] .ch-app-layout { grid-template-columns: var(--nav-width) minmax(0, 1fr); }
@@ -18,7 +18,8 @@
   .ch-app.is-detail .ch-app-side { display: flex; position: static; height: auto; box-shadow: inset 1px 0 0 var(--line-hairline); }
 }
 @container ch-app (width < 760px) {
-  .ch-app-layout { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; }
+  /* One column, with or without a detail column: the rule for pages without one is as specific as this one must be. */
+  .ch-app-layout, .ch-app[data-without-inspector] .ch-app-layout { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; }
   .ch-app-nav { z-index: var(--z-sticky); height: auto; }
   .ch-app-pane { padding: 16px; box-shadow: none; }
   .ch-app.is-detail .ch-app-side { box-shadow: none; }

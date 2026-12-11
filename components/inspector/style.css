@@ -40,3 +40,8 @@
   .ch-inspector { max-width: none; box-shadow: none; }
   .ch-inspector-back { display: inline-flex; }
 }
+/* Narrower than 760 px it keeps the main area's inset, 16 px. */
+@container ch-app (width < 760px) {
+  .ch-inspector { padding-inline: 16px; }
+  .ch-inspector-foot { margin-inline: -16px; padding-inline: 16px; }
+}
