@@ -68,3 +68,8 @@
     </aside>
   </div>
 </demo>
+
+<demo title="控制台写出的统计数字" note="由 markup.ts 生成：数值由调用方格式化好再传进来，单位跟在数值后，说明写口径；没有读数时数字变浅" layout="stack">
+  {{case stat/records}}
+  {{case stat/units}}
+</demo>

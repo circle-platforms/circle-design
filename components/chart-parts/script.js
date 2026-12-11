@@ -363,7 +363,8 @@ K.mount = (fig, { swap = false } = {}) => {
   fig._chart = st;
 };
 K.update = (fig, next) => (fig._chart ? fig._chart.update(next) : (fig.dataset.chart = JSON.stringify(next), K.mount(fig)));
-CH.init('.ch-figure[data-chart]', K.mount);
+// A figure drawn on a server (markup.ts) carries an empty data-chart: it is drawn already, and its product's script reads it.
+CH.init('.ch-figure[data-chart]:not([data-chart=""])', K.mount);
 CH.init('[data-views]', K.views);
 /* Replaying a stage draws its charts again from nothing (the event starts on the stage, above the figures). */
 document.addEventListener('ch:replay', (e) => {

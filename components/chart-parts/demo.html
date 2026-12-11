@@ -33,3 +33,18 @@
     <figure class="ch-figure" data-chart='{"type":"bar","title":"每日运行次数","note":"最近 7 天 · 共 61 次运行","unit":"次运行","x":["12/2","12/3","12/4","12/5","12/6","12/7","12/8"],"series":[{"name":"运行","column":"运行次数","values":[9,11,8,6,2,12,13]}],"table":false,"height":160}'></figure>
   </div>
 </demo>
+
+<demo title="控制台写出的柱状图和折线图" note="由 markup.ts 在服务端画好：固定的 viewBox 随绘图区缩放；每个点是一块能用 Tab 和方向键依次到达的区域，读屏读出这一点的数值；读数事先写好、藏着，由产品自己的脚本一次显示一个；表格放在“以表格查看”里，不用脚本也能打开" layout="stack">
+  {{case chart-parts/bars}}
+  {{case chart-parts/lines}}
+</demo>
+
+<demo title="断开的曲线和时间线" note="没有读数的一段是灰带和“未知”，不画成 0；异常退出是一条竖线。时间线一步一行：持续区间是一段条，只记了时间点的是一个点" layout="stack">
+  {{case chart-parts/curve}}
+  {{case chart-parts/timeline}}
+</demo>
+
+<demo title="分段条和空图" note="分段条按数量占宽度，图例写名字和数量；没有点时，调用方给的空状态代替整张图" layout="stack">
+  {{case chart-parts/parts}}
+  {{case chart-parts/empty}}
+</demo>

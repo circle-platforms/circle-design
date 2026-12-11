@@ -66,6 +66,12 @@ function attrText(attrs: Attrs): string {
   return out;
 }
 
+/** A component's attributes: its own class first, with the caller's class added to it, then the caller's other attributes. */
+export function classed(base: string, attrs?: Attrs | null): Attrs {
+  const { class: extra, ...rest } = attrs ?? {};
+  return { class: cx(base, typeof extra === 'string' ? extra : undefined), ...rest };
+}
+
 export function toHtml(child: Child): string {
   if (child === null || child === undefined || child === false) return '';
   if (typeof child === 'string') return escapeHtml(child);

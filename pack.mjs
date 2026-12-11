@@ -30,11 +30,9 @@ const list = (product) => {
   return ids;
 };
 const consoleIds = list('console'), workbenchIds = list('workbench');
-// The console's style sheet: its earlier styles, moved here as they were (foundation/console-legacy.css), then the
-// components it has taken over in the library's own form. Their foundation arrives with the first of them, without
-// the element rules: the legacy sheet still has its own.
-const legacy = readFileSync(join(ROOT, 'foundation', 'console-legacy.css'), 'utf8');
-const consoleCss = consoleIds.length ? `${legacy}\n${cssFor(consoleIds, { elements: false })}` : legacy;
+// The console's style sheet: the foundation with the element rules (the console's pages have no others), then the
+// components it takes. Its earlier styles (foundation/console-legacy.css) are gone, every component in the library's form.
+const consoleCss = cssFor(consoleIds);
 const workbenchCss = `/* Circle 组件库 · 工作台：设定、共用小部件和组件样式，全部在 design 层里。不含全局元素规则。 */\n@layer design {\n${cssFor(workbenchIds, { elements: false })}\n}\n`;
 writeFileSync(join(dist, 'console.css'), consoleCss);
 writeFileSync(join(dist, 'workbench.css'), workbenchCss);

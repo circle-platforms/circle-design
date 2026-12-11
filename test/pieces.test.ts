@@ -1,0 +1,33 @@
+// The console's small pieces: the detail column's head and foot, banners, toasts, code blocks.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { h, toHtml } from '../lib/markup.ts';
+import { inspectorHead, inspectorFoot } from '../components/inspector/markup.ts';
+import { banner } from '../components/banner/markup.ts';
+import { toast } from '../components/toast/markup.ts';
+import { codeBlock } from '../components/code-block/markup.ts';
+
+test('the detail column\'s head: the kind as a tag and the state on one line, the title, the facts under it', () => {
+  assert.equal(toHtml(inspectorHead({ kind: '成员', state: h('span', { class: 'ch-badge' }, '已停用'), title: '张三', titleAttrs: { 'data-evidence': true } })),
+    '<div class="ch-inspector-head"><div class="ch-inspector-top"><p class="ch-inspector-facts"><span class="ch-tag">成员</span><span class="ch-badge">已停用</span></p></div><h2 class="ch-inspector-title" data-evidence>张三</h2></div>');
+  assert.equal(toHtml(inspectorHead({ title: '等待发布中' })), '<div class="ch-inspector-head"><h2 class="ch-inspector-title">等待发布中</h2></div>');
+  assert.match(toHtml(inspectorHead({ title: 't', facts: '11-03 14:20' })), /<\/h2><p class="ch-inspector-facts">11-03 14:20<\/p><\/div>$/);
+  assert.equal(toHtml(inspectorFoot({ children: h('a', { href: '#v' }, '版本记录') })), '<footer class="ch-inspector-foot"><a href="#v">版本记录</a></footer>');
+});
+
+test('a banner: the tone\'s band and icon, the words, at most the actions', () => {
+  const out = toHtml(banner({ tone: 'warn', title: '2 条来源待验证', text: '验证后才能分享。', role: 'status' }));
+  assert.match(out, /^<div class="ch-banner ch-banner--warn" role="status"><div class="ch-banner-in"><svg class="ch-i ch-banner-icon" width="16" height="16"/);
+  assert.match(out, /<p class="ch-banner-body"><strong class="ch-banner-title">2 条来源待验证<\/strong> <span class="ch-banner-text">验证后才能分享。<\/span><\/p><\/div><\/div>$/);
+  assert.match(toHtml(banner({ text: '未知' })), /^<div class="ch-banner"><div class="ch-banner-in">/, 'no tone: the neutral band');
+});
+
+test('a toast: the tone on the element, its icon, the words', () => {
+  assert.match(toHtml(toast({ tone: 'pass', text: '已保存', attrs: { role: 'status' } })), /^<div class="ch-toast" data-tone="pass" role="status"><svg class="ch-i ch-toast-icon"[^>]*>.*<\/svg><div class="ch-toast-body"><p class="ch-toast-text">已保存<\/p><\/div><\/div>$/);
+});
+
+test('a code block keeps each line and escapes the text; wrapped, it says so', () => {
+  assert.match(toHtml(codeBlock({ code: 'a', wrap: true })), /^<figure class="ch-code ch-code--plain ch-code--wrap">/);
+  assert.equal(toHtml(codeBlock({ code: '{\n  "url": "<x>"\n}\n' })),
+    '<figure class="ch-code ch-code--plain"><pre class="ch-code-body"><code><span class="ch-code-line">{</span>\n<span class="ch-code-line">  &quot;url&quot;: &quot;&lt;x&gt;&quot;</span>\n<span class="ch-code-line">}</span></code></pre></figure>');
+});

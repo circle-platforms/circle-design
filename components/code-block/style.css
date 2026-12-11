@@ -17,6 +17,9 @@
 .ch-code-line::before { counter-increment: line; content: counter(line); position: absolute; left: 10px; width: 3.5ch; text-align: right; color: var(--text-tertiary); user-select: none; }
 .ch-code--plain .ch-code-line { padding-left: 16px; }
 .ch-code--plain .ch-code-line::before { content: none; }
+/* Wrapped: a long line breaks to the block's width (anywhere, a command has no spaces to spare), nothing scrolls. */
+.ch-code--wrap .ch-code-body code { min-width: 0; }
+.ch-code--wrap .ch-code-line { white-space: pre-wrap; overflow-wrap: anywhere; }
 .ch-code-line.is-hl { background: color-mix(in srgb, var(--area-knowledge) 10%, transparent); box-shadow: inset 2px 0 0 var(--area-knowledge); }
 .ch-code.is-wrap .ch-code-line { white-space: pre-wrap; overflow-wrap: anywhere; }
 .ch-code.is-wrap .ch-code-body code { min-width: 0; }

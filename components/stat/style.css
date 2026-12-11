@@ -1,10 +1,13 @@
 /* A row of figures. One number per tile, in the body font at 600 (not mono): the name above, the unit after the number, one
    line under it saying what was counted. */
 .ch-stats { container-type: inline-size; display: grid; grid-template-columns: repeat(auto-fit, minmax(156px, 1fr)); border-radius: var(--radius-lg); box-shadow: inset 0 0 0 1px var(--line-hairline); overflow: hidden; }
-.ch-stats--plain { box-shadow: none; border-radius: 0; gap: var(--space-4) var(--space-6); }
-.ch-stat { position: relative; display: flex; flex-direction: column; gap: 2px; min-width: 0; padding: 14px 16px 12px; color: var(--text-primary); box-shadow: -1px 0 0 var(--line-hairline), 0 -1px 0 var(--line-hairline); }
-.ch-stats--plain .ch-stat { padding: 0; box-shadow: none; }
+.ch-stats--plain { box-shadow: none; border-radius: 0; gap: var(--space-4) var(--space-6); overflow: visible; }
+/* A number on its own (a chart of one row, a resource's value now) has no frame; in a framed row each is a tile. */
+.ch-stat { position: relative; display: flex; flex-direction: column; gap: 2px; min-width: 0; color: var(--text-primary); }
+.ch-stats:not(.ch-stats--plain) > .ch-stat { padding: 14px 16px 12px; box-shadow: -1px 0 0 var(--line-hairline), 0 -1px 0 var(--line-hairline); }
 .ch-stat-label { font: var(--t-caption); color: var(--text-tertiary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* A name whose explanation opens in a bubble beside it (a trigger described by the bubble) is not cut off. */
+.ch-stat-label:has([aria-describedby]) { overflow: visible; }
 /* A name with its explanation behind it: the dotted line says there is more to read. */
 .ch-stat-tip { border-radius: 2px; text-decoration: underline dotted; text-underline-offset: 4px; cursor: help; }
 .ch-stat-tip:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
