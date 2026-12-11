@@ -1,13 +1,16 @@
 /* Confirmation: a small ch-dialog that states the consequences before an action that affects others
    or cannot be undone. The confirm button names the action itself. */
-.ch-confirm-main { display: flex; gap: 14px; padding: 22px 22px 18px; }
+.ch-confirm-main { display: flex; gap: 14px; min-height: 0; padding: 22px 22px 18px; overflow-y: auto; overscroll-behavior: contain; }
 .ch-confirm-icon { display: grid; place-items: center; flex: none; width: 36px; height: 36px; border-radius: 50%; background: var(--status-warn-bg); color: var(--status-warn); }
 .ch-confirm--danger .ch-confirm-icon { background: var(--status-fail-bg); color: var(--status-fail); }
 .ch-confirm--share .ch-confirm-icon { background: color-mix(in srgb, var(--area-knowledge) 14%, transparent); color: var(--area-knowledge); }
-dialog[open] .ch-confirm-icon { animation: ch-pop var(--dur-slow) var(--ease-pop) both; animation-delay: calc(var(--dur-base) * .5); }
+dialog[open] .ch-confirm-icon, :target .ch-confirm-icon { animation: ch-pop var(--dur-slow) var(--ease-pop) both; animation-delay: calc(var(--dur-base) * .5); }
 .ch-confirm-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px; font: var(--t-small); color: var(--text-secondary); text-wrap: pretty; }
 .ch-confirm-text > p { margin: 0; }
 .ch-confirm-text strong { color: var(--text-primary); font-weight: 500; }
+/* The consequences, which describe the card (confirmDialog() writes them): their paragraphs and list keep the same gap. */
+.ch-confirm-desc { display: flex; flex-direction: column; gap: 8px; }
+.ch-confirm-desc > p { margin: 0; }
 .ch-confirm-list { margin: 0; padding-left: 1.1em; display: flex; flex-direction: column; gap: 4px; }
 .ch-confirm-list li::marker { color: var(--text-tertiary); }
 

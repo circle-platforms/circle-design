@@ -156,7 +156,18 @@
   {{case data-table/console}}
 </demo>
 
-<demo title="行标题" note="一行的名字是这一行的标题格（th scope=row）：读作单元格，字重稍重，不是列标题的样子；下面一行小字说明" layout="stack">
+<demo title="控制台：勾选、主列与折叠" note="由 table() 生成，不用脚本：第一列是勾选（ch-table-check），勾上的行带区域色淡底；陈述是主列，折行、至少 224 像素宽，里面的链接平时读作文字，悬停或聚焦时才是链接的样子；其余列一行写完。按“窄屏”看：每行折成卡片，陈述作标题，其余写成“名称 值”，勾选框在右上" layout="fill">
+  <div class="g-table-select">{{case data-table/knowledge}}</div>
+</demo>
+
+<demo title="控制台：很多列的度量表" note="由 table() 生成：各列按内容定宽（width: 'content'），表比区域宽时在区域里横向滚动，很长的一格到 40 个字左右折行；数字列整列右对齐。区域窄于 640 像素时（右边这张，或按“窄屏”看）格子左右的空白收紧、表头可以折行" layout="fill">
+  <div class="g-table-pair">
+    {{case data-table/measures}}
+    <div class="g-table-tight">{{case data-table/measures}}</div>
+  </div>
+</demo>
+
+<demo title="行标题"note="一行的名字是这一行的标题格（th scope=row）：读作单元格，字重稍重，不是列标题的样子；下面一行小字说明" layout="stack">
   <div class="ch-table-wrap"><div class="ch-table-scroll"><table class="ch-table">
     <thead><tr><th scope="col">来源</th><th scope="col" class="is-num">证书</th></tr></thead>
     <tbody>

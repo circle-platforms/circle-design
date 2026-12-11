@@ -60,6 +60,26 @@ button.ch-row-title:focus-visible { outline: none; }
 .ch-row-actions--shown { opacity: 1; visibility: visible; }
 .ch-row:hover .ch-row-swap:has(.ch-row-actions) > .ch-row-time, .ch-row:focus-within .ch-row-swap:has(.ch-row-actions) > .ch-row-time { opacity: 0; }
 
+/* A row that opens in place (foldRow()): the li holds a details whose summary is the row, the arrow after its title
+   turning down when open, and what opens under it, lined up with the title. It opens and closes without script, the
+   height running out like the library's other folds. The time and the state stay where other rows have them. */
+.ch-row:has(> .ch-row-fold) { display: block; padding: 0; }
+.ch-row:has(> .ch-row-fold):not(.is-selected, .is-checked):hover { background: none; }
+.ch-row-fold > summary { display: flex; align-items: flex-start; gap: 10px; min-width: 0; padding: 10px 12px; border-radius: var(--radius-md); list-style: none; cursor: pointer; transition: background-color var(--dur-fast) var(--ease-standard); }
+.ch-row-fold > summary::-webkit-details-marker { display: none; }
+.ch-row-fold > summary:hover { background: var(--surface-hover); }
+.ch-row-fold > summary:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -2px; }
+.ch-row-chev { display: inline-block; width: 14px; height: 14px; margin-left: 6px; vertical-align: -2px; color: var(--text-tertiary); transition: rotate var(--dur-base) var(--ease-standard), color var(--dur-fast) var(--ease-standard); }
+:is(.ch-row-fold > summary, a.ch-row-title):hover .ch-row-chev { color: var(--text-primary); }
+.ch-row-fold[open] > summary .ch-row-chev { rotate: 90deg; }
+.ch-row-more { display: flex; flex-direction: column; gap: 16px; min-width: 0; padding: 4px 12px 20px; }
+.ch-row-fold:has(> summary > .ch-row-lead) > .ch-row-more { padding-left: 38px; }
+.ch-row-fold::details-content { interpolate-size: allow-keywords; overflow: clip; contain: layout; transition: block-size var(--dur-slow) var(--ease-standard), content-visibility var(--dur-slow); transition-behavior: allow-discrete; }
+/* Opening shows what opens at once; only closing keeps it visible while the height runs out. */
+.ch-row-fold[open]::details-content { transition-property: block-size; }
+.ch-row-fold:not([open])::details-content { block-size: 0; }
+@media (max-width: 760px) { .ch-row-fold:has(> summary > .ch-row-lead) > .ch-row-more { padding-left: 12px; } }
+
 /* Wrapping: a long title takes more lines instead of an ellipsis (the console never cuts a title). */
 .ch-list--wrap .ch-row-title { overflow: visible; white-space: normal; overflow-wrap: anywhere; }
 

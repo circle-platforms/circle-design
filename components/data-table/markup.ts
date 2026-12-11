@@ -3,26 +3,63 @@
 // holds no wording.
 import { cx, h, escapeHtml, type Child, type El } from '../../lib/markup.ts';
 
-export interface Column { head: Child; num?: boolean }
-export interface Cell { value: Child; num?: boolean }
+export interface Column {
+  head: Child;
+  /** A column of numbers: the head and the cells right-aligned in tabular figures, on one line. A cell's own num: false
+   *  keeps that cell as text. */
+  num?: boolean;
+  /** The column's cells keep their text on one line (who, a time, a short state). */
+  nowrap?: boolean;
+  /** A column of long text (a statement, a description) stays at least this wide however the table is squeezed:
+   *  sm 192 px, md 224 px, lg 288 px at the base text size. */
+  min?: 'sm' | 'md' | 'lg';
+  /** The row's main words (its name, its statement). A plain link in it reads as text until pointed at or focused; in a
+   *  folding table it is each card's title, written without its label. */
+  primary?: boolean;
+  /** The selection column: narrow, its cells hold the row's checkbox (input.ch-table-checkbox). */
+  check?: boolean;
+  /** The words a folding table writes before each value of the column; the head when the head is text. */
+  label?: string;
+}
+export interface Cell { value: Child; num?: boolean; nowrap?: boolean; check?: boolean }
 export interface Row { cells: readonly Cell[]; selected?: boolean; href?: string }
 
 /**
  * The frame (ch-table-wrap) clips; the region inside it (ch-table-scroll) scrolls, so it is the one that takes focus and
  * carries the name: a keyboard scrolls what has focus, and Safari does not give a scrolling box focus by itself. The
  * caption names the table for assistive technology; the heading above it already does for a sighted reader.
+ *
+ * width: 'content' makes each column as wide as its text (a long cell wraps at about 40 characters) and the table at
+ * least as wide as its region, scrolling inside it when wider; without it the table fills its region and long cells wrap.
+ * fold: below 560 px of region each row folds into a card, the primary cell its title and the others "label value".
+ * tight: a table of many columns pads its cells less and lets its heads wrap below 640 px of region.
  */
-export function table(p: { label: string; view?: string; columns: readonly Column[]; rows: readonly Row[] }): El {
-  return h('div', { class: 'ch-table-wrap' },
+export function table(p: { label: string; view?: string; columns: readonly Column[]; rows: readonly Row[]; width?: 'content'; fold?: boolean; tight?: boolean }): El {
+  const columnOf = (index: number): Column => p.columns[index] ?? { head: null };
+  return h('div', { class: tableWrapClass({ content: p.width === 'content', fold: p.fold, tight: p.tight }) },
     h('div', { class: 'ch-table-scroll', tabindex: '0', role: 'region', 'aria-label': p.label },
       h('table', { class: 'ch-table', 'data-view': p.view },
         h('caption', { class: 'ch-visually-hidden' }, p.label),
-        h('thead', null, h('tr', null, p.columns.map((c) => h('th', { scope: 'col', class: c.num ? 'is-num' : undefined }, c.head)))),
+        h('thead', null, h('tr', null, p.columns.map((c) => h('th', {
+          scope: 'col',
+          class: cx(c.check && 'ch-table-check', c.num && 'is-num', c.min && `is-min-${c.min}`) || undefined,
+        }, c.head)))),
         h('tbody', null, p.rows.map((r) => h('tr', {
           class: r.selected ? 'is-selected' : undefined,
           'aria-selected': r.selected ? 'true' : undefined,
           'data-row-href': r.href || undefined,
-        }, r.cells.map((c) => h('td', { class: c.num ? 'is-num' : undefined }, c.value))))))));
+        }, r.cells.map((cell, index) => {
+          const column = columnOf(index);
+          const check = cell.check ?? column.check;
+          return h('td', {
+            class: cx(check && 'ch-table-check', column.primary && 'is-primary', (cell.num ?? column.num) && 'is-num', (cell.nowrap ?? column.nowrap) && 'is-nowrap') || undefined,
+            'data-label': p.fold && !check && !column.primary ? labelOf(column) : undefined,
+          }, cell.value);
+        })))))));
+}
+
+function labelOf(column: Column): string | undefined {
+  return column.label ?? (typeof column.head === 'string' ? column.head : undefined);
 }
 
 /**
@@ -42,9 +79,10 @@ function escapeRegExp(text: string): string {
 }
 
 /** The classes of a table for products that write their own: the frame (flush: the whole body of a card; on2: on the
- *  second surface; fixed: a capped height that scrolls), the scroll region in it, then the table. */
-export function tableWrapClass({ flush, on2, fixed }: { flush?: boolean; on2?: boolean; fixed?: boolean } = {}): string {
-  return cx('ch-table-wrap', flush && 'ch-table-wrap--flush', on2 && 'ch-table-wrap--on2', fixed && 'ch-table-wrap--fixed');
+ *  second surface; fixed: a capped height that scrolls; content: columns as wide as their text; fold: rows fold into
+ *  cards when narrow; tight: many columns pad less when narrow), the scroll region in it, then the table. */
+export function tableWrapClass({ flush, on2, fixed, content, fold, tight }: { flush?: boolean; on2?: boolean; fixed?: boolean; content?: boolean; fold?: boolean; tight?: boolean } = {}): string {
+  return cx('ch-table-wrap', flush && 'ch-table-wrap--flush', on2 && 'ch-table-wrap--on2', fixed && 'ch-table-wrap--fixed', content && 'ch-table-wrap--content', fold && 'ch-table-wrap--fold', tight && 'ch-table-wrap--tight');
 }
 
 export function tableClass(): string {
@@ -52,5 +90,6 @@ export function tableClass(): string {
 }
 
 /** The classes of a table's parts and cells: the scroll region, a header's sort button, a number column (is-num), a cell
- *  that keeps to one line, a quiet one, a row's title and the line under it, a code, the selected row. */
-export const TABLE_PARTS = { scroll: 'ch-table-scroll', sort: 'ch-table-sort', num: 'is-num', nowrap: 'is-nowrap', muted: 'is-muted', title: 'ch-table-title', sub: 'ch-table-sub', code: 'ch-table-code', inline: 'ch-table-inline', selected: 'is-selected' } as const;
+ *  that keeps to one line, a quiet one, a row's title and the line under it, a code, the selected row, the selection
+ *  column and its checkbox, the row's main cell (is-primary) and the least widths of a long text column (is-min-*). */
+export const TABLE_PARTS = { scroll: 'ch-table-scroll', sort: 'ch-table-sort', num: 'is-num', nowrap: 'is-nowrap', muted: 'is-muted', title: 'ch-table-title', sub: 'ch-table-sub', code: 'ch-table-code', inline: 'ch-table-inline', selected: 'is-selected', check: 'ch-table-check', checkbox: 'ch-table-checkbox', primary: 'is-primary', minSm: 'is-min-sm', minMd: 'is-min-md', minLg: 'is-min-lg' } as const;

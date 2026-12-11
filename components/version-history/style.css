@@ -53,6 +53,13 @@ button.ch-versions-body:focus-visible { outline: none; }
 .ch-versions-older { align-self: flex-start; margin-left: 44px; }
 .ch-versions-omitted { margin: 0 0 0 28px; font: var(--t-caption); color: var(--text-tertiary); }
 
+/* Comparing without script (versionCompare()): from and to, each a select named by its words, then the button; a GET form
+   under the list, its comparison the page it goes to. */
+.ch-versions-form { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; min-width: 0; margin-left: 28px; padding-top: 4px; }
+.ch-versions-field { display: inline-flex; align-items: center; gap: 8px; min-width: 0; max-width: 100%; font: var(--t-small); color: var(--text-secondary); white-space: nowrap; }
+.ch-versions-field > :last-child { min-width: 0; }
+@container (width < 420px) { .ch-versions-form { margin-left: 0; } }
+
 /* Comparing two knowledge versions: which entries and paths changed between them. */
 .ch-versions-compare { display: flex; flex-direction: column; gap: 10px; padding: 12px; border-radius: var(--radius-lg); background: var(--surface-2); }
 .ch-versions-compare[hidden] { display: none; }

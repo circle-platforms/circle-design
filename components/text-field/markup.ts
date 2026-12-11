@@ -1,17 +1,37 @@
 // 文本框与字段, as the console writes a field: the whole field is the label, its name above, the control in the input box,
 // an error under it. The words come from the caller; this file holds no wording.
-import { cx, h, type Child, type El } from '../../lib/markup.ts';
+import { cx, h, icon, type Child, type El } from '../../lib/markup.ts';
 
 /**
  * A field whose label wraps it all, so a click anywhere on it reaches the control. title carries the field's hint for
  * pointer users (the name may carry the same hint as a tooltip). The control is an input, a select or a textarea; a
- * textarea's rows attribute sizes the box.
+ * textarea's rows attribute sizes the box. A control that already stands in its own box (selectBox(), or boxed: true for
+ * a box the product wrote) is held as it is, not boxed a second time.
  */
-export function field(p: { label: Child; control: Child; title?: string; error?: Child }): El {
+export function field(p: { label: Child; control: Child; title?: string; error?: Child; boxed?: boolean }): El {
   return h('label', { class: 'ch-field', title: p.title || undefined },
     h('span', { class: 'ch-field-label' }, p.label),
-    h('span', { class: 'ch-input' }, p.control),
+    (p.boxed ?? isBoxed(p.control)) ? p.control : h('span', { class: 'ch-input' }, p.control),
     p.error);
+}
+
+/** An element whose class names the input box (ch-input) is a box already. */
+function isBoxed(control: Child): boolean {
+  if (typeof control !== 'object' || control === null || Array.isArray(control) || !('tag' in control)) return false;
+  const cls = (control as El).attrs.class;
+  return typeof cls === 'string' && cls.split(' ').includes('ch-input');
+}
+
+// Lucide's chevron-down.
+const CHEVRON_DOWN = '<path d="m6 9 6 6 6-6"/>';
+
+/**
+ * A native select in the input box (ch-input ch-input--select): the select fills the box and the chevron after it lets
+ * clicks through. This is the select of pages without script and of the console, whose content security policy refuses
+ * the data: image the library's own select (ch-select) draws its arrow with. sm: the small height, for toolbars.
+ */
+export function selectBox(p: { select: Child; size?: 'sm' }): El {
+  return h('span', { class: cx(inputClass({ size: p.size }), 'ch-input--select') }, p.select, icon(CHEVRON_DOWN, { size: 14 }));
 }
 
 /** The class of an input box, for products that write their own: the input, textarea or select goes inside it. sm: the

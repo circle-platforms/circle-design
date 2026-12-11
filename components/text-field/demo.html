@@ -94,7 +94,11 @@
   {{case text-field/console}}
 </demo>
 
-<demo title="不带框的控件" note="产品自己写 input 和 textarea、外面没有框时：同样的凹槽、控制线、焦点环；出错一条失败色的线，只读没有底色，停用变淡" layout="stack">
+<demo title="凹槽里的下拉选择" note="由 selectBox() 生成：原生 select 放在凹槽里，箭头是图标，点在箭头上也打开选择；不用脚本，也没有 data: 图片，控制台用它。字段遇到已经带框的选择不再套一层框；小号用在工具栏里" layout="stack">
+  <div class="g-text-field-pair">{{case text-field/selects}}</div>
+</demo>
+
+<demo title="不带框的控件"note="产品自己写 input 和 textarea、外面没有框时：同样的凹槽、控制线、焦点环；出错一条失败色的线，只读没有底色，停用变淡" layout="stack">
   <div class="g-control-grid">
     <label class="ch-field"><span class="ch-field-label">名称</span><input class="ch-control ch-control--block" value="build logs"></label>
     <label class="ch-field"><span class="ch-field-label">地址</span><input class="ch-control ch-control--block" placeholder="https://hub.example.com/mcp"></label>

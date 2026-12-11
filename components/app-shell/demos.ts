@@ -1,6 +1,8 @@
 // 控制台写出的框架，由 markup.ts 生成：导航、主区和详情栏；没有详情栏的页面主区占满导航右边。
 import { h } from '../../lib/markup.ts';
 import { inspector } from '../inspector/markup.ts';
+import { table } from '../data-table/markup.ts';
+import { dialogLink, fragmentDialog } from '../dialog/markup.ts';
 import { appShell } from './markup.ts';
 
 const nav = () => h('nav', { class: 'ch-nav', 'aria-label': '主导航' },
@@ -20,6 +22,21 @@ export const cases = {
     mainAttrs: { id: 'demo-main', tabindex: '-1' },
     side: { label: '详情', content: inspector({ children: [h('h2', { class: 'ch-inspector-title' }, '登录接口在会话过期时返回 401'), h('p', { class: 'ch-inspector-facts' }, '接口规范 › 认证 · 今天 10:24')] }) },
   })),
+  // 详情栏里的对话框：网址指到它时盖住整页，主区表格的表头不会压在遮罩上面。
+  stacking: () => h('div', { class: 'g-shell-scroll' }, h('div', { class: 'g-shell-case g-shell-case--wide' }, appShell({
+    area: 'area-knowledge',
+    nav: nav(),
+    main: [h('h1', { class: 'ch-page-head-title' }, '知识库'), dialogLink({ target: 'demo-shell-dialog', className: 'ch-btn ch-btn--secondary ch-btn--sm', children: '打开详情栏里的对话框' }), table({ label: '知识条目', columns: [{ head: '陈述' }, { head: '状态' }], rows: [
+      { cells: [{ value: '登录接口在会话过期时返回 401' }, { value: '已验证' }] },
+      { cells: [{ value: '刷新令牌过期后要求重新登录' }, { value: '待验证' }], selected: true },
+      { cells: [{ value: '错误码 4012 表示令牌已被吊销' }, { value: '已验证' }] },
+    ] })],
+    side: { label: '详情', content: inspector({ children: [
+      h('h2', { class: 'ch-inspector-title' }, '刷新令牌过期后要求重新登录'),
+      dialogLink({ target: 'demo-shell-dialog', className: 'ch-btn ch-btn--secondary ch-btn--sm', children: '知识版本记录' }),
+      fragmentDialog({ id: 'demo-shell-dialog', title: '知识版本记录', body: h('p', null, '这个对话框写在详情栏里，打开时盖住整页。'), close: '关闭' }),
+    ] }) },
+  }))),
   // 总览：没有详情栏，主区占满导航右边。
   wide: () => h('div', { class: 'g-shell-case' }, appShell({
     nav: nav(),

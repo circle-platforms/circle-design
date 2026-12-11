@@ -16,6 +16,10 @@
   </div>
 </demo>
 
+<demo title="不写 style 的用量条" note="由 meter() 生成，控制台用它：填充和 80% 处的提醒线是 SVG 矩形自己的宽度和位置，不写 style 属性，内容安全策略不会挡住，不用脚本也画得出来；超出时填满、读屏的当前值停在上限，文字写超出多少。用了一点点也至少画出条的 1%" layout="stack">
+  {{case meter/states}}
+</demo>
+
 <demo title="用掉的部分由什么组成" note="填充分成几段，系列色按固定顺序；灰色是还没用的" layout="stack">
   <div class="ch-meter">
     <div class="ch-meter-head"><span class="ch-meter-label">私人空间容量</span><span class="ch-meter-value">已用 <b>3.2 GB</b> / 上限 5.0 GB</span></div>

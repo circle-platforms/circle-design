@@ -5,6 +5,7 @@
 import { execFileSync } from 'node:child_process';
 import { rmSync, mkdirSync, writeFileSync, readFileSync, readdirSync, existsSync, copyFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { ROOT, builtIds, cssFor } from './lib/render.mjs';
 import { fontFaces, fontFaceCss, faceRule, fontsInstalled, FONT_LICENSES } from './lib/fonts.mjs';
 
@@ -40,9 +41,12 @@ writeFileSync(join(dist, 'console-css.js'), `export const css = ${JSON.stringify
 writeFileSync(join(dist, 'console-css.d.ts'), 'export declare const css: string;\nexport default css;\n');
 
 // Icons: one named export per Lucide icon, PascalCase as lucide-react names them, so a bundler keeps only those used.
+// Lucide keeps some old names beside the new ones (arrow-down-01 beside arrow-down-0-1, the same drawing), and both make
+// the same export name: the first name in order keeps it and the alias is left out, or the module declares it twice.
 const icons = JSON.parse(readFileSync(join(ROOT, 'vendor', 'lucide', 'icons.json'), 'utf8'));
 const pascal = (name) => name.replace(/(^|-)([a-z0-9])/g, (_, __, c) => c.toUpperCase());
-const names = Object.keys(icons).sort();
+const exported = new Set();
+const names = Object.keys(icons).sort().filter((name) => !exported.has(pascal(name)) && exported.add(pascal(name)));
 writeFileSync(join(dist, 'icons.js'), names.map((n) => `export const ${pascal(n)} = { name: ${JSON.stringify(n)}, inner: ${JSON.stringify(icons[n])} };`).join('\n') + '\n');
 writeFileSync(join(dist, 'icons.d.ts'), `export interface Icon { readonly name: string; readonly inner: string }\n${names.map((n) => `export declare const ${pascal(n)}: Icon;`).join('\n')}\n`);
 
@@ -67,6 +71,12 @@ export declare function faceRule(face: FontFile, src: string): string;
 /** The @font-face rules for every file, each found at url(face). */
 export declare function fontFaceCss(url: (face: FontFile) => string): string;
 `);
+
+// Every module in the package must load as it is written: a name declared twice, an import that does not resolve or a
+// syntax error stops the package here, not in a product that imports it.
+for (const file of readdirSync(dist, { recursive: true }).map(String).filter((f) => f.endsWith('.js')).sort()) {
+  try { await import(pathToFileURL(join(dist, file)).href); } catch (error) { console.error(`dist/${file} does not load: ${error.message}`); process.exit(1); }
+}
 
 // Only this version's tarball stays in dist-pack/, so nothing can pick up an older one by mistake.
 const out = join(ROOT, 'dist-pack');

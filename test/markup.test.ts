@@ -11,7 +11,7 @@ import { fragmentDialog, dialogLink } from '../components/dialog/markup.ts';
 import { descriptionList } from '../components/description-list/markup.ts';
 import { pageTabs } from '../components/tabs/markup.ts';
 import { chipLinks } from '../components/filter-chip/markup.ts';
-import { field } from '../components/text-field/markup.ts';
+import { field, selectBox } from '../components/text-field/markup.ts';
 import { tip } from '../components/tooltip/markup.ts';
 import { table, nameTables } from '../components/data-table/markup.ts';
 import { crumbs } from '../components/breadcrumb/markup.ts';
@@ -99,6 +99,26 @@ test('field: the label wraps the name, the box and the error; a title only when 
   assert.equal(toHtml(field({ label: 'N', title: 'hint', control: raw('<textarea rows="2"></textarea>'), error: raw('<span class="ch-field-error">x</span>') })), '<label class="ch-field" title="hint"><span class="ch-field-label">N</span><span class="ch-input"><textarea rows="2"></textarea></span><span class="ch-field-error">x</span></label>');
 });
 
+test('select box: a native select in the input box with the chevron; a field holds a boxed control as it is', () => {
+  const box = selectBox({ select: h('select', { name: 'unit' }, h('option', { selected: true }, 'GB')) });
+  assert.equal(toHtml(box), '<span class="ch-input ch-input--select"><select name="unit"><option selected>GB</option></select><svg class="ch-i" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span>');
+  assert.match(toHtml(selectBox({ size: 'sm', select: raw('<select></select>') })), /^<span class="ch-input ch-input--sm ch-input--select"><select><\/select><svg/);
+  // The field does not box the box again: found by its class, or told so for markup the product wrote itself.
+  assert.equal(toHtml(field({ label: '单位', control: box })), `<label class="ch-field"><span class="ch-field-label">单位</span>${toHtml(box)}</label>`);
+  assert.equal(toHtml(field({ label: 'S', boxed: true, control: raw('<span class="ch-input ch-input--select"><select></select></span>') })), '<label class="ch-field"><span class="ch-field-label">S</span><span class="ch-input ch-input--select"><select></select></span></label>');
+  assert.equal(toHtml(field({ label: 'S', control: h('select', { class: 'ch-select' }) })), '<label class="ch-field"><span class="ch-field-label">S</span><span class="ch-input"><select class="ch-select"></select></span></label>');
+});
+
+test('toolbar filters: a GET form of controls each named by its visible label, the caller\'s button last', async () => {
+  const { toolbarField, toolbarFilters } = await import('../components/toolbar/markup.ts');
+  assert.equal(toHtml(toolbarField({ label: '成员', control: h('input', { class: 'ch-control', name: 'user' }) })), '<label class="ch-toolbar-field">成员<input class="ch-control" name="user"></label>');
+  assert.equal(toHtml(toolbarField({ label: '从', title: 'hint', control: raw('<input name="from">') })), '<label class="ch-toolbar-field" title="hint">从<input name="from"></label>');
+  assert.equal(toHtml(toolbarField({ label: '关键词', grow: true, control: raw('<input name="q">') })), '<label class="ch-toolbar-field ch-toolbar-grow">关键词<input name="q"></label>');
+  assert.equal(toHtml(toolbarFilters({ action: '/console/records?x=1&y=2', label: '筛选调用记录', attrs: { 'data-filters': true }, children: [raw('<label></label>'), raw('<button type="submit">筛选</button>')] })),
+    '<form class="ch-toolbar-filters" method="get" action="/console/records?x=1&amp;y=2" aria-label="筛选调用记录" data-filters><label></label><button type="submit">筛选</button></form>');
+  assert.equal(toHtml(toolbarFilters({ action: '/s', children: '' })), '<form class="ch-toolbar-filters" method="get" action="/s"></form>');
+});
+
 test('tip: the bubble describes the trigger by reference and is never read on its own', () => {
   assert.equal(toHtml(tip({ start: true, id: 'h', label: 'L', text: 'a "b"' })), '<span class="ch-tip ch-tip--start" tabindex="0" aria-describedby="h">L<span class="ch-tip-bubble" id="h" role="tooltip" aria-hidden="true">a &quot;b&quot;</span></span>');
   assert.match(toHtml(tip({ start: true, id: 's', className: 'ch-capacity-value', label: '1 KB', text: '1,024 字节' })), /^<span class="ch-tip ch-tip--start ch-capacity-value" tabindex="0"/);
@@ -113,6 +133,16 @@ test('fragment dialog: named by its title, not marked modal; with and without a 
   assert.doesNotMatch(plain + form, /aria-modal/);
 });
 
+test('fragment dialog: the card\'s size, a long body and more classes; a confirmation\'s card in the same layer', async () => {
+  assert.match(toHtml(fragmentDialog({ id: 'd', title: 'T', body: 'x', close: '关闭', size: 'sm', long: true, className: 'g-x' })), /^<div class="ch-dialog-layer" id="d"><div class="ch-dialog ch-dialog--sm ch-dialog--long g-x" role="dialog" aria-labelledby="d-title">/);
+  const { confirmDialog } = await import('../components/confirm-dialog/markup.ts');
+  const out = toHtml(confirmDialog({ id: 'r', tone: 'danger', title: '收回分享', text: h('p', null, '后果'), list: ['一', '二'], body: raw('<label>勾</label>'), actions: raw('<button type="submit">收回分享</button>'), close: '关闭', form: { action: '/x' } }));
+  assert.match(out, /^<div class="ch-dialog-layer" id="r"><div class="ch-dialog ch-dialog--sm ch-confirm--danger" role="dialog" aria-labelledby="r-title" aria-describedby="r-text"><form method="post" action="\/x"><div class="ch-confirm-main"><span class="ch-confirm-icon"><svg class="ch-i" width="18" height="18"[^>]*>.+?<\/svg><\/span><div class="ch-confirm-text"><h2 class="ch-dialog-title" id="r-title">收回分享<\/h2><div class="ch-confirm-desc" id="r-text"><p>后果<\/p><ul class="ch-confirm-list"><li>一<\/li><li>二<\/li><\/ul><\/div><label>勾<\/label><\/div><\/div><div class="ch-dialog-foot"><a class="ch-btn ch-btn--secondary" href="#_">关闭<\/a><button type="submit">收回分享<\/button><\/div><\/form><\/div><\/div>$/);
+  // No tone: the notice colour's icon on the plain small card; md: the dialog's own width; a caller's icon; level 3.
+  assert.match(toHtml(confirmDialog({ id: 'e', title: 'T', level: 3, text: 't', close: 'c', size: 'md', icon: raw('<i></i>') })), /^<div class="ch-dialog-layer" id="e"><div class="ch-dialog" role="dialog" aria-labelledby="e-title" aria-describedby="e-text"><div class="ch-confirm-main"><span class="ch-confirm-icon"><i><\/i><\/span><div class="ch-confirm-text"><h3 class="ch-dialog-title" id="e-title">T<\/h3><div class="ch-confirm-desc" id="e-text">t<\/div><\/div><\/div><div class="ch-dialog-foot">/);
+  assert.match(toHtml(confirmDialog({ id: 's', tone: 'share', title: 'T', text: 't', close: 'c' })), /class="ch-dialog ch-dialog--sm ch-confirm--share"/);
+});
+
 test('table: the frame clips, the named region inside it scrolls, the caption names the table; naming the placeholders', () => {
   const t = toHtml(table({ label: '表格', view: 'runs', columns: [{ head: '名称' }, { head: '次数', num: true }], rows: [{ cells: [{ value: 'a' }, { value: '1,200', num: true }], selected: true, href: '/r/1' }] }));
   assert.equal(t, '<div class="ch-table-wrap"><div class="ch-table-scroll" tabindex="0" role="region" aria-label="表格"><table class="ch-table" data-view="runs"><caption class="ch-visually-hidden">表格</caption><thead><tr><th scope="col">名称</th><th scope="col" class="is-num">次数</th></tr></thead><tbody><tr class="is-selected" aria-selected="true" data-row-href="/r/1"><td>a</td><td class="is-num">1,200</td></tr></tbody></table></div></div>');
@@ -121,6 +151,27 @@ test('table: the frame clips, the named region inside it scrolls, the caption na
   assert.equal(named.split('aria-label="任务 &lt;近期&gt;"><table class="ch-table" data-view="runs"><caption class="ch-visually-hidden">任务 &lt;近期&gt;</caption>').length, 2);
   assert.ok(named.includes('aria-label="已命名"><table class="ch-table"><caption class="ch-visually-hidden">已命名</caption>'));
   assert.ok(!named.includes('表格'));
+});
+
+test('table columns: the selection cell, a column of numbers, one kept to a line, the least width, the main cell', () => {
+  const t = toHtml(table({ label: 'K', columns: [{ head: '选择', check: true }, { head: '陈述', primary: true, min: 'md' }, { head: '类型', nowrap: true }, { head: '被引用', num: true }],
+    rows: [{ cells: [{ value: raw('<input type="checkbox" class="ch-table-checkbox">') }, { value: 'S' }, { value: '行为' }, { value: '38' }] }, { cells: [{ value: '' }, { value: 'T' }, { value: '定义' }, { value: '未记录', num: false }] }] }));
+  assert.match(t, /<thead><tr><th scope="col" class="ch-table-check">选择<\/th><th scope="col" class="is-min-md">陈述<\/th><th scope="col">类型<\/th><th scope="col" class="is-num">被引用<\/th><\/tr><\/thead>/);
+  assert.match(t, /<tr><td class="ch-table-check"><input type="checkbox" class="ch-table-checkbox"><\/td><td class="is-primary">S<\/td><td class="is-nowrap">行为<\/td><td class="is-num">38<\/td><\/tr>/);
+  // A cell's own num: false keeps one text cell of a number column as text.
+  assert.match(t, /<td class="is-nowrap">定义<\/td><td>未记录<\/td><\/tr>/);
+  assert.match(t, /^<div class="ch-table-wrap"><div class="ch-table-scroll"/);
+});
+
+test('table layouts: columns as wide as their text, folding rows with their labels, many columns pad less', () => {
+  const folded = toHtml(table({ label: 'F', fold: true, columns: [{ head: '选择', check: true }, { head: '陈述', primary: true }, { head: '类型' }, { head: raw('<span title="x">状态</span>'), label: '状态' }, { head: raw('<b>未命名</b>') }],
+    rows: [{ cells: [{ value: '' }, { value: 'S' }, { value: '行为' }, { value: '已验证' }, { value: 'v' }] }] }));
+  assert.match(folded, /^<div class="ch-table-wrap ch-table-wrap--fold">/);
+  // Only the cells read as "label value" carry a label: not the selection cell, not the main cell, not a head that is not text.
+  assert.match(folded, /<tbody><tr><td class="ch-table-check"><\/td><td class="is-primary">S<\/td><td data-label="类型">行为<\/td><td data-label="状态">已验证<\/td><td>v<\/td><\/tr><\/tbody>/);
+  assert.match(toHtml(table({ label: 'M', width: 'content', tight: true, columns: [], rows: [] })), /^<div class="ch-table-wrap ch-table-wrap--content ch-table-wrap--tight">/);
+  // The names of tables still reach those in a frame with modifiers.
+  assert.ok(nameTables(toHtml(table({ label: '表格', fold: true, view: 'v', columns: [], rows: [] })), '知识', '表格').includes('aria-label="知识"><table class="ch-table" data-view="v"><caption class="ch-visually-hidden">知识</caption>'));
 });
 
 test('crumbs: levels as links, the page as a link to itself; data-collapse only when asked', () => {
@@ -149,6 +200,15 @@ test('list row: a link title covers the row, one element per fact, the state ove
   // The same inside without the li, for a product's own wrapper (a disclosure's summary).
   assert.equal(toHtml(rowParts({ title: 'T', time: 't' })), '<div class="ch-row-body"><span class="ch-row-title">T</span></div><div class="ch-row-side"><span class="ch-row-time">t</span></div>');
   assert.equal(toHtml(list({ children: [] })), '<ul class="ch-list"></ul>');
+});
+
+test('a row that opens in place: the row is a summary, the arrow after its title, what opens under it, no link', async () => {
+  const { foldRow, rowChev } = await import('../components/list-row/markup.ts');
+  assert.match(toHtml(foldRow({ id: 'event-3', open: true, lead: raw('<span class="ch-dot"></span>'), title: '异常退出', facts: ['运行 2 小时'], time: '09:40', more: raw('<p>M</p>') })),
+    /^<li class="ch-row" id="event-3"><details class="ch-row-fold" open><summary><span class="ch-row-lead"><span class="ch-dot"><\/span><\/span><div class="ch-row-body"><span class="ch-row-title">异常退出<svg class="ch-i ch-row-chev" width="14" height="14"[^>]*><path d="m9 18 6-6-6-6"\/><\/svg><\/span><div class="ch-row-meta"><span>运行 2 小时<\/span><\/div><\/div><div class="ch-row-side"><span class="ch-row-time">09:40<\/span><\/div><\/summary><div class="ch-row-more"><p>M<\/p><\/div><\/details><\/li>$/);
+  assert.match(toHtml(foldRow({ title: 'T', selected: true, attrs: { 'data-x': '1' }, more: '' })), /^<li class="ch-row is-selected" data-x="1"><details class="ch-row-fold"><summary><div class="ch-row-body"><span class="ch-row-title">T<svg/);
+  // A row that opens on another page ends its title with the same arrow.
+  assert.match(toHtml(listRow({ href: '#e', title: ['T', rowChev()] })), /^<li class="ch-row"><div class="ch-row-body"><a class="ch-row-title" href="#e">T<svg class="ch-i ch-row-chev"/);
 });
 
 test('source: the name and place, the way there with the name for assistive technology, the quotation verbatim', () => {
@@ -201,6 +261,51 @@ test('section: the heading line with its count and actions, a text under it; nam
   assert.equal(toHtml(section({ head: { title: '记录', id: 's-1' }, text: '说明', attrs: { 'data-view': 'v' }, children: h('p', null, '正文') })),
     '<section class="ch-section" data-view="v" aria-labelledby="s-1"><div class="ch-section-head"><h2 class="ch-section-title" id="s-1">记录</h2></div><p class="ch-section-text">说明</p><p>正文</p></section>');
   assert.equal(toHtml(section({ block: true, children: 'x' })), '<section class="ch-section ch-section--block">x</section>');
+});
+
+test('meter: drawn without style, the amount and the reminder line as the SVG rectangles\' own geometry', async () => {
+  const { meter } = await import('../components/meter/markup.ts');
+  assert.equal(toHtml(meter({ label: '私人空间容量', value: '已用 3.2 GB / 上限 5.0 GB', used: 3.2, max: 5, mark: 0.8, valueText: '已用 3.2 GB，上限 5.0 GB', note: '剩余 1.8 GB' })),
+    '<div class="ch-meter"><div class="ch-meter-head"><span class="ch-meter-label">私人空间容量</span><span class="ch-meter-value">已用 3.2 GB / 上限 5.0 GB</span></div><div class="ch-meter-track" role="meter" aria-label="私人空间容量" aria-valuemin="0" aria-valuemax="5" aria-valuenow="3.2" aria-valuetext="已用 3.2 GB，上限 5.0 GB"><svg class="ch-meter-bar" aria-hidden="true" focusable="false"><rect class="ch-meter-bar-fill" width="64%" height="100%" rx="4"></rect><rect class="ch-meter-bar-limit" x="80%" width="2" height="100%"></rect></svg></div><span class="ch-meter-note">剩余 1.8 GB</span></div>');
+  // Past the limit: full, the value read out stays at the limit; the state and the thin track on the meter.
+  const over = toHtml(meter({ label: raw('<b>L</b>'), name: 'L', used: 5.6, max: 5, state: 'over', thin: true, valueText: 'v' }));
+  assert.match(over, /^<div class="ch-meter ch-meter--thin" data-state="over"><div class="ch-meter-head"><span class="ch-meter-label"><b>L<\/b><\/span><\/div><div class="ch-meter-track" role="meter" aria-label="L" aria-valuemin="0" aria-valuemax="5" aria-valuenow="5" aria-valuetext="v"><svg class="ch-meter-bar" aria-hidden="true" focusable="false"><rect class="ch-meter-bar-fill" width="100%" height="100%" rx="2"><\/rect><\/svg><\/div><\/div>$/);
+  // A little used still shows; nothing used draws no fill. No style attribute anywhere.
+  assert.match(toHtml(meter({ label: 'x', used: 1, max: 100000, valueText: 'v' })), /width="1%"/);
+  assert.doesNotMatch(toHtml(meter({ label: 'x', used: 0, max: 10, valueText: 'v' })), /ch-meter-bar-fill|style=/);
+});
+
+test('version history: the versions from the newest down, the earlier ones, a comparison that needs no script', async () => {
+  const { versionHistory, versionCompare } = await import('../components/version-history/markup.ts');
+  assert.equal(toHtml(versionHistory({ label: '版本记录', items: [{ href: '/v?a=1&b=2', what: 'V2', state: raw('<span class="ch-badge">已启用</span>'), who: '张三', current: true }, { what: 'V1', who: '李四' }], older: { href: '/o', label: '更早的版本' }, compare: raw('<form></form>') })),
+    '<div class="ch-versions ch-versions--plain"><ol class="ch-versions-list" aria-label="版本记录"><li class="ch-versions-item is-current"><span class="ch-versions-rail" aria-hidden="true"><span class="ch-versions-dot"></span></span><div class="ch-versions-body"><div class="ch-versions-head"><a class="ch-versions-what" href="/v?a=1&amp;b=2">V2</a><span class="ch-badge">已启用</span></div><span class="ch-versions-who">张三</span></div></li><li class="ch-versions-item"><span class="ch-versions-rail" aria-hidden="true"><span class="ch-versions-dot"></span></span><div class="ch-versions-body"><div class="ch-versions-head"><span class="ch-versions-what">V1</span></div><span class="ch-versions-who">李四</span></div></li></ol><a class="ch-versions-older" href="/o">更早的版本</a><form></form></div>');
+  const form = toHtml(versionCompare({ action: '/diff', label: '比较知识版本', hidden: { space: 's<1>' }, submit: '比较知识版本', from: { label: '从', name: 'from', options: [{ value: 'a', label: 'A' }, { value: 'b', label: 'B', selected: true }] }, to: { label: '到', name: 'to', options: [{ value: 'a', label: 'A' }] } }));
+  assert.match(form, /^<form class="ch-versions-form" method="get" action="\/diff" aria-label="比较知识版本"><input type="hidden" name="space" value="s&lt;1&gt;"><label class="ch-versions-field">从<span class="ch-input ch-input--sm ch-input--select"><select name="from"><option value="a">A<\/option><option value="b" selected>B<\/option><\/select><svg/);
+  assert.match(form, /<label class="ch-versions-field">到<span class="ch-input ch-input--sm ch-input--select"><select name="to"><option value="a">A<\/option><\/select>/);
+  assert.match(form, /<button type="submit" class="ch-btn ch-btn--secondary ch-btn--sm"><svg class="ch-i" width="14" height="14"[^>]*>.*<\/svg>比较知识版本<\/button><\/form>$/);
+});
+
+test('form without sections: fields two to a row, one across it, a part folded away that opens without script', async () => {
+  const { formGrid, formWide, formFold } = await import('../components/form/markup.ts');
+  assert.equal(toHtml(formGrid({ attrs: { 'data-fields': true }, children: [raw('<label class="ch-field">a</label>'), formWide(raw('<label class="ch-field">b</label>'))] })),
+    '<div class="ch-form-grid" data-fields><label class="ch-field">a</label><div class="ch-form-wide"><label class="ch-field">b</label></div></div>');
+  assert.match(toHtml(formFold({ title: '结构化数据与适用条件', hint: '都可以留空', attrs: { 'data-editor-advanced': true }, children: 'F' })),
+    /^<details class="ch-form-fold" data-editor-advanced><summary><svg class="ch-i ch-form-fold-chev" width="14" height="14"[^>]*><path d="m9 18 6-6-6-6"\/><\/svg><span class="ch-form-fold-title">结构化数据与适用条件<\/span><span class="ch-form-fold-hint">都可以留空<\/span><\/summary><div class="ch-form-fold-body">F<\/div><\/details>$/);
+  assert.match(toHtml(formFold({ title: 'T', open: true, children: '' })), /^<details class="ch-form-fold" open><summary>/);
+});
+
+test('who it is shared with, without script: radio choices, the one asking for a member opens its field', async () => {
+  const { shareAudience } = await import('../components/share-panel/markup.ts');
+  const out = toHtml(shareAudience({ name: 'audience', label: '分享给', people: raw('<label>M</label>'), modes: [{ value: 'member', name: '指定成员', desc: 'd', people: true, checked: true }, { value: 'administrators', name: '全体管理员', icon: raw('<i></i>') }] }));
+  assert.match(out, /^<div class="ch-share-audience"><div class="ch-share-modes" role="radiogroup" aria-label="分享给"><label class="ch-share-mode ch-share-mode--people"><input type="radio" name="audience" value="member" checked><span class="ch-share-mode-icon"><svg class="ch-i" width="14" height="14"[^>]*>.+?<\/svg><\/span><span class="ch-share-mode-text"><span class="ch-share-mode-name">指定成员<\/span><span class="ch-share-mode-desc">d<\/span><\/span><\/label>/);
+  assert.match(out, /<label class="ch-share-mode"><input type="radio" name="audience" value="administrators"><span class="ch-share-mode-icon"><i><\/i><\/span><span class="ch-share-mode-text"><span class="ch-share-mode-name">全体管理员<\/span><\/span><\/label><\/div><div class="ch-share-people-wrap"><div class="ch-share-people-inner"><label>M<\/label><\/div><\/div><\/div>$/);
+});
+
+test('a date range without script: from and to as two boxes named beside them, for the page\'s filter form', async () => {
+  const { dateRangeFields } = await import('../components/date-range/markup.ts');
+  assert.equal(toHtml(dateRangeFields({ label: '自定义时间范围', from: { label: '从', name: 'from', value: '2026-11-01', placeholder: '2026-11-01' }, to: { label: '到', name: 'to', attrs: { 'aria-invalid': 'true' } } })),
+    '<span class="ch-daterange-fields" role="group" aria-label="自定义时间范围"><label class="ch-toolbar-field">从<input class="ch-control" name="from" value="2026-11-01" placeholder="2026-11-01" autocomplete="off"></label><label class="ch-toolbar-field">到<input class="ch-control" name="to" value="" autocomplete="off" aria-invalid="true"></label></span>');
+  assert.match(toHtml(dateRangeFields({ from: { label: 'a', name: 'f' }, to: { label: 'b', name: 't' } })), /^<span class="ch-daterange-fields"><label/);
 });
 
 test('every gallery case renders', async () => {
@@ -267,6 +372,7 @@ test('class functions for the workbench\'s own elements', async () => {
   assert.equal(codeClass({ plain: true, wrap: true }), 'ch-code ch-code--plain ch-code--wrap');
   const { tableWrapClass, tableClass, TABLE_PARTS } = await import('../components/data-table/markup.ts');
   assert.equal(tableWrapClass({ flush: true, fixed: true }), 'ch-table-wrap ch-table-wrap--flush ch-table-wrap--fixed');
+  assert.equal(tableWrapClass({ content: true, fold: true, tight: true }), 'ch-table-wrap ch-table-wrap--content ch-table-wrap--fold ch-table-wrap--tight');
   assert.equal(tableClass(), 'ch-table');
   assert.equal(TABLE_PARTS.scroll, 'ch-table-scroll');
   const { techClass, TECH_PARTS } = await import('../components/tech-details/markup.ts');
@@ -293,8 +399,9 @@ test('class functions for the workbench\'s own elements', async () => {
   assert.equal(countClass({ tone: 'new' }), 'ch-count ch-count--new');
   assert.equal(countClass({ pill: true }), 'ch-count ch-count--pill');
   const { meterClass, METER_PARTS } = await import('../components/meter/markup.ts');
+  const { FORM_PARTS } = await import('../components/form/markup.ts');
   assert.equal(meterClass({ thin: true }), 'ch-meter ch-meter--thin');
-  for (const [id, parts] of [['banner', BANNER_PARTS], ['error-state', ERROR_PARTS], ['meter', METER_PARTS], ['text-field', FIELD_PARTS], ['section', SECTION_PARTS], ['section', SETTING_PARTS], ['code-block', CODE_PARTS], ['code-block', CODE_TOKENS], ['tech-details', TECH_PARTS], ['toolbar', TOOLBAR_PARTS], ['list-row', ROW_PARTS], ['radio', RADIO_PARTS], ['checkbox', CHECK_PARTS], ['tree-view', TREE_PARTS], ['drawer', DRAWER_PARTS], ['thinking', THINK_PARTS], ['diff', Object.fromEntries(Object.entries(DIFF_PARTS).filter(([key]) => key !== 'add' && key !== 'del'))]] as const) {
+  for (const [id, parts] of [['banner', BANNER_PARTS], ['error-state', ERROR_PARTS], ['meter', METER_PARTS], ['text-field', FIELD_PARTS], ['section', SECTION_PARTS], ['section', SETTING_PARTS], ['code-block', CODE_PARTS], ['code-block', CODE_TOKENS], ['tech-details', TECH_PARTS], ['toolbar', TOOLBAR_PARTS], ['data-table', TABLE_PARTS], ['form', FORM_PARTS], ['list-row', ROW_PARTS], ['radio', RADIO_PARTS], ['checkbox', CHECK_PARTS], ['tree-view', TREE_PARTS], ['drawer', DRAWER_PARTS], ['thinking', THINK_PARTS], ['diff', Object.fromEntries(Object.entries(DIFF_PARTS).filter(([key]) => key !== 'add' && key !== 'del'))]] as const) {
     const css = readFileSync(new URL(`../components/${id}/style.css`, import.meta.url), 'utf8');
     for (const name of Object.values(parts)) assert.match(css, new RegExp(`\\.${name}\\b`), `${id}: ${name}`);
   }
