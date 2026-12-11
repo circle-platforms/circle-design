@@ -31,3 +31,7 @@
 .g-drawer-screen { padding: 8px 10px; font: 400 calc(12px + var(--type-shift))/calc(18px + var(--type-shift)) var(--font-mono); color: var(--text-secondary); }
 .g-drawer-page { flex: 1; border-radius: 2px; background: linear-gradient(var(--surface-2), var(--surface-2)) 12px 14px / 60% 8px no-repeat, linear-gradient(var(--surface-2), var(--surface-2)) 12px 32px / 80% 8px no-repeat, linear-gradient(var(--surface-2), var(--surface-2)) 12px 50px / 45% 8px no-repeat; }
 .g-drawer-flush { padding: 0; }
+.g-drawer-files-open { display: flex; flex-direction: column; gap: 16px; width: 100%; max-width: 560px; margin: 0 auto; }
+.g-drawer-file { height: 400px; flex: none; border-radius: var(--radius-lg); background: var(--surface-1); box-shadow: inset 0 0 0 1px var(--line-hairline); overflow: hidden; }
+.g-drawer-file--short { height: 330px; }
+.g-drawer-code { flex: 1; margin: 0; padding: 12px var(--pane-padding); display: flex; flex-direction: column; overflow: hidden; background: var(--surface-sunken); color: var(--text-secondary); font: var(--t-code); white-space: pre; }

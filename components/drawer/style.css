@@ -95,6 +95,38 @@ dialog.ch-drawer[open]::backdrop { opacity: 1; backdrop-filter: blur(var(--rise-
 .ch-drawer-frame--page[data-state="run"] { box-shadow: inset 0 0 0 3px var(--status-info); }
 .ch-drawer-frame--page[data-state="wait"] { box-shadow: inset 0 0 0 3px var(--area-task); }
 
+/* A file open in the files mode: a head with the file's name and state over a quiet line of where it is from, the mode's
+   buttons at its end; a row of tools (how to view it, whether it is saved, save); what it shows (the editor, the page a
+   document reads as, a picture on a sunken ground); a line of facts at its foot. Its rows start --pane-padding in, and a
+   page banner in it (a file that could not be saved) starts there too. */
+.ch-drawer-file { --pane-padding: 22px; display: flex; flex: 1; flex-direction: column; min-width: 0; min-height: 0; }
+.ch-drawer-file-head { display: flex; flex: none; align-items: center; justify-content: space-between; gap: 12px; height: 59px; padding: 0 var(--pane-padding); box-shadow: inset 0 -1px 0 var(--line-hairline); }
+.ch-drawer-file-titles { display: flex; flex: 1; flex-direction: column; gap: 3px; min-width: 0; }
+.ch-drawer-file-name { display: flex; align-items: center; gap: 9px; min-width: 0; color: var(--text-primary); font: 500 calc(12px + var(--type-shift))/calc(18px + var(--type-shift)) var(--font-sans); }
+.ch-drawer-file-name > svg { width: 15px; height: 15px; }
+.ch-drawer-file-name > :not(strong) { flex: none; }
+.ch-drawer-file-name > strong { min-width: 0; overflow: hidden; font-weight: 500; text-overflow: ellipsis; white-space: nowrap; }
+/* Where it is from: its folder, the workspace or agent it belongs to, a picture's size, then "read-only" as a soft tag.
+   Each part gives way with an ellipsis; a dot stands between them. */
+.ch-drawer-file-from { display: flex; align-items: center; gap: 6px; min-width: 0; color: var(--text-tertiary); font: var(--t-caption); }
+.ch-drawer-file-from > :not(.ch-tag) { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ch-drawer-file-from > :not(.ch-tag) + :not(.ch-tag)::before { content: "·"; margin-right: 6px; }
+.ch-drawer-file-from > .ch-tag { flex: none; }
+.ch-drawer-file-from > [tabindex]:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; border-radius: 2px; }
+.ch-drawer-file-tools { display: flex; flex: none; align-items: center; gap: 10px; padding: 8px var(--pane-padding); box-shadow: inset 0 -1px 0 var(--line-hairline); }
+.ch-drawer-file-tools > :not(.ch-drawer-file-state) { flex: none; }
+/* Whether it is saved takes the row's room: quiet words once saved, a status with its dot while changes are unsaved. */
+.ch-drawer-file-state { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ch-drawer-file-read, .ch-drawer-file-picture { flex: 1; min-width: 0; min-height: 0; overflow: auto; padding: 20px 24px; }
+.ch-drawer-file-read:focus-visible, .ch-drawer-file-picture:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -2px; }
+/* A document read as a page: the page's ground and its prose, as wide as a line can be read. */
+.ch-drawer-file-read { background: var(--surface-1); color: var(--text-primary); scrollbar-gutter: stable; }
+.ch-drawer-file-read > :not(pre) { max-width: 76ch; margin-inline: auto; overflow-wrap: anywhere; }
+/* A picture drawn whole in the room it has, on a sunken ground, a hairline round it. */
+.ch-drawer-file-picture { display: grid; place-items: center; background: var(--surface-sunken); }
+.ch-drawer-file-picture > img { max-width: 100%; max-height: 100%; object-fit: contain; border: 1px solid var(--line-hairline); background: var(--surface-1); }
+.ch-drawer-file-foot { display: flex; flex: none; align-items: center; justify-content: space-between; gap: 12px; min-height: 36px; padding: 6px var(--pane-padding); box-shadow: inset 0 1px 0 var(--line-hairline); color: var(--text-tertiary); font: var(--t-caption); }
+
 .ch-drawer-panel { flex: 1; min-height: 0; overflow-y: auto; padding: 12px; font: var(--t-small); color: var(--text-secondary); }
 .ch-drawer-panel[hidden] { display: none; }
 .ch-drawer-panel.is-entering { animation: ch-swap-in var(--dur-base) var(--ease-enter) both; }

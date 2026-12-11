@@ -396,6 +396,7 @@ test('class functions for the workbench\'s own elements', async () => {
   const { DRAWER_PARTS, drawerBarClass, drawerFrameClass } = await import('../components/drawer/markup.ts');
   assert.equal(drawerBarClass({ tight: true }), 'ch-drawer-bar ch-drawer-bar--tight');
   assert.equal(drawerFrameClass({ page: true }), 'ch-drawer-frame ch-drawer-frame--page');
+  assert.equal(DRAWER_PARTS.fileHead, 'ch-drawer-file-head');
   const { countClass } = await import('../components/count/markup.ts');
   const { thinkClass, THINK_PARTS } = await import('../components/thinking/markup.ts');
   assert.equal(thinkClass(), 'ch-think');
