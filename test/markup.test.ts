@@ -451,8 +451,11 @@ test('the workbench knowledge page\'s class helpers name classes their style she
   assert.equal(entry.entryClass({ compact: true, selected: true }), 'ch-entry ch-entry--compact is-selected');
   assert.equal(entry.entryStateClass('pending'), 'ch-entry-state ch-entry-state--pending');
   assert.equal(entry.entryStateClass(), 'ch-entry-state');
+  const memory = await m('memory-item');
+  assert.equal(`${memory.memoriesClass()} > ${memory.memoryClass()}`, 'ch-memories > ch-memory');
   const sets: [string, string][] = [
     ['knowledge-row', 'ENTRY_PARTS'],
+    ['memory-item', 'MEMORY_PARTS'],
   ];
   for (const [id, name] of sets) {
     const parts = (await m(id))[name] as Record<string, string>;

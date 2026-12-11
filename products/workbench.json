@@ -65,6 +65,7 @@
     "copy-button",
     "popover",
     "file-icon",
-    "knowledge-row"
+    "knowledge-row",
+    "memory-item"
   ]
 }
