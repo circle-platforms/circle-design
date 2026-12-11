@@ -33,6 +33,16 @@
 .ch-split--rows > .ch-split-handle:hover::before, .ch-split--rows > .ch-split-handle:focus-visible::before, .ch-split--rows > .ch-split-handle.is-dragging::before { width: auto; height: 2px; }
 .ch-split-handle:hover::after, .ch-split-handle:focus-visible::after, .ch-split-handle.is-dragging::after { opacity: 1; }
 
+/* A handle outside a split's grid. Standing in a row of its own (free), it takes one pixel of the row as the grid's
+   track does, its grip reaching past it on both sides: the workbench's handle between the overview and the drawer.
+   Laid on the start edge of the pane it sizes (edge), it is placed over that edge and draws it: the file index's. */
+.ch-split-handle--free { flex: none; align-self: stretch; width: 9px; }
+.ch-split-handle--edge { position: absolute; top: 0; bottom: 0; left: -4px; width: 9px; margin: 0; }
+/* The pane a handle sizes beside the one that gives way (the file index beside the file) stands on the raised ground.
+   Where there is no room for both it lies over the other (is-over) and lifts off it with the dialog's shadow. */
+.ch-split-side { background: var(--surface-2); }
+.ch-split-side.is-over { box-shadow: var(--shadow-dialog); }
+
 /* Keyboard steps glide to the new size; a drag follows the pointer. */
 .ch-split.is-snapping { transition: grid-template-columns var(--dur-slow) var(--ease-glide), grid-template-rows var(--dur-slow) var(--ease-glide); }
 .ch-split.is-dragging .ch-split-pane { pointer-events: none; }

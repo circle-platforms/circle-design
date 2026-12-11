@@ -467,6 +467,8 @@ test('the workbench knowledge page\'s class helpers name classes their style she
   assert.equal((await m('version-history')).versionsClass({ plain: true }), 'ch-versions ch-versions--plain');
   assert.equal((await m('sync-conflict')).conflictClass(), 'ch-conflict');
   assert.equal((await m('page-header')).pageHeadClass(), 'ch-page-head');
+  assert.equal((await m('split-pane')).splitHandleClass({ free: true }), 'ch-split-handle ch-split-handle--free');
+  assert.equal((await m('split-pane')).splitHandleClass({ edge: true }), 'ch-split-handle ch-split-handle--edge');
   const sets: [string, string][] = [
     ['empty-state', 'EMPTY_PARTS'],
     ['knowledge-row', 'ENTRY_PARTS'],
@@ -477,6 +479,7 @@ test('the workbench knowledge page\'s class helpers name classes their style she
     ['sync-conflict', 'CONFLICT_PARTS'],
     ['page-header', 'PAGE_HEAD_PARTS'],
     ['workbench-shell', 'WB_PARTS'],
+    ['split-pane', 'SPLIT_PARTS'],
   ];
   for (const [id, name] of sets) {
     const parts = (await m(id))[name] as Record<string, string>;

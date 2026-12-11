@@ -22,3 +22,8 @@
 .g-split-card { width: 230px; height: 120px; border-radius: var(--radius-md); box-shadow: inset 0 0 0 1px var(--line-hairline); }
 .g-split-card .g-split-overview, .g-split-card .g-split-drawer { padding: 12px; box-shadow: none; }
 .g-split-card .g-split-tile { padding: 6px 8px; }
+.g-split-row { display: flex; }
+.g-split-flat { flex: none; width: 200px; box-shadow: none; }
+.g-split-doc { position: relative; display: flex; flex: 1; min-width: 0; }
+.g-split-doc > .g-split-file { flex: 1; min-width: 0; }
+.g-split-side { position: relative; display: flex; flex: none; flex-direction: column; width: 200px; padding: 18px 16px; }
