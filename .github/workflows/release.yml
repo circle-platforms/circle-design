@@ -10,6 +10,10 @@ on:
 permissions:
   contents: read
 
+# See check.yml: no telemetry from the IBM Plex font packages.
+env:
+  IBM_TELEMETRY_DISABLED: 'true'
+
 jobs:
   checks:
     uses: ./.github/workflows/check.yml

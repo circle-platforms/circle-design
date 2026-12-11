@@ -3,11 +3,15 @@ import { createServer } from 'node:http';
 import { readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { ROOT, indexPage, componentPage, foundationPage, showcasePage, circleCss, circleJs, demosCss, demosJs, iconsJs, catalog, loadCases } from './lib/render.mjs';
+import { fontFaces, fontsInstalled } from './lib/fonts.mjs';
+
+// The font files the gallery's style sheet names, by file name: only these, from the installed IBM Plex packages.
+const fonts = fontsInstalled() ? new Map(fontFaces().map((face) => [face.file, face.path])) : new Map();
 
 await loadCases();
 
 const port = Number(process.argv[2] || 8791);
-const types = { html: 'text/html; charset=utf-8', css: 'text/css; charset=utf-8', js: 'text/javascript; charset=utf-8', svg: 'image/svg+xml', json: 'application/json' };
+const types = { html: 'text/html; charset=utf-8', css: 'text/css; charset=utf-8', js: 'text/javascript; charset=utf-8', svg: 'image/svg+xml', json: 'application/json', woff2: 'font/woff2' };
 
 createServer(async (req, res) => {
   const url = new URL(req.url, 'http://x');
@@ -15,7 +19,8 @@ createServer(async (req, res) => {
   if (path === '/') path = '/index.html';
   let body = null, type = 'html';
   try {
-    if (path === '/assets/circle.css') { body = circleCss(); type = 'css'; }
+    if (path.startsWith('/fonts/') && fonts.has(path.slice(7))) { body = readFileSync(join(ROOT, fonts.get(path.slice(7)))); type = 'woff2'; }
+    else if (path === '/assets/circle.css') { body = circleCss(); type = 'css'; }
     else if (path === '/assets/circle.js') { body = circleJs(); type = 'js'; }
     else if (path === '/assets/demos.css') { body = demosCss(); type = 'css'; }
     else if (path === '/assets/demos.js') { body = demosJs(); type = 'js'; }

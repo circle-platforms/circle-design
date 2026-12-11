@@ -48,7 +48,8 @@
 .g-t-code-small { font: var(--t-code-small); color: var(--text-tertiary); }
 .g-cjk { display: grid; grid-template-columns: 120px 1fr; gap: 10px 20px; align-items: baseline; font-size: 20px; line-height: 30px; }
 .g-cjk .g-note { font-size: 12px; }
-.g-cjk-raw { font-family: 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif; }
+/* The same Chinese face without the 92%: the characters drawn 1/0.92 larger, the Latin and digits around them as they are. */
+.g-cjk-raw { font-size: calc(1em / 0.92); }
 .g-nums { display: grid; grid-template-columns: repeat(2, max-content); gap: 4px 56px; font: var(--t-small); }
 .g-nums span { text-align: right; }
 .g-nums .tab { font-variant-numeric: tabular-nums; font-family: var(--font-mono); }

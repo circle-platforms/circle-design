@@ -10,6 +10,11 @@ on:
 permissions:
   contents: read
 
+# The IBM Plex font packages (development only) bring IBM's telemetry tool, which collects on CI servers. .npmrc already
+# keeps install scripts from running; this turns the tool off should anything start it.
+env:
+  IBM_TELEMETRY_DISABLED: 'true'
+
 jobs:
   library:
     runs-on: ubuntu-24.04

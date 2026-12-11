@@ -1,8 +1,9 @@
 /* Circle 组件库 · 底座（一）设定：字体、注册的属性、主题、动效变量、页面的区域色。
    组件只引用这里和 tokens.json 生成的设定名，不写死颜色、时长和字号。每个产品都要这一份。 */
 
-/* Chinese characters fill their whole square and read larger than Latin text at one size:
-   'Circle CJK' draws only the Chinese characters, from the system's own Chinese font, at 92%. */
+/* Chinese characters fill their whole square and read larger than Latin text at one size, so they are drawn at 92%:
+   IBM Plex Sans SC by its own faces (the package's fonts.css), and, until its files have arrived or where they are not
+   served, 'Circle CJK', which draws only the Chinese characters, from the system's own Chinese font. */
 @font-face {
   font-family: 'Circle CJK';
   font-weight: 100 449;

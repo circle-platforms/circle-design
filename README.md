@@ -63,9 +63,11 @@ npm install https://github.com/circle-platforms/circle-design/releases/download/
 | --- | --- |
 | `circle-design/markup` | 标记运行时：`h()`、`toHtml()`、`raw()`、`cx()` |
 | `circle-design/components/<id>` | 组件的标记函数和类名函数，目前有 `activity-feed`、`app-shell`、`badge`、`breadcrumb`、`data-table`、`description-list`、`dialog`、`empty-state`、`filter-chip`、`icon-button`、`inspector`、`list-row`、`page-header`、`section`、`segmented`、`sidebar`、`source-block`、`switch`、`tabs`、`text-field`、`tooltip` |
-| `circle-design/console-css` | 控制台的样式，导出成 JavaScript 字符串（控制台运行时不读文件） |
+| `circle-design/console-css` | 控制台的样式，导出成 JavaScript 字符串（控制台不从磁盘读样式表） |
 | `circle-design/console.css`、`circle-design/workbench.css` | 两个产品各自的样式，组件按 `products/console.json`、`products/workbench.json` 取；工作台的样式整个在 `design` 层里，不含全局元素规则 |
 | `circle-design/icons` | Lucide 图标，按名字导出（`ArrowRight` 这样的写法） |
+| `circle-design/fonts.css`、`circle-design/fonts/*` | IBM Plex Sans、IBM Plex Sans SC、IBM Plex Mono 的字体文件（IBM 按字符范围分好的 .woff2，400、500、600 三个字重）和引用它们的 @font-face，地址相对于 fonts.css |
+| `circle-design/fonts-index` | 每个字体文件的字体、字重、字符范围、大小和 SHA-256，以及写 @font-face 的函数：产品把文件放在自己的地址下时用 |
 | `circle-design/tokens.json` | 设定 |
 
 ## 发布

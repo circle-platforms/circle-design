@@ -30,6 +30,12 @@ Icons: Lucide (https://lucide.dev), ISC License, Copyright (c) 2026 Lucide
 Icons and Contributors. The license text is in vendor/lucide/LICENSE; the
 package ships it as dist/LUCIDE-LICENSE next to the icons.
 
+Fonts: IBM Plex Sans, IBM Plex Sans SC and IBM Plex Mono
+(https://github.com/IBM/plex), SIL Open Font License, Version 1.1, Copyright
+IBM Corp. The package ships the font files it uses, split by Unicode range as
+IBM publishes them, in dist/fonts/, with the license text as dist/fonts/OFL.txt.
+"IBM Plex" is a Reserved Font Name of IBM Corp.
+
 Trademarks
 ----------
 

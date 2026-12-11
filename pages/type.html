@@ -1,9 +1,9 @@
-<p>界面上所有文字都用同一种无衬线字体：macOS 上是苹方与 SF Pro，Windows 上是微软雅黑与 Segoe UI；中文由 Circle CJK 绘制。数字一律用等宽数字（tabular），计数、时间、表格的列上下对齐，不再为数字换成等宽字体。等宽字体只用于代码：代码块、终端输出和差异。不加载网络字体，从不合成粗体；字重只用 400、500、600。</p>
+<p>界面上所有文字都用同一种无衬线字体：IBM Plex Sans，中文是同一家族的 IBM Plex Sans SC（所有者 2026-12-09 定），三个平台上长得一样。字体文件随组件库发布，按字符范围分片，页面用到哪片才下载哪片；下载完之前先用系统字体（macOS 上是 SF Pro 与苹方，Windows 上是 Segoe UI 与微软雅黑）。数字一律用等宽数字（tabular），计数、时间、表格的列上下对齐，不再为数字换成等宽字体。等宽字体 IBM Plex Mono 只用于代码：代码块、终端输出和差异。从不合成粗体；字重只用 400、500、600。</p>
 <demo title="字号阶梯" layout="fill" grid="none">{{gen typeScale}}</demo>
-<demo title="中文与英文一样大" note="Circle CJK 只画中文字，取系统自带的中文字体缩到 92%，让中文与英文、数字在同一字号下看起来一样大" layout="fill">
+<demo title="中文与英文一样大" note="中文字占满整个方块，同一字号下比西文显大：IBM Plex Sans SC 的字有 Plex Sans 大写字母的 1.28 倍高，缩到 92% 后是 1.18 倍，和西文、数字看起来一样大。字体还没下载完时，Circle CJK 取系统自带的中文字体，同样缩到 92%" layout="fill">
   <div class="g-cjk">
     <span class="g-note">缩放后</span><span>近 30 天被引用 1,284 次 · Circle 1.22.0</span>
-    <span class="g-note">原始中文字体</span><span class="g-cjk-raw">近 30 天被引用 1,284 次 · Circle 1.22.0</span>
+    <span class="g-note">不缩放</span><span><span class="g-cjk-raw">近</span> 30 <span class="g-cjk-raw">天被引用</span> 1,284 <span class="g-cjk-raw">次</span> · Circle 1.22.0</span>
   </div>
 </demo>
 <demo title="数字对齐" note="同一种字体，数字用等宽数字：同一列上下对齐、右对齐">

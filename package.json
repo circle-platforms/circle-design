@@ -1,6 +1,6 @@
 {
   "name": "circle-design",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "private": true,
   "type": "module",
   "description": "Circle 工作台与 circle-hub 控制台共用的设计规范、组件库和精选画面",
@@ -36,7 +36,13 @@
       "types": "./dist/icons.d.ts",
       "default": "./dist/icons.js"
     },
-    "./tokens.json": "./tokens.json"
+    "./tokens.json": "./tokens.json",
+    "./fonts.css": "./dist/fonts.css",
+    "./fonts-index": {
+      "types": "./dist/fonts-index.d.ts",
+      "default": "./dist/fonts-index.js"
+    },
+    "./fonts/*": "./dist/fonts/*"
   },
   "scripts": {
     "dev": "node serve.mjs 8791",
@@ -48,6 +54,9 @@
     "package": "node pack.mjs"
   },
   "devDependencies": {
+    "@ibm/plex-mono": "2.5.0",
+    "@ibm/plex-sans": "2.0.0",
+    "@ibm/plex-sans-sc": "1.1.0",
     "playwright": "1.64.0",
     "typescript": "5.9.3"
   }

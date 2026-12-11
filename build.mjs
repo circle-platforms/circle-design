@@ -2,6 +2,7 @@
 import { mkdirSync, writeFileSync, readFileSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 import { ROOT, indexPage, componentPage, foundationPage, showcasePage, circleCss, circleJs, demosCss, demosJs, iconsJs, catalog, loadCases } from './lib/render.mjs';
+import { fontFaces, fontsInstalled } from './lib/fonts.mjs';
 
 await loadCases();
 import { existsSync } from 'node:fs';
@@ -12,6 +13,8 @@ mkdirSync(join(out, 'assets'), { recursive: true });
 const write = (p, s) => writeFileSync(join(out, p), s);
 
 write('assets/circle.css', circleCss());
+// The fonts the style sheet names (../fonts/ beside the assets), when the IBM Plex packages are installed.
+if (fontsInstalled()) { mkdirSync(join(out, 'fonts'), { recursive: true }); for (const face of fontFaces()) writeFileSync(join(out, 'fonts', face.file), readFileSync(join(ROOT, face.path))); }
 write('assets/circle.js', circleJs());
 write('assets/demos.css', demosCss());
 write('assets/demos.js', demosJs());

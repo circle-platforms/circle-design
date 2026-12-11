@@ -1,11 +1,12 @@
 // Builds the package the products install: the markup functions as JavaScript with type declarations, each product's
-// style sheet (as a .css file, and for the console also as a JavaScript string, because the console reads no files at
-// run time), and the icons as named exports. Then npm pack writes the tarball to dist-pack/.
+// style sheet (as a .css file, and for the console also as a JavaScript string, because the console does not read its style
+// sheet from disk), and the icons as named exports. Then npm pack writes the tarball to dist-pack/.
 // Run with npm run package. TypeScript is needed only here: CH_TSC=/path/to/typescript/bin/tsc, or one in node_modules. The gallery needs nothing.
 import { execFileSync } from 'node:child_process';
-import { rmSync, mkdirSync, writeFileSync, readFileSync, readdirSync, existsSync } from 'node:fs';
+import { rmSync, mkdirSync, writeFileSync, readFileSync, readdirSync, existsSync, copyFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ROOT, builtIds, cssFor } from './lib/render.mjs';
+import { fontFaces, fontFaceCss, faceRule, fontsInstalled, FONT_LICENSES } from './lib/fonts.mjs';
 
 const dist = join(ROOT, 'dist');
 const tsc = process.env.CH_TSC || join(ROOT, 'node_modules', 'typescript', 'bin', 'tsc');
@@ -49,11 +50,31 @@ writeFileSync(join(dist, 'icons.d.ts'), `export interface Icon { readonly name: 
 
 writeFileSync(join(dist, 'LUCIDE-LICENSE'), readFileSync(join(ROOT, 'vendor', 'lucide', 'LICENSE'), 'utf8'));
 
+// Fonts: IBM Plex Sans, Sans SC and Mono (SIL OFL 1.1), split by Unicode range. dist/fonts/ holds the files; fonts.css
+// names them relative to itself (the workbench bundles it); fonts-index.js lists every face with its range and its
+// bytes' SHA-256, so the console serves each file at a path made from that hash and checks the bytes it reads.
+if (!fontsInstalled()) { console.error('The IBM Plex font packages are missing: npm ci.'); process.exit(2); }
+const faces = fontFaces();
+mkdirSync(join(dist, 'fonts'), { recursive: true });
+for (const face of faces) copyFileSync(join(ROOT, face.path), join(dist, 'fonts', face.file));
+writeFileSync(join(dist, 'fonts', 'OFL.txt'), FONT_LICENSES.map((p) => readFileSync(join(ROOT, p), 'utf8')).join('\n\n'));
+writeFileSync(join(dist, 'fonts.css'), `/* IBM Plex Sans, IBM Plex Sans SC, IBM Plex Mono. SIL Open Font License 1.1 (fonts/OFL.txt). */\n${fontFaceCss(faces, (face) => `fonts/${face.file}`)}`);
+const index = faces.map(({ path, ...face }) => face);
+writeFileSync(join(dist, 'fonts-index.js'), `export const faces = ${JSON.stringify(index)};\nexport ${faceRule}\nexport function fontFaceCss(url) {\n  return faces.map((face) => faceRule(face, url(face))).join('\\n');\n}\n`);
+writeFileSync(join(dist, 'fonts-index.d.ts'), `/** One font file: its family and weight, the size adjustment its characters take (if any), the Unicode range it covers, its name under fonts/, its size and its bytes' SHA-256 (base64). */
+export interface FontFile { readonly family: string; readonly weight: number; readonly sizeAdjust?: string; readonly file: string; readonly range: string; readonly bytes: number; readonly sha256: string }
+export declare const faces: readonly FontFile[];
+/** The @font-face rule for one file, found at src. */
+export declare function faceRule(face: FontFile, src: string): string;
+/** The @font-face rules for every file, each found at url(face). */
+export declare function fontFaceCss(url: (face: FontFile) => string): string;
+`);
+
 // Only this version's tarball stays in dist-pack/, so nothing can pick up an older one by mistake.
 const out = join(ROOT, 'dist-pack');
 rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });
 const tgz = execFileSync('npm', ['pack', '--pack-destination', out, '--silent'], { cwd: ROOT, encoding: 'utf8' }).trim().split('\n').pop();
 const kb = (s) => `${Math.round(Buffer.byteLength(s) / 1024)} KB`;
-console.log(`console.css ${kb(consoleCss)} (${consoleIds.length} components) · workbench.css ${kb(workbenchCss)} (${workbenchIds.length} components) · icons ${names.length}`);
+console.log(`console.css ${kb(consoleCss)} (${consoleIds.length} components) · workbench.css ${kb(workbenchCss)} (${workbenchIds.length} components) · icons ${names.length} · fonts ${faces.length} files, ${(faces.reduce((s, f) => s + f.bytes, 0) / 1e6).toFixed(1)} MB`);
 console.log(join(out, tgz));

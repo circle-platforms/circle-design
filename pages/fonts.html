@@ -1,12 +1,9 @@
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Source+Sans+3:wght@400;500;600&amp;family=Source+Code+Pro:wght@400;500&amp;family=Noto+Sans+SC:wght@400;500;600&amp;display=swap">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@ibm/plex-sans-sc@1.1.0/fonts/split/woff2/hinted/IBMPlexSansSC-Regular.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@ibm/plex-sans-sc@1.1.0/fonts/split/woff2/hinted/IBMPlexSansSC-Medium.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@ibm/plex-sans-sc@1.1.0/fonts/split/woff2/hinted/IBMPlexSansSC-SemiBold.css">
-<p>候选的都是免费开源的无衬线字体（SIL OFL 1.1），每种配一款同家族或同风格的等宽字体给代码用。同一段文字、同一组数字和代码并排看；点“整站用这个”，整个组件库换成这套字体，页头右上角的两个选择框也能换（西文与等宽、中文）。IBM Plex 可以连中文一起换成同一家族。只记在这个浏览器里，不改设定。JetBrains 自己界面用的 JetBrains Sans 没有找到开源许可，没有放进来；它开源的是等宽的 JetBrains Mono，和 Inter 配在一组。</p>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;family=Source+Sans+3:wght@400;500;600&amp;family=Source+Code+Pro:wght@400;500&amp;family=Noto+Sans+SC:wght@400;500;600&amp;display=swap">
+<p>组件库的字体是 IBM Plex（所有者 2026-12-09 定）：西文 IBM Plex Sans，中文 IBM Plex Sans SC，代码 IBM Plex Mono，都是 SIL OFL 1.1，三个平台上长得一样。下面保留选型时并排比较的几套：都是免费开源的无衬线字体，每种配一款同家族或同风格的等宽字体给代码用；同一段文字、同一组数字和代码并排看。点“整站用这个”，整个组件库换成那套字体，页头右上角的两个选择框也能换（西文与等宽、中文），只记在这个浏览器里，不改设定。JetBrains 自己界面用的 JetBrains Sans 没有找到开源许可，没有放进来；它开源的是等宽的 JetBrains Mono，和 Inter 配在一组。</p>
 <demo title="西文与等宽" note="字重只用 400、500、600；数字用等宽数字对齐。中文跟随页头的“中文字体”选择" layout="fill" grid="none">
   <div class="g-fspecs">
     <article class="g-fspec g-ff-system">
-      <header class="g-fspec-head"><div class="g-fspec-name"><strong>系统字体（现在）</strong><span>SF Pro · 苹方 / Segoe UI · 微软雅黑 · 随系统，不加载网络字体</span></div><button type="button" class="ch-btn ch-btn--secondary ch-btn--xs" data-g-font-apply="system">整站用这个</button></header>
+      <header class="g-fspec-head"><div class="g-fspec-name"><strong>系统字体（以前）</strong><span>SF Pro · 苹方 / Segoe UI · 微软雅黑 · 随系统</span></div><button type="button" class="ch-btn ch-btn--secondary ch-btn--xs" data-g-font-apply="os os">整站用这个</button></header>
       <p class="g-fspec-title">接口规范 · Interface spec</p>
       <p class="g-fspec-body">刷新令牌过期后返回 401，并提示重新登录；Circle 1.22.0 已在 refresh.ts 里补上这处判断。</p>
       <p class="g-fspec-weights"><span class="is-400">常规 Regular</span><span class="is-500">中等 Medium</span><span class="is-600">半粗 Semibold</span></p>
@@ -30,7 +27,7 @@
       <pre class="g-fspec-code">const token = await refresh(session); // 401 → 重新登录</pre>
     </article>
     <article class="g-fspec g-ff-plex">
-      <header class="g-fspec-head"><div class="g-fspec-name"><strong>IBM Plex Sans · IBM Plex Mono</strong><span>IBM · SIL OFL 1.1</span></div><span class="g-fspec-btns"><button type="button" class="ch-btn ch-btn--secondary ch-btn--xs" data-g-font-apply="plex">整站用这个</button><button type="button" class="ch-btn ch-btn--secondary ch-btn--xs" data-g-font-apply="plex plexsc">连中文一起用</button></span></header>
+      <header class="g-fspec-head"><div class="g-fspec-name"><strong>IBM Plex Sans · IBM Plex Mono（已定）</strong><span>IBM · SIL OFL 1.1</span></div><span class="g-fspec-btns"><button type="button" class="ch-btn ch-btn--secondary ch-btn--xs" data-g-font-apply="system">整站用这个</button><button type="button" class="ch-btn ch-btn--secondary ch-btn--xs" data-g-font-apply="system system">连中文一起用</button></span></header>
       <p class="g-fspec-title">接口规范 · Interface spec</p>
       <p class="g-fspec-body">刷新令牌过期后返回 401，并提示重新登录；Circle 1.22.0 已在 refresh.ts 里补上这处判断。</p>
       <p class="g-fspec-weights"><span class="is-400">常规 Regular</span><span class="is-500">中等 Medium</span><span class="is-600">半粗 Semibold</span></p>
@@ -47,19 +44,20 @@
     </article>
   </div>
 </demo>
-<demo title="中文" note="第一栏是现在的做法：取系统自带的苹方或微软雅黑，缩到 92% 与西文一样大。后两栏各平台长得一样，但要带上字体文件：思源黑体（Noto Sans SC），和 IBM Plex 家族自己的简体中文 IBM Plex Sans SC（1.1.0，与 IBM Plex Sans 同一套设计）。三栏的西文跟随页头的西文选择" layout="fill" grid="none">
+<demo title="中文" note="第一栏是以前的做法：取系统自带的苹方或微软雅黑，缩到 92% 与西文一样大。后两栏各平台长得一样，要带上字体文件：思源黑体（Noto Sans SC），和定下来的 IBM Plex Sans SC（1.1.0，与 IBM Plex Sans 同一套设计，同样缩到 92%）。三栏的西文跟随页头的西文选择" layout="fill" grid="none">
   <div class="g-fcjk">
-    <section class="g-fcjk-col g-fcjk-system"><header class="g-fspec-head"><div class="g-fspec-name"><strong>苹方 / 微软雅黑</strong><span>系统自带 · 随平台不同</span></div><button type="button" class="ch-btn ch-btn--secondary ch-btn--xs" data-g-cjk-apply="system">中文用这个</button></header>
+    <section class="g-fcjk-col g-fcjk-system"><header class="g-fspec-head"><div class="g-fspec-name"><strong>苹方 / 微软雅黑（以前）</strong><span>系统自带 · 随平台不同</span></div><button type="button" class="ch-btn ch-btn--secondary ch-btn--xs" data-g-cjk-apply="os">中文用这个</button></header>
       <p class="g-fspec-title">知识库 › 公共空间 › 认证</p><p class="g-fspec-body">近 30 天被引用 1,284 次。已逐字核对来源引文与路径，不代表陈述已获事实确认。</p><p class="g-fspec-weights"><span class="is-400">常规</span><span class="is-500">中等</span><span class="is-600">半粗</span></p></section>
     <section class="g-fcjk-col g-fcjk-noto"><header class="g-fspec-head"><div class="g-fspec-name"><strong>思源黑体</strong><span>Adobe · Google · SIL OFL 1.1</span></div><button type="button" class="ch-btn ch-btn--secondary ch-btn--xs" data-g-cjk-apply="noto">中文用这个</button></header>
       <p class="g-fspec-title">知识库 › 公共空间 › 认证</p><p class="g-fspec-body">近 30 天被引用 1,284 次。已逐字核对来源引文与路径，不代表陈述已获事实确认。</p><p class="g-fspec-weights"><span class="is-400">常规</span><span class="is-500">中等</span><span class="is-600">半粗</span></p></section>
-    <section class="g-fcjk-col g-fcjk-plexsc"><header class="g-fspec-head"><div class="g-fspec-name"><strong>IBM Plex Sans SC</strong><span>IBM · SIL OFL 1.1</span></div><button type="button" class="ch-btn ch-btn--secondary ch-btn--xs" data-g-cjk-apply="plexsc">中文用这个</button></header>
+    <section class="g-fcjk-col g-fcjk-plexsc"><header class="g-fspec-head"><div class="g-fspec-name"><strong>IBM Plex Sans SC（已定）</strong><span>IBM · SIL OFL 1.1</span></div><button type="button" class="ch-btn ch-btn--secondary ch-btn--xs" data-g-cjk-apply="system">中文用这个</button></header>
       <p class="g-fspec-title">知识库 › 公共空间 › 认证</p><p class="g-fspec-body">近 30 天被引用 1,284 次。已逐字核对来源引文与路径，不代表陈述已获事实确认。</p><p class="g-fspec-weights"><span class="is-400">常规</span><span class="is-500">中等</span><span class="is-600">半粗</span></p></section>
   </div>
 </demo>
-<h2>要定下来之前</h2>
+<h2>定下来以后</h2>
 <ul>
-  <li>这几套字体 Windows、macOS、Linux 都不自带：这一页和页头的选择框从 Google Fonts 加载（IBM Plex Sans SC 那里没有，取 IBM 自己的 npm 包），只为预览。产品里要把选中的字体文件放进 Circle 和 circle-hub 自己的静态资源：控制台的内容安全策略只允许本站的样式和字体。</li>
-  <li>思源黑体和 IBM Plex Sans SC 的完整字库都很大；放进产品时只取常用字子集，或者按 unicode-range 分片按需加载（IBM 的包自带分好的 216 片）。</li>
-  <li>定了以后改 tokens.json 里 type.families 的 sans 和 mono，并在“规范变化”里记一笔。</li>
+  <li>字体文件随组件库的包发布，在 <code>dist/fonts/</code> 里：IBM 自己按 unicode-range 分好的 .woff2，Plex Sans 每个字重 6 片，Plex Sans SC 每个字重 216 片，Plex Mono 每个字重 5 片；400、500、600 三个字重共 681 个文件，17.7 MB。页面用到哪片字才下载哪片。</li>
+  <li><code>circle-design/fonts.css</code> 是引用这些文件的 @font-face，工作台把它和文件一起打进自己的包；<code>circle-design/fonts-index</code> 列出每个文件的字体、字重、范围、大小和 SHA-256，控制台按它把每个文件放在以摘要命名的地址下，读入时核对摘要，内容安全策略只允许本站的字体。两个产品都不连外网取字体。</li>
+  <li>tokens.json 的 type.families：sans 先是 IBM Plex Sans、IBM Plex Sans SC，mono 先是 IBM Plex Mono、IBM Plex Sans SC；后面照旧是系统字体，字体文件还没下载完（font-display: swap）或没带上字体的地方用它们。</li>
+  <li>这一页其余几套和页头的选择框只为比较，从 Google Fonts 加载。</li>
 </ul>

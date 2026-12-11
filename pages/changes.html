@@ -151,8 +151,9 @@
   <div class="g-change"><span class="g-change-was">控制台的来源块和记录是旧样式：来源的名字和位置连成一串，引文是一段 p，名字太长时随便折；版本记录和来源确认借用 ch-feed 排成几行字，时间夹在句子中间；同一个 ch-feed 还被拿来排删除成员的影响、产品线这些普通列表</span><span class="g-change-now">组件库补上 source()、sources() 和 feed()（0.6.0）：来源是 figure，名字和位置分开，去处的链接带箭头和只给读屏的名字，引文是 blockquote，控制台的名字不截断（ch-source--wrap），读不到的写“无法打开”；记录一句一条、时间在行尾，详情栏用紧凑形态，没有头像时不画连线。控制台的来源和两种记录改用它们，普通列表换成控制台自己的类名；旧样式里删掉来源块和记录的规则</span></div>
   <div class="g-change"><span class="g-change-was">控制台的三栏框架是旧样式：ch-app 本身就是网格，主区是 ch-pane，详情栏是 aside.ch-inspector，断点按窗口宽度算，导航和详情栏的固定靠控制台自己的样式</span><span class="g-change-now">组件库补上 appShell() 和 inspector()（0.7.0）：ch-app 里一层 ch-app-layout，导航包在 ch-app-nav 里，主区是 ch-app-pane，详情栏是 aside.ch-app-side 里的 ch-inspector；断点按框架自己的宽度算，导航和详情栏的高度是可见窗口的高度（100dvh）。控制台的框架改用它们，旧样式里删掉框架的规则，导航窄屏那一条改挂在 ch-app-nav 下</span></div>
   <div class="g-change"><span class="g-change-was">控制台的导航是旧样式：标志、搜索框、各区域和当前成员各用一套旧类名，窄屏的菜单靠控制台自己的样式和一个勾选框展开，空间的数量和文件夹树也是控制台自己排的，头像是知识库的蓝色</span><span class="g-change-now">组件库补上 navigation()、navSub()、navTree() 和 hubMark()（0.8.0）：窄屏的菜单是导航开头的勾选框和它的标签，不用脚本也能展开，展开后在窗口里滚动；空间带数量，数量前有空格；文件夹是嵌套列表，“与我共享”先写分享人的名字；“退出登录”是表单里的按钮。控制台的导航改用它们，连带用上组件库的标志、搜索框、头像和按键；旧样式里删掉导航、头像、按键和数量的规则</span></div>
+  <div class="g-change"><span class="g-change-was">字体用系统自带的：SF Pro 与苹方、Segoe UI 与微软雅黑，中文由 Circle CJK 缩到 92%，不带字体文件，各平台长得不一样</span><span class="g-change-now">字体是 IBM Plex Sans、IBM Plex Sans SC 和 IBM Plex Mono（所有者 2026-12-09 定，0.9.0）：文件随包发布，按字符范围分片，页面用到哪片才下载哪片；中文同样缩到 92%；系统字体留作下载完之前的后备</span></div>
   <div class="g-change"><span class="g-change-was">文字规则在旧规范的“文字”一节</span><span class="g-change-now">搬成基础里的“用语”一页，规范只在这里改</span></div>
 </div>
 
-<h2>字体候选（未定）</h2>
-<p>“字体候选”一页把几套免费开源的无衬线字体并排放：Inter 配 JetBrains Mono、Geist 配 Geist Mono、IBM Plex Sans 配 IBM Plex Mono、Source Sans 3 配 Source Code Pro，中文可换成思源黑体或 IBM Plex Sans SC；页头右上角两个选择框可以把整个组件库换成其中一套看。只是预览，设定里的字体没有改；定下来后改 tokens.json 的 type.families，并把字体文件放进产品自己的静态资源。</p>
+<h2>字体：IBM Plex（所有者 2026-12-09 定）</h2>
+<p>原来界面用系统自带的字体：macOS 上是 SF Pro 与苹方，Windows 上是 Segoe UI 与微软雅黑，中文由 Circle CJK 取系统的中文字体缩到 92%，不带字体文件。所有者 2026-12-09 定为 IBM Plex：西文 IBM Plex Sans，中文 IBM Plex Sans SC，代码 IBM Plex Mono（SIL OFL 1.1）。0.9.0 起字体文件随包发布（IBM 自己按字符范围分好的 681 个 .woff2，17.7 MB），tokens.json 的 type.families 把它们排在系统字体前面；IBM Plex Sans SC 同样缩到 92%，量过：缩放后中文与西文大写字母的高度比是 1.18，以前的苹方配 SF Pro 是 1.17。“字体”一页保留选型时的比较。</p>
