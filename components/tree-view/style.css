@@ -46,11 +46,14 @@
 
 /* A long tree drawn as a virtual list: flat rows the product places itself, each row the item (it carries the level as
    --lvl or aria-level, the state and the change). */
-.ch-tree-row.ch-tree-item[aria-selected="true"] { background: var(--surface-pressed); color: var(--text-primary); }
+/* A flat row may also be a button in a list of its own (the changed files), current by aria-current. */
+.ch-tree-row.ch-tree-item:is([aria-selected="true"], [aria-current]:not([aria-current="false"])) { background: var(--surface-pressed); color: var(--text-primary); }
 .ch-tree:focus-visible .ch-tree-row.ch-tree-item.is-active { outline: 2px solid var(--focus-ring); outline-offset: -2px; }
 .ch-tree-row.ch-tree-item[aria-expanded="true"] > .ch-tree-chev { rotate: 90deg; }
 .ch-tree-row.ch-tree-item[data-change="M"] > :is(.ch-tree-name, .ch-tree-change) { color: var(--status-warn-text); }
 .ch-tree-row.ch-tree-item[data-change="A"] > :is(.ch-tree-name, .ch-tree-change) { color: var(--status-pass-text); }
+/* A deleted file is only in a list of changes: its letter in the failure colour. */
+.ch-tree-row.ch-tree-item[data-change="D"] > .ch-tree-change { color: var(--status-fail-text); }
 
 /* Children: a grid row that closes to nothing; hidden from readers once closed. */
 .ch-tree-group {
