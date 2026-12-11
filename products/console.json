@@ -16,6 +16,7 @@
     "data-table",
     "page-header",
     "breadcrumb",
-    "section"
+    "section",
+    "list-row"
   ]
 }

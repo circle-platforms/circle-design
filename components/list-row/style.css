@@ -41,13 +41,20 @@ a.ch-row-title:focus-visible { outline: none; }
 
 /* Trailing slot: the state, then the time; on hover and focus the row's actions take the time's place.
    Both share one grid cell, so the cell is always wide enough and nothing shifts. */
-.ch-row-side { display: flex; align-items: center; gap: 12px; flex: none; min-height: 22px; }
+.ch-row-side { display: flex; align-items: center; gap: 12px; flex: none; max-width: 50%; min-height: 22px; }
+/* The state, with what is still owed under it ("2 项未决"): both end-aligned, the second as long as it needs. */
+.ch-row-state { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; min-width: 0; text-align: right; }
+.ch-row-owed { font: var(--t-caption); color: var(--text-tertiary); overflow-wrap: anywhere; transition: color var(--dur-fast) var(--ease-standard); }
+.ch-row:hover .ch-row-owed, .ch-row.is-selected .ch-row-owed { color: var(--text-secondary); }
 .ch-row-swap { display: grid; justify-items: end; align-items: center; }
 .ch-row-swap > * { grid-area: 1 / 1; }
 .ch-row-time { font: var(--t-num-small); font-variant-numeric: tabular-nums; color: var(--text-tertiary); white-space: nowrap; transition: opacity var(--dur-fast) var(--ease-standard); }
 .ch-row-actions { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 2px; opacity: 0; visibility: hidden; transition: opacity var(--dur-fast) var(--ease-standard), visibility var(--dur-fast); }
 .ch-row:hover .ch-row-actions, .ch-row:focus-within .ch-row-actions { opacity: 1; visibility: visible; }
 .ch-row:hover .ch-row-swap:has(.ch-row-actions) > .ch-row-time, .ch-row:focus-within .ch-row-swap:has(.ch-row-actions) > .ch-row-time { opacity: 0; }
+
+/* Wrapping: a long title takes more lines instead of an ellipsis (the console never cuts a title). */
+.ch-list--wrap .ch-row-title { overflow: visible; white-space: normal; overflow-wrap: anywhere; }
 
 /* Dense: one line, for files and short items. */
 .ch-list--dense .ch-row { align-items: center; padding: 6px 10px; gap: 8px; }

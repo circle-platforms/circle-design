@@ -7,7 +7,7 @@ body { margin: 0; background: var(--surface-0); color: var(--text-primary); font
 a { color: var(--text-link); text-decoration: none; }
 a:hover { text-decoration: underline; }
 .ch-visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-:where(.ch-btn, .ch-chip, .ch-seg button, .ch-nav-item, .ch-nav-sub a, .ch-row-title, .ch-input input, .ch-input textarea, .ch-table a):focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+:where(.ch-btn, .ch-chip, .ch-seg button, .ch-nav-item, .ch-nav-sub a, .ch-input input, .ch-input textarea, .ch-table a):focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 
 /* Keys */
 .ch-kbd { font: 400 11px/16px var(--font-mono); color: var(--text-tertiary); padding: 0 5px; border-radius: var(--radius-xs); box-shadow: inset 0 0 0 1px var(--line-control); }
@@ -76,19 +76,6 @@ a:hover { text-decoration: underline; }
 .ch-actions, .ch-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
 
 /* Lists */
-.ch-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
-.ch-row { display: flex; gap: var(--space-3); padding: var(--space-3); border-radius: 9px; transition: background var(--dur-fast) var(--ease-standard); }
-.ch-row:hover { background: var(--surface-hover); }
-.ch-row.is-selected { background: color-mix(in srgb, var(--area) 9%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--area) 28%, transparent); }
-.ch-row-mark { width: 6px; height: 6px; margin-top: 8px; border-radius: 50%; flex: none; }
-.ch-row.is-selected .ch-row-mark { background: var(--area); }
-.ch-row-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
-.ch-row-title { color: var(--text-primary); font-weight: 500; }
-.ch-row-title:hover { text-decoration: none; }
-.ch-row.is-selected .ch-row-title { font-weight: 600; }
-.ch-row-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; font-size: 12px; line-height: 18px; color: var(--text-tertiary); }
-.ch-row-meta .ch-time { margin-left: auto; font: 400 11px/16px var(--font-mono); }
-.ch-row input[type="checkbox"] { margin: 4px 0 0; accent-color: var(--area); }
 .ch-bulkbar { display: flex; align-items: center; gap: var(--space-3); padding: 8px 12px; border-radius: var(--radius-md); background: var(--surface-3); box-shadow: var(--shadow-popover); font-size: 13px; }
 
 

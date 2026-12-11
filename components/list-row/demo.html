@@ -110,3 +110,9 @@
     <button type="button" class="ch-btn ch-btn--secondary ch-btn--sm" data-g-list-add>{{i plus 14}}模拟新会话</button>
   </div>
 </demo>
+
+<demo title="控制台的列表" note="由 markup.ts 生成：标题是链接时整行可点，太长时折行不截断；行尾是状态，下面写还欠着的事；崩溃和重启前面是圆点，后面是时间；知识原文页只有它讲的这一行，选中" layout="stack" surface="1">
+  {{case list-row/console}}
+  {{case list-row/events}}
+  {{case list-row/selected}}
+</demo>

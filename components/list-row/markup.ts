@@ -1,0 +1,60 @@
+// 列表行, as the console writes it: a list whose rows each carry a title (a link when the row leads somewhere, and then
+// the link covers the row), a line of facts, and the state and the time at the end. Text comes from the caller; this
+// file holds no wording.
+import { cx, h, type Attrs, type Child, type El } from '../../lib/markup.ts';
+
+export interface ListRowItem {
+  /** What the row is about. A link when href is given; the link then covers the whole row. */
+  title: Child;
+  href?: string;
+  /** Before the title, on its line: a status dot, an icon. */
+  lead?: Child;
+  /** The facts under the title, one element each. */
+  facts?: readonly Child[];
+  /** At the end: the state. */
+  state?: Child;
+  /** Under the state: what is still owed ("2 项未决"). */
+  owed?: Child;
+  /** Last at the end: the time. */
+  time?: Child;
+  /** The row the page is about (open in the detail pane, or the page's own): tinted, its title link aria-current. */
+  selected?: boolean;
+  id?: string;
+  /** A product's own attributes on the row (data-*). */
+  attrs?: Attrs;
+}
+
+/**
+ * The inside of a row, for a product that puts a row into an element of its own (a disclosure's summary): the lead, the
+ * title with its facts, the end. listRow() is these inside an li.
+ */
+export function rowParts(p: ListRowItem): Child[] {
+  const title = p.href === undefined
+    ? h('span', { class: 'ch-row-title' }, p.title)
+    : h('a', { class: 'ch-row-title', href: p.href, 'aria-current': p.selected ? 'true' : undefined }, p.title);
+  const facts = p.facts?.filter(present) ?? [];
+  const state = present(p.state) || present(p.owed)
+    ? h('div', { class: 'ch-row-state' }, p.state, present(p.owed) ? h('span', { class: 'ch-row-owed' }, p.owed) : null)
+    : null;
+  return [
+    p.lead === undefined ? null : h('span', { class: 'ch-row-lead' }, p.lead),
+    h('div', { class: 'ch-row-body' }, title, facts.length ? h('div', { class: 'ch-row-meta' }, facts.map((fact) => h('span', null, fact))) : null),
+    state || present(p.time) ? h('div', { class: 'ch-row-side' }, state, present(p.time) ? h('span', { class: 'ch-row-time' }, p.time) : null) : null,
+  ];
+}
+
+function present(child: Child): boolean {
+  return child !== undefined && child !== null && child !== false && child !== '' && !(Array.isArray(child) && child.length === 0);
+}
+
+export function listRow(p: ListRowItem): El {
+  return h('li', { class: cx('ch-row', p.selected && 'is-selected'), id: p.id, ...p.attrs }, rowParts(p));
+}
+
+/**
+ * A list of rows. lined: hairlines between the rows instead of gaps, for a long list or a list that fills a card. wrap: a
+ * long title wraps onto more lines instead of being cut off with an ellipsis (the console's titles are never cut).
+ */
+export function list(p: { label?: string; lined?: boolean; wrap?: boolean; className?: string; id?: string; children: Child }): El {
+  return h('ul', { class: cx('ch-list', p.lined && 'ch-list--lined', p.wrap && 'ch-list--wrap', p.className), id: p.id, 'aria-label': p.label }, p.children);
+}

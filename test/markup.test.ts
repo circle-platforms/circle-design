@@ -17,6 +17,7 @@ import { table, nameTables } from '../components/data-table/markup.ts';
 import { crumbs } from '../components/breadcrumb/markup.ts';
 import { pageHead, backLink } from '../components/page-header/markup.ts';
 import { section, sectionHead } from '../components/section/markup.ts';
+import { list, listRow, rowParts } from '../components/list-row/markup.ts';
 
 test('text and attribute values are escaped with the five entities', () => {
   assert.equal(toHtml(h('a', { href: `?a=1&b="x"'` }, '<b> & \'q\'')), '<a href="?a=1&amp;b=&quot;x&quot;&#39;">&lt;b&gt; &amp; &#39;q&#39;</a>');
@@ -129,6 +130,20 @@ test('page head: crumbs, the h1, one element per fact, state as given, actions o
   assert.equal(toHtml(pageHead({ crumbs: raw('<nav></nav>'), title: 't', facts: ['a', h('b', null, '2')], factsId: 'page-sub', state: raw('<p hidden></p>'), actions: 'x' })),
     '<header class="ch-page-head"><nav></nav><div class="ch-page-head-top"><div class="ch-page-head-main"><h1 class="ch-page-head-title">t</h1><p class="ch-page-head-facts" id="page-sub"><span>a</span><span><b>2</b></span></p><p hidden></p></div><div class="ch-page-head-actions">x</div></div></header>');
   assert.ok(toHtml(backLink({ href: '/list', label: '返回列表' })).startsWith('<a class="ch-page-head-back" href="/list"><svg class="ch-i" width="14" height="14"'));
+});
+
+test('list row: a link title covers the row, one element per fact, the state over what is owed, the time last', () => {
+  assert.equal(toHtml(list({ label: 'L', lined: true, wrap: true, children: listRow({ href: '/r?a=1&b=2', title: '任务 <1>', facts: ['张三 · 今天', '', '运行 2 次'], state: 'S', owed: '2 项未决', time: '09:02' }) })),
+    '<ul class="ch-list ch-list--lined ch-list--wrap" aria-label="L"><li class="ch-row"><div class="ch-row-body"><a class="ch-row-title" href="/r?a=1&amp;b=2">任务 &lt;1&gt;</a><div class="ch-row-meta"><span>张三 · 今天</span><span>运行 2 次</span></div></div><div class="ch-row-side"><div class="ch-row-state">S<span class="ch-row-owed">2 项未决</span></div><span class="ch-row-time">09:02</span></div></li></ul>');
+  // A row that leads nowhere: its title is not a link; with nothing at the end there is no end.
+  assert.equal(toHtml(listRow({ lead: raw('<span class="ch-dot"></span>'), title: '启动', id: 'event-1' })),
+    '<li class="ch-row" id="event-1"><span class="ch-row-lead"><span class="ch-dot"></span></span><div class="ch-row-body"><span class="ch-row-title">启动</span></div></li>');
+  // The row the page is about: tinted, its title link aria-current; a product's data attributes after the class.
+  assert.equal(toHtml(listRow({ selected: true, href: '/o', title: 'O', attrs: { 'data-row-href': '/o' } })),
+    '<li class="ch-row is-selected" data-row-href="/o"><div class="ch-row-body"><a class="ch-row-title" href="/o" aria-current="true">O</a></div></li>');
+  // The same inside without the li, for a product's own wrapper (a disclosure's summary).
+  assert.equal(toHtml(rowParts({ title: 'T', time: 't' })), '<div class="ch-row-body"><span class="ch-row-title">T</span></div><div class="ch-row-side"><span class="ch-row-time">t</span></div>');
+  assert.equal(toHtml(list({ children: [] })), '<ul class="ch-list"></ul>');
 });
 
 test('section: the heading line with its count and actions, a text under it; named by the heading when it has an id', () => {
