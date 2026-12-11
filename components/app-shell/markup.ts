@@ -16,8 +16,10 @@ export function appShell(p: {
   /** A link to the main area, first in the page and shown only while it has focus: its words (the main area needs an
    *  id in mainAttrs). */
   skip?: string;
-  /** The detail column: its name (详情 when an object is selected, 概况 otherwise) and what it holds (the inspector). */
-  side?: { label: string; content: Child };
+  /** The detail column: its name (详情 when an object is selected, 概况 otherwise) and what it holds (the inspector).
+   *  heading: on a detail page, the page's title as its level-one heading for assistive technology, there only while the
+   *  detail column stands in for the main area (below 1180 px), whose page head holds the visible title. */
+  side?: { label: string; content: Child; heading?: Child };
   attrs?: Attrs;
 }): El {
   const mainId = p.mainAttrs?.id;
@@ -26,7 +28,9 @@ export function appShell(p: {
     h('div', { class: 'ch-app-layout' },
       h('div', { class: 'ch-app-nav' }, p.nav),
       h('main', { class: 'ch-app-pane', ...p.mainAttrs }, p.main),
-      p.side === undefined ? null : h('aside', { class: 'ch-app-side', 'aria-label': p.side.label }, p.side.content)));
+      p.side === undefined ? null : h('aside', { class: 'ch-app-side', 'aria-label': p.side.label },
+        p.side.heading === undefined ? null : h('h1', { class: 'ch-visually-hidden ch-app-heading' }, p.side.heading),
+        p.side.content)));
 }
 
 /**

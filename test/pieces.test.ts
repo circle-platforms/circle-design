@@ -144,3 +144,14 @@ test('a marked value is edged as well as tinted: its tint alone is about 1.3:1 a
   const { cssFor } = await import('../lib/render.mjs');
   assert.match(cssFor(['source-block']), /\.ch-source-quote mark, \.ch-source-mark \{[^}]*outline: 1px solid var\(--focus-ring\); scroll-margin-block: var\(--space-4\);/);
 });
+
+test('the frame: a detail page keeps its level-one heading where the detail stands alone; the skip target draws no ring', async () => {
+  const { cssFor } = await import('../lib/render.mjs');
+  const { appShell } = await import('../components/app-shell/markup.ts');
+  const out = toHtml(appShell({ detail: true, nav: h('nav', null), main: 'm', mainAttrs: { id: 'main', tabindex: '-1' }, skip: '跳到主要内容', side: { label: '详情', heading: '知识库', content: h('div', { class: 'ch-inspector' }) } }));
+  assert.match(out, /<aside class="ch-app-side" aria-label="详情"><h1 class="ch-visually-hidden ch-app-heading">知识库<\/h1><div class="ch-inspector"><\/div><\/aside>/);
+  assert.doesNotMatch(toHtml(appShell({ nav: 'n', main: 'm', side: { label: '概况', content: 'c' } })), /<h1/, 'no heading unless asked');
+  const css = cssFor(['app-shell']);
+  assert.match(css, /\.ch-app-heading \{ display: none; \}\n@container ch-app \(width < 1180px\) \{ \.ch-app\.is-detail \.ch-app-heading \{ display: block; \} \}/);
+  assert.match(css, /\.ch-app-pane\[tabindex="-1"\]:focus \{ outline: none; \}/);
+});

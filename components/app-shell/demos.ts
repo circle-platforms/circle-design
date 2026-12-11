@@ -24,7 +24,18 @@ export const cases = {
     nav: nav(),
     main: [h('h1', { class: 'ch-page-head-title' }, '知识库'), h('p', null, '主区：页头、卡片或表格。')],
     mainAttrs: { id: 'demo-main', tabindex: '-1' },
+    skip: '跳到主要内容',
     side: { label: '详情', content: inspector({ children: [h('h2', { class: 'ch-inspector-title' }, '登录接口在会话过期时返回 401'), h('p', { class: 'ch-inspector-facts' }, '接口规范 › 认证 · 今天 10:24')] }) },
+  })),
+  // 一条知识的详情页（detail）：窄于 1180 像素时详情替换主区，页头的标题跟着主区不见了，详情栏里的一级标题（只给读屏）补上。
+  detail: () => h('div', { class: 'g-shell-case' }, appShell({
+    area: 'area-knowledge',
+    detail: true,
+    nav: nav(),
+    main: [h('h1', { class: 'ch-page-head-title' }, '知识库'), h('p', null, '主区：页头、卡片或表格。')],
+    mainAttrs: { id: 'demo-main-detail', tabindex: '-1' },
+    skip: '跳到主要内容',
+    side: { label: '详情', heading: '知识库', content: inspector({ children: [h('h2', { class: 'ch-inspector-title' }, '登录接口在会话过期时返回 401'), h('p', { class: 'ch-inspector-facts' }, '接口规范 › 认证 · 今天 10:24')] }) },
   })),
   // 详情栏里的对话框：网址指到它时盖住整页，主区表格的表头不会压在遮罩上面。
   stacking: () => h('div', { class: 'g-shell-scroll' }, h('div', { class: 'g-shell-case g-shell-case--wide' }, appShell({
