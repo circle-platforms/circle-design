@@ -14,13 +14,18 @@
 /* Figure: title and note, legend, plot, table view. */
 .ch-figure { --chart-ground: var(--ground, var(--surface-1)); display: flex; flex-direction: column; gap: var(--space-2); margin: 0; min-width: 0; }
 .ch-figure--raised { --chart-ground: var(--surface-2); }
+/* Legible (the console): every mark keeps 3:1 against the ground (WCAG 1.4.11) whatever the figure is doing. While one
+   point is pointed at the others fade to 90 % instead of 45 %, a reloading plot fades to 90 % instead of 50 %, and while
+   both happen the others stay at the plot's 90 % instead of fading twice. */
+.ch-figure--legible { --chart-dim: .9; --chart-loading: .9; }
+.ch-figure--legible.is-loading { --chart-dim: 1; }
 .ch-figure-head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; min-width: 0; min-height: 30px; }
 .ch-figure-title { margin: 0; font: 600 calc(13px + var(--type-shift))/calc(20px + var(--type-shift)) var(--font-sans); color: var(--text-primary); }
 .ch-figure-note { font: var(--t-caption); color: var(--text-tertiary); }
 .ch-figure-head > .ch-legend, .ch-legend--end { margin-left: auto; }
 .ch-figure-plot { position: relative; min-width: 0; border-radius: var(--radius-sm); transition: opacity var(--dur-base) var(--ease-standard); }
 .ch-figure-plot:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 4px; }
-.ch-figure.is-loading .ch-figure-plot { opacity: .5; }
+.ch-figure.is-loading .ch-figure-plot { opacity: var(--chart-loading, .5); }
 .ch-figure-svg { display: block; width: 100%; overflow: visible; font-variant-numeric: tabular-nums; user-select: none; }
 .ch-figure-grid, .ch-figure-base { stroke: var(--chart-grid); stroke-width: 1; shape-rendering: crispEdges; }
 .ch-figure-tick { fill: var(--chart-axis); font: 400 calc(11px + var(--type-shift)) var(--font-sans); font-variant-numeric: tabular-nums; }
@@ -103,7 +108,7 @@
 .ch-figure-point .ch-figure-cross { visibility: hidden; }
 .ch-figure-point.is-hot .ch-figure-cross { visibility: visible; }
 .ch-figure-span { fill: var(--s, var(--area-chart)); transition: opacity var(--dur-fast) var(--ease-standard); }
-.ch-figure-svg.is-dim .ch-figure-span:not(.is-hot) { opacity: .45; }
+.ch-figure-svg.is-dim .ch-figure-span:not(.is-hot) { opacity: var(--chart-dim, .45); }
 .ch-figure-plot:has(> .ch-charttip--inline) { width: fit-content; max-width: 100%; }
 .ch-figure-plot--wide { overflow-x: auto; }
 .ch-figure-svg--timeline { min-width: 600px; }

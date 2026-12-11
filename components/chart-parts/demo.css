@@ -8,3 +8,4 @@
 .g-chart-parts-reload { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
 .g-chart-parts-reload > figure { width: 100%; }
 .g-chart-parts-card { width: 100%; }
+.g-chart-parts-dim { --g-min: 300px; width: 100%; }

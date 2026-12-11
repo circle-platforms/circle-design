@@ -44,6 +44,10 @@
   {{case chart-parts/timeline}}
 </demo>
 
+<demo title="保持对比度的变淡" note="由 chart({ legible: true }) 生成，控制台的图表都这样写：指着一天时其余的柱淡到 90%（默认 45%），重新加载时绘图区淡到 90%（默认 50%），两样同时发生时不叠加；每根柱和底色之间仍有 3:1 的对比度。这里两张图都指着第 5 天：左边默认，右边 legible" layout="fill">
+  <div class="g-grid g-chart-parts-dim" data-g-chart-dim>{{case chart-parts/legible}}</div>
+</demo>
+
 <demo title="分段条和空图" note="分段条按数量占宽度，图例写名字和数量；没有点时，调用方给的空状态代替整张图" layout="stack">
   {{case chart-parts/parts}}
   {{case chart-parts/empty}}

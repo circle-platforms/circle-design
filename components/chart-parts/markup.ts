@@ -27,7 +27,11 @@ export interface FigureText {
   note?: Child;
   /** The table view's summary (以表格查看). */
   tableLabel: string;
+  /** Every mark keeps 3:1 against the ground while others are pointed at or the figure reloads (ch-figure--legible). */
+  legible?: boolean;
 }
+
+const figureClass = (text: FigureText) => cx('ch-figure', text.legible && 'ch-figure--legible');
 
 // Drawn at its own size at most (the text stays the size it was drawn at); narrower where the plot is narrower.
 const svgAttrs = (width: number, height: number, label: string, role = 'img') => ({ class: 'ch-figure-svg', width, height, viewBox: `0 0 ${width} ${height}`, role, 'aria-label': label });
@@ -130,7 +134,7 @@ export function chart(p: FigureText & { kind: 'bar' | 'line'; points: readonly C
   });
   const withUnit = (value: number, s: ChartSeries | undefined) => fmt(value) + (s?.unit ? ' ' + s.unit : '');
   const tips = readouts(points.map((point) => ({ when: point.label, rows: point.values.map((value, k) => ({ value: withUnit(value, series[k]), name: series.length === 1 && series[k]?.unit ? undefined : series[k]?.name, s: series[k]?.s })) })), !bar);
-  return h('figure', { class: 'ch-figure', 'data-chart': '' },
+  return h('figure', { class: figureClass(p), 'data-chart': '' },
     head(p, series.length < 2 ? null : legend(series.map((s) => ({ name: s.name, s: s.s })), !bar)),
     h('div', { class: 'ch-figure-body' }, h('div', { class: 'ch-figure-plot' }, h('svg', svgAttrs(W, H, p.title), grid, marks, dates, names, keys, targets), tips)),
     tableView(p.tableLabel, p.title, [p.axisLabel, ...series.map((s) => s.column ?? s.name)], points.map((point) => [point.label, ...point.values.map(fmt)]), series.map((_, k) => k + 1)));
@@ -145,7 +149,7 @@ export function parts(p: FigureText & { rows: readonly { name: string; value: nu
     x += width;
     return width ? h('rect', { class: 'ch-parts-seg', 'data-s': row.s, x: n2(from), y: 0, width: n2(width), height: 8 }, h('title', null, `${p.format(row.value)} ${row.name}`)) : null;
   });
-  return h('figure', { class: 'ch-figure' },
+  return h('figure', { class: figureClass(p) },
     head(p, null),
     h('svg', { class: 'ch-parts ch-parts--svg', viewBox: '0 0 100 8', preserveAspectRatio: 'none', role: 'img', 'aria-label': p.title }, segments),
     legend(p.rows.map((row) => ({ name: row.name, s: row.s, value: p.format(row.value) }))),
@@ -197,7 +201,7 @@ export function curve(input: Curve): El {
   const fallback = input.table ? tableView(input.tableLabel, input.title, input.table.head, input.table.rows, input.table.numeric) : null;
   if (!input.series.some((line) => line.values.some((value) => value !== null)) && !input.points?.length) {
     const moments = (input.marks ?? []).filter((mark) => mark.label);
-    return h('figure', { class: 'ch-figure' }, head(input, lineLegend), input.empty,
+    return h('figure', { class: figureClass(input) }, head(input, lineLegend), input.empty,
       moments.length ? h('ul', null, moments.map((mark) => h('li', null, `${mark.label} · ${input.labels[mark.index]}`))) : null, fallback);
   }
   const pw = CW - CL - CR, ph = CH - CT - CB, count = input.labels.length, every = input.hoverEvery ?? 1;
@@ -234,7 +238,7 @@ export function curve(input: Curve): El {
       h('rect', { class: 'ch-figure-hit', x: f(left), y: CT, width: f(Math.max(1, right - left)), height: ph })));
     tips.push({ when: input.labels[start], rows: row.map((item) => ({ value: read(item.value), name: item.name, s: item.s })) });
   }
-  return h('figure', { class: 'ch-figure', 'data-chart': '' },
+  return h('figure', { class: figureClass(input), 'data-chart': '' },
     head(input, lineLegend),
     h('div', { class: 'ch-figure-body' }, h('div', { class: 'ch-figure-plot' }, h('svg', svgAttrs(CW, CH, input.title, 'group'), grid, bands, h('g', { class: 'ch-lines' }, lines), marks, pins, axis, hits), readouts(tips, true))),
     fallback);
@@ -259,7 +263,7 @@ export function timeline(p: FigureText & {
   const width = 680, left = 180, right = 30, top = 28, row = 30, height = top + row * p.spans.length + 28;
   const X = (time: number) => left + (time - start) / (end - start) * (width - left - right);
   const trim = (s: string) => [...s].length > 14 ? [...s].slice(0, 14).join('') + '…' : s;
-  return h('figure', { class: 'ch-figure', 'data-chart': '' },
+  return h('figure', { class: figureClass(p), 'data-chart': '' },
     head(p, null),
     h('div', { class: 'ch-figure-body' }, h('div', { class: 'ch-figure-plot ch-figure-plot--wide' },
       h('svg', { ...svgAttrs(width, height, p.title), class: 'ch-figure-svg ch-figure-svg--timeline' },
