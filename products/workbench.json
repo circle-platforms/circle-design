@@ -67,6 +67,7 @@
     "file-icon",
     "knowledge-row",
     "memory-item",
-    "source-block"
+    "source-block",
+    "refusal"
   ]
 }

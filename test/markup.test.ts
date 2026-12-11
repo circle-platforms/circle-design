@@ -455,10 +455,12 @@ test('the workbench knowledge page\'s class helpers name classes their style she
   assert.equal(`${memory.memoriesClass()} > ${memory.memoryClass()}`, 'ch-memories > ch-memory');
   assert.equal((await m('source-block')).sourceClass({ wrap: true, compact: true }), 'ch-source ch-source--wrap ch-source--compact');
   assert.equal((await m('source-block')).sourcesClass(), 'ch-sources');
+  assert.equal((await m('refusal')).refusalClass({ line: true }), 'ch-refusal ch-refusal--line');
   const sets: [string, string][] = [
     ['knowledge-row', 'ENTRY_PARTS'],
     ['memory-item', 'MEMORY_PARTS'],
     ['source-block', 'SOURCE_PARTS'],
+    ['refusal', 'REFUSAL_PARTS'],
   ];
   for (const [id, name] of sets) {
     const parts = (await m(id))[name] as Record<string, string>;
