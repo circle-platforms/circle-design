@@ -177,3 +177,57 @@ test('touch screens: summaries, tooltip triggers and check and radio rows reach 
   // The workbench loads no element rules: the 16px fields of a narrow window are not its.
   assert.doesNotMatch(cssFor(['tooltip'], { elements: false }), /max-width: 760px\) \{\n  :root :is\(input/);
 });
+
+test('a value that could not be read is written 未知 in the secondary colour at 600 (ch-unknown)', async () => {
+  const { cssFor } = await import('../lib/render.mjs');
+  assert.match(cssFor([]), /\n\.ch-unknown \{ color: var\(--text-secondary\); font-weight: 600; \}/);
+});
+
+test('words that report a failure where no component says it read in the failure colour (ch-failed)', async () => {
+  const { cssFor } = await import('../lib/render.mjs');
+  assert.match(cssFor([]), /\n\.ch-failed \{ color: var\(--status-fail-text\); \}/);
+});
+
+test('a product\'s own running text keeps the spacing of running text where its body asks for it (ch-flow)', async () => {
+  const { cssFor } = await import('../lib/render.mjs');
+  const css = cssFor([]);
+  assert.match(css, /:where\(\.ch-flow\) :is\(ul, ol\):is\(:not\(\[class\*="ch-"\]\), \.ch-meta, \.ch-list--lines, \.ch-list--plain\) \{ margin-block: 1em; \}\n:where\(\.ch-flow\) h2:not\(\[class\]\) \{ margin-block: \.83em; \}\n:where\(\.ch-flow\) h3:not\(\[class\]\) \{ margin-block: 1em; \}/);
+  // Only the element rules carry it: the workbench, which has element rules of its own, does not.
+  assert.doesNotMatch(cssFor([], { elements: false }), /ch-flow/);
+});
+
+test('a list of short lines rather than rows: no marker, 10px apart, small secondary words, a time at a line\'s end on the right', async () => {
+  const { cssFor } = await import('../lib/render.mjs');
+  const { listClass } = await import('../components/list-row/markup.ts');
+  assert.equal(listClass({ lines: true }), 'ch-list ch-list--lines');
+  const css = cssFor(['list-row']);
+  assert.match(css, /\.ch-list--lines \{ gap: 10px; font: var\(--t-small\); color: var\(--text-secondary\); \}\n\.ch-list--lines > li \{ display: flex; align-items: baseline; gap: var\(--space-2\); min-width: 0; overflow-wrap: anywhere; \}\n\.ch-list--lines > li > time:last-of-type \{ margin-left: auto; \}/);
+});
+
+test('a plain list, neither rows nor lines: no marker, no indent, its items one under another (ch-list--plain)', async () => {
+  const { cssFor } = await import('../lib/render.mjs');
+  const { listClass } = await import('../components/list-row/markup.ts');
+  assert.equal(listClass({ plain: true }), 'ch-list ch-list--plain');
+  assert.match(cssFor(['list-row']), /\.ch-list--plain \{ display: block; \}/);
+});
+
+test('what an opened row says first reads as one statement: body text, primary colour, at most 62 characters a line', async () => {
+  const { cssFor } = await import('../lib/render.mjs');
+  const { ROW_PARTS } = await import('../components/list-row/markup.ts');
+  assert.equal(ROW_PARTS.moreText, 'ch-row-more-text');
+  assert.match(cssFor(['list-row']), /\.ch-row-more-text \{ margin: 0; max-width: 62ch; font: var\(--t-body\); color: var\(--text-primary\); \}/);
+});
+
+test('words kept on one line outside a table: a number with its unit, a count, a version\'s name (ch-nowrap)', async () => {
+  const { cssFor } = await import('../lib/render.mjs');
+  assert.match(cssFor([]), /\n\.ch-nowrap \{ white-space: nowrap; \}/);
+});
+
+test('a textarea in a box starts as many lines high as its rows ask, from 5 to 12', async () => {
+  const { cssFor } = await import('../lib/render.mjs');
+  const css = cssFor(['text-field']);
+  for (const n of [5, 6, 7, 8, 9, 10, 11]) assert.match(css, new RegExp(`\\.ch-input:has\\(> textarea\\[rows="${n}"\\]\\) \\{ --ta-min: ${n}; \\}`), `rows ${n}`);
+  assert.match(css, /\[rows="11"\]\)\) \{ --ta-min: 12; \}/);
+  // 4 and the rest keep the 4 lines they had.
+  assert.match(css, /\.ch-input:has\(> textarea:where\(\[rows\]:not\(\[rows="1"\], \[rows="2"\], \[rows="3"\]\)\)\) \{ --ta-min: 4; --ta-max: 24; \}/);
+});

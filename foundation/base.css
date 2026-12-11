@@ -12,6 +12,15 @@
    caption size unless the product reads its notes larger), the tertiary colour. A row of actions: buttons and links side
    by side, wrapping when they run out of room. */
 .ch-meta { font: var(--t-note); color: var(--text-tertiary); }
+/* A value that could not be read, written 未知 where the value would stand: the secondary colour at 600, so it is not
+   taken for a value. */
+.ch-unknown { color: var(--text-secondary); font-weight: 600; }
+/* Words that report a failure where no component says it – what a command wrote to its error output, the line that
+   says it ended in an error: the failure text colour. The words say it; the colour only marks them. */
+.ch-failed { color: var(--status-fail-text); }
+/* Words kept on one line outside a table: a number with its unit (15 B), a count, a version's name and its time. In a
+   table the column's or the cell's own nowrap does this. */
+.ch-nowrap { white-space: nowrap; }
 .ch-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
 
 /* Status dot: the smallest status mark, always next to a word. */

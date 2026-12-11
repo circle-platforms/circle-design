@@ -3,7 +3,7 @@ import { h } from '../../lib/markup.ts';
 import { badge, dot } from '../badge/markup.ts';
 import { CARD_PARTS, cardClass } from '../card/markup.ts';
 import { descriptionList } from '../description-list/markup.ts';
-import { foldRow, list, listRow, rowChev } from './markup.ts';
+import { foldRow, list, listRow, rowChev, ROW_PARTS } from './markup.ts';
 
 export const cases = {
   // 总览的“需要处理”：每个任务一行，状态和还欠着的事在行尾。
@@ -21,7 +21,7 @@ export const cases = {
   // 崩溃和重启：网址讲的那一次异常退出在原地展开，再点一下收起；别的异常退出是链接，启动只是记录。
   fold: () => list({ label: '崩溃和重启', wrap: true, children: [
     foldRow({ id: 'event-3', open: true, lead: dot({ tone: 'fail' }), title: '异常退出 · 内存不足', facts: ['运行 2 小时 14 分', '当时在处理 3 个请求'], time: '12-11 09:40', more: [
-      h('p', null, '运行最久的是导出任务结果（张三），崩溃时已运行 2 分 10 秒。'),
+      h('p', { class: ROW_PARTS.moreText }, '运行最久的是导出任务结果（张三），崩溃时已运行 2 分 10 秒。'),
       descriptionList({ pairs: [['崩溃报告', '有 · 12-11 09:40'], ['内存', '1.9 GB / 2.0 GB']] }),
     ] }),
     listRow({ lead: dot({ tone: 'fail' }), href: '#event-2', title: ['异常退出 · 未处理的错误', rowChev()], facts: ['运行 6 天 3 小时'], time: '12-04 22:10' }),

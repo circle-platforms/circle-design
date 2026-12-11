@@ -1,4 +1,4 @@
-/* Circle 组件库 · 底座（二）全局元素：body、标题、粗体、代码、链接、图片、hidden、焦点框、滚动条、触屏上的点按范围和字段字号、等宽数字。
+/* Circle 组件库 · 底座（二）全局元素：body、标题、产品自己正文的间距（ch-flow）、粗体、代码、链接、图片、hidden、焦点框、滚动条、触屏上的点按范围和字段字号、等宽数字。
    只给自己没有全局元素规则的页面用：展示站、控制台。工作台有自己的元素规则，不加载这一份。 */
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -14,6 +14,14 @@ body {
   text-rendering: optimizeLegibility;
 }
 h1, h2, h3, h4, p, ul, ol, dl, figure, blockquote { margin: 0; }
+/* Running text a product writes without a library class – its own steps and rules as a list, a plain heading over them –
+   keeps the spacing running text has where the product asks for it with ch-flow on its body (the console): a list 1em
+   above and below (a list of notes, ul.ch-meta, of short lines, ch-list--lines, and a plain list, ch-list--plain, too), a
+   plain h2 and h3 their em margins. The library's components keep
+   their own spacing, and a page without ch-flow (the gallery) keeps every margin at 0. */
+:where(.ch-flow) :is(ul, ol):is(:not([class*="ch-"]), .ch-meta, .ch-list--lines, .ch-list--plain) { margin-block: 1em; }
+:where(.ch-flow) h2:not([class]) { margin-block: .83em; }
+:where(.ch-flow) h3:not([class]) { margin-block: 1em; }
 /* Strong words are 600, the heaviest weight the interface uses; the browser's bolder would ask for 700. */
 b, strong { font-weight: 600; }
 /* Code reads in the monospaced face: inline at the code size, breaking anywhere rather than widening its line; a block

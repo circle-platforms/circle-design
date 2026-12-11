@@ -83,6 +83,9 @@ button.ch-row:focus-visible { outline: 2px solid var(--focus-ring); outline-offs
 :is(.ch-row-fold > summary, a.ch-row-title):hover .ch-row-chev { color: var(--text-primary); }
 .ch-row-fold[open] > summary .ch-row-chev { rotate: 90deg; }
 .ch-row-more { display: flex; flex-direction: column; gap: 16px; min-width: 0; padding: 4px 12px 20px; }
+/* What an opened row says first (a crash: what was running and for how long): body text in the primary colour, at most
+   62 characters a line so it reads as one statement. */
+.ch-row-more-text { margin: 0; max-width: 62ch; font: var(--t-body); color: var(--text-primary); }
 .ch-row-fold:has(> summary > .ch-row-lead) > .ch-row-more { padding-left: 38px; }
 .ch-row-fold::details-content { interpolate-size: allow-keywords; overflow: clip; contain: layout; transition: block-size var(--dur-slow) var(--ease-standard), content-visibility var(--dur-slow); transition-behavior: allow-discrete; }
 /* Opening shows what opens at once; only closing keeps it visible while the height runs out. */
@@ -115,6 +118,17 @@ button.ch-row:focus-visible { outline: 2px solid var(--focus-ring); outline-offs
 .ch-list--flush > .ch-row > .ch-row-fold > .ch-row-more { padding-inline: 20px; }
 .ch-list--flush > .ch-row > .ch-row-fold:has(> summary > .ch-row-lead) > .ch-row-more { padding-left: 46px; }
 @media (max-width: 760px) { .ch-list--flush > .ch-row > .ch-row-fold:has(> summary > .ch-row-lead) > .ch-row-more { padding-left: 20px; } }
+
+/* A list of short lines rather than rows (what a deletion does, the requests waiting for a confirmation, the places a
+   product has): no marker, 10 px between the lines, the small size in the secondary colour; a line's words break anywhere
+   rather than widen it, and the time that ends a line (its last time element) stands at its right edge in its
+   own look. */
+.ch-list--lines { gap: 10px; font: var(--t-small); color: var(--text-secondary); }
+.ch-list--lines > li { display: flex; align-items: baseline; gap: var(--space-2); min-width: 0; overflow-wrap: anywhere; }
+.ch-list--lines > li > time:last-of-type { margin-left: auto; }
+/* A plain list, neither rows nor lines (a few names in a table cell, the packs of a bundle): no marker, no indent, its
+   items one under another in the words around it. */
+.ch-list--plain { display: block; }
 
 @media (forced-colors: active) {
   .ch-row.is-selected { outline: 2px solid Highlight; }

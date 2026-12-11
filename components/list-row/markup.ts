@@ -84,9 +84,11 @@ export function list(p: { label?: string; lined?: boolean; wrap?: boolean; flush
 }
 
 /** The class of a list for products that write their own rows. lined: hairlines between rows; wrap: titles wrap; dense:
- *  one line a row; flush: the whole body of a card, the rows at the card's inset. */
-export function listClass({ lined, wrap, dense, flush }: { lined?: boolean; wrap?: boolean; dense?: boolean; flush?: boolean } = {}): string {
-  return cx('ch-list', lined && 'ch-list--lined', wrap && 'ch-list--wrap', dense && 'ch-list--dense', flush && 'ch-list--flush');
+ *  one line a row; flush: the whole body of a card, the rows at the card's inset; lines: short lines rather than rows
+ *  (li elements holding a sentence, a time at the end), small secondary words 10 px apart; plain: neither rows nor lines,
+ *  no marker and no indent, the items in the words around them. */
+export function listClass({ lined, wrap, dense, flush, lines, plain }: { lined?: boolean; wrap?: boolean; dense?: boolean; flush?: boolean; lines?: boolean; plain?: boolean } = {}): string {
+  return cx('ch-list', lined && 'ch-list--lined', wrap && 'ch-list--wrap', dense && 'ch-list--dense', flush && 'ch-list--flush', lines && 'ch-list--lines', plain && 'ch-list--plain');
 }
 
 /** The class of a row. selected: the row the page is about. */
@@ -97,4 +99,4 @@ export function rowClass({ selected }: { selected?: boolean } = {}): string {
 /** The classes of a row's parts: the lead, the body with its title (a link, a button or text) and facts, the end with
  *  the state, what is owed, the time and the actions that take the time's place on hover; for a row that opens in
  *  place, its details, the arrow and what opens. */
-export const ROW_PARTS = { lead: 'ch-row-lead', check: 'ch-row-check', body: 'ch-row-body', title: 'ch-row-title', meta: 'ch-row-meta', side: 'ch-row-side', state: 'ch-row-state', owed: 'ch-row-owed', swap: 'ch-row-swap', time: 'ch-row-time', actions: 'ch-row-actions', shown: 'ch-row-actions--shown', fold: 'ch-row-fold', chev: 'ch-row-chev', more: 'ch-row-more' } as const;
+export const ROW_PARTS = { lead: 'ch-row-lead', check: 'ch-row-check', body: 'ch-row-body', title: 'ch-row-title', meta: 'ch-row-meta', side: 'ch-row-side', state: 'ch-row-state', owed: 'ch-row-owed', swap: 'ch-row-swap', time: 'ch-row-time', actions: 'ch-row-actions', shown: 'ch-row-actions--shown', fold: 'ch-row-fold', chev: 'ch-row-chev', more: 'ch-row-more', moreText: 'ch-row-more-text' } as const;
