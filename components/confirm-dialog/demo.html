@@ -66,3 +66,10 @@
     </form>
   </dialog>
 </demo>
+
+<demo title="控制台：不用脚本的确认" note="由 confirmDialog() 生成：网址片段打开的对话框（点按钮时网址指向它，“关闭”指回 #_），卡片是确认的样子：图标在标题和后果旁边，后果是卡片的说明（aria-describedby），后面是更多的后果、必须勾上的确认；危险用失败色，分享到公共空间用知识库的颜色。必须勾上的确认用 required：不勾就提交不了，不用脚本" layout="stack">
+  {{case confirm-dialog/openers}}
+  {{case confirm-dialog/revoke}}
+  {{case confirm-dialog/purge}}
+  {{case confirm-dialog/share}}
+</demo>

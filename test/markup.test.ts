@@ -133,6 +133,16 @@ test('fragment dialog: named by its title, not marked modal; with and without a 
   assert.doesNotMatch(plain + form, /aria-modal/);
 });
 
+test('fragment dialog: the card\'s size, a long body and more classes; a confirmation\'s card in the same layer', async () => {
+  assert.match(toHtml(fragmentDialog({ id: 'd', title: 'T', body: 'x', close: '关闭', size: 'sm', long: true, className: 'g-x' })), /^<div class="ch-dialog-layer" id="d"><div class="ch-dialog ch-dialog--sm ch-dialog--long g-x" role="dialog" aria-labelledby="d-title">/);
+  const { confirmDialog } = await import('../components/confirm-dialog/markup.ts');
+  const out = toHtml(confirmDialog({ id: 'r', tone: 'danger', title: '收回分享', text: h('p', null, '后果'), list: ['一', '二'], body: raw('<label>勾</label>'), actions: raw('<button type="submit">收回分享</button>'), close: '关闭', form: { action: '/x' } }));
+  assert.match(out, /^<div class="ch-dialog-layer" id="r"><div class="ch-dialog ch-dialog--sm ch-confirm--danger" role="dialog" aria-labelledby="r-title" aria-describedby="r-text"><form method="post" action="\/x"><div class="ch-confirm-main"><span class="ch-confirm-icon"><svg class="ch-i" width="18" height="18"[^>]*>.+?<\/svg><\/span><div class="ch-confirm-text"><h2 class="ch-dialog-title" id="r-title">收回分享<\/h2><div class="ch-confirm-desc" id="r-text"><p>后果<\/p><ul class="ch-confirm-list"><li>一<\/li><li>二<\/li><\/ul><\/div><label>勾<\/label><\/div><\/div><div class="ch-dialog-foot"><a class="ch-btn ch-btn--secondary" href="#_">关闭<\/a><button type="submit">收回分享<\/button><\/div><\/form><\/div><\/div>$/);
+  // No tone: the notice colour's icon on the plain small card; md: the dialog's own width; a caller's icon; level 3.
+  assert.match(toHtml(confirmDialog({ id: 'e', title: 'T', level: 3, text: 't', close: 'c', size: 'md', icon: raw('<i></i>') })), /^<div class="ch-dialog-layer" id="e"><div class="ch-dialog" role="dialog" aria-labelledby="e-title" aria-describedby="e-text"><div class="ch-confirm-main"><span class="ch-confirm-icon"><i><\/i><\/span><div class="ch-confirm-text"><h3 class="ch-dialog-title" id="e-title">T<\/h3><div class="ch-confirm-desc" id="e-text">t<\/div><\/div><\/div><div class="ch-dialog-foot">/);
+  assert.match(toHtml(confirmDialog({ id: 's', tone: 'share', title: 'T', text: 't', close: 'c' })), /class="ch-dialog ch-dialog--sm ch-confirm--share"/);
+});
+
 test('table: the frame clips, the named region inside it scrolls, the caption names the table; naming the placeholders', () => {
   const t = toHtml(table({ label: '表格', view: 'runs', columns: [{ head: '名称' }, { head: '次数', num: true }], rows: [{ cells: [{ value: 'a' }, { value: '1,200', num: true }], selected: true, href: '/r/1' }] }));
   assert.equal(t, '<div class="ch-table-wrap"><div class="ch-table-scroll" tabindex="0" role="region" aria-label="表格"><table class="ch-table" data-view="runs"><caption class="ch-visually-hidden">表格</caption><thead><tr><th scope="col">名称</th><th scope="col" class="is-num">次数</th></tr></thead><tbody><tr class="is-selected" aria-selected="true" data-row-href="/r/1"><td>a</td><td class="is-num">1,200</td></tr></tbody></table></div></div>');
