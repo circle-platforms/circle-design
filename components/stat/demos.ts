@@ -1,4 +1,5 @@
 // 控制台写出的统计数字，由 markup.ts 生成：记录页上方的一排，和运行状况“观测自身”里带单位、说明的一排。
+import { h } from '../../lib/markup.ts';
 import { stats } from './markup.ts';
 
 export const cases = {
@@ -16,4 +17,15 @@ export const cases = {
     { label: '队列', value: '0', unit: '行', note: '上限 10,000 行' },
     { label: '写入延迟 p95', value: '未知', empty: true, note: '还没有写入过' },
   ] }),
+  // 总览的数字：名字前是状态的圆点，和名字对齐；两排数字上下摆在一起时隔开 8 像素。
+  lead: () => [
+    stats({ plain: true, label: '任务', items: [
+      { lead: h('span', { class: 'ch-dot ch-dot--info', 'aria-hidden': 'true' }), label: '任务', value: '12', unit: '个', note: '最近 7 天共运行 18 次' },
+      { lead: h('span', { class: 'ch-dot ch-dot--pending', 'aria-hidden': 'true' }), label: '未决项', value: '3', unit: '项' },
+    ] }),
+    stats({ plain: true, label: '写入', items: [
+      { label: '已写入', value: '1,284,310', unit: '行' },
+      { label: '每批写入耗时', value: '12', unit: '毫秒', note: '最近一批' },
+    ] }),
+  ],
 };

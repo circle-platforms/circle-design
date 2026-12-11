@@ -22,3 +22,9 @@
 
 /* Sticky to the bottom of the scrolling list it serves. */
 .ch-bulkbar--sticky { position: sticky; bottom: 12px; z-index: var(--z-sticky); margin: 8px 12px 0; }
+
+/* Without script (the console): the bar stands above the list it serves, in the block that holds both (a form), and shows
+   only while a checkbox in that block is checked; it rises in each time it appears, and clearing the last one takes it
+   away at once. */
+:not(:has(input[type="checkbox"]:checked)) > .ch-bulkbar--auto { display: none; }
+.ch-bulkbar--auto { margin-bottom: 8px; animation: ch-rise var(--dur-slow) var(--ease-pop) both; }

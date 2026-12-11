@@ -10,7 +10,8 @@
 }
 .ch-kv > div { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: start; padding: 5px 6px; margin: 0 -6px; border-radius: var(--radius-sm); transition: background-color var(--dur-fast) var(--ease-standard); }
 .ch-kv dt { grid-column: 1; color: var(--text-tertiary); }
-.ch-kv dd { grid-column: 2; margin: 0; min-width: 0; color: var(--text-primary); overflow-wrap: break-word; }
+/* A value with no place to break (a digest, a run's id) wraps inside its cell rather than widening the page. */
+.ch-kv dd { grid-column: 2; margin: 0; min-width: 0; color: var(--text-primary); overflow-wrap: anywhere; }
 .ch-kv dd > .ch-i { width: 14px; height: 14px; color: var(--text-tertiary); margin-right: 4px; }
 .ch-kv--wide { --kv-label: max-content; }
 .ch-kv-mono { font: var(--t-num); font-weight: 400; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }

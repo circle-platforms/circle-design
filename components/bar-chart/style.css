@@ -1,6 +1,6 @@
 /* Bars: thin (24 px at most), square on the baseline, a 4 px radius at the value end. */
 .ch-bars-bar { fill: var(--s, var(--area-chart)); transition: opacity var(--dur-fast) var(--ease-standard); }
-.ch-bars.is-dim .ch-bars-col:not(.is-hot) { opacity: .45; }
+.ch-bars.is-dim .ch-bars-col:not(.is-hot) { opacity: var(--chart-dim, .45); }
 
 @media (forced-colors: active) {
   .ch-bars-bar { fill: CanvasText; }

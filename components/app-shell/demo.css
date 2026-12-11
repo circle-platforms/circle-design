@@ -12,3 +12,5 @@
 .g-shell-scroll { overflow-x: auto; border-radius: 12px; }
 .g-shell-case--wide { width: 1200px; }
 .g-shell-case--wide .ch-app-pane { align-items: flex-start; }
+/* The page's ground around the sign-in panel (the body in the product). */
+.g-shell-ground { display: flex; padding: 24px 0; border-radius: 12px; background: var(--surface-0); }

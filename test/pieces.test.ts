@@ -31,3 +31,86 @@ test('a code block keeps each line and escapes the text; wrapped, it says so', (
   assert.equal(toHtml(codeBlock({ code: '{\n  "url": "<x>"\n}\n' })),
     '<figure class="ch-code ch-code--plain"><pre class="ch-code-body"><code><span class="ch-code-line">{</span>\n<span class="ch-code-line">  &quot;url&quot;: &quot;&lt;x&gt;&quot;</span>\n<span class="ch-code-line">}</span></code></pre></figure>');
 });
+
+test('the bar of checked rows without script: the count, the actions at its end, shown only while a box is checked', async () => {
+  const { bulkBar, bulkBarClass } = await import('../components/bulk-bar/markup.ts');
+  assert.equal(toHtml(bulkBar({ auto: true, count: h('span', { 'data-bulk-count': true }, '已选条目'), actions: h('button', { type: 'submit' }, '分享') })),
+    '<div class="ch-bulkbar ch-bulkbar--auto"><span class="ch-bulkbar-count"><span data-bulk-count>已选条目</span></span><div class="ch-bulkbar-actions"><button type="submit">分享</button></div></div>');
+  // Named, it is a toolbar.
+  assert.match(toHtml(bulkBar({ label: '对已选条目的操作', count: '已选 2 条', actions: '' })), /^<div class="ch-bulkbar" role="toolbar" aria-label="对已选条目的操作">/);
+  assert.equal(bulkBarClass({ sticky: true }), 'ch-bulkbar ch-bulkbar--sticky');
+  const { cssFor } = await import('../lib/render.mjs');
+  assert.match(cssFor(['bulk-bar']), /:not\(:has\(input\[type="checkbox"\]:checked\)\) > \.ch-bulkbar--auto \{ display: none; \}/);
+});
+
+test('a card\'s flush body: a table, a list and an empty state each in their own flush form, lined up with the card', async () => {
+  const { table, tableWrapClass } = await import('../components/data-table/markup.ts');
+  const { list, listClass } = await import('../components/list-row/markup.ts');
+  const { emptyState, emptyClass } = await import('../components/empty-state/markup.ts');
+  assert.match(toHtml(table({ label: 'T', flush: true, width: 'content', columns: [{ head: 'A', primary: true }], rows: [{ cells: [{ value: 'a' }] }] })),
+    /^<div class="ch-table-wrap ch-table-wrap--flush ch-table-wrap--content"><div class="ch-table-scroll"[^>]*><table class="ch-table"><caption class="ch-visually-hidden">T<\/caption><thead><tr><th scope="col">A<\/th><\/tr><\/thead><tbody><tr><td class="is-primary">a<\/td>/);
+  assert.equal(tableWrapClass({ flush: true, fold: true }), 'ch-table-wrap ch-table-wrap--flush ch-table-wrap--fold');
+  assert.equal(toHtml(list({ lined: true, wrap: true, flush: true, children: [] })), '<ul class="ch-list ch-list--lined ch-list--wrap ch-list--flush"></ul>');
+  assert.equal(listClass({ flush: true }), 'ch-list ch-list--flush');
+  assert.equal(toHtml(emptyState({ card: true, title: '尚无' })), '<div class="ch-empty ch-empty--card"><p class="ch-empty-title">尚无</p></div>');
+  assert.equal(emptyClass({ compact: true, card: true }), 'ch-empty ch-empty--compact ch-empty--card');
+  // The first and last cells stand off the edge by the frame's edge: 14 px, and the card's 20 px in a flush table.
+  const { cssFor } = await import('../lib/render.mjs');
+  const css = cssFor(['data-table', 'list-row', 'empty-state']);
+  assert.match(css, /\.ch-table-wrap--flush \{ --table-bg: transparent; --table-edge: 20px;/);
+  assert.match(css, /\.ch-table :is\(th, td\):first-child \{ padding-left: var\(--table-edge, 14px\); \}/);
+  assert.match(css, /\.ch-list--flush > \.ch-row \{ padding: 12px 20px; border-radius: 0; \}/);
+  assert.match(css, /\.ch-empty--card \{ padding: var\(--space-5\); \}/);
+});
+
+test('a page nobody is signed in to: one panel, the brand, the head, the body and the foot, wide when asked', async () => {
+  const { signInShell } = await import('../components/app-shell/markup.ts');
+  assert.equal(toHtml(signInShell({ brand: h('div', { class: 'ch-brand' }), head: h('header', null, 'H'), body: h('form', null, 'F'), bodyAttrs: { 'data-sign-in-content': true }, foot: 'T', wide: true, attrs: { 'data-sign-in': true } })),
+    '<main class="ch-app-signin ch-app-signin--wide" data-sign-in><div class="ch-brand"></div><header>H</header><div class="ch-app-signin-body" data-sign-in-content><form>F</form></div><footer class="ch-app-signin-foot">T</footer></main>');
+  assert.equal(toHtml(signInShell({ brand: 'B', body: 'C' })), '<main class="ch-app-signin">B<div class="ch-app-signin-body">C</div></main>');
+  const { cssFor } = await import('../lib/render.mjs');
+  const css = cssFor(['app-shell', 'text-field', 'error-state']);
+  assert.match(css, /body:has\(> \.ch-app-signin\) \{ display: flex; min-height: 100vh;/);
+  assert.match(css, /\.ch-app-signin-body form \{ display: flex; flex-direction: column; gap: var\(--space-4\); margin: 0; \}/);
+  assert.match(css, /\.ch-field-error \{[^}]*overflow-wrap: anywhere; \}/);
+  assert.match(css, /\.ch-error-title \{[^}]*overflow-wrap: anywhere; \}/);
+});
+
+test('accessibility in the components: values break anywhere, the scroll region holds its hidden words, forced colours keep lines', async () => {
+  const { cssFor } = await import('../lib/render.mjs');
+  const css = cssFor(['description-list', 'data-table', 'text-field', 'segmented', 'sidebar']);
+  assert.match(css, /\.ch-kv dd \{[^}]*overflow-wrap: anywhere; \}/);
+  assert.match(css, /\.ch-table-scroll \{ position: relative; overflow: auto;/);
+  assert.match(css, /\.ch-input:focus-within \{ outline: 2px solid Highlight; outline-offset: 1px; \}/);
+  assert.match(css, /\.ch-seg > button:is\(\[aria-checked="true"\], \[aria-pressed="true"\]\) \{ color: HighlightText; outline: 1px solid Highlight; outline-offset: -1px; \}/);
+  assert.match(css, /\.ch-nav-item\[aria-current\] \{ outline: 1px solid Highlight; outline-offset: -1px; \}/);
+});
+
+test('a table frame as wide as its region, a meta line under a cell\'s words, a legible reload', async () => {
+  const { table, tableWrapClass } = await import('../components/data-table/markup.ts');
+  assert.match(toHtml(table({ label: 'T', legible: true, columns: [{ head: 'A' }], rows: [{ cells: [{ value: 'a' }] }] })), /^<div class="ch-table-wrap ch-table-wrap--legible"><div class="ch-table-scroll"/);
+  assert.equal(tableWrapClass({ content: true, legible: true }), 'ch-table-wrap ch-table-wrap--content ch-table-wrap--legible');
+  const { cssFor } = await import('../lib/render.mjs');
+  const css = cssFor(['data-table']);
+  assert.match(css, /\.ch-table-wrap \{[^}]*width: 100%;\s+min-width: 0;\s+max-width: 100%;/);
+  assert.match(css, /\.ch-table td > p\.ch-meta \{ margin: 2px 0 0; \}/);
+  assert.match(css, /\.ch-table-wrap--legible\[aria-busy="true"\] tbody \{ opacity: \.9; \}/);
+});
+
+test('a command copied as one selects whole; the detail column\'s foot pads its buttons less', async () => {
+  assert.match(toHtml(codeBlock({ code: 'a', wrap: true, selectAll: true })), /^<figure class="ch-code ch-code--plain ch-code--wrap ch-code--select-all">/);
+  const { cssFor } = await import('../lib/render.mjs');
+  const css = cssFor(['code-block', 'inspector']);
+  assert.match(css, /\.ch-code--select-all \.ch-code-body \{ user-select: all; \}/);
+  assert.match(css, /\.ch-inspector-foot :is\(a, button\) \{ --btn-px: var\(--space-2\); \}/);
+});
+
+test('states that must read 3:1: a pressed chip and a checked option keep a focus-colour line; a row\'s time strengthens', async () => {
+  const { cssFor } = await import('../lib/render.mjs');
+  const css = cssFor(['filter-chip', 'segmented', 'list-row']);
+  assert.match(css, /\.ch-chip\[aria-pressed="true"\], \.ch-chip\[aria-current="true"\], \.ch-chip\.is-active \{ background: var\(--surface-pressed\); box-shadow: inset 0 0 0 1px var\(--focus-ring\); color: var\(--text-primary\); \}/);
+  assert.match(css, /\.ch-seg:not\(\.is-ready\) > button:is\(\[aria-checked="true"\], \[aria-pressed="true"\]\) \{ background: var\(--surface-2\); box-shadow: inset 0 0 0 1px var\(--focus-ring\); \}/);
+  assert.match(css, /\.ch-seg\.is-ready::before \{[^}]*box-shadow: inset 0 0 0 1px var\(--focus-ring\);/);
+  assert.doesNotMatch(css, /--seg-lift/);
+  assert.match(css, /\.ch-row:hover \.ch-row-time, \.ch-row\.is-selected \.ch-row-time, \.ch-row\.is-checked \.ch-row-time \{ color: var\(--text-secondary\); \}/);
+});

@@ -24,3 +24,10 @@ CH.init('[data-g-reload]', (box) => {
     }, 900);
   });
 });
+/* Demo: both figures show the fifth day pointed at, as the console's script marks it (is-dim on the bars, is-hot on the column). */
+CH.init('[data-g-chart-dim]', (box) => {
+  for (const fig of box.querySelectorAll('.ch-figure')) {
+    fig.querySelector('.ch-bars')?.classList.add('is-dim');
+    fig.querySelectorAll('.ch-bars-col')[4]?.classList.add('is-hot');
+  }
+});

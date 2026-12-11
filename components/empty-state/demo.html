@@ -58,6 +58,10 @@
   </div>
 </demo>
 
-<demo title="控制台现在的写法" note="由 markup.ts 生成，控制台的 emptyBlock() 输出的就是这些：页面上的空列表带边框（前两个），卡片里的不带（第三个，卡片已经有边）" layout="stack">
+<demo title="控制台现在的写法" note="由 markup.ts 生成，控制台的 emptyBlock() 输出的就是这些：页面上的空列表带边框（前两个），卡片里的不带（第三个，card：卡片已经有边，四周留卡片的内边距）" layout="stack">
   {{case empty-state/console}}
+</demo>
+
+<demo title="卡片里的空状态" note="由 emptyState({ card: true }) 生成：卡片的边框就是它的边框；四周留 20 像素，是卡片的内边距，在卡片贴边的正文里，标题和卡片标题对齐" layout="stack">
+  {{case empty-state/card}}
 </demo>

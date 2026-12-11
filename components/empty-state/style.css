@@ -10,6 +10,9 @@
 .ch-empty--center { align-items: center; text-align: center; padding: var(--space-10) var(--space-6); }
 .ch-empty--framed { border-radius: var(--radius-lg); box-shadow: inset 0 0 0 1px var(--line-hairline); }
 .ch-empty--compact { padding: var(--space-6) var(--space-4); gap: 6px; }
+/* Inside a card: the card is its frame, so it draws none, and it stands off the card's edge by the card's inset (20 px):
+   as the whole of a card's flush body its words line up with the card's title. */
+.ch-empty--card { padding: var(--space-5); }
 
 /* In a panel: the drawing on the left, the words beside it; on a narrow panel the words drop below. */
 .ch-empty--row { flex-direction: row; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-5); padding: var(--space-5) var(--space-4); }

@@ -43,6 +43,9 @@ button.ch-row-title:focus-visible { outline: none; }
 .ch-row-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 12px; min-width: 0; font: var(--t-caption); color: var(--text-tertiary); transition: color var(--dur-fast) var(--ease-standard); }
 .ch-row-meta > * { display: inline-flex; align-items: center; gap: 5px; min-width: 0; }
 .ch-row:hover .ch-row-meta, .ch-row.is-selected .ch-row-meta, .ch-row.is-checked .ch-row-meta { color: var(--text-secondary); }
+/* The time too: on a selected row pointed at in a gliding list (the hover layer over the selection) the quiet colour
+   falls under 4.5:1. */
+.ch-row:hover .ch-row-time, .ch-row.is-selected .ch-row-time, .ch-row.is-checked .ch-row-time { color: var(--text-secondary); }
 
 /* Trailing slot: the state, then the time; on hover and focus the row's actions take the time's place.
    Both share one grid cell, so the cell is always wide enough and nothing shifts. */
@@ -94,6 +97,17 @@ button.ch-row-title:focus-visible { outline: none; }
 .ch-list--lined { gap: 0; }
 .ch-list--lined > .ch-row + .ch-row::before { content: ""; position: absolute; top: 0; left: 12px; right: 12px; height: 1px; background: var(--line-hairline); }
 .ch-list--lined > .ch-row:hover::before, .ch-list--lined > .ch-row:hover + .ch-row::before, .ch-list--lined > .ch-row.is-selected::before, .ch-list--lined > .ch-row.is-selected + .ch-row::before { opacity: 0; }
+
+/* The whole body of a card (the card's flush body): the rows reach the card's edges, square, their text at the card's
+   inset (20 px) and lined up with the card's title; the hairlines of a lined list stop where the text starts. A row
+   that opens in place does the same with its summary and what opens. */
+.ch-list--flush > .ch-row { padding: 12px 20px; border-radius: 0; }
+.ch-list--flush.ch-list--lined > .ch-row + .ch-row::before { left: 20px; right: 20px; }
+.ch-list--flush > .ch-row:has(> .ch-row-fold) { padding: 0; }
+.ch-list--flush > .ch-row > .ch-row-fold > summary { padding: 12px 20px; border-radius: 0; }
+.ch-list--flush > .ch-row > .ch-row-fold > .ch-row-more { padding-inline: 20px; }
+.ch-list--flush > .ch-row > .ch-row-fold:has(> summary > .ch-row-lead) > .ch-row-more { padding-left: 46px; }
+@media (max-width: 760px) { .ch-list--flush > .ch-row > .ch-row-fold:has(> summary > .ch-row-lead) > .ch-row-more { padding-left: 20px; } }
 
 @media (forced-colors: active) {
   .ch-row.is-selected { outline: 2px solid Highlight; }

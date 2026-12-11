@@ -121,6 +121,10 @@
   {{case list-row/fold}}
 </demo>
 
+<demo title="卡片里的列表" note="由 list({ flush: true }) 生成：列表是卡片贴边的正文（data-flush），行伸到卡片两边、没有圆角，文字留出卡片的内边距（20 像素），和卡片标题对齐；细线从文字开始的地方画起，悬停时整行变底色。控制台总览的“需要处理”“业务系统读取”和“Hub 状态”" layout="stack">
+  {{case list-row/flush}}
+</demo>
+
 <demo title="标题是按钮" note="工作台的会话列表：标题在原地选中这一行（不是去别处），所以是按钮；和链接一样盖住整行，操作在悬停时出现" layout="stack" surface="1">
   <ul class="ch-list ch-list--lined" aria-label="会话">
     <li class="ch-row"><span class="ch-row-lead">{{i message-square 16}}</span><div class="ch-row-body"><button type="button" class="ch-row-title">修复登录接口的过期处理</button><div class="ch-row-meta"><span>circle · 10 分钟前</span></div></div><div class="ch-row-side"><span class="ch-badge">正在查看</span><span class="ch-row-actions"><button type="button" class="ch-icon-btn ch-icon-btn--sm" aria-label="置顶">{{i pin 14}}</button></span></div></li>

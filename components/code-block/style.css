@@ -23,6 +23,8 @@
 .ch-code--plain .ch-code-line::before { content: none; }
 /* Wrapped: a long line breaks to the block's width (anywhere, a command has no spaces to spare), nothing scrolls. */
 .ch-code--wrap .ch-code-body code { min-width: 0; }
+/* A command copied as one (the console's command dialogs): a click selects the whole of it. */
+.ch-code--select-all .ch-code-body { user-select: all; }
 .ch-code--wrap .ch-code-line { white-space: pre-wrap; overflow-wrap: anywhere; }
 .ch-code-line.is-hl { background: color-mix(in srgb, var(--area-knowledge) 10%, transparent); box-shadow: inset 2px 0 0 var(--area-knowledge); }
 .ch-code.is-wrap .ch-code-line { white-space: pre-wrap; overflow-wrap: anywhere; }

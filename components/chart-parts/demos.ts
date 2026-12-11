@@ -1,5 +1,6 @@
 // 控制台写出的图表，由 markup.ts 在服务端画好：柱状图、折线图、断开的曲线、时间线和分段条。数值和文字都由调用方给。
 import { h } from '../../lib/markup.ts';
+import { CARD_PARTS, cardClass } from '../card/markup.ts';
 import { emptyState } from '../empty-state/markup.ts';
 import { chart, curve, parts, timeline } from './markup.ts';
 
@@ -45,6 +46,16 @@ export const cases = {
   // 总览的“检查项结果”：一个整体的组成，图例写名字和数量。
   parts: () => parts({ title: '检查项结果', level: 3, tableLabel: '以表格查看', format: fmt, head: ['状态', '数量'],
     rows: [{ name: '正确', value: 128, s: 'pass' }, { name: '错误', value: 9, s: 'fail' }, { name: '等待判定', value: 14, s: 'info' }, { name: '未知', value: 6, s: 'muted' }] }),
+  // 控制台的图表都写 legible：指着一天时其余的柱只淡到 90%，和底色之间仍有 3:1 的对比度（左边是默认的 45%）。
+  legible: () => [false, true].map((legible) => chart({ kind: 'bar', title: legible ? '每日运行（legible）' : '每日运行', level: 3, tableLabel: '以表格查看', axisLabel: '日期', format: fmt, legible,
+    points: days.slice(-7).map((label, i) => ({ label, values: [runs[i + 7]] })), series: [{ name: '运行', column: '运行次数', unit: '次运行' }],
+    empty: emptyState({ title: '没有可绘制的记录' }) })),
+  // 总览的“每日运行”卡片：卡片的标题已经说了画的是什么，图自己的标题只给读屏，不占地方。
+  untitled: () => h('section', { class: cardClass() },
+    h('div', { class: CARD_PARTS.head }, h('h2', { class: CARD_PARTS.title }, '每日运行'), h('span', { class: CARD_PARTS.meta }, '最近 7 天')),
+    h('div', { class: CARD_PARTS.body }, chart({ kind: 'bar', title: '每日运行次数', level: 3, tableLabel: '以表格查看', axisLabel: '日期', format: fmt, legible: true, untitled: true,
+      points: days.slice(-7).map((label, i) => ({ label, values: [runs[i + 7]] })), series: [{ name: '运行', column: '运行次数', unit: '次运行' }],
+      empty: emptyState({ title: '没有可绘制的记录' }) }))),
   // 没有点时，调用方给的空状态代替整张图。
   empty: () => h('div', null, chart({ kind: 'bar', title: '每日运行', tableLabel: '以表格查看', axisLabel: '日期', format: fmt, points: [], series: [{ name: '运行' }], empty: emptyState({ title: '没有可绘制的记录', compact: true }) })),
 };

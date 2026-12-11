@@ -28,3 +28,17 @@ export function appShell(p: {
       h('main', { class: 'ch-app-pane', ...p.mainAttrs }, p.main),
       p.side === undefined ? null : h('aside', { class: 'ch-app-side', 'aria-label': p.side.label }, p.side.content)));
 }
+
+/**
+ * A page nobody is signed in to (signing in, creating the first administrator, authorizing a client): no navigation, one
+ * panel in the middle of the page's ground. The brand comes first, then the page's head, what the page holds (its forms
+ * stack their fields and their button, each as wide as the panel) and, at the foot, the controls that end the page (the
+ * theme switch). wide: for a page that holds a table or a command. bodyAttrs and attrs: the product's own.
+ */
+export function signInShell(p: { brand: Child; head?: Child; body: Child; bodyAttrs?: Attrs; foot?: Child; wide?: boolean; attrs?: Attrs }): El {
+  return h('main', { class: cx('ch-app-signin', p.wide && 'ch-app-signin--wide'), ...p.attrs },
+    p.brand,
+    p.head ?? null,
+    h('div', { class: 'ch-app-signin-body', ...p.bodyAttrs }, p.body),
+    p.foot === undefined ? null : h('footer', { class: 'ch-app-signin-foot' }, p.foot));
+}

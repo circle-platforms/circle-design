@@ -10,3 +10,4 @@
 .g-bulk-title { display: flex; align-items: center; gap: 8px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .g-bulk-col { text-align: right; }
 .g-bulk-card { width: 100%; max-width: 250px; }
+.g-bulk-form { display: flex; flex-direction: column; width: 100%; max-width: 640px; }

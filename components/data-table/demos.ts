@@ -1,6 +1,7 @@
 // 控制台现在写出的表格，由 markup.ts 生成：数字列右对齐，整行可点，选中的一行带标记。
 import { h } from '../../lib/markup.ts';
 import { statusClass } from '../badge/markup.ts';
+import { CARD_PARTS, cardClass } from '../card/markup.ts';
 import { table } from './markup.ts';
 
 const status = (tone: 'pass' | 'pending' | 'warn', words: string) => h('span', { class: statusClass({ tone }) }, h('span', { class: 'ch-dot' }), words);
@@ -58,4 +59,17 @@ export const cases = {
       { cells: [{ value: '清理过期会话' }, { value: '86' }, { value: '每小时' }, { value: '今天 10:00' }, { value: '2,064' }, { value: '24' }] },
     ],
   }),
+  // 卡片里的表格（团队的成员）：表格是卡片贴边的正文，不画自己的边框，首尾两列留出卡片的内边距，和卡片标题对齐；第一列是这一行的名字。
+  flush: () => h('section', { class: cardClass() },
+    h('div', { class: CARD_PARTS.head }, h('h2', { class: CARD_PARTS.title }, '成员')),
+    h('div', { class: CARD_PARTS.body, 'data-flush': true }, table({
+      label: '成员',
+      flush: true,
+      columns: [{ head: '用户名', primary: true }, { head: '姓名' }, { head: '角色', nowrap: true }, { head: '状态', nowrap: true }],
+      rows: [
+        { href: '#m1', cells: [{ value: h('a', { href: '#m1' }, 'zhangsan') }, { value: '张三' }, { value: '管理员' }, { value: status('pass', '已启用') }] },
+        { href: '#m2', selected: true, cells: [{ value: h('a', { href: '#m2' }, 'lisi') }, { value: '李四' }, { value: '成员' }, { value: status('pass', '已启用') }] },
+        { href: '#m3', cells: [{ value: h('a', { href: '#m3' }, 'wangwu') }, { value: '王五' }, { value: '成员' }, { value: status('pending', '已停用') }] },
+      ],
+    }))),
 };

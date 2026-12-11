@@ -6,6 +6,8 @@ import { classed, cx, h, type Attrs, type Child, type El } from '../../lib/marku
 export interface StatItem {
   /** The name. With an explanation, the caller passes the tooltip trigger (tip()) here. */
   label: Child;
+  /** Before the name: a state's dot (the overview's figures). The name then lines up with it (has-lead). */
+  lead?: Child;
   /** The value as it is read, already formatted. */
   value: Child;
   /** The unit, after the value in the smaller quiet type (毫秒, 行, GB). */
@@ -24,7 +26,7 @@ function present(child: Child): boolean {
 /** One number. A row of them goes in stats(); a single one may stand alone (a chart with one row becomes one). */
 export function stat(item: StatItem): El {
   return h('div', classed('ch-stat', item.attrs),
-    h('span', { class: 'ch-stat-label' }, item.label),
+    present(item.lead) ? h('span', { class: 'ch-stat-label has-lead' }, item.lead, item.label) : h('span', { class: 'ch-stat-label' }, item.label),
     // A space before the unit keeps the text "8 毫秒"; between flex items it takes no room (the gap spaces them).
     h('span', { class: cx('ch-stat-value', item.empty && 'is-empty') }, item.value, present(item.unit) ? [' ', h('span', { class: 'ch-stat-unit' }, item.unit)] : null),
     present(item.note) ? h('span', { class: 'ch-stat-note' }, item.note) : null);

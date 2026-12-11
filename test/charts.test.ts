@@ -79,3 +79,44 @@ test('stats: a name, the value with its unit, a note; a value without a reading 
   assert.match(toHtml(stat({ label: 'p95', value: '未知', empty: true })), /<span class="ch-stat-value is-empty">未知<\/span>/);
   assert.match(toHtml(stats({ label: '观测自身', plain: true, items: [{ label: 'a', value: '1' }] })), /^<section class="ch-stats ch-stats--plain" aria-label="观测自身"><div class="ch-stat">/);
 });
+
+test('a legible figure: every kind writes its modifier, which keeps the dimmed and the reloading marks at 90 %', async () => {
+  const bars = toHtml(chart({ ...words, kind: 'bar', title: 'T', legible: true, points: [{ label: 'a', values: [1] }], series: [{ name: 'n' }] }));
+  assert.match(bars, /^<figure class="ch-figure ch-figure--legible" data-chart="">/);
+  assert.match(toHtml(chart({ ...words, kind: 'bar', title: 'T', points: [{ label: 'a', values: [1] }], series: [{ name: 'n' }] })), /^<figure class="ch-figure" data-chart="">/);
+  assert.match(toHtml(parts({ title: 'P', tableLabel: '以表格查看', format: fmt, head: ['状态', '数量'], legible: true, rows: [{ name: 'a', value: 1, s: 'pass' }] })), /^<figure class="ch-figure ch-figure--legible">/);
+  assert.match(toHtml(curve({ title: 'C', tableLabel: '以表格查看', legible: true, labels: ['a', 'b'], series: [{ name: 'n', values: [1, 2] }], max: 2, ticks: [0, 2], tick: String, value: String, xLabels: [[0, 'a']], unknown: '未知', empty: '空' })), /^<figure class="ch-figure ch-figure--legible" data-chart="">/);
+  assert.match(String(toHtml(timeline({ title: 'L', tableLabel: '以表格查看', legible: true, spans: [{ label: 's', start: 0, end: 1 }], time: String, describe: () => 'd', readout: () => ({ value: 'v', name: 'n', lines: [] }), table: { head: ['步骤'], rows: [['s']] }, empty: '空' }))), /^<figure class="ch-figure ch-figure--legible" data-chart="">/);
+  const { cssFor } = await import('../lib/render.mjs');
+  const css = cssFor(['chart-parts', 'bar-chart']);
+  assert.match(css, /\.ch-figure--legible \{ --chart-dim: \.9; --chart-loading: \.9; \}/);
+  assert.match(css, /\.ch-figure--legible\.is-loading \{ --chart-dim: 1; \}/);
+  assert.match(css, /\.ch-bars\.is-dim \.ch-bars-col:not\(\.is-hot\) \{ opacity: var\(--chart-dim, \.45\); \}/);
+  assert.match(css, /\.ch-figure\.is-loading \.ch-figure-plot \{ opacity: var\(--chart-loading, \.5\); \}/);
+});
+
+test('an untitled figure: its card names it, the title is read and not shown', async () => {
+  const out = toHtml(chart({ ...words, kind: 'bar', title: '每日运行次数', level: 3, untitled: true, legible: true, points: [{ label: 'a', values: [1] }], series: [{ name: 'n' }] }));
+  assert.match(out, /^<figure class="ch-figure ch-figure--legible ch-figure--untitled" data-chart=""><figcaption class="ch-figure-head"><h3 class="ch-figure-title">每日运行次数<\/h3>/);
+  assert.match(toHtml(parts({ title: 'P', tableLabel: '以表格查看', format: fmt, head: ['状态', '数量'], untitled: true, rows: [{ name: 'a', value: 1, s: 'pass' }] })), /^<figure class="ch-figure ch-figure--untitled">/);
+  const { cssFor } = await import('../lib/render.mjs');
+  const css = cssFor(['chart-parts']);
+  assert.match(css, /\.ch-figure--untitled \.ch-figure-title \{ position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset\(50%\); white-space: nowrap; \}/);
+  assert.match(css, /\.ch-figure--untitled \.ch-figure-head \{ min-height: 0; \}/);
+});
+
+test('a stat led by a dot: the dot and the name on one centred line; rows of stats stand apart', async () => {
+  assert.equal(toHtml(stat({ lead: h('span', { class: 'ch-dot' }), label: '任务', value: '12' })),
+    '<div class="ch-stat"><span class="ch-stat-label has-lead"><span class="ch-dot"></span>任务</span><span class="ch-stat-value">12</span></div>');
+  assert.match(toHtml(stat({ label: '任务', value: '12' })), /^<div class="ch-stat"><span class="ch-stat-label">任务<\/span>/);
+  const { cssFor } = await import('../lib/render.mjs');
+  const css = cssFor(['stat']);
+  assert.match(css, /\.ch-stat-label\.has-lead \{ display: flex; align-items: center; gap: var\(--space-2\); \}/);
+  assert.match(css, /\.ch-stats \+ \.ch-stats \{ margin-top: var\(--space-2\); \}/);
+});
+
+test('a legible figure\'s table view is a legible table', () => {
+  const out = toHtml(chart({ ...words, kind: 'bar', title: 'T', legible: true, points: [{ label: 'a', values: [1] }], series: [{ name: 'n' }] }));
+  assert.match(out, /<details class="ch-figure-tableview"><summary>以表格查看<\/summary><div class="ch-table-wrap ch-table-wrap--legible">/);
+  assert.match(toHtml(chart({ ...words, kind: 'bar', title: 'T', points: [{ label: 'a', values: [1] }], series: [{ name: 'n' }] })), /<summary>以表格查看<\/summary><div class="ch-table-wrap">/);
+});

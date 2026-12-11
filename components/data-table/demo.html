@@ -167,6 +167,10 @@
   </div>
 </demo>
 
+<demo title="卡片里的表格" note="由 table({ flush: true }) 生成：表格是卡片贴边的正文（data-flush），不画自己的边框和底色；首尾两列的格子留出卡片的内边距（20 像素），表头和每行的文字都和卡片标题对齐。第一列是这一行的名字（primary），平时读作文字，悬停或聚焦时才是链接的样子" layout="stack">
+  {{case data-table/flush}}
+</demo>
+
 <demo title="行标题"note="一行的名字是这一行的标题格（th scope=row）：读作单元格，字重稍重，不是列标题的样子；下面一行小字说明" layout="stack">
   <div class="ch-table-wrap"><div class="ch-table-scroll"><table class="ch-table">
     <thead><tr><th scope="col">来源</th><th scope="col" class="is-num">证书</th></tr></thead>
