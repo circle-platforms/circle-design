@@ -5,7 +5,7 @@
 /* The address: inside the small input box, the field and, while the field shows the page's own address, that address
    drawn over it as Chrome writes it: the host in the text colour, the rest quieter. */
 .ch-browser-url { position: relative; display: flex; flex: 1; align-items: center; min-width: 0; height: 100%; }
-.ch-browser-url > input { flex: 1; min-width: 0; height: 100%; margin: 0; padding: 0; border: 0; outline: 0; background: transparent; color: var(--text-primary); font: var(--t-caption); }
+.ch-browser-url > input { flex: 1; width: 100%; min-width: 0; height: 100%; margin: 0; padding: 0; border: 0; outline: 0; background: transparent; color: var(--text-primary); font: var(--t-caption); }
 .ch-browser-url > input::placeholder { color: var(--text-tertiary); opacity: 1; }
 .ch-browser-url:has(> .ch-browser-url-display) > input { color: transparent; }
 .ch-browser-url-display { position: absolute; inset: 0; display: flex; align-items: center; overflow: hidden; color: var(--text-tertiary); font: var(--t-caption); white-space: pre; pointer-events: none; }

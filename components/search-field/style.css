@@ -41,7 +41,7 @@
    small icon buttons; the bar rings while the field has the keyboard. The product places it. */
 .ch-search-find { display: flex; align-items: center; gap: 2px; min-width: 0; padding: 2px 2px 2px 10px; border-radius: var(--radius-md); background: var(--surface-3); box-shadow: var(--shadow-popover); transition: box-shadow var(--dur-base) var(--ease-enter); animation: ch-fade var(--dur-fast) var(--ease-standard); }
 .ch-search-find:focus-within { box-shadow: var(--shadow-popover), inset 0 0 0 1px var(--focus-ring); }
-.ch-search-find > input { flex: 1; min-width: 48px; height: 26px; margin: 0; padding: 0 2px; border: 0; outline: 0; background: transparent; color: var(--text-primary); font: var(--t-caption); }
+.ch-search-find > input { flex: 1; width: 100%; min-width: 48px; height: 26px; margin: 0; padding: 0 2px; border: 0; outline: 0; background: transparent; color: var(--text-primary); font: var(--t-caption); }
 .ch-search-find > input::placeholder { color: var(--text-tertiary); opacity: 1; }
 .ch-search-find-count { flex: none; padding: 0 6px; color: var(--text-tertiary); font: var(--t-num-small); font-variant-numeric: tabular-nums; white-space: nowrap; }
 /* Find in a conversation: a band across the top of it, on the raised ground with a hairline under it: the search box

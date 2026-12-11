@@ -231,3 +231,12 @@ test('a textarea in a box starts as many lines high as its rows ask, from 5 to 1
   // 4 and the rest keep the 4 lines they had.
   assert.match(css, /\.ch-input:has\(> textarea:where\(\[rows\]:not\(\[rows="1"\], \[rows="2"\], \[rows="3"\]\)\)\) \{ --ta-min: 4; --ta-max: 24; \}/);
 });
+
+test('a field in a row takes the width its box gives it, so its own default width never props the box open', async () => {
+  const { cssFor } = await import('../lib/render.mjs');
+  const css = cssFor(['text-field', 'search-field', 'browser', 'dropdown-menu', 'command-palette', 'share-panel']);
+  assert.match(css, /\.ch-input > input, \.ch-input > textarea, \.ch-input > select \{\n  flex: 1;\n  width: 100%;\n  min-width: 0;/);
+  for (const field of ['.ch-search-find > input', '.ch-browser-url > input', '.ch-menu-search > input', '.ch-cmdk-search input', '.ch-share-add input']) {
+    assert.match(css, new RegExp(`${field.replace(/[.>]/g, (c) => '\\' + c)} \\{ flex: 1; width: 100%; min-width: `), field);
+  }
+});

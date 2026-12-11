@@ -258,6 +258,7 @@
   <div class="g-change"><span class="g-change-was">在原地展开的行展开后先说的那一句（运行状况的崩溃：当时运行最久的是什么）没有写法：控制台用自己的类排成正文、一行最多 62 个字宽</span><span class="g-change-now">列表行补上 ch-row-more-text（0.18.0，ROW_PARTS.moreText）：正文字号、主文字色、一行最多 62 个字宽；展开行的示例这样写</span></div>
   <div class="g-change"><span class="g-change-was">表格外面要一行写完的数和单位（“15 B”）、计数、版本名没有写法：表格的 nowrap 只在表格里；控制台用自己的类</span><span class="g-change-now">底座补上 ch-nowrap（0.18.0）：一行写完；表格的规则写明表格里用列或格子的 nowrap</span></div>
   <div class="g-change"><span class="g-change-was">输入框里的多行文本框 rows 写 4 及以上时都从 4 行（80 像素）开始；控制台编辑条目的陈述要 100 像素、记忆的正文要 160 像素，用自己的规则按字段名撑高</span><span class="g-change-now">rows 写 5 到 12 时一开始就有那么多行（0.18.0，多于 12 的从 12 行开始），随内容长到 24 行；陈述写 5（100 像素）、正文写 8（160 像素）</span></div>
+  <div class="g-change"><span class="g-change-was">输入框、查找条、网页的地址栏、菜单和命令面板的搜索、分享面板的添加框里，字段自己的默认宽度（20 个字符）会把框撑开：窄屏上字段改用 16 像素字以后，Linux 上的 Chrome 在 375 像素宽时把查找条撑出页面 39 像素，把打开的组合框撑出卡片 14 像素；macOS 上没有撑出页面，但查找条的按钮已经压进了右边的留白</span><span class="g-change-now">字段按框给的宽度排（width: 100%），自己的默认宽度不再把框撑开；框有地方时和原来一样宽（0.18.1）</span></div>
   <div class="g-change"><span class="g-change-was">字体用系统自带的：SF Pro 与苹方、Segoe UI 与微软雅黑，中文由 Circle CJK 缩到 92%，不带字体文件，各平台长得不一样</span><span class="g-change-now">字体是 IBM Plex Sans、IBM Plex Sans SC 和 IBM Plex Mono（所有者 2026-12-09 定，0.9.0）：文件随包发布，按字符范围分片，页面用到哪片才下载哪片；中文同样缩到 92%；系统字体留作下载完之前的后备</span></div>
   <div class="g-change"><span class="g-change-was">文字规则在旧规范的“文字”一节</span><span class="g-change-now">搬成基础里的“用语”一页，规范只在这里改</span></div>
 </div>
