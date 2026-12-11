@@ -43,6 +43,8 @@ dialog.ch-dialog[open]::backdrop { opacity: 1; backdrop-filter: blur(var(--swap-
 .ch-dialog--long .ch-dialog-body { padding-top: 14px; }
 .ch-dialog-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; flex: none; padding: 14px 22px; box-shadow: inset 0 1px 0 var(--line-hairline); }
 .ch-dialog-note { margin-right: auto; font: var(--t-caption); color: var(--text-tertiary); }
+/* A picture shown large (a screenshot): whole, centred, within the window's height. */
+.ch-dialog-image { display: block; max-width: 100%; max-height: 65vh; margin: 0 auto; border: 1px solid var(--line-hairline); border-radius: var(--radius-md); object-fit: contain; }
 
 /* The console's dialog, which needs no script: a layer over the page holds the card and shows while the address names it
    (:target); any other fragment closes it. The layer is the scrim and scrolls a card taller than the window; the card is

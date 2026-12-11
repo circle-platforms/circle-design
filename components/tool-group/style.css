@@ -61,3 +61,11 @@
 .ch-toolgroup-list { display: flex; flex-direction: column; gap: 6px; margin: 4px 0 6px; }
 .ch-toolgroup-item { min-width: 0; }
 .ch-toolgroup-item.is-new, .ch-toolgroup-list .is-new { animation: ch-rise var(--dur-slow) var(--ease-enter) both; }
+
+/* The pictures Circle took in these calls (screenshots), small above the opened calls: each a button that shows it large
+   in a dialog. */
+.ch-toolgroup-shots { display: flex; flex-wrap: wrap; gap: 8px; padding: 6px 0 2px; }
+.ch-toolgroup-shot { display: inline-flex; width: 180px; max-width: 100%; padding: 0; overflow: hidden; border: 1px solid var(--line-hairline); border-radius: var(--radius-md); background: var(--surface-1); cursor: zoom-in; transition: border-color var(--dur-fast) var(--ease-standard); }
+.ch-toolgroup-shot:hover { border-color: var(--line-control); }
+.ch-toolgroup-shot:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.ch-toolgroup-shot > img { display: block; width: 100%; height: auto; max-height: 120px; object-fit: cover; object-position: left top; }
