@@ -104,3 +104,13 @@ test('an untitled figure: its card names it, the title is read and not shown', a
   assert.match(css, /\.ch-figure--untitled \.ch-figure-title \{ position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset\(50%\); white-space: nowrap; \}/);
   assert.match(css, /\.ch-figure--untitled \.ch-figure-head \{ min-height: 0; \}/);
 });
+
+test('a stat led by a dot: the dot and the name on one centred line; rows of stats stand apart', async () => {
+  assert.equal(toHtml(stat({ lead: h('span', { class: 'ch-dot' }), label: '任务', value: '12' })),
+    '<div class="ch-stat"><span class="ch-stat-label has-lead"><span class="ch-dot"></span>任务</span><span class="ch-stat-value">12</span></div>');
+  assert.match(toHtml(stat({ label: '任务', value: '12' })), /^<div class="ch-stat"><span class="ch-stat-label">任务<\/span>/);
+  const { cssFor } = await import('../lib/render.mjs');
+  const css = cssFor(['stat']);
+  assert.match(css, /\.ch-stat-label\.has-lead \{ display: flex; align-items: center; gap: var\(--space-2\); \}/);
+  assert.match(css, /\.ch-stats \+ \.ch-stats \{ margin-top: var\(--space-2\); \}/);
+});

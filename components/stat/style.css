@@ -6,6 +6,8 @@
 .ch-stat { position: relative; display: flex; flex-direction: column; gap: 2px; min-width: 0; color: var(--text-primary); }
 .ch-stats:not(.ch-stats--plain) > .ch-stat { padding: 14px 16px 12px; box-shadow: -1px 0 0 var(--line-hairline), 0 -1px 0 var(--line-hairline); }
 .ch-stat-label { font: var(--t-caption); color: var(--text-tertiary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* A name led by a state's dot: the dot centred on the name's line, 8 px before it. */
+.ch-stat-label.has-lead { display: flex; align-items: center; gap: var(--space-2); }
 /* A name whose explanation opens in a bubble beside it (a trigger described by the bubble) is not cut off. */
 .ch-stat-label:has([aria-describedby]) { overflow: visible; }
 /* A name with its explanation behind it: the dotted line says there is more to read. */
@@ -16,6 +18,8 @@
 .ch-stat-value.is-empty { color: var(--text-tertiary); }
 .ch-stat-note, .ch-stat-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; min-height: 18px; font: var(--t-caption); color: var(--text-tertiary); }
 .ch-stat.is-loading :is(.ch-stat-value, .ch-stat-note, .ch-stat-foot) { opacity: .5; transition: opacity var(--dur-base) var(--ease-standard); }
+/* Rows of figures one under another (the Hub's own observations: what it wrote, then how long it took) stand 8 px apart. */
+.ch-stats + .ch-stats { margin-top: var(--space-2); }
 
 /* Compact, for the inspector and inside a card: smaller numbers, two per row. */
 .ch-stats--compact { grid-template-columns: repeat(2, minmax(0, 1fr)); }
