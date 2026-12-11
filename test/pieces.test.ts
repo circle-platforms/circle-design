@@ -187,3 +187,11 @@ test('words that report a failure where no component says it read in the failure
   const { cssFor } = await import('../lib/render.mjs');
   assert.match(cssFor([]), /\n\.ch-failed \{ color: var\(--status-fail-text\); \}/);
 });
+
+test('a product\'s own running text keeps the spacing of running text where its body asks for it (ch-flow)', async () => {
+  const { cssFor } = await import('../lib/render.mjs');
+  const css = cssFor([]);
+  assert.match(css, /:where\(\.ch-flow\) :is\(ul, ol\):is\(:not\(\[class\*="ch-"\]\), \.ch-meta\) \{ margin-block: 1em; \}\n:where\(\.ch-flow\) h2:not\(\[class\]\) \{ margin-block: \.83em; \}\n:where\(\.ch-flow\) h3:not\(\[class\]\) \{ margin-block: 1em; \}/);
+  // Only the element rules carry it: the workbench, which has element rules of its own, does not.
+  assert.doesNotMatch(cssFor([], { elements: false }), /ch-flow/);
+});
