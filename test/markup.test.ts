@@ -202,6 +202,15 @@ test('list row: a link title covers the row, one element per fact, the state ove
   assert.equal(toHtml(list({ children: [] })), '<ul class="ch-list"></ul>');
 });
 
+test('a row that opens in place: the row is a summary, the arrow after its title, what opens under it, no link', async () => {
+  const { foldRow, rowChev } = await import('../components/list-row/markup.ts');
+  assert.match(toHtml(foldRow({ id: 'event-3', open: true, lead: raw('<span class="ch-dot"></span>'), title: '异常退出', facts: ['运行 2 小时'], time: '09:40', more: raw('<p>M</p>') })),
+    /^<li class="ch-row" id="event-3"><details class="ch-row-fold" open><summary><span class="ch-row-lead"><span class="ch-dot"><\/span><\/span><div class="ch-row-body"><span class="ch-row-title">异常退出<svg class="ch-i ch-row-chev" width="14" height="14"[^>]*><path d="m9 18 6-6-6-6"\/><\/svg><\/span><div class="ch-row-meta"><span>运行 2 小时<\/span><\/div><\/div><div class="ch-row-side"><span class="ch-row-time">09:40<\/span><\/div><\/summary><div class="ch-row-more"><p>M<\/p><\/div><\/details><\/li>$/);
+  assert.match(toHtml(foldRow({ title: 'T', selected: true, attrs: { 'data-x': '1' }, more: '' })), /^<li class="ch-row is-selected" data-x="1"><details class="ch-row-fold"><summary><div class="ch-row-body"><span class="ch-row-title">T<svg/);
+  // A row that opens on another page ends its title with the same arrow.
+  assert.match(toHtml(listRow({ href: '#e', title: ['T', rowChev()] })), /^<li class="ch-row"><div class="ch-row-body"><a class="ch-row-title" href="#e">T<svg class="ch-i ch-row-chev"/);
+});
+
 test('source: the name and place, the way there with the name for assistive technology, the quotation verbatim', () => {
   const one = toHtml(source({ wrap: true, file: 'a <b>.txt', at: '第 2 行', open: { href: '/s?x=1&y=2', label: '打开原文', name: 'a <b>.txt · 第 2 行' }, quote: '原样 <引文>', more: raw('<details>t</details>') }));
   assert.equal(one, '<figure class="ch-source ch-source--wrap"><figcaption class="ch-source-head"><span class="ch-source-loc"><span class="ch-source-file">a &lt;b&gt;.txt</span><span class="ch-source-at">第 2 行</span></span><a class="ch-source-open" href="/s?x=1&amp;y=2">打开原文<svg class="ch-i" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg><span class="ch-visually-hidden">：a &lt;b&gt;.txt · 第 2 行</span></a></figcaption><blockquote class="ch-source-quote">原样 &lt;引文&gt;</blockquote><details>t</details></figure>');

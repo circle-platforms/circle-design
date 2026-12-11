@@ -1,6 +1,8 @@
 // 控制台写出的列表行，由 markup.ts 生成：标题是链接时整行可点，事实一项一个元素，状态和时间在行尾；标题太长时折行，不截断。
+import { h } from '../../lib/markup.ts';
 import { badge, dot } from '../badge/markup.ts';
-import { list, listRow } from './markup.ts';
+import { descriptionList } from '../description-list/markup.ts';
+import { foldRow, list, listRow, rowChev } from './markup.ts';
 
 export const cases = {
   // 总览的“需要处理”：每个任务一行，状态和还欠着的事在行尾。
@@ -14,6 +16,15 @@ export const cases = {
     listRow({ lead: dot({ tone: 'fail' }), href: '#event-3', title: '异常退出 · 内存不足', facts: ['运行 2 小时 14 分', '当时在处理 3 个请求'], time: '12-11 09:40' }),
     listRow({ lead: dot({ tone: 'pass' }), title: '启动', time: '12-11 07:26' }),
     listRow({ lead: dot({ tone: 'pending' }), title: '正常停止', facts: ['运行 6 天 3 小时'], time: '12-11 07:25' }),
+  ] }),
+  // 崩溃和重启：网址讲的那一次异常退出在原地展开，再点一下收起；别的异常退出是链接，启动只是记录。
+  fold: () => list({ label: '崩溃和重启', wrap: true, children: [
+    foldRow({ id: 'event-3', open: true, lead: dot({ tone: 'fail' }), title: '异常退出 · 内存不足', facts: ['运行 2 小时 14 分', '当时在处理 3 个请求'], time: '12-11 09:40', more: [
+      h('p', null, '运行最久的是导出任务结果（张三），崩溃时已运行 2 分 10 秒。'),
+      descriptionList({ pairs: [['崩溃报告', '有 · 12-11 09:40'], ['内存', '1.9 GB / 2.0 GB']] }),
+    ] }),
+    listRow({ lead: dot({ tone: 'fail' }), href: '#event-2', title: ['异常退出 · 未处理的错误', rowChev()], facts: ['运行 6 天 3 小时'], time: '12-04 22:10' }),
+    listRow({ lead: dot({ tone: 'pass' }), title: '启动', time: '12-04 22:11' }),
   ] }),
   // 知识原文页：只有这一行，就是这一页讲的原文。
   selected: () => list({ wrap: true, children: listRow({ selected: true, href: '#original', title: '错误码对照表（2026 年 11 月修订版）.xlsx', facts: ['48.2 KB · 采集'] }) }),

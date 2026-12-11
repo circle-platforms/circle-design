@@ -1,7 +1,7 @@
 // 列表行, as the console writes it: a list whose rows each carry a title (a link when the row leads somewhere, and then
 // the link covers the row), a line of facts, and the state and the time at the end. Text comes from the caller; this
 // file holds no wording.
-import { cx, h, type Attrs, type Child, type El } from '../../lib/markup.ts';
+import { cx, h, icon, type Attrs, type Child, type El } from '../../lib/markup.ts';
 
 export interface ListRowItem {
   /** What the row is about. A link when href is given; the link then covers the whole row. */
@@ -51,6 +51,28 @@ export function listRow(p: ListRowItem): El {
   return h('li', { class: cx('ch-row', p.selected && 'is-selected'), id: p.id, ...p.attrs }, rowParts(p));
 }
 
+// Lucide's chevron-right.
+const CHEVRON_RIGHT = '<path d="m9 18 6-6-6-6"/>';
+
+/** The arrow after the title of a row that opens (ch-row-chev): it turns down while a foldRow() is open. A row that opens
+ *  on another page (a link to the same row, open) can end its title with it too. */
+export function rowChev(): El {
+  return icon(CHEVRON_RIGHT, { size: 14, className: 'ch-row-chev' });
+}
+
+/**
+ * A row whose more opens in place under it, without script (a crash and what it was doing): the row is the summary of a
+ * details element (ch-row-fold), its parts as listRow() writes them with the arrow after the title, and more is what
+ * opens, lined up with the title. The title is text, not a link: the whole row opens and closes. open: open from the
+ * start (the row the address is about).
+ */
+export function foldRow(p: Omit<ListRowItem, 'href'> & { more: Child; open?: boolean }): El {
+  return h('li', { class: cx('ch-row', p.selected && 'is-selected'), id: p.id, ...p.attrs },
+    h('details', { class: 'ch-row-fold', open: p.open || undefined },
+      h('summary', null, rowParts({ ...p, href: undefined, title: [p.title, rowChev()] })),
+      h('div', { class: 'ch-row-more' }, p.more)));
+}
+
 /**
  * A list of rows. lined: hairlines between the rows instead of gaps, for a long list or a list that fills a card. wrap: a
  * long title wraps onto more lines instead of being cut off with an ellipsis (the console's titles are never cut).
@@ -71,5 +93,6 @@ export function rowClass({ selected }: { selected?: boolean } = {}): string {
 }
 
 /** The classes of a row's parts: the lead, the body with its title (a link, a button or text) and facts, the end with
- *  the state, what is owed, the time and the actions that take the time's place on hover. */
-export const ROW_PARTS = { lead: 'ch-row-lead', check: 'ch-row-check', body: 'ch-row-body', title: 'ch-row-title', meta: 'ch-row-meta', side: 'ch-row-side', state: 'ch-row-state', owed: 'ch-row-owed', swap: 'ch-row-swap', time: 'ch-row-time', actions: 'ch-row-actions', shown: 'ch-row-actions--shown' } as const;
+ *  the state, what is owed, the time and the actions that take the time's place on hover; for a row that opens in
+ *  place, its details, the arrow and what opens. */
+export const ROW_PARTS = { lead: 'ch-row-lead', check: 'ch-row-check', body: 'ch-row-body', title: 'ch-row-title', meta: 'ch-row-meta', side: 'ch-row-side', state: 'ch-row-state', owed: 'ch-row-owed', swap: 'ch-row-swap', time: 'ch-row-time', actions: 'ch-row-actions', shown: 'ch-row-actions--shown', fold: 'ch-row-fold', chev: 'ch-row-chev', more: 'ch-row-more' } as const;
