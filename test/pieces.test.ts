@@ -104,3 +104,13 @@ test('a command copied as one selects whole; the detail column\'s foot pads its 
   assert.match(css, /\.ch-code--select-all \.ch-code-body \{ user-select: all; \}/);
   assert.match(css, /\.ch-inspector-foot :is\(a, button\) \{ --btn-px: var\(--space-2\); \}/);
 });
+
+test('states that must read 3:1: a pressed chip and a checked option keep a focus-colour line; a row\'s time strengthens', async () => {
+  const { cssFor } = await import('../lib/render.mjs');
+  const css = cssFor(['filter-chip', 'segmented', 'list-row']);
+  assert.match(css, /\.ch-chip\[aria-pressed="true"\], \.ch-chip\[aria-current="true"\], \.ch-chip\.is-active \{ background: var\(--surface-pressed\); box-shadow: inset 0 0 0 1px var\(--focus-ring\); color: var\(--text-primary\); \}/);
+  assert.match(css, /\.ch-seg:not\(\.is-ready\) > button:is\(\[aria-checked="true"\], \[aria-pressed="true"\]\) \{ background: var\(--surface-2\); box-shadow: inset 0 0 0 1px var\(--focus-ring\); \}/);
+  assert.match(css, /\.ch-seg\.is-ready::before \{[^}]*box-shadow: inset 0 0 0 1px var\(--focus-ring\);/);
+  assert.doesNotMatch(css, /--seg-lift/);
+  assert.match(css, /\.ch-row:hover \.ch-row-time, \.ch-row\.is-selected \.ch-row-time, \.ch-row\.is-checked \.ch-row-time \{ color: var\(--text-secondary\); \}/);
+});
