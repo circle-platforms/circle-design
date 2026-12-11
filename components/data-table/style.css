@@ -65,6 +65,10 @@
 .ch-table tbody tr:has(> .ch-table-check > .ch-table-checkbox:checked) td { background: color-mix(in srgb, var(--area) 8%, transparent); }
 .ch-table tbody tr:has(> .ch-table-check > .ch-table-checkbox:checked):hover td { background: color-mix(in srgb, var(--area) 12%, transparent); }
 .ch-table[data-table-select] tbody tr, .ch-table tbody tr[tabindex] { cursor: pointer; }
+/* A row that opens a page as a whole (a row with an href in table(): data-row-href). The product's script opens it on a
+   click anywhere in the row and on Enter (the library's own script does not); without script only the row's links lead
+   anywhere, so the row points as a link only while scripting is on. */
+@media (scripting: enabled) { .ch-table tbody tr[data-row-href] { cursor: pointer; } }
 /* A row that is itself the target (the workbench's table of workflows: the row takes the keyboard, Enter opens it). */
 .ch-table tbody tr[tabindex]:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -2px; }
 .ch-table .is-num { text-align: right; font: var(--t-num); font-variant-numeric: tabular-nums; white-space: nowrap; }

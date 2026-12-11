@@ -132,3 +132,10 @@ test('notes and heads read one step larger where the product asks: data-notes="s
   assert.match(css, /\.ch-stat-value small, \.ch-stat-unit \{ font: 500 calc\(13px/);
   assert.doesNotMatch(css, /\.ch-field-opt \{[^}]*--t-note/);
 });
+
+test('a row that opens a page as a whole points as a link while scripting is on; its href is the product script\'s to follow', async () => {
+  const { cssFor } = await import('../lib/render.mjs');
+  const { table } = await import('../components/data-table/markup.ts');
+  assert.match(toHtml(table({ label: '任务', columns: [{ head: '任务' }], rows: [{ cells: [{ value: 'a' }], href: '/console/runs/r1' }] })), /<tr data-row-href="\/console\/runs\/r1"><td>a<\/td><\/tr>/);
+  assert.match(cssFor(['data-table']), /@media \(scripting: enabled\) \{ \.ch-table tbody tr\[data-row-href\] \{ cursor: pointer; \} \}/);
+});
