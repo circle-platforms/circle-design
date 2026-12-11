@@ -368,6 +368,7 @@ test('class functions for the workbench\'s own elements', async () => {
   const { sectionClass, sectionsClass, SECTION_PARTS, settingClass, SETTING_PARTS } = await import('../components/section/markup.ts');
   assert.equal(sectionClass({ block: true }), 'ch-section ch-section--block');
   assert.equal(sectionsClass({ panel: true }), 'ch-sections ch-sections--panel');
+  assert.equal(SECTION_PARTS.item, 'ch-section-item');
   assert.equal(settingClass(), 'ch-setting');
   const { codeClass, CODE_PARTS, CODE_TOKENS } = await import('../components/code-block/markup.ts');
   assert.equal(codeClass({ plain: true, wrap: true }), 'ch-code ch-code--plain ch-code--wrap');

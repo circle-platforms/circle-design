@@ -47,8 +47,9 @@ export function sectionsClass({ panel }: { panel?: boolean } = {}): string {
   return cx('ch-sections', panel && 'ch-sections--panel');
 }
 
-/** The classes of a section's parts: the heading line and its title or label, count and actions, a text under it. */
-export const SECTION_PARTS = { head: 'ch-section-head', title: 'ch-section-title', label: 'ch-section-label', count: 'ch-section-count', actions: 'ch-section-actions', link: 'ch-section-link', text: 'ch-section-text' } as const;
+/** A section's parts: its head (a title or a label, a count, actions, a link), its text, and a list of items with a
+ *  hairline above each, every item a head (its title, and a quiet time or state at the end) over what it holds. */
+export const SECTION_PARTS = { head: 'ch-section-head', title: 'ch-section-title', label: 'ch-section-label', count: 'ch-section-count', actions: 'ch-section-actions', link: 'ch-section-link', text: 'ch-section-text', items: 'ch-section-items', item: 'ch-section-item', itemHead: 'ch-section-item-head', itemTitle: 'ch-section-item-title', itemMeta: 'ch-section-item-meta' } as const;
 
 /** The class of a settings row (name and hint at the start, control at the end) and its parts. */
 export function settingClass(): string {

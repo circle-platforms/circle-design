@@ -69,3 +69,25 @@
     <p class="ch-section-text">改动立即保存。</p>
   </section>
 </demo>
+
+<demo title="一项一项，上面一条细线" note="工作台等待核对中的操作、任务记录的检查：每一项的头一行是标题，末尾是时间、状态或按钮，下面是它的内容；每项上面一条细线。输入框上方的未发送的消息也用项的头一行" layout="stack" surface="1">
+  <div class="g-section-items">
+    <section class="ch-section" aria-label="未发送的消息">
+      <div class="ch-section-head"><h3 class="ch-section-label">未发送的消息</h3></div>
+      <p class="ch-meta">Circle 关闭时这些消息仍在排队，明确选择后才会发送。</p>
+      <div class="ch-section-items">
+        <article class="ch-section-item">
+          <div class="ch-section-item-head"><strong class="ch-section-item-title">把刷新令牌过期后的 500 改成 401</strong><small class="ch-section-item-meta">今天 10:24 · 1 个附件</small></div>
+          <div class="g-section-actions"><button type="button" class="ch-btn ch-btn--primary ch-btn--sm">立即发送</button><button type="button" class="ch-btn ch-btn--secondary ch-btn--sm">放入输入框编辑</button><button type="button" class="ch-btn ch-btn--secondary ch-btn--sm">丢弃</button></div>
+        </article>
+      </div>
+    </section>
+    <section class="ch-section" aria-label="等待核对中">
+      <div class="ch-section-head"><h3 class="ch-section-label">等待核对中<span class="ch-section-count">2</span></h3></div>
+      <div class="ch-section-items">
+        <article class="ch-section-item"><div class="ch-section-item-head"><strong class="ch-section-item-title">git · 推送提交</strong><button type="button" class="ch-icon-btn ch-icon-btn--sm" aria-label="复制诊断信息">{{i copy 14}}</button></div><p class="ch-section-item-meta">今天 10:24</p></article>
+        <article class="ch-section-item"><div class="ch-section-item-head"><strong class="ch-section-item-title">刷新令牌过期后要求重新登录</strong><span class="ch-status ch-status--pass"><span class="ch-dot ch-dot--pass"></span>通过</span></div><p class="ch-section-item-meta">命令</p></article>
+      </div>
+    </section>
+  </div>
+</demo>
