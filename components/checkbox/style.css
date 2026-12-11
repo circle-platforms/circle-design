@@ -1,6 +1,8 @@
 /* A checkbox row: the box, then the words. The whole row is the label. */
 .ch-check { --check-on: var(--inverse-surface); --check-mark: var(--text-inverse); display: inline-flex; align-items: flex-start; gap: 10px; min-width: 0; font: var(--t-small); color: var(--text-primary); cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .ch-check--area { --check-on: var(--area); --check-mark: var(--surface-1); }
+/* On a touch screen the row is at least 24 px high (WCAG 2.2, 2.5.8): a one-line row is 20 px, close to the next field. */
+@media (pointer: coarse) { .ch-check { min-height: 24px; } }
 
 /* The box is the input itself; the marks are drawn by an SVG laid over it. */
 .ch-check-box { position: relative; display: inline-grid; flex: none; width: 16px; height: 16px; margin-top: 2px; }

@@ -74,6 +74,9 @@
 }
 /* The gap between the trigger and the bubble belongs to the bubble, so the pointer can cross it. */
 .ch-tip-bubble::after { content: ""; position: absolute; inset: 100% 0 -6px; }
+/* On a touch screen the trigger is at least 24 px each way (WCAG 2.2, 2.5.8): a term with a hint sits beside links, fields
+   and other terms, closer than a finger can tell apart. */
+@media (pointer: coarse) { .ch-tip { min-width: 24px; min-height: 24px; } }
 .ch-tip:is(:hover, :focus-within, .is-open) > .ch-tip-bubble { display: block; animation: ch-fade var(--dur-fast) var(--ease-enter); }
 /* Closed with Esc: a product script marks the trigger, and takes the mark off once the pointer and focus have both left it,
    so the bubble does not come back while either still rests there. Without a script only leaving closes it. */

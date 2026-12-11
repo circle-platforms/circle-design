@@ -165,3 +165,15 @@ test('pages without element rules of their own: hidden stays hidden, bold is 600
   // The workbench has element rules of its own and takes none of these.
   assert.doesNotMatch(cssFor([], { elements: false }), /\[hidden\]:where|b, strong \{/);
 });
+
+test('touch screens: summaries, tooltip triggers and check and radio rows reach 24px; fields read at 16px on touch and narrow', async () => {
+  const { cssFor } = await import('../lib/render.mjs');
+  const css = cssFor(['tooltip', 'checkbox', 'radio']);
+  assert.match(css, /@media \(pointer: coarse\) \{\n  summary \{ min-height: 24px; align-content: center; \}\n\}/);
+  assert.match(css, /@media \(pointer: coarse\), \(max-width: 760px\) \{\n  :root :is\(input:not\(\[type="checkbox"\], \[type="radio"\], \[type="hidden"\]\), select, textarea\) \{ font-size: 16px; \}\n\}/);
+  assert.match(css, /@media \(pointer: coarse\) \{ \.ch-tip \{ min-width: 24px; min-height: 24px; \} \}/);
+  assert.match(css, /@media \(pointer: coarse\) \{ \.ch-check \{ min-height: 24px; \} \}/);
+  assert.match(css, /@media \(pointer: coarse\) \{ \.ch-radio \{ min-height: 24px; \} \}/);
+  // The workbench loads no element rules: the 16px fields of a narrow window are not its.
+  assert.doesNotMatch(cssFor(['tooltip'], { elements: false }), /max-width: 760px\) \{\n  :root :is\(input/);
+});
