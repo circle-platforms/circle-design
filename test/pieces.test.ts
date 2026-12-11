@@ -139,3 +139,8 @@ test('a row that opens a page as a whole points as a link while scripting is on;
   assert.match(toHtml(table({ label: '任务', columns: [{ head: '任务' }], rows: [{ cells: [{ value: 'a' }], href: '/console/runs/r1' }] })), /<tr data-row-href="\/console\/runs\/r1"><td>a<\/td><\/tr>/);
   assert.match(cssFor(['data-table']), /@media \(scripting: enabled\) \{ \.ch-table tbody tr\[data-row-href\] \{ cursor: pointer; \} \}/);
 });
+
+test('a marked value is edged as well as tinted: its tint alone is about 1.3:1 against the ground', async () => {
+  const { cssFor } = await import('../lib/render.mjs');
+  assert.match(cssFor(['source-block']), /\.ch-source-quote mark, \.ch-source-mark \{[^}]*outline: 1px solid var\(--focus-ring\); scroll-margin-block: var\(--space-4\);/);
+});
