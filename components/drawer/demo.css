@@ -30,3 +30,4 @@
 .g-drawer-frame-in { width: 200px; height: 110px; }
 .g-drawer-screen { padding: 8px 10px; font: 400 calc(12px + var(--type-shift))/calc(18px + var(--type-shift)) var(--font-mono); color: var(--text-secondary); }
 .g-drawer-page { flex: 1; border-radius: 2px; background: linear-gradient(var(--surface-2), var(--surface-2)) 12px 14px / 60% 8px no-repeat, linear-gradient(var(--surface-2), var(--surface-2)) 12px 32px / 80% 8px no-repeat, linear-gradient(var(--surface-2), var(--surface-2)) 12px 50px / 45% 8px no-repeat; }
+.g-drawer-flush { padding: 0; }

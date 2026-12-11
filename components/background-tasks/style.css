@@ -1,3 +1,32 @@
 /* The jobs card is an overview card (ch-overview-card + ch-jobs). Its own part: the elapsed time ticks in place
    without the row jittering. */
 .ch-jobs [data-ov-word] { font-variant-numeric: tabular-nums; }
+
+/* The drawer's background jobs: the running first, then the finished under a heading that folds them. Each job is a
+   card: its head opens it (chevron, state dot, name, time) with its buttons at the end; open, the card sinks and shows
+   the command and the end of the output, each a plain code block that scrolls in its own height, or a line saying there
+   was no output. The list starts its rows 8 pixels in, as the drawer's other modes do. */
+.ch-jobs-list { padding: 4px 8px 16px; }
+.ch-jobs-group + .ch-jobs-group { margin-top: 6px; }
+.ch-jobs-group-head { margin: 0; padding: 6px 8px 4px; color: var(--text-tertiary); font: 500 calc(12px + var(--type-shift))/calc(18px + var(--type-shift)) var(--font-sans); }
+.ch-jobs-group-toggle { display: inline-flex; align-items: center; gap: 4px; margin: 0; padding: 0; border: 0; border-radius: var(--radius-xs); background: none; color: inherit; font: inherit; cursor: pointer; }
+.ch-jobs-group-toggle:hover { color: var(--text-secondary); }
+.ch-jobs-group-toggle:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.ch-jobs-chev { flex: none; width: 13px; height: 13px; color: var(--text-tertiary); transition: rotate var(--dur-base) var(--ease-standard); }
+:is(.ch-jobs-group-toggle, .ch-jobs-toggle)[aria-expanded="true"] > .ch-jobs-chev { rotate: 90deg; }
+.ch-jobs-card { border-radius: var(--radius-sm); transition: background-color var(--dur-fast) var(--ease-standard); }
+.ch-jobs-card:has(> .ch-jobs-head [aria-expanded="true"]) { margin-block: 2px; background: var(--surface-sunken); }
+.ch-jobs-head { display: flex; align-items: center; gap: 4px; padding-right: 4px; border-radius: var(--radius-sm); transition: background-color var(--dur-fast) var(--ease-standard); }
+.ch-jobs-head:hover { background: var(--surface-hover); }
+.ch-jobs-toggle { display: flex; flex: 1; align-items: center; gap: 6px; min-width: 0; margin: 0; padding: 4px 8px; border: 0; border-radius: inherit; background: none; color: var(--text-primary); font: var(--t-body); text-align: start; cursor: pointer; }
+.ch-jobs-toggle:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -2px; }
+.ch-jobs-toggle > .ch-dot { flex: none; }
+.ch-jobs-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ch-jobs-time { flex: none; color: var(--text-tertiary); font: var(--t-num-small); font-variant-numeric: tabular-nums; }
+.ch-jobs-actions { display: inline-flex; flex: none; align-items: center; gap: 2px; }
+/* Under the name, past the chevron and the dot. */
+.ch-jobs-detail { display: flex; flex-direction: column; gap: 6px; padding: 2px 10px 10px 39px; animation: ch-swap-in var(--dur-base) var(--ease-enter) both; }
+.ch-jobs-detail[hidden] { display: none; }
+.ch-jobs-command { max-height: 72px; overflow: auto; }
+.ch-jobs-output { max-height: 280px; overflow: auto; }
+.ch-jobs-empty { margin: 0; color: var(--text-tertiary); font: var(--t-caption); }

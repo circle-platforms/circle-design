@@ -15,3 +15,14 @@ CH.init('[data-g-jobs]', (box) => {
   box.addEventListener('ch:replay', () => { b.innerHTML = bStart; b.classList.remove('is-done'); bDone = false; tb = 48; sum.textContent = '2'; });
   CH.inView(box, run);
 });
+/* Demo: a card's head opens and closes it; the finished group's heading folds the finished. */
+CH.init('[data-g-jobs-mode]', (box) => {
+  box.addEventListener('click', (e) => {
+    const toggle = e.target.closest('.ch-jobs-toggle, .ch-jobs-group-toggle');
+    if (!toggle) return;
+    const open = toggle.getAttribute('aria-expanded') !== 'true';
+    toggle.setAttribute('aria-expanded', String(open));
+    const target = toggle.classList.contains('ch-jobs-group-toggle') ? toggle.closest('.ch-jobs-group').querySelector('.g-jobs-ended') : toggle.closest('.ch-jobs-card').querySelector('.ch-jobs-detail');
+    if (target) target.hidden = !open;
+  });
+});
