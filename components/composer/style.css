@@ -204,9 +204,9 @@
 .ch-composer-chip > .ch-i { width: 13px; height: 13px; color: var(--text-tertiary); }
 .ch-composer-chip > .ch-i:last-child { width: 11px; height: 11px; }
 /* A chip that holds a checkbox (the worktree a new session starts in): the box, the word and, quieter, what it picked; while
-   the box cannot be used the chip is quiet and the pointer plain. */
+   the box cannot be used the chip is quiet, takes no ground under the pointer and keeps the plain pointer. */
 .ch-composer-chip > small { min-width: 0; overflow: hidden; color: var(--text-tertiary); font: var(--t-caption); text-overflow: ellipsis; white-space: nowrap; }
-.ch-composer-chip:has(input:disabled) { color: var(--text-tertiary); cursor: default; }
+.ch-composer-chip:has(input:disabled) { background: transparent; color: var(--text-tertiary); cursor: default; }
 /* The mode word takes the frame's colour. */
 .ch-composer-mode[data-mode="accept-edits"] { color: var(--area-knowledge); }
 .ch-composer-mode[data-mode="plan"] { color: var(--area-workflow); }
