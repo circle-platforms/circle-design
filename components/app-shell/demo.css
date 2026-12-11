@@ -8,3 +8,7 @@
 
 /* The console cases: a frame of fixed height, so its columns stay in the preview. */
 .g-shell-case { --app-h: 360px; height: 360px; overflow: hidden; border-radius: 12px; box-shadow: 0 0 0 1px var(--line-hairline); }
+/* A frame wide enough for its detail column (1180 px and more), scrolling sideways in the stage. */
+.g-shell-scroll { overflow-x: auto; border-radius: 12px; }
+.g-shell-case--wide { width: 1200px; }
+.g-shell-case--wide .ch-app-pane { align-items: flex-start; }

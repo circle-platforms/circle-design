@@ -10,6 +10,12 @@
 .ch-app-side { position: sticky; top: 0; display: flex; min-width: 0; height: var(--app-h); overflow: auto; background: var(--surface-2); }
 .ch-app-side > * { flex: 1; }
 .ch-app-pane.is-entering, .ch-app-side.is-entering { animation: ch-swap-in var(--dur-slow) var(--ease-enter) both; }
+/* A dialog the address opens (a fragment dialog) inside the navigation or the detail column covers the whole page. Both
+   columns are sticky, so each is a layer of its own, and a dialog in it stayed under what the main area raises (its
+   tables' sticky heads). While something in a column is the address's target, the column rises to the dialogs' level;
+   it keeps that level while the dialog leaves, then drops back, so nothing else changes order. */
+:is(.ch-app-nav, .ch-app-side) { transition: z-index 0s calc(var(--dur-base) * .67); transition-behavior: allow-discrete; }
+:is(.ch-app-nav, .ch-app-side):has(:target) { z-index: var(--z-dialog); transition-delay: 0s; }
 
 @container ch-app (width < 1180px) {
   .ch-app-layout { grid-template-columns: var(--nav-width) minmax(0, 1fr); }
