@@ -18,6 +18,8 @@ dialog.ch-dialog[open], .ch-dialog:not(dialog) { display: flex; flex-direction: 
 .ch-dialog:not(dialog) { max-width: 100%; }
 dialog.ch-dialog:modal { overscroll-behavior: contain; }
 dialog.ch-dialog::backdrop { overflow: hidden; overscroll-behavior: contain; background: var(--scrim); }
+/* A product's own element under its dialog (the workbench's overlay): the same scrim and blur as the backdrop, faded in. */
+.ch-dialog-scrim { position: fixed; inset: 0; background: var(--scrim); backdrop-filter: blur(var(--swap-blur)); animation: ch-fade var(--dur-slow) var(--ease-enter); }
 .ch-dialog--sm { width: min(420px, calc(100vw - 32px)); }
 .ch-dialog--lg { width: min(840px, calc(100vw - 32px)); }
 .ch-dialog > form { display: contents; }
