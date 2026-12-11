@@ -116,6 +116,14 @@ button.ch-row:focus-visible { outline: 2px solid var(--focus-ring); outline-offs
 .ch-list--flush > .ch-row > .ch-row-fold:has(> summary > .ch-row-lead) > .ch-row-more { padding-left: 46px; }
 @media (max-width: 760px) { .ch-list--flush > .ch-row > .ch-row-fold:has(> summary > .ch-row-lead) > .ch-row-more { padding-left: 20px; } }
 
+/* A list of short lines rather than rows (what a deletion does, the requests waiting for a confirmation, the places a
+   product has): no marker, 10 px between the lines, the small size in the secondary colour; a line's words break anywhere
+   rather than widen it, and the time that ends a line (its last time element) stands at its right edge in its
+   own look. */
+.ch-list--lines { gap: 10px; font: var(--t-small); color: var(--text-secondary); }
+.ch-list--lines > li { display: flex; align-items: baseline; gap: var(--space-2); min-width: 0; overflow-wrap: anywhere; }
+.ch-list--lines > li > time:last-of-type { margin-left: auto; }
+
 @media (forced-colors: active) {
   .ch-row.is-selected { outline: 2px solid Highlight; }
 }

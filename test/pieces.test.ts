@@ -191,7 +191,15 @@ test('words that report a failure where no component says it read in the failure
 test('a product\'s own running text keeps the spacing of running text where its body asks for it (ch-flow)', async () => {
   const { cssFor } = await import('../lib/render.mjs');
   const css = cssFor([]);
-  assert.match(css, /:where\(\.ch-flow\) :is\(ul, ol\):is\(:not\(\[class\*="ch-"\]\), \.ch-meta\) \{ margin-block: 1em; \}\n:where\(\.ch-flow\) h2:not\(\[class\]\) \{ margin-block: \.83em; \}\n:where\(\.ch-flow\) h3:not\(\[class\]\) \{ margin-block: 1em; \}/);
+  assert.match(css, /:where\(\.ch-flow\) :is\(ul, ol\):is\(:not\(\[class\*="ch-"\]\), \.ch-meta, \.ch-list--lines\) \{ margin-block: 1em; \}\n:where\(\.ch-flow\) h2:not\(\[class\]\) \{ margin-block: \.83em; \}\n:where\(\.ch-flow\) h3:not\(\[class\]\) \{ margin-block: 1em; \}/);
   // Only the element rules carry it: the workbench, which has element rules of its own, does not.
   assert.doesNotMatch(cssFor([], { elements: false }), /ch-flow/);
+});
+
+test('a list of short lines rather than rows: no marker, 10px apart, small secondary words, a time at a line\'s end on the right', async () => {
+  const { cssFor } = await import('../lib/render.mjs');
+  const { listClass } = await import('../components/list-row/markup.ts');
+  assert.equal(listClass({ lines: true }), 'ch-list ch-list--lines');
+  const css = cssFor(['list-row']);
+  assert.match(css, /\.ch-list--lines \{ gap: 10px; font: var\(--t-small\); color: var\(--text-secondary\); \}\n\.ch-list--lines > li \{ display: flex; align-items: baseline; gap: var\(--space-2\); min-width: 0; overflow-wrap: anywhere; \}\n\.ch-list--lines > li > time:last-of-type \{ margin-left: auto; \}/);
 });
