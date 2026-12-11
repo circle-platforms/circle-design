@@ -34,6 +34,8 @@
 
 /* One subagent opened: its own conversation, written as the main one is. */
 .ch-agents--detail .ch-agents-head { box-shadow: inset 0 -1px 0 var(--line-hairline); }
+/* The list beside the one opened, at the drawer's end: a hairline at its start. */
+.ch-agents--detail > .ch-agents-list { box-shadow: inset 1px 0 0 var(--line-hairline); }
 .ch-agents-transcript { display: flex; flex-direction: column; gap: 10px; padding: 12px 14px 14px; }
 /* What it waits for is answered where it was sent from; here it is only said. */
 .ch-agents-asking { margin: 0; padding: 6px 10px; border-radius: var(--radius-md); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--status-warn) 55%, transparent); color: var(--status-warn-text); font: var(--t-code-small); overflow-wrap: anywhere; }

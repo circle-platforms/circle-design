@@ -3,12 +3,12 @@ import { cx } from '../../lib/markup.ts';
 
 /** The classes of a drawer's parts for products that write their own: the docked drawer of the workbench and its
  *  inside, its row of icon tabs, its own text tabs (each a tab with an icon or a dot, a name and, when it can close, a
- *  close button), the panel under them; a mode's toolbar (its title and the buttons at its end) and the frame round what
- *  Circle can work in. A file open in the files mode: file holds its head (titles: the name line with the file's icon,
+ *  close button), the panel under them; a mode's toolbar (its title and the buttons at its end), a mode's list over or
+ *  beside what it opens (list), and the frame round what Circle can work in. A file open in the files mode: file holds its head (titles: the name line with the file's icon,
  *  its name in a strong and its state, over the from line of where it is from; the mode's buttons in barEnd), its tools
  *  (with state, whether it is saved), what it shows (the editor, read for a document read as a page, picture for a
  *  picture) and its foot. */
-export const DRAWER_PARTS = { dock: 'ch-drawer-dock', inner: 'ch-drawer-dock-inner', icons: 'ch-drawer-icons', close: 'ch-drawer-close', tabs: 'ch-drawer-tabs', tab: 'ch-drawer-tab', tabIcon: 'ch-drawer-tab-icon', tabName: 'ch-drawer-tab-name', tabClose: 'ch-drawer-tab-close', panel: 'ch-drawer-panel', head: 'ch-drawer-head', title: 'ch-drawer-title', body: 'ch-drawer-body', foot: 'ch-drawer-foot', bar: 'ch-drawer-bar', barTitle: 'ch-drawer-bar-title', barEnd: 'ch-drawer-bar-end', frame: 'ch-drawer-frame', file: 'ch-drawer-file', fileHead: 'ch-drawer-file-head', fileTitles: 'ch-drawer-file-titles', fileName: 'ch-drawer-file-name', fileFrom: 'ch-drawer-file-from', fileTools: 'ch-drawer-file-tools', fileState: 'ch-drawer-file-state', fileRead: 'ch-drawer-file-read', filePicture: 'ch-drawer-file-picture', fileFoot: 'ch-drawer-file-foot' } as const;
+export const DRAWER_PARTS = { dock: 'ch-drawer-dock', inner: 'ch-drawer-dock-inner', icons: 'ch-drawer-icons', close: 'ch-drawer-close', tabs: 'ch-drawer-tabs', tab: 'ch-drawer-tab', tabIcon: 'ch-drawer-tab-icon', tabName: 'ch-drawer-tab-name', tabClose: 'ch-drawer-tab-close', panel: 'ch-drawer-panel', head: 'ch-drawer-head', title: 'ch-drawer-title', body: 'ch-drawer-body', foot: 'ch-drawer-foot', bar: 'ch-drawer-bar', barTitle: 'ch-drawer-bar-title', barEnd: 'ch-drawer-bar-end', list: 'ch-drawer-list', frame: 'ch-drawer-frame', file: 'ch-drawer-file', fileHead: 'ch-drawer-file-head', fileTitles: 'ch-drawer-file-titles', fileName: 'ch-drawer-file-name', fileFrom: 'ch-drawer-file-from', fileTools: 'ch-drawer-file-tools', fileState: 'ch-drawer-file-state', fileRead: 'ch-drawer-file-read', filePicture: 'ch-drawer-file-picture', fileFoot: 'ch-drawer-file-foot' } as const;
 
 /** The class of a drawer mode's toolbar, its first row. tight: it starts with tabs or buttons, 8 pixels in, rather than
  *  with a name or a filter. */

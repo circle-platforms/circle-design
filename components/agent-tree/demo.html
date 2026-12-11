@@ -26,6 +26,25 @@
   </section>
 </demo>
 
+<demo title="抽屉里：打开的子代理和列表" note="工作台抽屉里打开一个子代理：它的对话在左，子代理列表在右，列表左边一条细线；抽屉窄于 620 像素时只显示打开的那个" layout="fill" pad="none">
+  <section class="ch-agents ch-agents--detail g-agent-tree-open" aria-label="子代理">
+    <div class="g-agent-tree-open-detail">
+      <header class="ch-agents-head">{{i bot 14}}<span class="ch-agents-title"><span>general-purpose</span><small>补上刷新令牌过期的测试</small></span></header>
+      <div class="ch-agents-transcript">
+        <article class="ch-reply" aria-label="子代理的回复"><div class="ch-reply-body"><p>现有测试只覆盖登录，刷新令牌过期没有测试，我先补上一条。</p></div></article>
+      </div>
+    </div>
+    <div class="ch-agents-list g-agent-tree-open-list" role="list" aria-label="子代理">
+      <section class="ch-agents-group"><h3 class="ch-agents-label">运行中</h3>
+        <button type="button" class="ch-agents-row is-selected" role="listitem"><span class="ch-agents-dot" data-state="run"></span><span class="ch-agents-name">general-purpose</span><span class="ch-agents-time">9 秒</span></button>
+      </section>
+      <section class="ch-agents-group"><h3 class="ch-agents-label">已完成</h3>
+        <button type="button" class="ch-agents-row" role="listitem"><span class="ch-agents-dot" data-state="done"></span><span class="ch-agents-name">explore</span></button>
+      </section>
+    </div>
+  </section>
+</demo>
+
 <demo title="状态变化与没有子代理" note="点“下一步”：圆点跳一下，小字由虚到实地换掉，做完的移到“已完成”；没有子代理时写清这里会出现什么" layout="stack" replay>
   <div class="g-agent-tree-live" data-g-agent-tree-live>
     <section class="ch-agents" aria-label="子代理">
