@@ -104,3 +104,24 @@
     </div>
   </div>
 </demo>
+
+<demo title="等待核对中" note="有运行中断、结果没确认的操作时，最上面一张不折叠的卡：标题就是标题，右边是个数；下面一句说明，每个操作一项（分区的项）：操作名和复制诊断信息、时间、核对结果和“标记为已核对”" layout="stack" surface="1">
+  <div class="ch-overview">
+    <div class="ch-overview-list">
+      <section class="ch-overview-card" aria-label="等待核对中">
+        <h3 class="ch-overview-head">等待核对中<span class="ch-overview-summary">1</span></h3>
+        <div class="ch-overview-body">
+          <p class="ch-meta">这些操作在确认结果之前中断了。请核对实际发生了什么，然后在这里记下；不会重新执行。</p>
+          <div class="ch-section-items g-overview-review">
+            <article class="ch-section-item">
+              <div class="ch-section-item-head"><strong class="ch-section-item-title">git · 推送提交</strong><button type="button" class="ch-icon-btn ch-icon-btn--sm" aria-label="复制诊断信息">{{i copy 14}}</button></div>
+              <p class="ch-section-item-meta">今天 10:24</p>
+              <label class="ch-field g-overview-review-field"><span class="ch-field-label">核对结果</span><textarea class="ch-control ch-control--block" rows="2"></textarea></label>
+              <button type="button" class="ch-btn ch-btn--secondary ch-btn--sm" disabled>标记为已核对</button>
+            </article>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+</demo>

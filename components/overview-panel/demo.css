@@ -5,3 +5,5 @@
 .g-ov-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; margin-top: 12px; }
 .g-ov-empty { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 48px 20px; text-align: center; color: var(--text-tertiary); font: var(--t-small); }
 .g-ov-rows { display: flex; flex-direction: column; gap: 10px; width: 100%; max-width: 356px; margin: 0 auto; }
+.g-overview-review { margin-top: 6px; }
+.g-overview-review-field { margin: 12px 0 8px; }
