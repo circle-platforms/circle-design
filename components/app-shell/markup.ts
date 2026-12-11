@@ -13,11 +13,16 @@ export function appShell(p: {
   main: Child;
   /** The main area's own attributes: its id for the skip link, tabindex for focus. */
   mainAttrs?: Attrs;
+  /** A link to the main area, first in the page and shown only while it has focus: its words (the main area needs an
+   *  id in mainAttrs). */
+  skip?: string;
   /** The detail column: its name (详情 when an object is selected, 概况 otherwise) and what it holds (the inspector). */
   side?: { label: string; content: Child };
   attrs?: Attrs;
 }): El {
+  const mainId = p.mainAttrs?.id;
   return h('div', { class: cx('ch-app', p.area, p.detail && p.side !== undefined && 'is-detail'), 'data-without-inspector': p.side === undefined ? true : undefined, ...p.attrs },
+    p.skip === undefined || typeof mainId !== 'string' ? null : h('a', { class: 'ch-app-skip', href: `#${mainId}` }, p.skip),
     h('div', { class: 'ch-app-layout' },
       h('div', { class: 'ch-app-nav' }, p.nav),
       h('main', { class: 'ch-app-pane', ...p.mainAttrs }, p.main),

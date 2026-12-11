@@ -168,6 +168,9 @@ test('app shell: the navigation, the main area and the detail column; without a 
   assert.equal(toHtml(appShell({ area: 'area-knowledge', detail: true, nav: raw('<nav class="ch-nav"></nav>'), main: 'M', mainAttrs: { id: 'console-main', tabindex: '-1' }, side: { label: '详情', content: inspector({ children: 'I' }) } })),
     '<div class="ch-app area-knowledge is-detail"><div class="ch-app-layout"><div class="ch-app-nav"><nav class="ch-nav"></nav></div><main class="ch-app-pane" id="console-main" tabindex="-1">M</main><aside class="ch-app-side" aria-label="详情"><div class="ch-inspector">I</div></aside></div></div>');
   // No detail column: no aside, data-without-inspector, and is-detail has nothing to take the page.
+  // The skip link goes first and points at the main area's id; without an id there is nothing to skip to.
+  assert.match(toHtml(appShell({ nav: 'N', main: 'M', mainAttrs: { id: 'main' }, skip: '跳到主要内容' })), /^<div class="ch-app" data-without-inspector><a class="ch-app-skip" href="#main">跳到主要内容<\/a><div class="ch-app-layout">/);
+  assert.doesNotMatch(toHtml(appShell({ nav: 'N', main: 'M', skip: '跳到主要内容' })), /ch-app-skip/);
   assert.equal(toHtml(appShell({ detail: true, nav: 'N', main: 'M' })),
     '<div class="ch-app" data-without-inspector><div class="ch-app-layout"><div class="ch-app-nav">N</div><main class="ch-app-pane">M</main></div></div>');
 });
@@ -283,13 +286,15 @@ test('class functions for the workbench\'s own elements', async () => {
   assert.equal(treeClass(), 'ch-tree');
   const { DRAWER_PARTS } = await import('../components/drawer/markup.ts');
   const { countClass } = await import('../components/count/markup.ts');
+  const { thinkClass, THINK_PARTS } = await import('../components/thinking/markup.ts');
+  assert.equal(thinkClass(), 'ch-think');
   const { diffClass, DIFF_PARTS } = await import('../components/diff/markup.ts');
   assert.equal(diffClass({ compact: true, copy: true }), 'ch-diff ch-diff--compact ch-diff--copy');
   assert.equal(countClass({ tone: 'new' }), 'ch-count ch-count--new');
   assert.equal(countClass({ pill: true }), 'ch-count ch-count--pill');
   const { meterClass, METER_PARTS } = await import('../components/meter/markup.ts');
   assert.equal(meterClass({ thin: true }), 'ch-meter ch-meter--thin');
-  for (const [id, parts] of [['banner', BANNER_PARTS], ['error-state', ERROR_PARTS], ['meter', METER_PARTS], ['text-field', FIELD_PARTS], ['section', SECTION_PARTS], ['section', SETTING_PARTS], ['code-block', CODE_PARTS], ['code-block', CODE_TOKENS], ['tech-details', TECH_PARTS], ['toolbar', TOOLBAR_PARTS], ['list-row', ROW_PARTS], ['radio', RADIO_PARTS], ['checkbox', CHECK_PARTS], ['tree-view', TREE_PARTS], ['drawer', DRAWER_PARTS], ['diff', Object.fromEntries(Object.entries(DIFF_PARTS).filter(([key]) => key !== 'add' && key !== 'del'))]] as const) {
+  for (const [id, parts] of [['banner', BANNER_PARTS], ['error-state', ERROR_PARTS], ['meter', METER_PARTS], ['text-field', FIELD_PARTS], ['section', SECTION_PARTS], ['section', SETTING_PARTS], ['code-block', CODE_PARTS], ['code-block', CODE_TOKENS], ['tech-details', TECH_PARTS], ['toolbar', TOOLBAR_PARTS], ['list-row', ROW_PARTS], ['radio', RADIO_PARTS], ['checkbox', CHECK_PARTS], ['tree-view', TREE_PARTS], ['drawer', DRAWER_PARTS], ['thinking', THINK_PARTS], ['diff', Object.fromEntries(Object.entries(DIFF_PARTS).filter(([key]) => key !== 'add' && key !== 'del'))]] as const) {
     const css = readFileSync(new URL(`../components/${id}/style.css`, import.meta.url), 'utf8');
     for (const name of Object.values(parts)) assert.match(css, new RegExp(`\\.${name}\\b`), `${id}: ${name}`);
   }

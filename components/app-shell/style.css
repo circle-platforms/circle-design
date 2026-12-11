@@ -24,3 +24,7 @@
   .ch-app-pane { padding: 16px; box-shadow: none; }
   .ch-app.is-detail .ch-app-side { box-shadow: none; }
 }
+
+/* The way past the navigation to the main area: the first stop of the keyboard, seen only while it has focus. */
+.ch-app-skip { position: absolute; left: var(--space-3); top: var(--space-3); z-index: 1000; padding: 8px 12px; border-radius: var(--radius-sm); background: var(--surface-1); color: var(--text-link); font: 500 calc(13px + var(--type-shift))/calc(20px + var(--type-shift)) var(--font-sans); outline: 2px solid var(--focus-ring); outline-offset: 2px; translate: 0 -300%; }
+.ch-app-skip:focus { translate: none; }

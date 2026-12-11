@@ -2,7 +2,7 @@
   "name": "页头",
   "en": "Page header",
   "group": "navigation",
-  "products": "c",
+  "products": "wc",
   "summary": "控制台每页最上面的一块：位置（详情页）、标题、一行事实，右侧是操作或时间范围；页签条用同一种样子，放在页头下面或结果卡片下面。",
   "motion": ["glide"],
   "classes": ["ch-page-head"],

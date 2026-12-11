@@ -2,7 +2,7 @@
   "name": "工具栏",
   "en": "Toolbar",
   "group": "layout",
-  "products": "c",
+  "products": "wc",
   "summary": "页签下面的一行：时间范围、筛选、搜索、显示方式，主操作在最右。作用于本页所有的图、数字和列表。控制台的例子：任务页“全部运行”（按结果、按工作流筛选），记录页（时间范围、成员、工具、任务、从 / 到）。",
   "motion": ["fade", "rise"],
   "classes": ["ch-toolbar"],

@@ -6,4 +6,4 @@ export function techClass(): string {
   return 'ch-tech';
 }
 
-export const TECH_PARTS = { chev: 'ch-tech-chev', body: 'ch-tech-body', list: 'ch-tech-list', copy: 'ch-tech-copy', foot: 'ch-tech-foot', all: 'ch-tech-all', block: 'ch-tech-block' } as const;
+export const TECH_PARTS = { chev: 'ch-tech-chev', body: 'ch-tech-body', list: 'ch-tech-list', copy: 'ch-tech-copy', foot: 'ch-tech-foot', all: 'ch-tech-all', block: 'ch-tech-block', pre: 'ch-tech-pre' } as const;
