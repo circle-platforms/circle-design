@@ -65,6 +65,7 @@
     "copy-button",
     "popover",
     "file-icon",
-    "terminal"
+    "terminal",
+    "browser"
   ]
 }

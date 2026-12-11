@@ -1,0 +1,75 @@
+<demo title="抽屉里的网页" note="有两个以上标签页时上面一排标签；第一行是抽屉的工具栏：后退、前进、重新加载、地址栏、接管、菜单。地址栏前面是连接方式，不在输入时主机名用正文色、其余用浅色；Circle 在操作时网页框描蓝色" layout="stack" surface="1">
+  <div class="g-browser-mode">
+    <div class="ch-drawer-tabs g-browser-tabs" role="tablist" aria-label="标签页">
+      <div class="ch-drawer-tab"><button type="button" role="tab" aria-selected="true" tabindex="0" title="接口规范 › 认证"><span class="ch-drawer-tab-icon" aria-hidden="true">{{i globe 13}}</span><span class="ch-drawer-tab-name">接口规范 › 认证</span></button><button type="button" class="ch-drawer-tab-close" aria-label="关闭标签页">{{i x 12}}</button></div>
+      <div class="ch-drawer-tab"><button type="button" role="tab" aria-selected="false" tabindex="-1" title="developer.example.com"><span class="ch-dot ch-dot--warn"></span><span class="ch-drawer-tab-icon" aria-hidden="true">{{i loader-circle 13 ch-spinning}}</span><span class="ch-drawer-tab-name">developer.example.com</span></button><button type="button" class="ch-drawer-tab-close" aria-label="关闭标签页">{{i x 12}}</button></div>
+      <button type="button" class="ch-icon-btn ch-icon-btn--sm" aria-label="新标签页">{{i plus 14}}</button>
+    </div>
+    <div class="ch-drawer-bar ch-drawer-bar--tight">
+      <button type="button" class="ch-icon-btn ch-icon-btn--sm" aria-label="后退">{{i arrow-left 14}}</button>
+      <button type="button" class="ch-icon-btn ch-icon-btn--sm" aria-label="前进" disabled>{{i arrow-right 14}}</button>
+      <button type="button" class="ch-icon-btn ch-icon-btn--sm" aria-label="重新加载页面">{{i rotate-cw 13}}</button>
+      <label class="ch-input ch-input--sm g-browser-address"><span class="ch-browser-security" role="img" aria-label="连接是安全的" title="连接是安全的">{{i lock 12}}</span><span class="ch-browser-url"><input aria-label="浏览器地址" value="https://developer.example.com/docs/oauth/refresh" spellcheck="false"><span class="ch-browser-url-display" aria-hidden="true"><b>developer.example.com</b><span>/docs/oauth/refresh</span></span></span></label>
+      <button type="button" class="ch-btn ch-btn--secondary ch-btn--sm">接管</button>
+      <button type="button" class="ch-icon-btn ch-icon-btn--sm" aria-label="浏览器菜单">{{i ellipsis-vertical 14}}</button>
+      <span class="ch-drawer-bar-end"><button type="button" class="ch-icon-btn ch-icon-btn--sm" aria-label="在单独窗口打开">{{i picture-in-picture-2 14}}</button><button type="button" class="ch-icon-btn ch-icon-btn--sm" aria-label="完整视图">{{i maximize-2 14}}</button></span>
+    </div>
+    <div class="g-browser-body">
+      <div class="ch-drawer-frame ch-drawer-frame--page g-browser-frame" data-state="run" role="region" aria-label="Circle 正在操作" title="Circle 正在操作"><div class="g-browser-page"><b>刷新令牌</b><span></span><span></span><span class="g-browser-short"></span></div></div>
+    </div>
+  </div>
+</demo>
+
+<demo title="连接方式" note="安全的一把锁；工作区里的文件写“本地文件”；http 写“不安全”；证书错误和本该安全却不安全的用注意色" layout="stack" surface="1">
+  <div class="g-browser-urls">
+    <label class="ch-input ch-input--sm"><span class="ch-browser-security" role="img" aria-label="连接是安全的" title="连接是安全的">{{i lock 12}}</span><span class="ch-browser-url"><input aria-label="浏览器地址" value="https://developer.example.com/docs" spellcheck="false"><span class="ch-browser-url-display" aria-hidden="true"><b>developer.example.com</b><span>/docs</span></span></span></label>
+    <label class="ch-input ch-input--sm"><span class="ch-browser-security" title="工作区里的文件，不经过网络显示">{{i file-text 12}}本地文件</span><span class="ch-browser-url"><input aria-label="浏览器地址" value="file:///work/circle-auth/coverage/index.html" spellcheck="false"><span class="ch-browser-url-display" aria-hidden="true"><b></b><span>file:///work/circle-auth/coverage/index.html</span></span></span></label>
+    <label class="ch-input ch-input--sm"><span class="ch-browser-security">{{i shield-alert 13}}不安全</span><span class="ch-browser-url"><input aria-label="浏览器地址" value="http://localhost:5173/" spellcheck="false"><span class="ch-browser-url-display" aria-hidden="true"><b>localhost:5173</b><span>/</span></span></span></label>
+    <label class="ch-input ch-input--sm"><span class="ch-browser-security ch-browser-security--warn">{{i shield-alert 13}}证书错误</span><span class="ch-browser-url"><input aria-label="浏览器地址" value="https://staging.example.com/login" spellcheck="false"><span class="ch-browser-url-display" aria-hidden="true"><b>staging.example.com</b><span>/login</span></span></span></label>
+    <label class="ch-input ch-input--sm"><span class="ch-browser-url"><input aria-label="浏览器地址" placeholder="输入网址" spellcheck="false"></span></label>
+  </div>
+</demo>
+
+<demo title="查找与拾取元素" note="查找栏盖在地址栏的末端，网页不变大小；缩放不是 100% 时地址栏末尾一个放大或缩小的小按钮；拾取时网页换成它的图，指针下的元素描一圈，底部写它是什么" layout="stack" surface="1">
+  <div class="g-browser-mode">
+    <div class="ch-drawer-bar ch-drawer-bar--tight">
+      <button type="button" class="ch-icon-btn ch-icon-btn--sm" aria-label="后退">{{i arrow-left 14}}</button>
+      <button type="button" class="ch-icon-btn ch-icon-btn--sm" aria-label="前进" disabled>{{i arrow-right 14}}</button>
+      <button type="button" class="ch-icon-btn ch-icon-btn--sm" aria-label="重新加载页面">{{i rotate-cw 13}}</button>
+      <label class="ch-input ch-input--sm g-browser-address"><span class="ch-browser-security" role="img" aria-label="连接是安全的">{{i lock 12}}</span><span class="ch-browser-url"><input aria-label="浏览器地址" value="https://developer.example.com/docs/oauth" spellcheck="false"><span class="ch-browser-url-display" aria-hidden="true"><b>developer.example.com</b><span>/docs/oauth</span></span></span><button type="button" class="ch-icon-btn ch-icon-btn--sm" aria-label="缩放 125%">{{i zoom-in 13}}</button><span class="ch-search-find g-browser-find" role="search" aria-label="在网页中查找"><input aria-label="在网页中查找" placeholder="在网页中查找" value="令牌" spellcheck="false"><span class="ch-search-find-count">2/7</span><button type="button" class="ch-icon-btn ch-icon-btn--sm" aria-label="上一个匹配">{{i chevron-up 14}}</button><button type="button" class="ch-icon-btn ch-icon-btn--sm" aria-label="下一个匹配">{{i chevron-down 14}}</button><button type="button" class="ch-icon-btn ch-icon-btn--sm" aria-label="关闭查找栏">{{i x 13}}</button></span></label>
+      <button type="button" class="ch-icon-btn ch-icon-btn--sm" aria-label="浏览器菜单" aria-expanded="true">{{i ellipsis-vertical 14}}</button>
+    </div>
+    <div class="g-browser-body">
+      <div class="ch-drawer-frame ch-drawer-frame--page g-browser-frame"><div class="ch-browser-pick" role="application" aria-label="拾取网页元素"><div class="g-browser-page"><b>刷新令牌</b><span></span><span></span><span class="g-browser-short"></span></div><div class="ch-browser-pick-box g-browser-picked"></div><div class="ch-browser-pick-hint">{{i crosshair 13}}<span>button.primary · 重新登录</span><button type="button" class="ch-icon-btn ch-icon-btn--sm" aria-label="停止拾取">{{i x 13}}</button></div></div></div>
+    </div>
+  </div>
+</demo>
+
+<demo title="浏览器菜单里的缩放" note="照 Chrome：“缩放”，然后缩小、百分比（点它恢复默认大小）、放大；点它们菜单不关" layout="row" surface="1">
+  <div class="ch-float ch-menu g-browser-menu" role="menu" aria-label="浏览器菜单">
+    <div class="ch-menu-list">
+      <div class="ch-menu-item" role="menuitem" tabindex="-1"><span class="ch-menu-label">新标签页</span><kbd class="ch-menu-kbd">⌘T</kbd></div>
+      <hr class="ch-menu-sep">
+      <div class="ch-browser-zoom" role="group" aria-label="缩放"><span class="ch-browser-zoom-label">缩放</span><button type="button" class="ch-menu-item" role="menuitem" tabindex="-1" aria-label="缩小">{{i minus 14}}</button><button type="button" class="ch-menu-item ch-browser-zoom-value" role="menuitem" tabindex="-1" aria-label="恢复默认大小">125%</button><button type="button" class="ch-menu-item" role="menuitem" tabindex="-1" aria-label="放大">{{i plus 14}}</button></div>
+      <hr class="ch-menu-sep">
+      <div class="ch-menu-item" role="menuitem" tabindex="-1"><span class="ch-menu-label">查找…</span><kbd class="ch-menu-kbd">⌘F</kbd></div>
+      <div class="ch-menu-item" role="menuitem" tabindex="-1"><span class="ch-menu-label">截取网页画面</span></div>
+      <div class="ch-menu-item" role="menuitem" tabindex="-1"><span class="ch-menu-label">拾取元素</span></div>
+    </div>
+  </div>
+</demo>
+
+<demo title="打不开、网页的请求与下载" note="打不开时是错误状态，下面一行浏览器给的错误码；网页请求文件或权限时网页下面一行，图标、请求和回答，只有人能回答；会话的下载一行一个" layout="stack" surface="1">
+  <div class="g-browser-mode">
+    <div class="g-browser-body">
+      <div class="ch-drawer-frame ch-drawer-frame--page g-browser-frame g-browser-tall"><div class="ch-error g-browser-error"><span class="ch-error-art">{{i globe 30}}</span><h3 class="ch-error-title">无法访问此网站</h3><p class="ch-error-text">https://staging.example.com/login</p><code class="ch-browser-error-code">net::ERR_NAME_NOT_RESOLVED</code><div class="ch-error-actions"><button type="button" class="ch-btn ch-btn--secondary ch-btn--sm">重新加载页面</button></div></div></div>
+      <div class="ch-browser-ask">{{i file-up 14}}<span>网页在请求一个文件</span><button type="button" class="ch-btn ch-btn--secondary ch-btn--sm">选择…</button></div>
+      <div class="ch-browser-ask">{{i shield-question 14}}<span>developer.example.com 想要 显示通知</span><button type="button" class="ch-btn ch-btn--secondary ch-btn--sm">阻止</button><button type="button" class="ch-btn ch-btn--primary ch-btn--sm">允许</button></div>
+      <ul class="ch-browser-downloads">
+        <li>{{i download 13}}<span class="ch-browser-download-name">错误码对照表.xlsx</span><span>2.4 MB / 3.1 MB</span></li>
+        <li>{{i download 13}}<span class="ch-browser-download-name">refresh-token-sequence.png</span><span>等待批准中</span><button type="button" class="ch-btn ch-btn--secondary ch-btn--sm">丢弃</button><button type="button" class="ch-btn ch-btn--secondary ch-btn--sm">保留</button></li>
+        <li>{{i download 13}}<span class="ch-browser-download-name">产品手册 apv 10.5.pdf</span><span>3.1 MB</span><button type="button" class="ch-icon-btn ch-icon-btn--sm" aria-label="在文件夹中显示">{{i folder-open 13}}</button></li>
+      </ul>
+    </div>
+  </div>
+</demo>

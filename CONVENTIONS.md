@@ -78,7 +78,7 @@
 | stacked-bar | ch-stack | line-chart | ch-lines | sparkline | ch-spark |
 | bar-list | ch-barlist | parts-bar | ch-parts | heatmap | ch-heat |
 | histogram | ch-histo | chart-parts | ch-figure、ch-legend、ch-charttip | logo | （底座 ch-logo、ch-hubmark）ch-brand |
-| illustration | ch-illo | file-icon | ch-filetype | | |
+| illustration | ch-illo | file-icon | ch-filetype | browser | ch-browser |
 
 ## 底座里已有的东西（直接用，不要再造）
 

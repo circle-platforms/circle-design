@@ -1,0 +1,47 @@
+/* The workbench's built-in browser, a mode of its drawer. Its tabs are the drawer's tabs, its first row the drawer's bar
+   (back, forward, reload or stop, the address, take over, the menu), the page stands in the drawer's page frame and find
+   is the search field's find bar. These are its own parts. */
+
+/* The address: inside the small input box, the field and, while the field shows the page's own address, that address
+   drawn over it as Chrome writes it: the host in the text colour, the rest quieter. */
+.ch-browser-url { position: relative; display: flex; flex: 1; align-items: center; min-width: 0; height: 100%; }
+.ch-browser-url > input { flex: 1; min-width: 0; height: 100%; margin: 0; padding: 0; border: 0; outline: 0; background: transparent; color: var(--text-primary); font: var(--t-caption); }
+.ch-browser-url > input::placeholder { color: var(--text-tertiary); opacity: 1; }
+.ch-browser-url:has(> .ch-browser-url-display) > input { color: transparent; }
+.ch-browser-url-display { position: absolute; inset: 0; display: flex; align-items: center; overflow: hidden; color: var(--text-tertiary); font: var(--t-caption); white-space: pre; pointer-events: none; }
+.ch-browser-url-display > b { flex: 0 1 auto; min-width: 0; overflow: hidden; color: var(--text-primary); font-weight: 400; text-overflow: ellipsis; }
+.ch-browser-url-display > span { flex: 0 1000 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+
+/* How the page is reached, before its address: a lock, a workspace file, or "not secure" in the quiet colour; a
+   certificate error, or a page not secure where it should be, in the warning colour (warn). */
+.ch-browser-security { display: inline-flex; flex: none; align-items: center; gap: 5px; color: var(--text-tertiary); font: var(--t-caption); white-space: nowrap; }
+.ch-browser-security--warn { color: var(--status-warn-text); }
+
+/* The menu's zoom row, as Chrome's: its name, then out, the percentage (which resets it) and in. */
+.ch-browser-zoom { display: flex; align-items: center; gap: 2px; padding: 2px 2px 2px 10px; color: var(--text-secondary); font: var(--t-caption); }
+.ch-browser-zoom-label { flex: 1; margin-right: 12px; }
+.ch-browser-zoom > [role="menuitem"] { display: inline-flex; justify-content: center; width: auto; min-width: 30px; height: 28px; min-height: 0; padding: 0 6px; }
+.ch-browser-zoom > .ch-browser-zoom-value { min-width: 52px; font-variant-numeric: tabular-nums; }
+
+/* A page that could not be reached: under the error state's words, the code the browser gave, quiet. */
+.ch-browser-error-code { margin: 0; color: var(--text-tertiary); font: var(--t-caption); overflow-wrap: anywhere; }
+
+/* Pointing at an element: the page as a picture, what is under the pointer ringed in the information colour (placed by
+   the product in the picture's own percentages), and a floating hint at the bottom saying what it is, with a way out. */
+.ch-browser-pick { position: absolute; inset: 0; overflow: hidden; background: var(--surface-1); outline: none; }
+.ch-browser-pick-box { position: absolute; box-sizing: border-box; border: 1px solid var(--status-info); background: color-mix(in srgb, var(--status-info) 16%, transparent); pointer-events: none; }
+.ch-browser-pick-hint { position: absolute; bottom: 10px; left: 50%; translate: -50% 0; display: flex; align-items: center; gap: 6px; max-width: calc(100% - 24px); padding: 3px 4px 3px 8px; border-radius: var(--radius-md); background: var(--surface-3); box-shadow: var(--shadow-popover); color: var(--text-secondary); font: var(--t-caption); animation: ch-fade var(--dur-base) var(--ease-standard); }
+.ch-browser-pick-hint > svg { flex: none; color: var(--status-info); }
+.ch-browser-pick-hint > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* What the page asks under it, as a browser asks it, which only the person answers: one line with an icon, the page's
+   question and the answers (choose a file; block or allow). It keeps the page's room in a narrow drawer. */
+.ch-browser-ask { display: flex; align-items: center; gap: 8px; min-width: 0; padding: 6px 10px; border-radius: var(--radius-sm); background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line-hairline); color: var(--text-primary); font: var(--t-caption); }
+.ch-browser-ask > svg { flex: none; }
+.ch-browser-ask > span { flex: 1; min-width: 0; }
+
+/* The conversation's downloads under the page: a line each, the icon, the file's name, its state and what can be done. */
+.ch-browser-downloads { display: flex; flex-direction: column; gap: 4px; margin: 0; padding: 0; list-style: none; color: var(--text-tertiary); font: var(--t-caption); }
+.ch-browser-downloads > li { display: flex; align-items: center; gap: 7px; min-width: 0; }
+.ch-browser-downloads > li > svg { flex: none; }
+.ch-browser-download-name { flex: 1; min-width: 0; overflow: hidden; color: var(--text-primary); text-overflow: ellipsis; white-space: nowrap; }
