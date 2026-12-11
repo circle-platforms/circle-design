@@ -56,3 +56,18 @@
     <div class="ch-search-find g-search-find-alone" role="search" aria-label="在网页中查找"><input type="text" aria-label="在网页中查找" placeholder="在网页中查找" value="令牌过期"><span class="ch-search-find-count" role="status">没有匹配项</span><button type="button" class="ch-icon-btn ch-icon-btn--sm" aria-label="上一个匹配" disabled>{{i chevron-up 14}}</button><button type="button" class="ch-icon-btn ch-icon-btn--sm" aria-label="下一个匹配" disabled>{{i chevron-down 14}}</button><button type="button" class="ch-icon-btn ch-icon-btn--sm" aria-label="关闭查找栏">{{i x 13}}</button></div>
   </div>
 </demo>
+
+<demo title="在对话里查找" note="对话上面一条：小号搜索框、找到几处、下一个、关闭，下面一条细线；找到的那条消息四周一圈强调色的线" layout="fill" pad="none">
+  <div class="g-search-convo">
+    <div class="ch-search-band" role="search" aria-label="在对话中查找">
+      <label class="ch-input ch-search ch-input--sm">{{i search 14}}<input type="search" aria-label="查找文字" placeholder="在对话中查找" value="令牌"></label>
+      <span class="ch-search-find-count">2 / 3</span>
+      <button type="button" class="ch-icon-btn ch-icon-btn--sm" aria-label="下一处">{{i arrow-right 13}}</button>
+      <button type="button" class="ch-icon-btn ch-icon-btn--sm" aria-label="关闭查找">{{i x 13}}</button>
+    </div>
+    <div class="g-search-thread">
+      <article class="ch-msg" aria-label="我的消息"><div class="ch-msg-bubble"><p class="ch-msg-text">刷新令牌过期时接口返回 500，应该是 401。</p></div></article>
+      <div class="ch-search-match"><article class="ch-reply" aria-label="Circle 的回复"><div class="ch-reply-body"><p>原因找到了：刷新令牌过期时直接抛出异常，被当成了未知错误。</p></div></article></div>
+    </div>
+  </div>
+</demo>
