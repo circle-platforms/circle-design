@@ -108,6 +108,46 @@
   </div>
 </demo>
 
+<demo title="侧栏的几处" note="新会话页选了项目时，这个项目的标题行是按下的底色（is-target），直到第一条消息建立会话；扩展有状态时，会话列表和底部之间一条细线，下面每个扩展一行状态（ch-wb-side-status）；窄窗口把侧栏放进“导航”对话框时，侧栏右边不画线（ch-wb-nav--dialog）" layout="row" surface="1">
+  <div class="g-wbs-sides">
+    <div class="ch-wb-nav g-wbs-side">
+      <nav class="ch-wb-side" aria-label="导航">
+        <div class="ch-wb-side-scroll">
+          <div class="ch-wb-group"><button type="button" class="ch-wb-group-name" aria-expanded="true">{{i folder-open 13}}<span>docs-site</span></button></div>
+          <a class="ch-wb-session" href="#"><span class="ch-wb-session-name">整理接口规范的章节</span></a>
+          <div class="ch-wb-group is-target"><button type="button" class="ch-wb-group-name" aria-expanded="true">{{i folder-open 13}}<span>circle-auth</span></button><span class="ch-wb-group-actions"><button type="button" class="ch-icon-btn ch-icon-btn--sm" aria-label="在 circle-auth 中新建会话">{{i plus 13}}</button></span></div>
+          <a class="ch-wb-session" href="#"><span class="ch-wb-session-name">补上刷新令牌过期的处理</span></a>
+          <a class="ch-wb-session" href="#"><span class="ch-wb-session-name">登录页的错误提示改成中文</span></a>
+        </div>
+        <div class="ch-wb-side-status" aria-label="扩展状态">
+          <span class="ch-status ch-status--pass" title="github"><span class="ch-dot" aria-hidden="true"></span>已连接：zhangsan</span>
+          <span class="ch-status ch-status--warn" title="hub"><span class="ch-dot" aria-hidden="true"></span>需要重新登录 Hub</span>
+        </div>
+        <div class="ch-wb-side-foot">
+          <div class="ch-wb-brand">{{logo circle 20}}<span class="ch-wb-word">circle</span><button type="button" class="ch-icon-btn ch-icon-btn--sm" aria-label="搜索">{{i search 15}}</button><button type="button" class="ch-icon-btn ch-icon-btn--sm" aria-label="设置">{{i settings-2 15}}</button></div>
+        </div>
+      </nav>
+    </div>
+    <div class="ch-dialog g-wbs-navdialog" role="dialog" aria-labelledby="g-wbs-nav-title">
+      <div class="ch-dialog-head"><h2 class="ch-dialog-title" id="g-wbs-nav-title">导航</h2></div>
+      <div class="ch-dialog-body">
+        <div class="ch-wb-nav ch-wb-nav--dialog g-wbs-side">
+          <nav class="ch-wb-side" aria-label="导航">
+            <div class="ch-wb-side-top">
+              <button type="button" class="ch-wb-sitem">{{i plus}}新会话</button>
+              <a class="ch-wb-sitem" href="#">{{i messages-square}}所有会话</a>
+            </div>
+            <div class="ch-wb-side-scroll">
+              <div class="ch-wb-group"><button type="button" class="ch-wb-group-name" aria-expanded="true"><span>最近</span></button></div>
+              <a class="ch-wb-session" href="#" aria-current="page"><span class="ch-wb-session-name">补上刷新令牌过期的处理</span></a>
+            </div>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </div>
+</demo>
+
 <demo title="顶栏" note="会话页的顶栏：会话标题（点开是会话菜单）和所在的文件夹、分支；页面和新会话的顶栏只写页面的名字（ch-wb-page-title），和会话标题同样的字，不是菜单，放不下时省略" layout="stack" surface="1">
   <div class="g-wbs-heads">
     <header class="ch-wb-head">
