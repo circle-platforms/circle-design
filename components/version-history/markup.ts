@@ -59,3 +59,14 @@ export function versionCompare(p: {
     pick(p.to),
     h('button', { type: 'submit', class: btnClass({ size: 'sm' }) }, icon(COMPARE, { size: 14 }), p.submit));
 }
+
+/** The class of a version history for products that write their own elements: plain has no pick boxes (an entry's own
+ *  versions, or the workbench's list of changes, where each change is a button that opens its content). */
+export function versionsClass({ plain }: { plain?: boolean } = {}): string {
+  return cx('ch-versions', plain && 'ch-versions--plain');
+}
+
+/** A version history's parts: the list, one change with its rail and dot (is-current for the newest), the words (a
+ *  button in the workbench), their head with what changed and who or which title, and the line saying earlier changes
+ *  are left out. */
+export const VERSIONS_PARTS = { list: 'ch-versions-list', item: 'ch-versions-item', rail: 'ch-versions-rail', dot: 'ch-versions-dot', body: 'ch-versions-body', head: 'ch-versions-head', what: 'ch-versions-what', who: 'ch-versions-who', note: 'ch-versions-note', omitted: 'ch-versions-omitted' } as const;

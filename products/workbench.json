@@ -68,6 +68,7 @@
     "knowledge-row",
     "memory-item",
     "source-block",
-    "refusal"
+    "refusal",
+    "version-history"
   ]
 }
