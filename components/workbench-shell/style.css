@@ -66,6 +66,11 @@
 .ch-wb-where > .ch-i:not(:first-child) { margin-left: 4px; }
 .ch-wb-where:hover { color: var(--text-primary); }
 .ch-wb-head-end { margin-left: auto; }
+/* A new session's welcome: Circle's large mark, then the greeting, a project's name in it underlined; under it the same
+   where chip names the folder the session works in (its trust, its name, its path cut at the start), and a quiet line
+   lists the instruction files Circle reads there, each a quiet link that opens it. */
+.ch-wb-greet { margin: 0; color: var(--text-primary); font: 500 calc(24px + var(--type-shift))/1.25 var(--font-sans); letter-spacing: -.03em; text-wrap: balance; }
+.ch-wb-greet-name { text-decoration: underline; text-underline-offset: 4px; }
 /* The side column button says whether the column shows, but it is not a menu: it never looks pressed. */
 .ch-wb .ch-wb-navbtn[aria-expanded="true"]:not(:hover) { background: transparent; color: var(--text-tertiary); }
 .ch-wb-convo { flex: 1; min-height: 0; overflow-y: auto; padding: 12px 28px 24px; }
