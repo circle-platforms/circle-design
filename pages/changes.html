@@ -187,6 +187,7 @@
   <div class="g-change"><span class="g-change-was">来源块的“打开原文”只有链接的写法，工作台由桌面打开原文，只好用自己的按钮；没有给工作台的类名函数</span><span class="g-change-now">“打开原文”也可以是按钮（0.16.0），样子同链接，悬停加下划线；补上 sourcesClass()、sourceClass() 和 SOURCE_PARTS，展开摘录后仍有省略时下面一行“其余内容已省略”用 ch-source-foot；工作台的清单加上 source-block</span></div>
   <div class="g-change"><span class="g-change-was">被拒绝的调用没有给工作台的类名函数：工作台“分享到团队”里的“服务器拒绝了这次分享”和同步设置里的“服务器拒绝了：…”是自己画的</span><span class="g-change-now">补上 refusalClass() 和 REFUSAL_PARTS（0.16.0），两处都用组件库的块和一行；工作台的清单加上 refusal</span></div>
   <div class="g-change"><span class="g-change-was">版本记录只有控制台的标记函数，工作台的“版本记录”对话框是自己画的一列按钮</span><span class="g-change-now">补上 versionsClass() 和 VERSIONS_PARTS（0.16.0）：工作台的版本记录对话框用不带勾选的写法，每次更改是一个按钮，打开那次的内容；工作台的清单加上 version-history</span></div>
+  <div class="g-change"><span class="g-change-was">同步冲突没有给工作台的类名函数，工作台“处理冲突”对话框的填写和预览是自己画的</span><span class="g-change-now">补上 conflictClass() 和 CONFLICT_PARTS（0.16.0），“处理冲突”对话框的填写和预览用它；工作台的清单加上 sync-conflict</span></div>
   <div class="g-change"><span class="g-change-was">字体用系统自带的：SF Pro 与苹方、Segoe UI 与微软雅黑，中文由 Circle CJK 缩到 92%，不带字体文件，各平台长得不一样</span><span class="g-change-now">字体是 IBM Plex Sans、IBM Plex Sans SC 和 IBM Plex Mono（所有者 2026-12-09 定，0.9.0）：文件随包发布，按字符范围分片，页面用到哪片才下载哪片；中文同样缩到 92%；系统字体留作下载完之前的后备</span></div>
   <div class="g-change"><span class="g-change-was">文字规则在旧规范的“文字”一节</span><span class="g-change-now">搬成基础里的“用语”一页，规范只在这里改</span></div>
 </div>

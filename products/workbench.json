@@ -69,6 +69,7 @@
     "memory-item",
     "source-block",
     "refusal",
-    "version-history"
+    "version-history",
+    "sync-conflict"
   ]
 }
