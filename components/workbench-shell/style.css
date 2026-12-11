@@ -93,7 +93,7 @@
 
 /* A page in the main area that lists what it holds (the knowledge, memory and workflows pages, my bot): its top (the page
    head, scopes, search and filters) over what scrolls under it, a hairline under the top; on a narrow window a foot under
-   the list, a hairline above it. */
+   the list, a hairline above it (and so, in a conversation, the unsent messages over the message box). */
 .ch-wb-page-top { box-shadow: inset 0 -1px 0 var(--line-hairline); }
 .ch-wb-page-foot { box-shadow: inset 0 1px 0 var(--line-hairline); }
 /* The page's detail column at its end: the raised ground, a hairline at its start, and its first row a bar (its name, the

@@ -243,6 +243,7 @@
   <div class="g-change"><span class="g-change-was">侧栏会话行的 ⋯ 没有自己的焦点环：工作台给所有按钮的 2 像素外圈会被行的边切掉，工作台就把它去掉了，用键盘聚焦时看不出它在哪</span><span class="g-change-now">会话行的 ⋯ 用键盘聚焦时，焦点环画在按钮里面（0.18.0，向内 2 像素），不被行的边切掉</span></div>
   <div class="g-change"><span class="g-change-was">列表里已经选着的一项（会话正在用的工作树）标题按钮不能再点，产品给不能点的按钮的淡化也落在它身上，读起来像是够不着；工作台自己写规则把它恢复</span><span class="g-change-now">列表行补上已经选着的一项（0.18.0，button.ch-row-title:disabled[aria-current]）：标题不能再点，但不变淡、指针不变；展示站补上示例</span></div>
   <div class="g-change"><span class="g-change-was">输入区下面一行只有按钮式的小标签；新会话页“工作树”的勾选框标签（后面浅一点的分支名、不能勾时变浅）是工作台自己的规则。排队消息每条后面的按钮一直显示，工作台自己写规则让它们悬停时才出现</span><span class="g-change-now">输入区补上（0.18.0）：带勾选框的小标签（label.ch-composer-chip 里放 ch-check-box，后面 small 是浅一点的小字，不能勾时整个标签变浅）；排队消息每条后面的按钮平时不显示，指针或键盘到这一条、或它的菜单开着时才出现</span></div>
+  <div class="g-change"><span class="g-change-was">会话里输入区上面“没发出的消息”那块上面的线是工作台自己的规则</span><span class="g-change-now">它也是页面的底部（0.18.0，WB_PARTS.pageFoot），上面一条细线；规则里写上</span></div>
   <div class="g-change"><span class="g-change-was">字体用系统自带的：SF Pro 与苹方、Segoe UI 与微软雅黑，中文由 Circle CJK 缩到 92%，不带字体文件，各平台长得不一样</span><span class="g-change-now">字体是 IBM Plex Sans、IBM Plex Sans SC 和 IBM Plex Mono（所有者 2026-12-09 定，0.9.0）：文件随包发布，按字符范围分片，页面用到哪片才下载哪片；中文同样缩到 92%；系统字体留作下载完之前的后备</span></div>
   <div class="g-change"><span class="g-change-was">文字规则在旧规范的“文字”一节</span><span class="g-change-now">搬成基础里的“用语”一页，规范只在这里改</span></div>
 </div>
