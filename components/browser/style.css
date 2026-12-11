@@ -51,9 +51,9 @@
 
 /* A page's own dialog over its tab (an alert, a confirmation, a prompt, a certificate to choose): the page as it stopped,
    its picture dimmed (held-screen) on the raised ground, the dialog's small card over it. While Circle answers it, an
-   arrow in the text colour, edged in the page's ground (pointer), glides to where it points and shrinks a little as it
-   presses (is-pressed). */
+   arrow in the text colour, edged in the page's ground (pointer), glides to where it points (the product moves it with
+   the translate property, which the press does not scale) and shrinks a little toward its tip as it presses (is-pressed). */
 .ch-browser-held { position: absolute; inset: 0; display: flex; align-items: flex-start; justify-content: center; padding: 18% 16px 0; overflow: hidden; background: var(--surface-2); }
 .ch-browser-held-screen { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top left; opacity: .45; }
-.ch-browser-pointer { position: absolute; top: -4px; left: -4px; z-index: 2; color: var(--text-primary); fill: currentColor; stroke: var(--surface-1); stroke-width: 1.7; stroke-linejoin: round; filter: drop-shadow(0 1px 1px var(--surface-1)); pointer-events: none; transition: transform var(--dur-emph) var(--ease-standard), scale var(--dur-fast) var(--ease-standard); }
+.ch-browser-pointer { position: absolute; top: -4px; left: -4px; z-index: 2; color: var(--text-primary); fill: currentColor; stroke: var(--surface-1); stroke-width: 1.7; stroke-linejoin: round; filter: drop-shadow(0 1px 1px var(--surface-1)); pointer-events: none; transform-origin: 4px 4px; transition: translate var(--dur-emph) var(--ease-standard), scale var(--dur-fast) var(--ease-standard); }
 .ch-browser-pointer.is-pressed { scale: .85; }

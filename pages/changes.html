@@ -238,6 +238,7 @@
   <div class="g-change"><span class="g-change-was">图标按钮上只有“有新内容”的小点和数量；工作台顶栏里拆到单独窗口的模式，按钮图标下面的小点（颜色、大小、位置）是工作台自己画的</span><span class="g-change-now">图标按钮补上“在单独的窗口中”（0.18.0，iconBtnClass({ away: true })，ch-icon-btn--away）：图标下面一个 4 像素的强调色小点</span></div>
   <div class="g-change"><span class="g-change-was">卡片没有列出“能做的事”的写法：工作台 GitHub 连接的“权限”里 Circle 可以做的事一行一个勾，勾的颜色和排法是工作台自己的规则</span><span class="g-change-now">卡片补上能做的事（0.18.0，CARD_PARTS.checks，ch-card-checks）：每行前面一个强调色的勾，后面是能做的事；测试核对 CARD_PARTS 的每个类名都画在样式里</span></div>
   <div class="g-change"><span class="g-change-was">请求以外写一份访问属于哪个会话没有写法：工作台“外部文件访问”对话框第一行里会话名字的颜色、字重和它和上一行的距离，都是工作台自己的规则</span><span class="g-change-now">权限请求补上（0.18.0，REQUEST_PARTS.scope，ch-request-scope）：盾牌、范围（“仅当前会话”），下面一行是会话的名字（正文色，500），名字很长时在任意处折行</span></div>
+  <div class="g-change"><span class="g-change-was">Circle 的箭头按下时缩小（scale），可产品用 transform 把它移到要点的地方：缩小把这段位移也缩了 15%，箭头按下时跳回左上方，离开按钮（工作台原来的写法就是这样）</span><span class="g-change-now">修正（0.18.0）：箭头由产品用 translate 移过去（按下的缩小不影响它），按下时朝箭头的尖缩小，尖始终在要点的地方；滑动跟着 translate</span></div>
   <div class="g-change"><span class="g-change-was">字体用系统自带的：SF Pro 与苹方、Segoe UI 与微软雅黑，中文由 Circle CJK 缩到 92%，不带字体文件，各平台长得不一样</span><span class="g-change-now">字体是 IBM Plex Sans、IBM Plex Sans SC 和 IBM Plex Mono（所有者 2026-12-09 定，0.9.0）：文件随包发布，按字符范围分片，页面用到哪片才下载哪片；中文同样缩到 92%；系统字体留作下载完之前的后备</span></div>
   <div class="g-change"><span class="g-change-was">文字规则在旧规范的“文字”一节</span><span class="g-change-now">搬成基础里的“用语”一页，规范只在这里改</span></div>
 </div>
