@@ -8,3 +8,5 @@
 .g-wbs-folder { max-width: min(360px, 100%); }
 .g-wbs-path { min-width: 0; overflow: hidden; text-overflow: ellipsis; direction: rtl; text-align: left; }
 .g-wbs-files { display: flex; gap: 10px; }
+.g-wbs-heads { display: flex; flex-direction: column; gap: 10px; width: 100%; }
+.g-wbs-heads > .ch-wb-head { border-radius: 10px; box-shadow: inset 0 0 0 1px var(--line-hairline); }

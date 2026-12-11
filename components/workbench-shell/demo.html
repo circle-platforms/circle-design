@@ -108,6 +108,20 @@
   </div>
 </demo>
 
+<demo title="顶栏" note="会话页的顶栏：会话标题（点开是会话菜单）和所在的文件夹、分支；页面和新会话的顶栏只写页面的名字（ch-wb-page-title），和会话标题同样的字，不是菜单，放不下时省略" layout="stack" surface="1">
+  <div class="g-wbs-heads">
+    <header class="ch-wb-head">
+      <button type="button" class="ch-icon-btn ch-icon-btn--sm" aria-label="显示或隐藏侧边栏">{{i panel-left 16}}</button>
+      <button type="button" class="ch-wb-title" aria-haspopup="menu"><span class="ch-wb-title-text">补上刷新令牌过期的处理</span>{{i chevron-down 14}}</button>
+      <button type="button" class="ch-wb-where" aria-label="位置：circle-auth，分支 feature/login">{{i folder 13}}circle-auth{{i git-branch 13}}feature/login{{i chevron-down 12}}</button>
+    </header>
+    <header class="ch-wb-head">
+      <button type="button" class="ch-icon-btn ch-icon-btn--sm" aria-label="显示或隐藏侧边栏">{{i panel-left 16}}</button>
+      <span class="ch-wb-page-title">知识库</span>
+    </header>
+  </div>
+</demo>
+
 <demo title="新会话的欢迎" note="会话还没有消息时：大号色环、欢迎语（在项目里写项目名，名字下面一条线）；下面是会话所在文件夹的小标签（信任状态、文件夹名、从开头省略的路径），点开是信任设置；连着 Hub 时多一个“我的机器人”；最下一行小字是 Circle 在这个文件夹里读的说明文件，点名字打开" layout="center" surface="1">
   <div class="g-wbs-welcome">
     <span class="ch-logo" data-size="40" aria-hidden="true"></span>
