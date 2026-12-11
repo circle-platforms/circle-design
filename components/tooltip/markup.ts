@@ -1,14 +1,16 @@
-// 悬停提示, the form that needs no script, as the console writes it: a focusable trigger whose title and description carry
-// the explanation, with the bubble inside it. The words come from the caller; this file holds no wording.
+// 悬停提示, the form that needs no script, as the console writes it: a focusable trigger with the bubble inside it, the
+// bubble describing the trigger by reference. The words come from the caller; this file holds no wording.
 import { cx, h, type Child, type El } from '../../lib/markup.ts';
 
 /**
- * A trigger with its tooltip. start: the bubble lines up with the trigger's start instead of its middle. id: the bubble
- * describes the trigger by reference (aria-describedby) and is read; without it the trigger carries the description
- * itself and the bubble is only seen.
+ * A trigger with its tooltip. The trigger is described by the bubble (aria-describedby), so the bubble needs an id no
+ * other element on the page has. The bubble is hidden from assistive technology itself: it is read once, as the
+ * description, and never joins the trigger's name or the reading order. The trigger has no title: a browser would take
+ * it for the trigger's name, so the explanation would be read twice and the visible words not at all, and it would show
+ * its own tooltip over this one. start: the bubble lines up with the trigger's start instead of its middle.
  */
-export function tip(p: { label: Child; text: string; start?: boolean; id?: string; className?: string }): El {
-  return h('span', { class: cx('ch-tip', p.start && 'ch-tip--start', p.className), tabindex: '0', title: p.text, 'aria-description': p.id ? undefined : p.text, 'aria-describedby': p.id },
+export function tip(p: { label: Child; text: string; id: string; start?: boolean; className?: string }): El {
+  return h('span', { class: cx('ch-tip', p.start && 'ch-tip--start', p.className), tabindex: '0', 'aria-describedby': p.id },
     p.label,
-    h('span', { class: 'ch-tip-bubble', id: p.id, role: 'tooltip', 'aria-hidden': p.id ? undefined : 'true' }, p.text));
+    h('span', { class: 'ch-tip-bubble', id: p.id, role: 'tooltip', 'aria-hidden': 'true' }, p.text));
 }

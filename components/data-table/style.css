@@ -13,6 +13,10 @@
 /* A table that is the whole body of a card: the card already frames it. */
 .ch-table-wrap--flush { --table-bg: transparent; border-radius: 0; box-shadow: none; }
 .ch-table-scroll { overflow: auto; overscroll-behavior-x: contain; }
+/* The region takes focus so a keyboard can scroll it; the frame draws the ring, which the frame's clip would cut off the
+   region itself. */
+.ch-table-scroll:focus-visible { outline: none; }
+.ch-table-wrap:has(> .ch-table-scroll:focus-visible) { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 .ch-table-wrap--fixed .ch-table-scroll { max-height: var(--table-max, 320px); }
 
 .ch-table { width: 100%; border-collapse: separate; border-spacing: 0; font: var(--t-small); color: var(--text-primary); }

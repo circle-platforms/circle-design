@@ -17,10 +17,11 @@
     "有没保存的修改时，Esc 和“取消”不直接关：写明原因，出现“放弃修改”，按钮位置提前留好不跳动。"
   ],
   "a11y": [
-    "用原生 dialog 与 showModal（或按钮上的 command=\"show-modal\"），不加 role=\"dialog\"、aria-modal、焦点陷阱或自写的 Esc 处理。",
-    "aria-labelledby 指向标题（一级标题）；autofocus 放在第一个字段，危险确认里放在安全的按钮上。",
-    "关闭焦点由浏览器还给打开它的按钮；用 closedby 选择能不能点外面关闭（工作台切换同步方式的确认对话框不能点外面关闭）。",
-    "控制台没有脚本也能用：对话框由网址片段打开（链接到 #编号），Esc 或“关闭”退回原来的网址；打开时背后的页面不可操作，Tab 只在对话框里循环。",
+    "两种形态做得到的不一样。原生 dialog（工作台）：用 showModal（或按钮上的 command=\"show-modal\"）打开，背后的页面不可操作、Tab 只在对话框里、Esc 关闭、关闭后焦点回到打开它的按钮，都由浏览器做，所以不加 role=\"dialog\"、aria-modal、焦点陷阱或自写的 Esc 处理。",
+    "网址片段对话框（控制台）：链接到 #编号 打开，“关闭”链接到 #_。只有标记和样式时，它只是盖在页面上的一层：背后的页面仍能操作，Tab 能离开它，Esc 不关闭，所以 fragmentDialog() 只写 role=\"dialog\" 和 aria-labelledby，不写 aria-modal。",
+    "网址片段对话框的模态由产品脚本补上，产品必须做：打开时给背后的页面设 inert，同时在卡片上加 aria-modal=\"true\"，关闭时一起去掉；Tab 在框内循环；Esc 关闭并退回原来的网址；焦点移到卡片上，关闭后回到打开它的链接。控制台的 interaction.ts 做了这些。",
+    "aria-labelledby 指向标题（fragmentDialog() 给标题的编号是“对话框编号-title”）；autofocus 放在第一个字段，危险确认里放在安全的按钮上。",
+    "原生 dialog 关闭后焦点由浏览器还给打开它的按钮；用 closedby 选择能不能点外面关闭（工作台切换同步方式的确认对话框不能点外面关闭）。",
     "拦下关闭时，焦点移到“放弃修改”，它用 aria-describedby 关联那句说明。"
   ],
   "states": [

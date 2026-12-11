@@ -93,25 +93,28 @@ test('field: the label wraps the name, the box and the error; a title only when 
   assert.equal(toHtml(field({ label: 'N', title: 'hint', control: raw('<textarea rows="2"></textarea>'), error: raw('<span class="ch-field-error">x</span>') })), '<label class="ch-field" title="hint"><span class="ch-field-label">N</span><span class="ch-input"><textarea rows="2"></textarea></span><span class="ch-field-error">x</span></label>');
 });
 
-test('tip: described by its own words, or by the bubble when it has an id', () => {
-  assert.equal(toHtml(tip({ start: true, label: 'L', text: 'a "b"' })), '<span class="ch-tip ch-tip--start" tabindex="0" title="a &quot;b&quot;" aria-description="a &quot;b&quot;">L<span class="ch-tip-bubble" role="tooltip" aria-hidden="true">a &quot;b&quot;</span></span>');
-  assert.equal(toHtml(tip({ start: true, id: 'h', label: 'T', text: 'x' })), '<span class="ch-tip ch-tip--start" tabindex="0" title="x" aria-describedby="h">T<span class="ch-tip-bubble" id="h" role="tooltip">x</span></span>');
-  assert.match(toHtml(tip({ start: true, className: 'ch-capacity-value', label: '1 KB', text: '1,024 字节' })), /^<span class="ch-tip ch-tip--start ch-capacity-value" tabindex="0"/);
+test('tip: the bubble describes the trigger by reference and is never read on its own', () => {
+  assert.equal(toHtml(tip({ start: true, id: 'h', label: 'L', text: 'a "b"' })), '<span class="ch-tip ch-tip--start" tabindex="0" aria-describedby="h">L<span class="ch-tip-bubble" id="h" role="tooltip" aria-hidden="true">a &quot;b&quot;</span></span>');
+  assert.match(toHtml(tip({ start: true, id: 's', className: 'ch-capacity-value', label: '1 KB', text: '1,024 字节' })), /^<span class="ch-tip ch-tip--start ch-capacity-value" tabindex="0"/);
+  assert.doesNotMatch(toHtml(tip({ id: 'x', label: 'L', text: 't' })), /aria-description|title=/);
 });
 
-test('fragment dialog, with and without a form', () => {
-  const plain = toHtml(fragmentDialog({ id: 'd', label: '确认', title: '确认', body: 'x', close: '关闭' }));
-  assert.equal(plain, '<div class="ch-dialog-layer" id="d"><div class="ch-dialog" role="dialog" aria-modal="true" aria-label="确认"><div class="ch-dialog-head"><h2 class="ch-dialog-title">确认</h2></div><div class="ch-dialog-body">x</div><div class="ch-dialog-foot"><a class="ch-btn ch-btn--secondary" href="#_">关闭</a></div></div></div>');
-  const form = toHtml(fragmentDialog({ id: 'd', label: 'T', title: 'T', level: 3, body: '', close: 'Close', form: { action: '/a', multipart: true } }));
-  assert.match(form, /^<div class="ch-dialog-layer" id="d"><div class="ch-dialog" role="dialog" aria-modal="true" aria-label="T"><form method="post" action="\/a" enctype="multipart\/form-data"><div class="ch-dialog-head"><h3 class="ch-dialog-title">T<\/h3>/);
+test('fragment dialog: named by its title, not marked modal; with and without a form', () => {
+  const plain = toHtml(fragmentDialog({ id: 'd', title: '确认', body: 'x', close: '关闭' }));
+  assert.equal(plain, '<div class="ch-dialog-layer" id="d"><div class="ch-dialog" role="dialog" aria-labelledby="d-title"><div class="ch-dialog-head"><h2 class="ch-dialog-title" id="d-title">确认</h2></div><div class="ch-dialog-body">x</div><div class="ch-dialog-foot"><a class="ch-btn ch-btn--secondary" href="#_">关闭</a></div></div></div>');
+  const form = toHtml(fragmentDialog({ id: 'd', title: 'T', level: 3, body: '', close: 'Close', form: { action: '/a', multipart: true } }));
+  assert.match(form, /^<div class="ch-dialog-layer" id="d"><div class="ch-dialog" role="dialog" aria-labelledby="d-title"><form method="post" action="\/a" enctype="multipart\/form-data"><div class="ch-dialog-head"><h3 class="ch-dialog-title" id="d-title">T<\/h3>/);
+  assert.doesNotMatch(plain + form, /aria-modal/);
 });
 
-test('table and naming the tables that still carry the placeholder', () => {
+test('table: the frame clips, the named region inside it scrolls, the caption names the table; naming the placeholders', () => {
   const t = toHtml(table({ label: '表格', view: 'runs', columns: [{ head: '名称' }, { head: '次数', num: true }], rows: [{ cells: [{ value: 'a' }, { value: '1,200', num: true }], selected: true, href: '/r/1' }] }));
-  assert.equal(t, '<div class="ch-table-wrap" tabindex="0" role="region" aria-label="表格"><table class="ch-table" data-view="runs"><thead><tr><th scope="col">名称</th><th scope="col" class="is-num">次数</th></tr></thead><tbody><tr class="is-selected" aria-selected="true" data-row-href="/r/1"><td>a</td><td class="is-num">1,200</td></tr></tbody></table></div>');
-  const named = nameTables(t + t.replace('aria-label="表格"', 'aria-label="已命名"'), '任务 <近期>', '表格');
-  assert.equal(named.split('<caption class="ch-visually-hidden">任务 &lt;近期&gt;</caption>').length, 2);
-  assert.ok(named.includes('aria-label="已命名"'));
+  assert.equal(t, '<div class="ch-table-wrap"><div class="ch-table-scroll" tabindex="0" role="region" aria-label="表格"><table class="ch-table" data-view="runs"><caption class="ch-visually-hidden">表格</caption><thead><tr><th scope="col">名称</th><th scope="col" class="is-num">次数</th></tr></thead><tbody><tr class="is-selected" aria-selected="true" data-row-href="/r/1"><td>a</td><td class="is-num">1,200</td></tr></tbody></table></div></div>');
+  const other = toHtml(table({ label: '已命名', columns: [{ head: '名称' }], rows: [{ cells: [{ value: 'b' }] }] }));
+  const named = nameTables(t + other, '任务 <近期>', '表格');
+  assert.equal(named.split('aria-label="任务 &lt;近期&gt;"><table class="ch-table" data-view="runs"><caption class="ch-visually-hidden">任务 &lt;近期&gt;</caption>').length, 2);
+  assert.ok(named.includes('aria-label="已命名"><table class="ch-table"><caption class="ch-visually-hidden">已命名</caption>'));
+  assert.ok(!named.includes('表格'));
 });
 
 test('crumbs: levels as links, the page as a link to itself; data-collapse only when asked', () => {
