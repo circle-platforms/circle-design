@@ -13,6 +13,18 @@
 .ch-card-foot a:not([class]) { color: var(--text-link); }
 .ch-card-note { margin: 0; font: var(--t-small); color: var(--text-tertiary); }
 
+/* The workbench's connection cards (an extension, GitHub, the Hub): the head begins with the thing's mark in a tile, then
+   its name with its state or its scope and version under it, and ends with its switch; the body stacks the words, a code
+   to type, the actions and the messages. */
+.ch-card-mark { display: grid; place-items: center; flex: none; width: 38px; height: 38px; border-radius: var(--radius-md); background: var(--surface-hover); color: var(--text-primary); }
+.ch-card-mark > :is(.ch-i, svg) { width: 21px; height: 21px; }
+.ch-card-head:has(> :is(.ch-card-mark, .ch-card-titles)) { align-items: center; gap: 12px 14px; padding-top: 18px; }
+.ch-card-titles { display: flex; flex: 1 1 190px; flex-direction: column; align-items: flex-start; gap: 5px; min-width: 0; }
+.ch-card-titles > .ch-card-title { font: var(--t-body-strong); }
+.ch-card-titles > .ch-card-meta { margin: 0; }
+.ch-card-body--stack { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+.ch-card-body--stack > * { max-width: 100%; }
+
 /* Rows of a flush body: one link a row, the thing's name as text, what it owes at the end. */
 .ch-card-list { display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; }
 .ch-card-row { display: flex; align-items: flex-start; gap: 12px; min-width: 0; padding: 12px 20px; color: inherit; text-decoration: none; transition: background-color var(--dur-fast) var(--ease-standard); }

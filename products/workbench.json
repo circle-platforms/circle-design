@@ -64,6 +64,7 @@
     "confirm-dialog",
     "copy-button",
     "popover",
-    "file-icon"
+    "file-icon",
+    "card"
   ]
 }
