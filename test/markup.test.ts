@@ -443,3 +443,36 @@ test('file types: the class helper reads the same table as the gallery script', 
   assert.deepEqual(fileKind('docs/'), { kind: 'folder', ext: '' });
   assert.deepEqual(fileKind('Makefile'), { kind: 'other', ext: '' });
 });
+
+test('the workbench knowledge page\'s class helpers name classes their style sheets draw', async () => {
+  const { readFileSync } = await import('node:fs');
+  const m = async (id: string) => import(`../components/${id}/markup.ts`);
+  const entry = await m('knowledge-row');
+  assert.equal(entry.entriesClass(), 'ch-entries');
+  assert.equal(entry.entryClass({ compact: true, selected: true }), 'ch-entry ch-entry--compact is-selected');
+  assert.equal(entry.entryStateClass('pending'), 'ch-entry-state ch-entry-state--pending');
+  assert.equal(entry.entryStateClass(), 'ch-entry-state');
+  const memory = await m('memory-item');
+  assert.equal(`${memory.memoriesClass()} > ${memory.memoryClass()}`, 'ch-memories > ch-memory');
+  assert.equal((await m('source-block')).sourceClass({ wrap: true, compact: true }), 'ch-source ch-source--wrap ch-source--compact');
+  assert.equal((await m('source-block')).sourcesClass(), 'ch-sources');
+  assert.equal((await m('refusal')).refusalClass({ line: true }), 'ch-refusal ch-refusal--line');
+  assert.equal((await m('version-history')).versionsClass({ plain: true }), 'ch-versions ch-versions--plain');
+  assert.equal((await m('sync-conflict')).conflictClass(), 'ch-conflict');
+  assert.equal((await m('page-header')).pageHeadClass(), 'ch-page-head');
+  const sets: [string, string][] = [
+    ['knowledge-row', 'ENTRY_PARTS'],
+    ['memory-item', 'MEMORY_PARTS'],
+    ['source-block', 'SOURCE_PARTS'],
+    ['refusal', 'REFUSAL_PARTS'],
+    ['version-history', 'VERSIONS_PARTS'],
+    ['sync-conflict', 'CONFLICT_PARTS'],
+    ['page-header', 'PAGE_HEAD_PARTS'],
+  ];
+  for (const [id, name] of sets) {
+    const parts = (await m(id))[name] as Record<string, string>;
+    assert.ok(parts && Object.keys(parts).length, `${id}: ${name}`);
+    const css = readFileSync(new URL(`../components/${id}/style.css`, import.meta.url), 'utf8');
+    for (const value of Object.values(parts)) assert.match(css, new RegExp(`\\.${value}\\b`), `${id}: ${value}`);
+  }
+});

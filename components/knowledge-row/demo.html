@@ -39,44 +39,89 @@
   </ul>
 </demo>
 
-<demo title="Circle 工作台：知识库的列表" note="类型、状态、来源数和位置写在一行；文件夹和来源只写类型和位置，用图标区分" layout="stack">
-  <ul class="ch-entries area-knowledge" data-ch-entries aria-label="知识">
-    <li class="ch-entry" data-state="folder">
+<demo title="Circle 工作台：知识库的列表" note="整列是 listbox，每行是一个 option 按钮：点一行或用 ↑ ↓ 选中，只有选中的一行在 Tab 顺序里；类型、状态、来源数和位置写在一行，位置太长时在末尾截短；文件夹和来源只写类型和位置，用图标区分" layout="stack">
+  <div class="ch-entries area-knowledge g-entry-list" role="listbox" aria-label="知识">
+    <button type="button" role="option" class="ch-entry" aria-selected="false" tabindex="-1" data-state="folder">
       <span class="ch-entry-mark" aria-hidden="true">{{i folder 15}}</span>
-      <div class="ch-entry-main">
-        <a class="ch-entry-title" href="#">刷新令牌</a>
-        <div class="ch-entry-meta"><span>文件夹</span><span>我的 › 接口规范 › 认证</span></div>
-      </div>
-    </li>
-    <li class="ch-entry is-selected" data-state="verified">
+      <span class="ch-entry-main"><span class="ch-entry-title">刷新令牌</span><span class="ch-entry-meta"><span>文件夹</span><span class="ch-entry-path">我的 › 接口规范 › 认证</span></span></span>
+    </button>
+    <button type="button" role="option" class="ch-entry" aria-selected="true" tabindex="0" data-state="verified">
       <span class="ch-entry-mark" aria-hidden="true"><span class="ch-dot ch-dot--pass"></span></span>
-      <div class="ch-entry-main">
-        <a class="ch-entry-title" href="#" aria-current="true">登录接口在会话过期时返回 401</a>
-        <div class="ch-entry-meta"><span>知识</span><span class="ch-entry-state ch-entry-state--pass"><span class="ch-dot"></span>已验证</span><span>来源 2</span><span>我的 › 接口规范 › 认证</span></div>
-      </div>
-    </li>
-    <li class="ch-entry" data-state="conflict">
+      <span class="ch-entry-main"><span class="ch-entry-title">登录接口在会话过期时返回 401</span><span class="ch-entry-meta"><span>知识</span><span class="ch-entry-state ch-entry-state--pass"><span class="ch-dot"></span>已验证</span><span>来源 2</span><span class="ch-entry-path">我的 › 接口规范 › 认证</span></span></span>
+    </button>
+    <button type="button" role="option" class="ch-entry" aria-selected="false" tabindex="-1" data-state="conflict">
       <span class="ch-entry-mark" aria-hidden="true"><span class="ch-dot ch-dot--warn"></span></span>
-      <div class="ch-entry-main">
-        <a class="ch-entry-title" href="#">访问令牌有效期 30 分钟</a>
-        <div class="ch-entry-meta"><span>知识</span><span class="ch-entry-state ch-entry-state--warn"><span class="ch-dot"></span>有冲突</span><span>来源 1</span><span>我的 › 接口规范 › 认证</span></div>
-      </div>
-    </li>
-    <li class="ch-entry" data-state="pending">
+      <span class="ch-entry-main"><span class="ch-entry-title">访问令牌有效期 30 分钟</span><span class="ch-entry-meta"><span>知识</span><span class="ch-entry-state ch-entry-state--warn"><span class="ch-dot"></span>有冲突</span><span>来源 1</span><span class="ch-entry-path">我的 › 接口规范 › 认证</span></span></span>
+    </button>
+    <button type="button" role="option" class="ch-entry" aria-selected="false" tabindex="-1" data-state="pending">
       <span class="ch-entry-mark" aria-hidden="true"><span class="ch-dot ch-dot--pending"></span></span>
-      <div class="ch-entry-main">
-        <a class="ch-entry-title" href="#">上传文件的大小上限是 20 MB</a>
-        <div class="ch-entry-meta"><span>知识</span><span class="ch-entry-state ch-entry-state--pending"><span class="ch-dot"></span>待验证</span><span>我的 › 接口规范 › 上传</span></div>
-      </div>
-    </li>
-    <li class="ch-entry" data-state="source">
+      <span class="ch-entry-main"><span class="ch-entry-title">上传文件的大小上限是 20 MB，更大的文件在写入服务器之前就以错误 413 拒绝</span><span class="ch-entry-meta"><span>知识</span><span class="ch-entry-state ch-entry-state--pending"><span class="ch-dot"></span>待验证</span><span class="ch-entry-path">我的 › 接口规范 › 上传 › 大文件 › 分片上传 › 断点续传</span></span></span>
+    </button>
+    <button type="button" role="option" class="ch-entry" aria-selected="false" tabindex="-1" data-state="source">
       <span class="ch-entry-mark" aria-hidden="true">{{i file-text 15}}</span>
-      <div class="ch-entry-main">
-        <a class="ch-entry-title" href="#">错误码对照表.xlsx</a>
-        <div class="ch-entry-meta"><span>来源</span><span>我的 › 接口规范</span></div>
+      <span class="ch-entry-main"><span class="ch-entry-title">错误码对照表.xlsx</span><span class="ch-entry-meta"><span>来源</span><span class="ch-entry-path">我的 › 接口规范</span></span></span>
+    </button>
+    <button type="button" role="option" class="ch-entry" aria-selected="false" tabindex="-1" data-state="deleted">
+      <span class="ch-entry-mark" aria-hidden="true"><span class="ch-dot"></span></span>
+      <span class="ch-entry-main"><span class="ch-entry-title">订单接口支持批量取消</span><span class="ch-entry-meta"><span>知识</span><span class="ch-entry-state"><span class="ch-dot"></span>已删除</span><span class="ch-entry-path">我的 › 接口规范 › 订单</span></span></span>
+    </button>
+  </div>
+</demo>
+
+<demo title="Circle 工作台：知识的详情" note="知识库右侧一栏里选中的那一条：类型与状态、标题、位置与更新时间、正文、来源和最多三条版本记录，操作在底部；和记忆页的详情是同一个样子。没有选中时只写一行" layout="stack" surface="2">
+  <section class="ch-entry-detail g-entry-detail" aria-labelledby="g-entry-d-title">
+    <p class="ch-entry-tags"><span>知识</span><span class="ch-entry-state ch-entry-state--pass"><span class="ch-dot"></span>已验证</span></p>
+    <h3 class="ch-entry-heading" id="g-entry-d-title">登录接口在会话过期时返回 401</h3>
+    <p class="ch-entry-where">我的 › 接口规范 › 认证 · 今天 10:24 更新</p>
+    <p class="g-entry-body">会话过期时，登录接口返回 401，错误码写在响应体里；客户端回到登录页。</p>
+    <section class="ch-entry-section" aria-labelledby="g-entry-d-src">
+      <h4 class="ch-entry-label" id="g-entry-d-src">来源 · 2</h4>
+      <ul class="ch-sources">
+        <li><figure class="ch-source">
+          <figcaption class="ch-source-head"><span class="ch-source-loc"><span class="ch-source-file">错误码对照表.xlsx</span><span class="ch-source-at">第 12–14 行</span></span><button type="button" class="ch-source-open">打开原文{{i arrow-up-right 12}}</button></figcaption>
+          <blockquote class="ch-source-quote">「E1042 会话令牌过期：客户端用刷新令牌换取新令牌；刷新令牌也过期时，接口返回 401。」</blockquote>
+        </figure></li>
+        <li><figure class="ch-source">
+          <figcaption class="ch-source-head"><span class="ch-source-loc"><span class="ch-source-file">认证说明.md</span><span class="ch-source-at">第 40 行</span></span><span class="ch-source-at">无法打开</span></figcaption>
+          <blockquote class="ch-source-quote">「会话过期时返回 401。」</blockquote>
+        </figure></li>
+      </ul>
+    </section>
+    <section class="ch-entry-section" aria-labelledby="g-entry-d-history"><h4 class="ch-entry-label" id="g-entry-d-history">版本记录</h4><p>最新内容 · 第 1 次更改</p><p>先前内容 · 第 2 次更改</p></section>
+    <footer class="ch-entry-foot">
+      <button type="button" class="ch-btn ch-btn--secondary ch-btn--sm">版本记录</button>
+      <button type="button" class="ch-btn ch-btn--secondary ch-btn--sm">分享到团队…</button>
+      <button type="button" class="ch-btn ch-btn--secondary ch-btn--sm">更多</button>
+      <button type="button" class="ch-btn ch-btn--primary ch-btn--sm">编辑…</button>
+    </footer>
+  </section>
+  <p class="ch-entry-none g-entry-detail">选择内容以查看来源和操作</p>
+</demo>
+
+<demo title="Circle 工作台：修改知识" note="新建、编辑、移动、删除都走对话框：先填写，点“检查更改”后预览换上来，写出标题、将要保存的正文和说明，主按钮写这次的动作" layout="stack" surface="1">
+  <div class="g-entry-dialogs">
+    <div class="ch-dialog g-entry-dialog" role="group" aria-labelledby="g-entry-f-title">
+      <div class="ch-dialog-head"><div class="ch-dialog-titles"><p class="ch-dialog-title" id="g-entry-f-title">修改本机内容</p></div></div>
+      <div class="ch-dialog-body">
+        <div class="ch-entry-fields">
+          <label class="ch-field"><span class="ch-field-label">内容</span><textarea class="ch-control" rows="4">会话过期时，登录接口返回 401，错误码写在响应体里。</textarea></label>
+        </div>
       </div>
-    </li>
-  </ul>
+      <div class="ch-dialog-foot"><button type="button" class="ch-btn ch-btn--secondary ch-btn--sm">取消</button><button type="button" class="ch-btn ch-btn--primary ch-btn--sm">检查更改</button></div>
+    </div>
+    <div class="ch-dialog g-entry-dialog" role="group" aria-labelledby="g-entry-p-title">
+      <div class="ch-dialog-head"><div class="ch-dialog-titles"><p class="ch-dialog-title" id="g-entry-p-title">修改本机内容</p></div></div>
+      <div class="ch-dialog-body">
+        <div class="ch-entry-preview">
+          <p class="ch-entry-preview-title">登录接口在会话过期时返回 401</p>
+          <pre class="ch-entry-preview-text">会话过期时，登录接口返回 401，错误码写在响应体里。
+客户端回到登录页。</pre>
+          <p>确认后将保存已检查的本机内容</p>
+        </div>
+      </div>
+      <div class="ch-dialog-foot"><button type="button" class="ch-btn ch-btn--secondary ch-btn--sm">取消</button><button type="button" class="ch-btn ch-btn--primary ch-btn--sm">确认保存</button></div>
+    </div>
+  </div>
 </demo>
 
 <demo title="状态变化" note="点按钮模拟在工作台处理完冲突：整行高亮一次，圆点跳变，状态文字模糊交叉切换" layout="stack" replay>

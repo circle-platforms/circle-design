@@ -53,7 +53,9 @@
 /* A row whose checkbox is checked takes the tint without script too. */
 .ch-table tbody tr:has(> .ch-table-check > .ch-table-checkbox:checked) td { background: color-mix(in srgb, var(--area) 8%, transparent); }
 .ch-table tbody tr:has(> .ch-table-check > .ch-table-checkbox:checked):hover td { background: color-mix(in srgb, var(--area) 12%, transparent); }
-.ch-table[data-table-select] tbody tr { cursor: pointer; }
+.ch-table[data-table-select] tbody tr, .ch-table tbody tr[tabindex] { cursor: pointer; }
+/* A row that is itself the target (the workbench's table of workflows: the row takes the keyboard, Enter opens it). */
+.ch-table tbody tr[tabindex]:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -2px; }
 .ch-table .is-num { text-align: right; font: var(--t-num); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .ch-table th.is-num { font: var(--t-label); letter-spacing: var(--t-label-ls); }
 .ch-table .is-nowrap { white-space: nowrap; max-width: none; }

@@ -26,10 +26,10 @@
   </ul>
 </demo>
 
-<demo title="工作台：知识详情的来源" note="标题写“来源 · 2”；每条一行名字与位置、打开原文，下面是加了引号的摘录，超过 3 行收起" layout="stack" surface="2">
+<demo title="工作台：知识详情的来源" note="标题写“来源 · 2”；每条一行名字与位置、打开原文（按钮，由桌面打开），下面是加了引号的摘录，超过 3 行收起；读不到的写“无法打开”" layout="stack" surface="2">
   <ul class="ch-sources" aria-label="来源 · 2">
     <li><figure class="ch-source">
-      <figcaption class="ch-source-head"><span class="ch-source-loc"><span class="ch-source-file">接口规范.pdf</span><span class="ch-source-at">第 40–44 行</span></span><a class="ch-source-open" href="#">打开原文{{i arrow-up-right 12}}</a></figcaption>
+      <figcaption class="ch-source-head"><span class="ch-source-loc"><span class="ch-source-file">接口规范.pdf</span><span class="ch-source-at">第 40–44 行</span></span><button type="button" class="ch-source-open">打开原文{{i arrow-up-right 12}}</button></figcaption>
       <blockquote class="ch-source-quote" data-clamp>「刷新令牌只能使用一次。客户端用它换取新的访问令牌时，服务器同时签发新的刷新令牌，旧的立即失效。若同一个刷新令牌被使用两次，服务器认为它已泄露：这一用户的全部令牌都会被收回，并<mark>返回 401</mark>，要求重新登录。刷新令牌本身的有效期是 14 天，过期后同样返回 401。客户端不应在本地保存过期的令牌，也不应自动重试刷新；遇到 401 时直接回到登录页，并保留用户尚未提交的输入。」</blockquote>
       <button type="button" class="ch-source-more" aria-expanded="false" hidden>展开摘录</button>
     </figure></li>

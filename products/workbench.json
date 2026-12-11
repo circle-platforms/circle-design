@@ -65,6 +65,12 @@
     "copy-button",
     "popover",
     "file-icon",
-    "card"
+    "card",
+    "knowledge-row",
+    "memory-item",
+    "source-block",
+    "refusal",
+    "version-history",
+    "sync-conflict"
   ]
 }

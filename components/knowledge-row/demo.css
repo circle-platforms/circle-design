@@ -1,2 +1,7 @@
 .g-entry-live { display: flex; flex-direction: column; gap: 12px; }
 .g-entry-card { width: 100%; max-width: 260px; }
+.g-entry-list { width: 100%; max-width: 640px; margin-inline: auto; }
+.g-entry-detail { width: 100%; max-width: 380px; margin-inline: auto; }
+.g-entry-body { margin: 6px 0 0; font: var(--t-body); color: var(--text-primary); }
+.g-entry-dialogs { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; width: 100%; }
+.g-entry-dialog { width: 100%; max-width: none; }
