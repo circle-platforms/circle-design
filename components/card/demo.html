@@ -59,3 +59,7 @@
 <demo title="工作台的连接卡" note="扩展页和设置里的连接：标志块、名称和状态、开关；正文叠放说明和操作" layout="stack" surface="1">
   <section class="ch-card"><div class="ch-card-head"><span class="ch-card-mark">{{i blocks 21}}</span><div class="ch-card-titles"><h2 class="ch-card-title">浏览器</h2><span class="ch-card-meta">工作区 · 1.4.0</span></div><label class="ch-switch"><input type="checkbox" switch role="switch" class="ch-switch-ctl" checked aria-label="启用 浏览器"></label></div><div class="ch-card-body ch-card-body--stack"><p class="ch-card-note">在抽屉里打开网页，Circle 可以看页面、点按钮、填表单。</p><button type="button" class="ch-btn ch-btn--secondary ch-btn--sm">打开设置</button></div></section>
 </demo>
+
+<demo title="连接能做的事" note="连接卡的“权限”里列出 Circle 可以做的事：每行前面一个强调色的勾" layout="stack" surface="1">
+  <section class="ch-card"><div class="ch-card-head"><h2 class="ch-card-title">权限</h2></div><div class="ch-card-body ch-card-body--stack"><p class="ch-card-note">Circle 使用已连接的 GitHub 凭据操作当前工作区的仓库，允许的操作由 GitHub 权限决定。</p><p class="ch-card-note">Circle 可以做的事</p><ul class="ch-card-checks"><li>{{i check 14}}<span>读取拉取请求检查结果</span></li><li>{{i check 14}}<span>读取失败的 CI 日志</span></li><li>{{i check 14}}<span>经审批后重试失败的 CI 任务</span></li></ul></div></section>
+</demo>

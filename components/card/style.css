@@ -23,6 +23,10 @@
 .ch-card-titles > .ch-card-title { font: var(--t-body-strong); }
 .ch-card-titles > .ch-card-meta { margin: 0; }
 .ch-card-body--stack { display: flex; flex-direction: column; gap: 12px; }
+/* What a connection lets Circle do, as a list: each line a check in the emphasis colour, then what it may do. */
+.ch-card-checks { display: flex; flex-direction: column; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.ch-card-checks > li { display: flex; align-items: flex-start; gap: 8px; min-width: 0; }
+.ch-card-checks > li > svg { flex: none; margin-top: 2px; color: var(--area-knowledge); }
 /* Blocks (a banner, a form, a row of actions) take the body's width; a lone button or link keeps its own. */
 .ch-card-body--stack > :is(a, button) { align-self: flex-start; max-width: 100%; }
 

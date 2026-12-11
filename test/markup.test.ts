@@ -485,6 +485,7 @@ test('the workbench knowledge page\'s class helpers name classes their style she
     ['workbench-shell', 'WB_PARTS'],
     ['split-pane', 'SPLIT_PARTS'],
     ['dialog', 'DIALOG_PARTS'],
+    ['card', 'CARD_PARTS'],
   ];
   for (const [id, name] of sets) {
     const parts = (await m(id))[name] as Record<string, string>;
