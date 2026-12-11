@@ -139,3 +139,33 @@
 @media (forced-colors: active) {
   .ch-menu-item:is(:hover, :focus, .is-active) { forced-color-adjust: none; background: Highlight; color: HighlightText; }
 }
+
+/* Menus built by a menu library (the workbench's Radix menus): the items are its elements with a menuitem role and no
+   class, the item under the pointer or the arrow keys is marked data-highlighted, a disabled one data-disabled, and the
+   separators have the separator role. They look the same as the items above. */
+.ch-menu :where([role="menuitem"], [role="menuitemcheckbox"], [role="menuitemradio"]) {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 30px;
+  padding: 5px 8px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-primary);
+  font: var(--t-small);
+  text-align: start;
+  text-decoration: none;
+  cursor: pointer;
+  user-select: none;
+  outline: none;
+  transition: background-color var(--dur-fast) var(--ease-standard), color var(--dur-fast) var(--ease-standard);
+}
+.ch-menu :where([role^="menuitem"])[data-highlighted] { background: var(--surface-pressed); }
+.ch-menu :where([role^="menuitem"]):focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -2px; }
+.ch-menu :where([role^="menuitem"]) > svg { width: 14px; height: 14px; flex: none; color: var(--text-tertiary); }
+.ch-menu :where([role^="menuitem"])[data-highlighted] > svg { color: var(--text-secondary); }
+.ch-menu :where([role^="menuitem"])[data-disabled] { opacity: .45; cursor: not-allowed; background: transparent; }
+.ch-menu :where([role="separator"]) { height: 1px; margin: 4px -4px; border: 0; background: var(--line-hairline); flex: none; }

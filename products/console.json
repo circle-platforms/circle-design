@@ -37,6 +37,7 @@
     "bulk-bar",
     "banner",
     "toast",
-    "code-block"
+    "code-block",
+    "card"
   ]
 }

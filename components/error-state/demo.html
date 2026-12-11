@@ -41,6 +41,24 @@
   </div>
 </demo>
 
+<demo title="视图出错" note="一个视图画不出来时只换掉它自己：说明其他视图和在跑的工作都还在；调用栈原样折叠在下面，等宽、可选中" layout="stack" replay>
+  <div class="ch-error ch-error--framed ch-m-stagger" role="alert">
+    <h3 class="ch-error-title">终端无法显示</h3>
+    <p class="ch-error-text">其他视图和正在运行的工作都保留着。</p>
+    <div class="ch-error-actions">
+      <button type="button" class="ch-btn ch-btn--secondary ch-btn--sm">重试这个视图</button>
+      <button type="button" class="ch-btn ch-btn--ghost ch-btn--sm">{{i copy 14}}复制诊断信息</button>
+    </div>
+    <details class="ch-error-more">
+      <summary>{{i chevron-right 12}}诊断信息</summary>
+      <pre>TypeError: Cannot read properties of undefined (reading 'cols')
+    at fitTerminal (terminal.tsx:212:31)
+    at TerminalView (terminal.tsx:88:5)
+    at renderWithHooks (react-dom.development.js:16305:18)</pre>
+    </details>
+  </div>
+</demo>
+
 <demo title="部分失败" note="列出失败的那几项和原因，只重试失败的" layout="stack" replay>
   <div class="ch-error ch-error--framed ch-m-stagger">
     <h3 class="ch-error-title">{{i circle-alert 16}}读取了 40 个文件，3 个没有读到</h3>

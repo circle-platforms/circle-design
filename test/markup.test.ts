@@ -213,3 +213,48 @@ test('every gallery case renders', async () => {
   }
   assert.ok(count >= 5);
 });
+
+test('class functions for the workbench\'s own elements', async () => {
+  const { tooltipClass } = await import('../components/tooltip/markup.ts');
+  const { kbdClass } = await import('../components/kbd/markup.ts');
+  const { toastClass, toastsClass } = await import('../components/toast/markup.ts');
+  const { bannerClass } = await import('../components/banner/markup.ts');
+  const { linkClass } = await import('../components/link/markup.ts');
+  const { searchClass } = await import('../components/search-field/markup.ts');
+  const { tagClass } = await import('../components/tag/markup.ts');
+  const { fileClass } = await import('../components/file-chip/markup.ts');
+  const { progressClass } = await import('../components/progress/markup.ts');
+  const { spinnerClass } = await import('../components/spinner/markup.ts');
+  assert.equal(tooltipClass(), 'ch-tooltip');
+  assert.equal(tooltipClass({ below: true }), 'ch-tooltip ch-tooltip--below');
+  assert.equal(kbdClass({ size: 'sm' }), 'ch-kbd ch-kbd--sm');
+  assert.equal(toastClass(), 'ch-toast');
+  assert.equal(toastsClass({ inline: true }), 'ch-toasts ch-toasts--inline');
+  assert.equal(bannerClass({ tone: 'warn' }), 'ch-banner ch-banner--warn');
+  assert.equal(bannerClass({ tone: 'neutral', page: true }), 'ch-banner ch-banner--page');
+  assert.equal(linkClass({ quiet: true, size: 'sm' }), 'ch-link ch-link--quiet ch-link--sm');
+  assert.equal(searchClass(), 'ch-input ch-search');
+  assert.equal(tagClass({ mono: true }), 'ch-tag ch-tag--mono');
+  assert.equal(fileClass({ narrow: true }), 'ch-file ch-file--narrow');
+  assert.equal(fileClass({ size: 'sm' }), 'ch-file ch-file--sm');
+  const { chipClass, chipRowClass } = await import('../components/filter-chip/markup.ts');
+  assert.equal(`${chipRowClass()} > ${chipClass()}`, 'ch-chip-row > ch-chip');
+  assert.equal(progressClass({ size: 'lg' }), 'ch-progress ch-progress--lg');
+  assert.equal(spinnerClass({ size: 'sm', kind: 'ring' }), 'ch-spinner ch-spinner--sm ch-spinner--ring');
+  const { menuClass, menuItemClass, MENU_PARTS } = await import('../components/dropdown-menu/markup.ts');
+  assert.equal(menuClass(), 'ch-float ch-menu');
+  assert.equal(menuItemClass({ danger: true }), 'ch-menu-item ch-menu-item--danger');
+  assert.equal(MENU_PARTS.heading, 'ch-menu-heading');
+  const { errorClass, ERROR_PARTS } = await import('../components/error-state/markup.ts');
+  assert.equal(errorClass({ inline: true, framed: true }), 'ch-error ch-error--inline ch-error--framed');
+  assert.equal(ERROR_PARTS.title, 'ch-error-title');
+  // Every part class a banner or an error state hands out is one its style sheet draws.
+  const { BANNER_PARTS } = await import('../components/banner/markup.ts');
+  const { readFileSync } = await import('node:fs');
+  const { meterClass, METER_PARTS } = await import('../components/meter/markup.ts');
+  assert.equal(meterClass({ thin: true }), 'ch-meter ch-meter--thin');
+  for (const [id, parts] of [['banner', BANNER_PARTS], ['error-state', ERROR_PARTS], ['meter', METER_PARTS]] as const) {
+    const css = readFileSync(new URL(`../components/${id}/style.css`, import.meta.url), 'utf8');
+    for (const name of Object.values(parts)) assert.match(css, new RegExp(`\\.${name}\\b`), `${id}: ${name}`);
+  }
+});

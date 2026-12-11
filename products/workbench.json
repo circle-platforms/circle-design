@@ -11,6 +11,20 @@
     "empty-state",
     "description-list",
     "section",
-    "page-header"
+    "page-header",
+    "kbd",
+    "toast",
+    "banner",
+    "error-state",
+    "link",
+    "text-field",
+    "search-field",
+    "tag",
+    "filter-chip",
+    "file-chip",
+    "progress",
+    "meter",
+    "spinner",
+    "dropdown-menu"
   ]
 }

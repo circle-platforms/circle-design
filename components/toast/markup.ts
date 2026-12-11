@@ -15,3 +15,14 @@ export function toast(p: { tone?: keyof typeof ICONS; text: Child; hint?: Child;
     icon(ICONS[tone], { size: 16, className: 'ch-toast-icon' }),
     h('div', { class: 'ch-toast-body' }, h('p', { class: 'ch-toast-text' }, p.text), p.hint == null ? null : h('p', { class: 'ch-toast-hint' }, p.hint)));
 }
+
+/** The class of a toast and of the stack that holds them, for products that write their own elements; the tone goes on
+ *  the toast as data-tone (pass, fail, warn, info, neutral). inline: a stack in the page's flow, not a floating one. */
+export function toastClass(): string {
+  return 'ch-toast';
+}
+export function toastsClass({ inline }: { inline?: boolean } = {}): string {
+  return inline ? 'ch-toasts ch-toasts--inline' : 'ch-toasts';
+}
+/** The names of a toast's parts, for products that write them: the body holds the text and the hint, the action follows it. */
+export const TOAST_PARTS = { icon: 'ch-toast-icon', body: 'ch-toast-body', text: 'ch-toast-text', hint: 'ch-toast-hint', action: 'ch-toast-action', close: 'ch-toast-close' } as const;

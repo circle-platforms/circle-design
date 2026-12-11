@@ -11,3 +11,14 @@ export function chipLinks(p: { label: string; items: readonly ChipLink[] }): El 
     // The space keeps the name and the number apart in the text read aloud; between flex items it takes no room.
     item.count === undefined || item.count === null ? null : [' ', h('span', { class: 'ch-chip-count' }, item.count)])));
 }
+
+/** The class of a filter chip, for products that write their own element: a button with aria-pressed, or a link with
+ *  aria-current. */
+export function chipClass(): string {
+  return 'ch-chip';
+}
+
+/** The class of a row of filter chips (a group with a label). */
+export function chipRowClass(): string {
+  return 'ch-chip-row';
+}

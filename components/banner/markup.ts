@@ -19,3 +19,11 @@ export function banner(p: { tone?: BannerTone; title?: Child; text: Child; actio
       h('p', { class: 'ch-banner-body' }, p.title == null ? null : [h('strong', { class: 'ch-banner-title' }, p.title), ' '], h('span', { class: 'ch-banner-text' }, p.text)),
       p.actions == null ? null : h('div', { class: 'ch-banner-actions' }, p.actions)));
 }
+
+/** The class of a banner, for products that write their own element. page: it runs the page's whole width. */
+export function bannerClass({ tone, page }: { tone?: BannerTone; page?: boolean } = {}): string {
+  return cx('ch-banner', tone && tone !== 'neutral' && `ch-banner--${tone}`, page && 'ch-banner--page');
+}
+
+/** The classes of a banner's parts, in the order banner() writes them: in > icon, body (title, text), actions, close. */
+export const BANNER_PARTS = { in: 'ch-banner-in', icon: 'ch-banner-icon', body: 'ch-banner-body', title: 'ch-banner-title', text: 'ch-banner-text', actions: 'ch-banner-actions', close: 'ch-banner-close' } as const;

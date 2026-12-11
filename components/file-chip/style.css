@@ -44,3 +44,12 @@ a.ch-file:hover .ch-file-name { color: var(--text-link); }
 .ch-files { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
 .ch-files > li { display: contents; }
 .ch-file--narrow { max-width: 220px; }
+/* Small: in a composer's strip of attachments or under a message, among small text. A name that opens the file is a
+   button with the name's class. */
+.ch-file--sm { gap: 5px; height: 24px; padding: 0 7px 0 6px; border-radius: var(--radius-sm); font: var(--t-caption); }
+.ch-file--sm > .ch-i { width: 13px; height: 13px; }
+.ch-file--sm:has(.ch-file-remove, .ch-file-retry) { padding-right: 2px; }
+.ch-file--sm .ch-file-remove, .ch-file--sm .ch-file-retry { height: 20px; min-width: 20px; padding: 0 3px; }
+.ch-file--sm .ch-file-remove > .ch-i { width: 12px; height: 12px; }
+button.ch-file-name { padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: start; cursor: pointer; }
+button.ch-file-name:hover { color: var(--text-link); }

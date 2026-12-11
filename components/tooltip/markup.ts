@@ -14,3 +14,9 @@ export function tip(p: { label: Child; text: string; id: string; start?: boolean
     p.label,
     h('span', { class: 'ch-tip-bubble', id: p.id, role: 'tooltip', 'aria-hidden': 'true' }, p.text));
 }
+
+/** The class of a tooltip, for products that write their own element (the workbench's Radix tooltips). below: it hangs
+ *  under its trigger. */
+export function tooltipClass({ below }: { below?: boolean } = {}): string {
+  return below ? 'ch-tooltip ch-tooltip--below' : 'ch-tooltip';
+}
