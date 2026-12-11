@@ -42,8 +42,8 @@ export function inputClass({ size }: { size?: 'sm' } = {}): string {
 
 /** The class of a bare input or textarea drawn as the input box itself, for products that write the control with no box
  *  around it. sm: the small height; block: the whole width. */
-export function controlClass({ size, block }: { size?: 'sm'; block?: boolean } = {}): string {
-  return cx('ch-control', size === 'sm' && 'ch-control--sm', block && 'ch-control--block');
+export function controlClass({ size, block, code }: { size?: 'sm'; block?: boolean; code?: boolean } = {}): string {
+  return cx('ch-control', size === 'sm' && 'ch-control--sm', block && 'ch-control--block', code && 'ch-control--code');
 }
 
 /** The classes of a field's parts: a label above, the control, then a hint, an error or a count. */

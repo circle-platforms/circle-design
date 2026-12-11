@@ -112,6 +112,9 @@
 .ch-control:hover { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--line-control) 55%, var(--text-secondary)); }
 .ch-control:focus { box-shadow: inset 0 0 0 1px var(--focus-ring), 0 0 0 3px color-mix(in srgb, var(--focus-ring) 22%, transparent); }
 textarea.ch-control { padding: 7px 10px; line-height: 20px; resize: vertical; overflow-wrap: anywhere; }
+/* Code, or a long draft typed as it is (the workbench's draft editor): the monospace face, its lines and spaces kept. */
+.ch-control--code { font: var(--t-code); }
+textarea.ch-control--code { padding: 10px 12px; line-height: calc(20px + var(--type-shift)); white-space: pre-wrap; overflow-wrap: anywhere; tab-size: 2; }
 .ch-control:is([aria-invalid="true"], :user-invalid) { box-shadow: inset 0 0 0 1px var(--status-fail); }
 .ch-control:is([aria-invalid="true"], :user-invalid):focus { box-shadow: inset 0 0 0 1px var(--status-fail), 0 0 0 3px color-mix(in srgb, var(--status-fail) 20%, transparent); }
 .ch-control[readonly] { background: transparent; box-shadow: inset 0 0 0 1px var(--line-hairline); }
