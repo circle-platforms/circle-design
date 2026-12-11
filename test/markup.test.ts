@@ -294,6 +294,20 @@ test('form without sections: fields two to a row, one across it, a part folded a
   assert.match(toHtml(formFold({ title: 'T', open: true, children: '' })), /^<details class="ch-form-fold" open><summary>/);
 });
 
+test('who it is shared with, without script: radio choices, the one asking for a member opens its field', async () => {
+  const { shareAudience } = await import('../components/share-panel/markup.ts');
+  const out = toHtml(shareAudience({ name: 'audience', label: '分享给', people: raw('<label>M</label>'), modes: [{ value: 'member', name: '指定成员', desc: 'd', people: true, checked: true }, { value: 'administrators', name: '全体管理员', icon: raw('<i></i>') }] }));
+  assert.match(out, /^<div class="ch-share-audience"><div class="ch-share-modes" role="radiogroup" aria-label="分享给"><label class="ch-share-mode ch-share-mode--people"><input type="radio" name="audience" value="member" checked><span class="ch-share-mode-icon"><svg class="ch-i" width="14" height="14"[^>]*>.+?<\/svg><\/span><span class="ch-share-mode-text"><span class="ch-share-mode-name">指定成员<\/span><span class="ch-share-mode-desc">d<\/span><\/span><\/label>/);
+  assert.match(out, /<label class="ch-share-mode"><input type="radio" name="audience" value="administrators"><span class="ch-share-mode-icon"><i><\/i><\/span><span class="ch-share-mode-text"><span class="ch-share-mode-name">全体管理员<\/span><\/span><\/label><\/div><div class="ch-share-people-wrap"><div class="ch-share-people-inner"><label>M<\/label><\/div><\/div><\/div>$/);
+});
+
+test('a date range without script: from and to as two boxes named beside them, for the page\'s filter form', async () => {
+  const { dateRangeFields } = await import('../components/date-range/markup.ts');
+  assert.equal(toHtml(dateRangeFields({ label: '自定义时间范围', from: { label: '从', name: 'from', value: '2026-11-01', placeholder: '2026-11-01' }, to: { label: '到', name: 'to', attrs: { 'aria-invalid': 'true' } } })),
+    '<span class="ch-daterange-fields" role="group" aria-label="自定义时间范围"><label class="ch-toolbar-field">从<input class="ch-control" name="from" value="2026-11-01" placeholder="2026-11-01" autocomplete="off"></label><label class="ch-toolbar-field">到<input class="ch-control" name="to" value="" autocomplete="off" aria-invalid="true"></label></span>');
+  assert.match(toHtml(dateRangeFields({ from: { label: 'a', name: 'f' }, to: { label: 'b', name: 't' } })), /^<span class="ch-daterange-fields"><label/);
+});
+
 test('every gallery case renders', async () => {
   const { readdirSync, existsSync } = await import('node:fs');
   let count = 0;

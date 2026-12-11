@@ -55,6 +55,8 @@
     "version-history",
     "confirm-dialog",
     "accordion",
-    "form"
+    "form",
+    "date-range",
+    "share-panel"
   ]
 }

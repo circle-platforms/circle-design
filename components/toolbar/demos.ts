@@ -3,6 +3,7 @@ import { h } from '../../lib/markup.ts';
 import { pageTabs } from '../tabs/markup.ts';
 import { button } from '../button/markup.ts';
 import { selectBox } from '../text-field/markup.ts';
+import { dateRangeFields } from '../date-range/markup.ts';
 import { toolbarField, toolbarFilters } from './markup.ts';
 
 const input = (name: string, placeholder?: string) => h('input', { class: 'ch-control', name, placeholder });
@@ -16,8 +17,7 @@ export const cases = {
         toolbarField({ label: '成员', control: input('user') }),
         toolbarField({ label: '工具', control: selectBox({ select: h('select', { name: 'tool' }, h('option', { value: '', selected: true }, '全部工具'), h('option', { value: 'query' }, '查询工作流'), h('option', { value: 'upload' }, '上传文件')) }) }),
         toolbarField({ label: '任务', control: input('run') }),
-        toolbarField({ label: '从', control: input('from', '2026-11-01') }),
-        toolbarField({ label: '到', control: input('to') }),
+        dateRangeFields({ from: { label: '从', name: 'from', placeholder: '2026-11-01' }, to: { label: '到', name: 'to' } }),
         button({ type: 'submit', children: '筛选' }),
       ] })),
     h('p', { class: 'ch-toolbar-result' }, '本页 ', h('b', null, '50'), ' 条 · 新的在前')),
