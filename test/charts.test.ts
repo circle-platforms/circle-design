@@ -114,3 +114,9 @@ test('a stat led by a dot: the dot and the name on one centred line; rows of sta
   assert.match(css, /\.ch-stat-label\.has-lead \{ display: flex; align-items: center; gap: var\(--space-2\); \}/);
   assert.match(css, /\.ch-stats \+ \.ch-stats \{ margin-top: var\(--space-2\); \}/);
 });
+
+test('a legible figure\'s table view is a legible table', () => {
+  const out = toHtml(chart({ ...words, kind: 'bar', title: 'T', legible: true, points: [{ label: 'a', values: [1] }], series: [{ name: 'n' }] }));
+  assert.match(out, /<details class="ch-figure-tableview"><summary>以表格查看<\/summary><div class="ch-table-wrap ch-table-wrap--legible">/);
+  assert.match(toHtml(chart({ ...words, kind: 'bar', title: 'T', points: [{ label: 'a', values: [1] }], series: [{ name: 'n' }] })), /<summary>以表格查看<\/summary><div class="ch-table-wrap">/);
+});

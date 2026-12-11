@@ -51,10 +51,11 @@ export function legend(items: readonly { name: Child; s?: string; value?: Child 
   return h('ul', { class: cx('ch-legend', line && 'ch-legend--line') }, items.map((item) => h('li', { class: 'ch-legend-item', 'data-s': item.s }, item.name, item.value == null ? null : [' ', h('b', null, item.value)])));
 }
 
-/** The same numbers as a table, named by the chart, behind a summary that opens it without a script. */
-export function tableView(label: string, name: string, head: readonly string[], rows: readonly (readonly Child[])[], numeric: readonly number[] = []): El {
+/** The same numbers as a table, named by the chart, behind a summary that opens it without a script; legible as the
+ *  figure is. */
+export function tableView(label: string, name: string, head: readonly string[], rows: readonly (readonly Child[])[], numeric: readonly number[] = [], legible = false): El {
   return h('details', { class: 'ch-figure-tableview' }, h('summary', null, label),
-    table({ label: name, columns: head.map((name, i) => ({ head: name, num: numeric.includes(i) })), rows: rows.map((row) => ({ cells: row.map((value, i) => ({ value, num: numeric.includes(i) })) })) }));
+    table({ label: name, legible, columns: head.map((name, i) => ({ head: name, num: numeric.includes(i) })), rows: rows.map((row) => ({ cells: row.map((value, i) => ({ value, num: numeric.includes(i) })) })) }));
 }
 
 /** One readout: when, then each value with its name; extra lines after. */
@@ -140,7 +141,7 @@ export function chart(p: FigureText & { kind: 'bar' | 'line'; points: readonly C
   return h('figure', { class: figureClass(p), 'data-chart': '' },
     head(p, series.length < 2 ? null : legend(series.map((s) => ({ name: s.name, s: s.s })), !bar)),
     h('div', { class: 'ch-figure-body' }, h('div', { class: 'ch-figure-plot' }, h('svg', svgAttrs(W, H, p.title), grid, marks, dates, names, keys, targets), tips)),
-    tableView(p.tableLabel, p.title, [p.axisLabel, ...series.map((s) => s.column ?? s.name)], points.map((point) => [point.label, ...point.values.map(fmt)]), series.map((_, k) => k + 1)));
+    tableView(p.tableLabel, p.title, [p.axisLabel, ...series.map((s) => s.column ?? s.name)], points.map((point) => [point.label, ...point.values.map(fmt)]), series.map((_, k) => k + 1), p.legible));
 }
 
 /** The parts of one whole: a thin bar of segments by their counts, the legend with the values, the same as a table. */
@@ -156,7 +157,7 @@ export function parts(p: FigureText & { rows: readonly { name: string; value: nu
     head(p, null),
     h('svg', { class: 'ch-parts ch-parts--svg', viewBox: '0 0 100 8', preserveAspectRatio: 'none', role: 'img', 'aria-label': p.title }, segments),
     legend(p.rows.map((row) => ({ name: row.name, s: row.s, value: p.format(row.value) }))),
-    tableView(p.tableLabel, p.title, p.head, p.rows.map((row) => [row.name, p.format(row.value)]), [1]));
+    tableView(p.tableLabel, p.title, p.head, p.rows.map((row) => [row.name, p.format(row.value)]), [1], p.legible));
 }
 
 /** One line of a curve. A null value is an interval nobody has a reading for: the line breaks there, never drawn as 0. */
@@ -201,7 +202,7 @@ function gaps(series: readonly CurveSeries[], count: number): [number, number][]
 /** A line that may break, with readouts and a table like chart()'s. */
 export function curve(input: Curve): El {
   const lineLegend = input.series.length < 2 ? null : legend(input.series.map((s) => ({ name: s.name, s: s.s })), true);
-  const fallback = input.table ? tableView(input.tableLabel, input.title, input.table.head, input.table.rows, input.table.numeric) : null;
+  const fallback = input.table ? tableView(input.tableLabel, input.title, input.table.head, input.table.rows, input.table.numeric, input.legible) : null;
   if (!input.series.some((line) => line.values.some((value) => value !== null)) && !input.points?.length) {
     const moments = (input.marks ?? []).filter((mark) => mark.label);
     return h('figure', { class: figureClass(input) }, head(input, lineLegend), input.empty,
@@ -281,5 +282,5 @@ export function timeline(p: FigureText & {
             h('rect', { class: 'ch-figure-hit', x: 0, y, width, height: row }, h('title', null, text)));
         })),
       readouts(p.spans.map((span) => { const r = p.readout(span); return { when: span.label, rows: [{ value: r.value, name: r.name }], lines: r.lines }; })))),
-    tableView(p.tableLabel, p.title, p.table.head, p.table.rows, p.table.numeric));
+    tableView(p.tableLabel, p.title, p.table.head, p.table.rows, p.table.numeric, p.legible));
 }
