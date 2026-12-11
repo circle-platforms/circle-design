@@ -458,6 +458,7 @@ test('the workbench knowledge page\'s class helpers name classes their style she
   assert.equal((await m('refusal')).refusalClass({ line: true }), 'ch-refusal ch-refusal--line');
   assert.equal((await m('version-history')).versionsClass({ plain: true }), 'ch-versions ch-versions--plain');
   assert.equal((await m('sync-conflict')).conflictClass(), 'ch-conflict');
+  assert.equal((await m('page-header')).pageHeadClass(), 'ch-page-head');
   const sets: [string, string][] = [
     ['knowledge-row', 'ENTRY_PARTS'],
     ['memory-item', 'MEMORY_PARTS'],
@@ -465,6 +466,7 @@ test('the workbench knowledge page\'s class helpers name classes their style she
     ['refusal', 'REFUSAL_PARTS'],
     ['version-history', 'VERSIONS_PARTS'],
     ['sync-conflict', 'CONFLICT_PARTS'],
+    ['page-header', 'PAGE_HEAD_PARTS'],
   ];
   for (const [id, name] of sets) {
     const parts = (await m(id))[name] as Record<string, string>;
