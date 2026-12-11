@@ -137,6 +137,9 @@ a.ch-table-title:hover { color: var(--text-link); text-decoration: none; }
   .ch-table-wrap--tight:not(.ch-table-wrap--fold) .ch-table { width: 100%; }
   .ch-table-wrap--tight:not(.ch-table-wrap--fold) .ch-table :is(th, td) { padding-left: 8px; padding-right: 8px; }
   .ch-table-wrap--tight:not(.ch-table-wrap--fold) .ch-table thead th { white-space: normal; text-wrap: balance; vertical-align: bottom; }
+  /* Fitted to the region, a cell that may break anywhere would let its column shrink to a letter ("Ci / rc / le"): its
+     words stay whole, and a table whose words do not fit scrolls. */
+  .ch-table-wrap--tight.ch-table-wrap--content:not(.ch-table-wrap--fold) .ch-table td:not(.is-nowrap, .is-num) { overflow-wrap: break-word; }
 }
 
 @media (forced-colors: active) {
