@@ -1,3 +1,6 @@
 .g-form-wrap { max-width: 860px; margin: 0 auto; }
 .g-form-card { width: 250px; gap: 0; }
 
+.g-form-scroll { width: 100%; max-height: 300px; overflow: auto; border-radius: var(--radius-md); }
+.g-form-scroll:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.g-form-plain { display: flex; flex-direction: column; gap: 16px; }

@@ -84,3 +84,16 @@
     </form>
   </div>
 </demo>
+
+<demo title="表单之外的操作行" note="不用 ch-form 的表单（控制台的条目与记忆编辑器）也用这一行：表单在区域里滚动时它留在底部，底色就是它所在的底色（--ground），不用另设 --form-ground；所在的底色不同时，在外层设 --form-ground" layout="stack">
+  <div class="g-form-scroll" tabindex="0" role="region" aria-label="编辑记忆">
+    <form class="g-form-plain" action="#">
+      <label class="ch-field"><span class="ch-field-label">标题</span><span class="ch-input"><input name="title" value="会话偏好"></span></label>
+      <label class="ch-field"><span class="ch-field-label">文件夹</span><span class="ch-input"><input name="path" value="/接口规范/认证"></span></label>
+      <label class="ch-field"><span class="ch-field-label">正文</span><span class="ch-input"><textarea name="markdown" rows="6">先在测试环境跑一遍，再合并。
+回复用中文，代码注释用英文。
+提交前先跑单元测试。</textarea></span></label>
+      <div class="ch-form-actions"><span class="ch-form-note">保存时检查大小，版本变化时拒绝覆盖</span><a class="ch-btn ch-btn--secondary" href="#">取消并返回</a><button type="button" class="ch-btn ch-btn--primary">保存记忆</button></div>
+    </form>
+  </div>
+</demo>
