@@ -63,6 +63,13 @@
 .ch-menu-sep { height: 1px; margin: 4px -4px; border: 0; background: var(--line-hairline); flex: none; }
 .ch-menu-empty { padding: 14px 10px 16px; font: var(--t-small); color: var(--text-tertiary); text-align: center; text-wrap: pretty; }
 .ch-menu-empty strong { display: block; margin-bottom: 2px; color: var(--text-secondary); font-weight: 500; }
+/* A long menu (the projects a new session can start in) can begin with a search row: its icon and a borderless field
+   over a hairline, out to the menu's edges. The items below filter as it is typed in; with no match the menu says so
+   (ch-menu-empty). */
+.ch-menu-search { display: flex; align-items: center; gap: 8px; margin: -4px -4px 4px; padding: 8px 10px; box-shadow: inset 0 -1px 0 var(--line-hairline); color: var(--text-tertiary); }
+.ch-menu-search > .ch-i { flex: none; width: 14px; height: 14px; }
+.ch-menu-search > input { flex: 1; min-width: 0; padding: 0; border: 0; outline: 0; background: transparent; color: var(--text-primary); font: inherit; }
+.ch-menu-search > input::placeholder { color: var(--text-tertiary); opacity: 1; }
 .ch-menu-foot { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 4px -4px -4px; padding: 7px 12px; box-shadow: inset 0 1px 0 var(--line-hairline); font: var(--t-num-small); color: var(--text-tertiary); }
 .ch-menu-foot kbd { font: inherit; color: var(--text-secondary); }
 

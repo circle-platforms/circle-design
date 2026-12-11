@@ -104,6 +104,20 @@
   </div>
 </demo>
 
+<demo title="能搜索的长菜单" note="工作台新会话选项目的菜单：顶上一行搜索，边输入边筛出下面的项；没有匹配时写明" layout="row">
+  <div class="ch-float ch-menu" aria-hidden="true">
+    <div class="ch-menu-search">{{i search 14}}<input aria-label="搜索项目" placeholder="搜索项目" value="auth"></div>
+    <div class="ch-menu-list">
+      <div class="ch-menu-item is-active">{{i folder 14}}<span class="ch-menu-label">circle-auth</span><span class="ch-menu-meta">~/code</span></div>
+      <div class="ch-menu-item">{{i folder 14}}<span class="ch-menu-label">auth-gateway</span><span class="ch-menu-meta">~/work</span></div>
+    </div>
+  </div>
+  <div class="ch-float ch-menu" aria-hidden="true">
+    <div class="ch-menu-search">{{i search 14}}<input aria-label="搜索项目" placeholder="搜索项目" value="billing"></div>
+    <p class="ch-menu-empty" role="status">没有匹配的项目</p>
+  </div>
+</demo>
+
 <demo title="菜单库写出的菜单" note="工作台用 Radix 写菜单：项目只有 menuitem 角色、没有类名，当前项标 data-highlighted，停用的标 data-disabled，分隔线是 separator 角色；外面一层用 menuClass()，样子和上面一样" layout="stack">
   {{case dropdown-menu/roles}}
 </demo>
