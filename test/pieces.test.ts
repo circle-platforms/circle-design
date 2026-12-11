@@ -182,3 +182,8 @@ test('a value that could not be read is written 未知 in the secondary colour a
   const { cssFor } = await import('../lib/render.mjs');
   assert.match(cssFor([]), /\n\.ch-unknown \{ color: var\(--text-secondary\); font-weight: 600; \}/);
 });
+
+test('words that report a failure where no component says it read in the failure colour (ch-failed)', async () => {
+  const { cssFor } = await import('../lib/render.mjs');
+  assert.match(cssFor([]), /\n\.ch-failed \{ color: var\(--status-fail-text\); \}/);
+});
