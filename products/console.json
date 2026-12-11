@@ -17,6 +17,8 @@
     "page-header",
     "breadcrumb",
     "section",
-    "list-row"
+    "list-row",
+    "activity-feed",
+    "source-block"
   ]
 }

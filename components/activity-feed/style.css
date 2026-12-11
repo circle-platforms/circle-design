@@ -7,8 +7,10 @@
 
 .ch-feed-item { --pad: 6px; position: relative; display: flex; align-items: flex-start; gap: 10px; padding: var(--pad) 8px; margin: 0 -8px; border-radius: var(--radius-md); }
 .ch-feed-lead { display: grid; place-items: center; flex: none; width: var(--lead); height: var(--lead); margin-top: -1px; }
-/* A hairline runs from one lead down to the next, stopping 3 px short of each. */
+/* A hairline runs from one lead down to the next, stopping 3 px short of each. Lines without a lead (the console's) have
+   none. */
 .ch-feed-item:not(:last-child)::after { content: ""; position: absolute; left: calc(8px + var(--lead) / 2 - .5px); top: calc(var(--pad) - 1px + var(--lead) + 3px); bottom: calc(3px - var(--pad)); width: 1px; background: var(--line-hairline); }
+.ch-feed-item:not(:has(> .ch-feed-lead))::after { content: none; }
 
 .ch-feed.is-pending .ch-feed-item { opacity: 0; }
 /* First time the feed is seen, its lines rise in one after another (up to ten). */

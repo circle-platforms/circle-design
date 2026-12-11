@@ -18,6 +18,8 @@ import { crumbs } from '../components/breadcrumb/markup.ts';
 import { pageHead, backLink } from '../components/page-header/markup.ts';
 import { section, sectionHead } from '../components/section/markup.ts';
 import { list, listRow, rowParts } from '../components/list-row/markup.ts';
+import { source, sources } from '../components/source-block/markup.ts';
+import { feed } from '../components/activity-feed/markup.ts';
 
 test('text and attribute values are escaped with the five entities', () => {
   assert.equal(toHtml(h('a', { href: `?a=1&b="x"'` }, '<b> & \'q\'')), '<a href="?a=1&amp;b=&quot;x&quot;&#39;">&lt;b&gt; &amp; &#39;q&#39;</a>');
@@ -144,6 +146,19 @@ test('list row: a link title covers the row, one element per fact, the state ove
   // The same inside without the li, for a product's own wrapper (a disclosure's summary).
   assert.equal(toHtml(rowParts({ title: 'T', time: 't' })), '<div class="ch-row-body"><span class="ch-row-title">T</span></div><div class="ch-row-side"><span class="ch-row-time">t</span></div>');
   assert.equal(toHtml(list({ children: [] })), '<ul class="ch-list"></ul>');
+});
+
+test('source: the name and place, the way there with the name for assistive technology, the quotation verbatim', () => {
+  const one = toHtml(source({ wrap: true, file: 'a <b>.txt', at: '第 2 行', open: { href: '/s?x=1&y=2', label: '打开原文', name: 'a <b>.txt · 第 2 行' }, quote: '原样 <引文>', more: raw('<details>t</details>') }));
+  assert.equal(one, '<figure class="ch-source ch-source--wrap"><figcaption class="ch-source-head"><span class="ch-source-loc"><span class="ch-source-file">a &lt;b&gt;.txt</span><span class="ch-source-at">第 2 行</span></span><a class="ch-source-open" href="/s?x=1&amp;y=2">打开原文<svg class="ch-i" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg><span class="ch-visually-hidden">：a &lt;b&gt;.txt · 第 2 行</span></a></figcaption><blockquote class="ch-source-quote">原样 &lt;引文&gt;</blockquote><details>t</details></figure>');
+  // Unreadable: 无法打开 where the way would be; no quotation, no more.
+  assert.equal(toHtml(source({ file: '来源', unavailable: '无法打开' })), '<figure class="ch-source"><figcaption class="ch-source-head"><span class="ch-source-loc"><span class="ch-source-file">来源</span></span><span class="ch-source-at">无法打开</span></figcaption></figure>');
+  assert.equal(toHtml(sources({ items: ['x', 'y'] })), '<ul class="ch-sources"><li>x</li><li>y</li></ul>');
+});
+
+test('feed: one sentence a line, a second line only when given, the time at the end', () => {
+  assert.equal(toHtml(feed({ compact: true, attrs: { 'data-v': '' }, items: [{ text: 'A <1>', time: 't' }, { text: 'B', detail: 'd' }] })),
+    '<div class="ch-feed ch-feed--compact" data-v=""><ol class="ch-feed-list"><li class="ch-feed-item"><div class="ch-feed-body"><p class="ch-feed-text">A &lt;1&gt;</p></div><span class="ch-feed-time">t</span></li><li class="ch-feed-item"><div class="ch-feed-body"><p class="ch-feed-text">B</p><p class="ch-feed-detail">d</p></div></li></ol></div>');
 });
 
 test('section: the heading line with its count and actions, a text under it; named by the heading when it has an id', () => {
