@@ -177,3 +177,8 @@ test('touch screens: summaries, tooltip triggers and check and radio rows reach 
   // The workbench loads no element rules: the 16px fields of a narrow window are not its.
   assert.doesNotMatch(cssFor(['tooltip'], { elements: false }), /max-width: 760px\) \{\n  :root :is\(input/);
 });
+
+test('a value that could not be read is written 未知 in the secondary colour at 600 (ch-unknown)', async () => {
+  const { cssFor } = await import('../lib/render.mjs');
+  assert.match(cssFor([]), /\n\.ch-unknown \{ color: var\(--text-secondary\); font-weight: 600; \}/);
+});
