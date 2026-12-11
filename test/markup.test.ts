@@ -11,7 +11,7 @@ import { fragmentDialog, dialogLink } from '../components/dialog/markup.ts';
 import { descriptionList } from '../components/description-list/markup.ts';
 import { pageTabs } from '../components/tabs/markup.ts';
 import { chipLinks } from '../components/filter-chip/markup.ts';
-import { field } from '../components/text-field/markup.ts';
+import { field, selectBox } from '../components/text-field/markup.ts';
 import { tip } from '../components/tooltip/markup.ts';
 import { table, nameTables } from '../components/data-table/markup.ts';
 import { crumbs } from '../components/breadcrumb/markup.ts';
@@ -97,6 +97,16 @@ test('filter links: the one in effect carries aria-current="true", a count only 
 test('field: the label wraps the name, the box and the error; a title only when given', () => {
   assert.equal(toHtml(field({ label: 'N', control: h('input', { name: 'n' }) })), '<label class="ch-field"><span class="ch-field-label">N</span><span class="ch-input"><input name="n"></span></label>');
   assert.equal(toHtml(field({ label: 'N', title: 'hint', control: raw('<textarea rows="2"></textarea>'), error: raw('<span class="ch-field-error">x</span>') })), '<label class="ch-field" title="hint"><span class="ch-field-label">N</span><span class="ch-input"><textarea rows="2"></textarea></span><span class="ch-field-error">x</span></label>');
+});
+
+test('select box: a native select in the input box with the chevron; a field holds a boxed control as it is', () => {
+  const box = selectBox({ select: h('select', { name: 'unit' }, h('option', { selected: true }, 'GB')) });
+  assert.equal(toHtml(box), '<span class="ch-input ch-input--select"><select name="unit"><option selected>GB</option></select><svg class="ch-i" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span>');
+  assert.match(toHtml(selectBox({ size: 'sm', select: raw('<select></select>') })), /^<span class="ch-input ch-input--sm ch-input--select"><select><\/select><svg/);
+  // The field does not box the box again: found by its class, or told so for markup the product wrote itself.
+  assert.equal(toHtml(field({ label: '单位', control: box })), `<label class="ch-field"><span class="ch-field-label">单位</span>${toHtml(box)}</label>`);
+  assert.equal(toHtml(field({ label: 'S', boxed: true, control: raw('<span class="ch-input ch-input--select"><select></select></span>') })), '<label class="ch-field"><span class="ch-field-label">S</span><span class="ch-input ch-input--select"><select></select></span></label>');
+  assert.equal(toHtml(field({ label: 'S', control: h('select', { class: 'ch-select' }) })), '<label class="ch-field"><span class="ch-field-label">S</span><span class="ch-input"><select class="ch-select"></select></span></label>');
 });
 
 test('tip: the bubble describes the trigger by reference and is never read on its own', () => {
