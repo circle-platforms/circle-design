@@ -35,10 +35,11 @@ export interface Row { cells: readonly Cell[]; selected?: boolean; href?: string
  * tight: a table of many columns pads its cells less and lets its heads wrap below 640 px of region.
  * flush: the table is the whole body of a card (the card's flush body): no frame of its own, its first and last cells at
  * the card's inset, lined up with the card's title.
+ * legible: while it reloads (aria-busy on the frame) its rows fade to 90 % instead of 55 %, so its words keep 4.5:1.
  */
-export function table(p: { label: string; view?: string; columns: readonly Column[]; rows: readonly Row[]; width?: 'content'; fold?: boolean; tight?: boolean; flush?: boolean }): El {
+export function table(p: { label: string; view?: string; columns: readonly Column[]; rows: readonly Row[]; width?: 'content'; fold?: boolean; tight?: boolean; flush?: boolean; legible?: boolean }): El {
   const columnOf = (index: number): Column => p.columns[index] ?? { head: null };
-  return h('div', { class: tableWrapClass({ flush: p.flush, content: p.width === 'content', fold: p.fold, tight: p.tight }) },
+  return h('div', { class: tableWrapClass({ flush: p.flush, content: p.width === 'content', fold: p.fold, tight: p.tight, legible: p.legible }) },
     h('div', { class: 'ch-table-scroll', tabindex: '0', role: 'region', 'aria-label': p.label },
       h('table', { class: 'ch-table', 'data-view': p.view },
         h('caption', { class: 'ch-visually-hidden' }, p.label),
@@ -82,10 +83,10 @@ function escapeRegExp(text: string): string {
 
 /** The classes of a table for products that write their own: the frame (flush: the whole body of a card, its first and
  *  last cells at the card's inset; on2: on the second surface; fixed: a capped height that scrolls; content: columns as
- *  wide as their text; fold: rows fold into cards when narrow; tight: many columns pad less when narrow), the scroll
- *  region in it, then the table. */
-export function tableWrapClass({ flush, on2, fixed, content, fold, tight }: { flush?: boolean; on2?: boolean; fixed?: boolean; content?: boolean; fold?: boolean; tight?: boolean } = {}): string {
-  return cx('ch-table-wrap', flush && 'ch-table-wrap--flush', on2 && 'ch-table-wrap--on2', fixed && 'ch-table-wrap--fixed', content && 'ch-table-wrap--content', fold && 'ch-table-wrap--fold', tight && 'ch-table-wrap--tight');
+ *  wide as their text; fold: rows fold into cards when narrow; tight: many columns pad less when narrow; legible: reloading
+ *  rows fade to 90 %), the scroll region in it, then the table. */
+export function tableWrapClass({ flush, on2, fixed, content, fold, tight, legible }: { flush?: boolean; on2?: boolean; fixed?: boolean; content?: boolean; fold?: boolean; tight?: boolean; legible?: boolean } = {}): string {
+  return cx('ch-table-wrap', flush && 'ch-table-wrap--flush', on2 && 'ch-table-wrap--on2', fixed && 'ch-table-wrap--fixed', content && 'ch-table-wrap--content', fold && 'ch-table-wrap--fold', tight && 'ch-table-wrap--tight', legible && 'ch-table-wrap--legible');
 }
 
 export function tableClass(): string {

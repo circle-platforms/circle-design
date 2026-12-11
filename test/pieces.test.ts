@@ -85,3 +85,14 @@ test('accessibility in the components: values break anywhere, the scroll region 
   assert.match(css, /\.ch-seg > button:is\(\[aria-checked="true"\], \[aria-pressed="true"\]\) \{ color: HighlightText; outline: 1px solid Highlight; outline-offset: -1px; \}/);
   assert.match(css, /\.ch-nav-item\[aria-current\] \{ outline: 1px solid Highlight; outline-offset: -1px; \}/);
 });
+
+test('a table frame as wide as its region, a meta line under a cell\'s words, a legible reload', async () => {
+  const { table, tableWrapClass } = await import('../components/data-table/markup.ts');
+  assert.match(toHtml(table({ label: 'T', legible: true, columns: [{ head: 'A' }], rows: [{ cells: [{ value: 'a' }] }] })), /^<div class="ch-table-wrap ch-table-wrap--legible"><div class="ch-table-scroll"/);
+  assert.equal(tableWrapClass({ content: true, legible: true }), 'ch-table-wrap ch-table-wrap--content ch-table-wrap--legible');
+  const { cssFor } = await import('../lib/render.mjs');
+  const css = cssFor(['data-table']);
+  assert.match(css, /\.ch-table-wrap \{[^}]*width: 100%;\s+min-width: 0;\s+max-width: 100%;/);
+  assert.match(css, /\.ch-table td > p\.ch-meta \{ margin: 2px 0 0; \}/);
+  assert.match(css, /\.ch-table-wrap--legible\[aria-busy="true"\] tbody \{ opacity: \.9; \}/);
+});
