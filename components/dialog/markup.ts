@@ -55,7 +55,7 @@ export function dialogLayer(p: {
   const content = [p.content, h('div', { class: 'ch-dialog-foot' }, linkButton({ href: '#_', variant: 'secondary', children: p.close }), p.actions)];
   // The layer carries the address (its id is the fragment) and the scrim; the card is the dialog. A form inside the card
   // lays out as if it were not there, so its submit buttons can stand in the card's foot.
-  const card = h('div', { class: cx('ch-dialog', p.size && `ch-dialog--${p.size}`, p.long && 'ch-dialog--long', p.className), role: 'dialog', 'aria-labelledby': p.labelledBy, 'aria-describedby': p.describedBy }, p.form
+  const card = h('div', { class: cx(dialogClass({ size: p.size, long: p.long }), p.className), role: 'dialog', 'aria-labelledby': p.labelledBy, 'aria-describedby': p.describedBy }, p.form
     ? h('form', { method: 'post', action: p.form.action, enctype: p.form.multipart ? 'multipart/form-data' : undefined }, content)
     : content);
   return h('div', { class: 'ch-dialog-layer', id: p.id }, card);
