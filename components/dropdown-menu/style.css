@@ -94,6 +94,22 @@
 .ch-menu-item:is([aria-checked="true"], [aria-selected="true"])::before { opacity: 1; scale: 1; }
 .ch-menu-item:is([aria-checked], [aria-selected]) > .ch-i { margin-left: -2px; }
 
+/* A menu of places where one is now (every terminal, the open one in front): a narrow column before each name holds
+   its state dot, kept when an item has none so the names line up; the current item (aria-current) is a little heavier
+   and ends with a check. */
+.ch-menu-mark { display: inline-flex; flex: none; align-items: center; justify-content: center; width: 8px; }
+:is(.ch-menu-item, .ch-menu :where([role^="menuitem"]))[aria-current]:not([aria-current="false"]) { font-weight: 500; }
+:is(.ch-menu-item, .ch-menu :where([role^="menuitem"]))[aria-current]:not([aria-current="false"])::after {
+  content: "";
+  width: 13px;
+  height: 13px;
+  flex: none;
+  margin-left: auto;
+  background: var(--text-tertiary);
+  -webkit-mask: var(--menu-check) center / contain no-repeat;
+  mask: var(--menu-check) center / contain no-repeat;
+}
+
 /* An item that opens a submenu ends with a chevron. */
 .ch-menu-item[aria-haspopup="menu"]::after {
   content: "";

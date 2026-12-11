@@ -13,4 +13,8 @@ export function menuClass({ wide }: { wide?: boolean } = {}): string {
 export function menuItemClass({ danger, tall }: { danger?: boolean; tall?: boolean } = {}): string {
   return cx('ch-menu-item', danger && 'ch-menu-item--danger', tall && 'ch-menu-item--tall');
 }
-export const MENU_PARTS = { heading: 'ch-menu-heading', separator: 'ch-menu-sep', text: 'ch-menu-text', search: 'ch-menu-search', label: 'ch-menu-label', desc: 'ch-menu-desc', kbd: 'ch-menu-kbd', meta: 'ch-menu-meta', empty: 'ch-menu-empty' } as const;
+/** A menu's parts: a heading, a separator, the block holding an item's label and the line under it, a search row at
+ *  the top of a long menu, an item's label, the line under it, its keys, a quiet word at its end, the line of an empty
+ *  menu, and the narrow column before a label for a state dot (a menu of places, whose current item carries
+ *  aria-current). */
+export const MENU_PARTS = { heading: 'ch-menu-heading', separator: 'ch-menu-sep', text: 'ch-menu-text', search: 'ch-menu-search', label: 'ch-menu-label', desc: 'ch-menu-desc', kbd: 'ch-menu-kbd', meta: 'ch-menu-meta', empty: 'ch-menu-empty', mark: 'ch-menu-mark' } as const;

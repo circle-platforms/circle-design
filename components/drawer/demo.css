@@ -24,3 +24,10 @@
 .g-drawer-card-lines { display: flex; flex-direction: column; gap: 8px; padding: 14px 12px; width: 110px; }
 .g-drawer-card-lines > span { height: 8px; border-radius: var(--radius-pill); background: var(--surface-hover); }
 @keyframes g-drawer-in { from { transform: translateX(100%); } }
+.g-drawer-modes { display: flex; flex-direction: column; gap: 16px; width: 100%; max-width: 380px; margin: 0 auto; }
+.g-drawer-filter { flex: 1; min-width: 0; }
+.g-drawer-frames { --g-min: 180px; width: 100%; }
+.g-drawer-frame-in { width: 200px; height: 110px; }
+.g-drawer-screen { padding: 8px 10px; font: 400 calc(12px + var(--type-shift))/calc(18px + var(--type-shift)) var(--font-mono); color: var(--text-secondary); }
+.g-drawer-page { flex: 1; border-radius: 2px; background: linear-gradient(var(--surface-2), var(--surface-2)) 12px 14px / 60% 8px no-repeat, linear-gradient(var(--surface-2), var(--surface-2)) 12px 32px / 80% 8px no-repeat, linear-gradient(var(--surface-2), var(--surface-2)) 12px 50px / 45% 8px no-repeat; }
+.g-drawer-flush { padding: 0; }

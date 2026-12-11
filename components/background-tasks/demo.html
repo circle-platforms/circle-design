@@ -26,3 +26,53 @@
     </div>
   </details>
 </demo>
+
+<demo title="抽屉里的后台任务" note="进行中的在前，结束的收在“已完成”下面；点一行展开，看命令和输出的末尾，进行中的可以停止。展开的那张卡片沉下去；箭头原地转过去" layout="stack" surface="1">
+  <div class="g-jobs-mode" data-g-jobs-mode>
+    <div class="ch-drawer-bar"><span class="ch-drawer-bar-title">后台任务</span><span class="ch-drawer-bar-end"><button type="button" class="ch-icon-btn ch-icon-btn--sm" aria-label="完整视图">{{i maximize-2 14}}</button></span></div>
+    <div class="ch-jobs-list" aria-label="后台任务">
+      <section class="ch-jobs-group">
+        <h3 class="ch-jobs-group-head">运行中 2</h3>
+        <article class="ch-jobs-card">
+          <div class="ch-jobs-head">
+            <button type="button" class="ch-jobs-toggle" aria-expanded="true" title="npm run dev -- --port 5173">{{i chevron-right 13 ch-jobs-chev}}<span class="ch-dot ch-dot--info"></span><span class="ch-jobs-name">npm run dev -- --port 5173</span><span class="ch-jobs-time">12m 4s</span></button>
+            <span class="ch-jobs-actions"><button type="button" class="ch-icon-btn ch-icon-btn--sm" aria-label="在终端打开">{{i square-terminal 13}}</button><button type="button" class="ch-icon-btn ch-icon-btn--sm" aria-label="停止后台任务">{{i square 11}}</button></span>
+          </div>
+          <div class="ch-jobs-detail">
+            <figure class="ch-code ch-code--plain ch-code--wrap"><span class="ch-code-tools"><button type="button" class="ch-icon-btn ch-icon-btn--sm ch-code-copy" aria-label="复制命令">{{i copy 14 is-idle}}{{i check 14 is-done}}</button></span><pre class="ch-code-body ch-jobs-command" tabindex="0"><code><span class="ch-code-line">$ npm run dev -- --port 5173</span></code></pre></figure>
+            <figure class="ch-code ch-code--plain ch-code--wrap"><span class="ch-code-tools"><button type="button" class="ch-icon-btn ch-icon-btn--sm ch-code-copy" aria-label="复制工具输出">{{i copy 14 is-idle}}{{i check 14 is-done}}</button></span><pre class="ch-code-body ch-jobs-output" tabindex="0"><code><span class="ch-code-line">&gt; vite</span>
+<span class="ch-code-line">  VITE v8.3.4  ready in 674 ms</span>
+<span class="ch-code-line">  ➜  Local:   http://127.0.0.1:5173/</span></code></pre></figure>
+          </div>
+        </article>
+        <article class="ch-jobs-card">
+          <div class="ch-jobs-head">
+            <button type="button" class="ch-jobs-toggle" aria-expanded="false" title="npm run seed">{{i chevron-right 13 ch-jobs-chev}}<span class="ch-dot ch-dot--warn"></span><span class="ch-jobs-name">npm run seed</span><span class="ch-jobs-time">48s</span></button>
+            <span class="ch-jobs-actions"><button type="button" class="ch-icon-btn ch-icon-btn--sm" aria-label="停止后台任务">{{i square 11}}</button></span>
+          </div>
+          <div class="ch-jobs-detail" hidden><p class="ch-jobs-empty">没有输出</p></div>
+        </article>
+      </section>
+      <section class="ch-jobs-group">
+        <h3 class="ch-jobs-group-head"><button type="button" class="ch-jobs-group-toggle" aria-expanded="true">{{i chevron-right 13 ch-jobs-chev}}已完成 3</button></h3>
+        <div class="g-jobs-ended">
+          <article class="ch-jobs-card">
+            <div class="ch-jobs-head"><button type="button" class="ch-jobs-toggle" aria-expanded="false" title="npm run build">{{i chevron-right 13 ch-jobs-chev}}<span class="ch-dot ch-dot--pending"></span><span class="ch-jobs-name">npm run build</span><span class="ch-jobs-time">1m 12s</span></button></div>
+            <div class="ch-jobs-detail" hidden><figure class="ch-code ch-code--plain ch-code--wrap"><pre class="ch-code-body ch-jobs-output" tabindex="0"><code><span class="ch-code-line">编译完成：48 个文件，用时 8.1 秒</span></code></pre></figure></div>
+          </article>
+          <article class="ch-jobs-card">
+            <div class="ch-jobs-head"><button type="button" class="ch-jobs-toggle" aria-expanded="true" title="npm run e2e">{{i chevron-right 13 ch-jobs-chev}}<span class="ch-dot ch-dot--fail"></span><span class="ch-jobs-name">npm run e2e</span><span class="ch-jobs-time">3m 40s</span></button></div>
+            <div class="ch-jobs-detail">
+              <figure class="ch-code ch-code--plain ch-code--wrap"><span class="ch-code-tools"><button type="button" class="ch-icon-btn ch-icon-btn--sm ch-code-copy" aria-label="复制命令">{{i copy 14 is-idle}}{{i check 14 is-done}}</button></span><pre class="ch-code-body ch-jobs-command" tabindex="0"><code><span class="ch-code-line">$ npm run e2e</span></code></pre></figure>
+              <p class="ch-jobs-empty">没有输出</p>
+            </div>
+          </article>
+          <article class="ch-jobs-card">
+            <div class="ch-jobs-head"><button type="button" class="ch-jobs-toggle" aria-expanded="false" title="npm run lint">{{i chevron-right 13 ch-jobs-chev}}<span class="ch-dot"></span><span class="ch-jobs-name">npm run lint</span><span class="ch-jobs-time">9s</span></button></div>
+            <div class="ch-jobs-detail" hidden><p class="ch-jobs-empty">没有输出</p></div>
+          </article>
+        </div>
+      </section>
+    </div>
+  </div>
+</demo>

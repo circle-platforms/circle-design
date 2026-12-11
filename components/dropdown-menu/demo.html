@@ -121,3 +121,23 @@
 <demo title="菜单库写出的菜单" note="工作台用 Radix 写菜单：项目只有 menuitem 角色、没有类名，当前项标 data-highlighted，停用的标 data-disabled，分隔线是 separator 角色；外面一层用 menuClass()，样子和上面一样" layout="stack">
   {{case dropdown-menu/roles}}
 </demo>
+
+<demo title="一组地方，当前的打勾" note="工作台终端的“所有终端”：每项前面一窄列放状态点，没有点的也留着这一列，名字对齐；当前的一项（aria-current）字重一点，末尾打勾。新建终端的菜单里，项目末尾的小字（所在文件夹、设备地址）用 ch-menu-meta" layout="row">
+  <div class="ch-float ch-menu g-menu-places" role="menu" aria-label="所有终端">
+    <div class="ch-menu-list">
+      <div class="ch-menu-item" role="menuitem" tabindex="-1"><span class="ch-menu-mark" aria-hidden="true"><span class="ch-dot ch-dot--info"></span></span><span class="ch-menu-label">npm run dev -- --port 5173</span></div>
+      <div class="ch-menu-item" role="menuitem" tabindex="-1" aria-current="true"><span class="ch-menu-mark" aria-hidden="true"></span><span class="ch-menu-label">终端 2</span></div>
+      <div class="ch-menu-item" role="menuitem" tabindex="-1"><span class="ch-menu-mark" aria-hidden="true"><span class="ch-dot ch-dot--warn"></span></span><span class="ch-menu-label">rack-pdu</span></div>
+      <div class="ch-menu-item" role="menuitem" tabindex="-1"><span class="ch-menu-mark" aria-hidden="true"><span class="ch-dot ch-dot--fail"></span></span><span class="ch-menu-label">npm run e2e</span></div>
+    </div>
+  </div>
+  <div class="ch-float ch-menu" role="menu" aria-label="新建终端或连接设备">
+    <div class="ch-menu-list">
+      <div class="ch-menu-item" role="menuitem" tabindex="-1"><span class="ch-menu-label">新建本地终端</span><span class="ch-menu-meta">circle-auth</span></div>
+      <hr class="ch-menu-sep">
+      <div class="ch-menu-heading">连接设备</div>
+      <div class="ch-menu-item" role="menuitem" tabindex="-1"><span class="ch-menu-label">rack-pdu</span><span class="ch-menu-meta">10.0.0.12 · SSH</span></div>
+      <div class="ch-menu-item" role="menuitem" tabindex="-1"><span class="ch-menu-label">连接新设备…</span></div>
+    </div>
+  </div>
+</demo>

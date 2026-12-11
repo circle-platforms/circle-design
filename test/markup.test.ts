@@ -369,6 +369,7 @@ test('class functions for the workbench\'s own elements', async () => {
   const { sectionClass, sectionsClass, SECTION_PARTS, settingClass, SETTING_PARTS } = await import('../components/section/markup.ts');
   assert.equal(sectionClass({ block: true }), 'ch-section ch-section--block');
   assert.equal(sectionsClass({ panel: true }), 'ch-sections ch-sections--panel');
+  assert.equal(SECTION_PARTS.item, 'ch-section-item');
   assert.equal(settingClass(), 'ch-setting');
   const { codeClass, CODE_PARTS, CODE_TOKENS } = await import('../components/code-block/markup.ts');
   assert.equal(codeClass({ plain: true, wrap: true }), 'ch-code ch-code--plain ch-code--wrap');
@@ -392,7 +393,9 @@ test('class functions for the workbench\'s own elements', async () => {
   assert.equal(checkGroupClass(), 'ch-check-group');
   const { treeClass, TREE_PARTS } = await import('../components/tree-view/markup.ts');
   assert.equal(treeClass(), 'ch-tree');
-  const { DRAWER_PARTS } = await import('../components/drawer/markup.ts');
+  const { DRAWER_PARTS, drawerBarClass, drawerFrameClass } = await import('../components/drawer/markup.ts');
+  assert.equal(drawerBarClass({ tight: true }), 'ch-drawer-bar ch-drawer-bar--tight');
+  assert.equal(drawerFrameClass({ page: true }), 'ch-drawer-frame ch-drawer-frame--page');
   const { countClass } = await import('../components/count/markup.ts');
   const { thinkClass, THINK_PARTS } = await import('../components/thinking/markup.ts');
   assert.equal(thinkClass(), 'ch-think');
@@ -424,7 +427,10 @@ test('the conversation, composer and overview helpers name classes their style s
   assert.equal((await m('waiting')).waitClass({ block: true }), 'ch-wait ch-wait--block');
   assert.equal((await m('context-meter')).ctxMeterClass({ lg: true }), 'ch-ctx-meter ch-ctx-meter--lg');
   assert.equal((await m('file-changes')).changesStateClass('fail'), 'ch-changes-state--fail');
-  const sets: [string, string][] = [['tool-call', 'TOOLCALL_PARTS'], ['tool-group', 'TOOLGROUP_PARTS'], ['streaming', 'STREAM_PARTS'], ['composer', 'COMPOSER_PARTS'], ['overview-panel', 'OVERVIEW_PARTS'], ['response', 'REPLY_PARTS'], ['user-message', 'MSG_PARTS'], ['slash-menu', 'SLASH_PARTS'], ['mention-picker', 'MENTION_PARTS'], ['plan', 'PLAN_PARTS'], ['model-picker', 'MODEL_PARTS'], ['permission-request', 'REQUEST_PARTS'], ['question-card', 'ASK_PARTS'], ['agent-tree', 'AGENTS_PARTS'], ['waiting', 'WAIT_PARTS'], ['context-meter', 'CTX_PARTS'], ['file-changes', 'CHANGES_PARTS']];
+  assert.equal((await m('background-tasks')).jobsListClass(), 'ch-jobs-list');
+  assert.equal((await m('search-field')).findBarClass(), 'ch-search-find');
+  assert.equal((await m('browser')).securityClass({ warn: true }), 'ch-browser-security ch-browser-security--warn');
+  const sets: [string, string][] = [['tool-call', 'TOOLCALL_PARTS'], ['tool-group', 'TOOLGROUP_PARTS'], ['streaming', 'STREAM_PARTS'], ['composer', 'COMPOSER_PARTS'], ['overview-panel', 'OVERVIEW_PARTS'], ['response', 'REPLY_PARTS'], ['user-message', 'MSG_PARTS'], ['slash-menu', 'SLASH_PARTS'], ['mention-picker', 'MENTION_PARTS'], ['plan', 'PLAN_PARTS'], ['model-picker', 'MODEL_PARTS'], ['permission-request', 'REQUEST_PARTS'], ['question-card', 'ASK_PARTS'], ['agent-tree', 'AGENTS_PARTS'], ['waiting', 'WAIT_PARTS'], ['context-meter', 'CTX_PARTS'], ['file-changes', 'CHANGES_PARTS'], ['background-tasks', 'JOBS_PARTS'], ['terminal', 'TERM_PARTS'], ['search-field', 'SEARCH_PARTS'], ['dropdown-menu', 'MENU_PARTS'], ['browser', 'BROWSER_PARTS']];
   for (const [id, name] of sets) {
     const parts = (await m(id))[name] as Record<string, string>;
     assert.ok(parts && Object.keys(parts).length, `${id}: ${name}`);

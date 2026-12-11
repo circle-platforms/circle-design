@@ -71,6 +71,8 @@
     "source-block",
     "refusal",
     "version-history",
-    "sync-conflict"
+    "sync-conflict",
+    "terminal",
+    "browser"
   ]
 }

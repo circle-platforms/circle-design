@@ -70,6 +70,31 @@ dialog.ch-drawer[open]::backdrop { opacity: 1; backdrop-filter: blur(var(--rise-
 .ch-drawer-tab-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .ch-drawer-tab-close { display: grid; place-items: center; flex: none; width: 20px; height: 20px; margin: 0; padding: 0; border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--text-tertiary); cursor: pointer; }
 .ch-drawer-tab-close:hover { background: var(--surface-hover); color: var(--text-primary); }
+/* A tab may lead with an icon (a page's own icon, a globe, a spinner while it loads) or a state dot. */
+.ch-drawer-tab-icon { display: inline-grid; flex: none; place-items: center; width: 14px; height: 14px; color: var(--text-tertiary); }
+.ch-drawer-tab-icon > img { width: 14px; height: 14px; object-fit: contain; }
+
+/* A mode's own toolbar, its first row: the mode's name, its tabs, a filter or an address, then its buttons at the end,
+   a hairline under it. Every mode's first row is as tall, so the content starts at one height whichever mode is open.
+   A name or a filter starts 16 pixels in, where a row's words start; a bar that starts with tabs or buttons (tight)
+   starts them 8 pixels in, where a row's ground starts. Buttons with words in a bar are the extra-small ones. */
+.ch-drawer-bar { display: flex; flex: none; align-items: center; gap: 6px; min-width: 0; height: 44px; padding: 0 10px 0 16px; box-shadow: inset 0 -1px 0 var(--line-hairline); }
+.ch-drawer-bar--tight { gap: 2px; padding: 0 8px; }
+.ch-drawer-bar-title { min-width: 0; overflow: hidden; color: var(--text-primary); font: 600 calc(12px + var(--type-shift))/calc(18px + var(--type-shift)) var(--font-sans); text-overflow: ellipsis; white-space: nowrap; }
+.ch-drawer-bar-end { display: flex; flex: none; align-items: center; gap: 2px; margin-left: auto; }
+.ch-drawer-bar--tight > .ch-drawer-bar-end { padding-left: 6px; }
+
+/* A frame round what Circle can work in, a terminal or a page: ringed in the working blue while Circle works in it, in
+   the task orange while it waits for the person (data-state run, wait). The ring's room is kept when there is none, so
+   what is inside never changes size; the ring changes at once, so what it says is never between two states. A page's
+   frame (page) has a hairline at rest and a ring four pixels wide. */
+.ch-drawer-frame { position: relative; display: flex; flex-direction: column; min-width: 0; min-height: 0; border: 2px solid transparent; border-radius: var(--radius-md); overflow: hidden; }
+.ch-drawer-frame[data-state="run"] { border-color: var(--status-info); }
+.ch-drawer-frame[data-state="wait"] { border-color: var(--area-task); }
+.ch-drawer-frame--page { padding: 3px; border-width: 1px; border-color: var(--line-hairline); border-radius: var(--radius-sm); background: var(--surface-1); }
+.ch-drawer-frame--page[data-state="run"] { box-shadow: inset 0 0 0 3px var(--status-info); }
+.ch-drawer-frame--page[data-state="wait"] { box-shadow: inset 0 0 0 3px var(--area-task); }
+
 .ch-drawer-panel { flex: 1; min-height: 0; overflow-y: auto; padding: 12px; font: var(--t-small); color: var(--text-secondary); }
 .ch-drawer-panel[hidden] { display: none; }
 .ch-drawer-panel.is-entering { animation: ch-swap-in var(--dur-base) var(--ease-enter) both; }

@@ -11,6 +11,14 @@
 .ch-section-link { font: var(--t-caption); color: var(--text-link); white-space: nowrap; }
 .ch-section-text { margin: 0; font: var(--t-small); line-height: 1.7; color: var(--text-secondary); max-width: 65ch; }
 
+/* A section's items one under another, a hairline above each (the unsent messages, the actions to review, the checks a
+   task recorded): the item's head with its title and, at the end, its time, state or buttons; then what it holds. */
+.ch-section-items { display: flex; flex-direction: column; min-width: 0; margin: 0; padding: 0; list-style: none; }
+.ch-section-item { min-width: 0; padding: 10px 0; box-shadow: inset 0 1px 0 var(--line-hairline); }
+.ch-section-item-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2px 8px; min-width: 0; }
+.ch-section-item-title { min-width: 0; color: var(--text-primary); font: 500 calc(13px + var(--type-shift))/calc(20px + var(--type-shift)) var(--font-sans); overflow-wrap: anywhere; }
+.ch-section-item-meta { color: var(--text-tertiary); font: var(--t-caption); overflow-wrap: anywhere; }
+
 /* A block: the content sits on its own ground. Used when it must stand apart; never nested. */
 .ch-section--block { gap: 12px; padding: 14px 16px 16px; border-radius: var(--radius-lg); background: var(--surface-2); }
 .ch-section--block .ch-section-head { min-height: 24px; }

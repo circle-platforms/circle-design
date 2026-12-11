@@ -21,6 +21,9 @@
    its arrow turned by aria-expanded; the heading adds nothing of its own. */
 .ch-overview-card > :is(h2, h3, h4) { margin: 0; font: inherit; }
 button.ch-overview-head { width: 100%; padding: 0; border: 0; background: transparent; color: inherit; text-align: start; }
+/* A card that does not fold (the actions waiting to be checked): its head is the heading itself, which nothing presses. */
+.ch-overview-head:not(button, summary, a) { cursor: auto; user-select: text; }
+.ch-overview-card > .ch-overview-head:is(h2, h3, h4) { font: var(--t-body-strong); }
 .ch-overview-chev { width: 14px; height: 14px; color: var(--text-tertiary); rotate: -90deg; transition: rotate var(--dur-base) var(--ease-standard); }
 .ch-overview-card[open] .ch-overview-chev, .ch-overview-head[aria-expanded="true"] .ch-overview-chev { rotate: 0deg; }
 .ch-overview-card.is-link .ch-overview-chev { rotate: 0deg; }
