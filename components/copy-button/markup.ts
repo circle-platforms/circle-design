@@ -10,4 +10,4 @@ export function copyClass({ label, md, corner }: { label?: boolean; md?: boolean
 
 /** A copy button's parts: the square holding its two marks (the copy icon while idle, the check once done), the word
  *  with its replacements, and a value written with its button. */
-export const COPY_PARTS = { marks: 'ch-copy-marks', idle: 'ch-copy-idle', done: 'ch-copy-done', label: 'ch-copy-label', value: 'ch-copy-value' } as const;
+export const COPY_PARTS = { marks: 'ch-copy-marks', idle: 'ch-copy-idle', done: 'ch-copy-done', label: 'ch-copy-label', value: 'ch-copy-value', code: 'ch-copy-code', codeRow: 'ch-copy-code-row', codeValue: 'ch-copy-code-value' } as const;
