@@ -31,9 +31,18 @@
   .ch-app.is-detail .ch-app-side { box-shadow: none; }
 }
 
+/* The detail column's level-one heading (appShell's side.heading), for assistive technology only: below 1180 px the
+   detail column stands in for the main area and the page head's title goes with it, so the page keeps its heading. */
+.ch-app-heading { display: none; }
+@container ch-app (width < 1180px) { .ch-app.is-detail .ch-app-heading { display: block; } }
+
 /* The way past the navigation to the main area: the first stop of the keyboard, seen only while it has focus. */
 .ch-app-skip { position: absolute; left: var(--space-3); top: var(--space-3); z-index: 1000; padding: 8px 12px; border-radius: var(--radius-sm); background: var(--surface-1); color: var(--text-link); font: 500 calc(13px + var(--type-shift))/calc(20px + var(--type-shift)) var(--font-sans); outline: 2px solid var(--focus-ring); outline-offset: 2px; translate: 0 -300%; }
 .ch-app-skip:focus { translate: none; }
+/* The main area takes focus from the skip link or the product's script (tabindex -1), never from Tab: it is not a control,
+   and a ring round the whole area would say it is (WCAG 2.4.7 asks it of what the keyboard operates). Tab goes on from
+   there into the content, whose controls show their rings. */
+.ch-app-pane[tabindex="-1"]:focus { outline: none; }
 
 /* A page nobody is signed in to (signInShell()): one panel in the middle of the page's ground, without the frame. */
 body:has(> .ch-app-signin) { display: flex; min-height: 100vh; padding: var(--space-6) 0; box-sizing: border-box; background: var(--surface-0); }

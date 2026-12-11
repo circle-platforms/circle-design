@@ -25,7 +25,8 @@
     "原生 input type=\"checkbox\"，label 包住整行，点文字也能勾选。",
     "部分选中用 indeterminate 属性，读屏读“部分选中”。",
     "不可用但需要解释的项用 aria-disabled=\"true\"，脚本拦下点击与空格，悬停提示说明原因。",
-    "一组用 fieldset 与 legend。"
+    "一组用 fieldset 与 legend。",
+    "触屏上（pointer: coarse）勾选行至少 24 像素高（WCAG 2.2，2.5.8）：一行的勾选行只有 20 像素，挨着下一个字段时间距不够。"
   ],
   "states": [
     [

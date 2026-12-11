@@ -1,5 +1,23 @@
 <p>界面上所有文字都用同一种无衬线字体：IBM Plex Sans，中文是同一家族的 IBM Plex Sans SC（所有者 2026-12-09 定），三个平台上长得一样。字体文件随组件库发布，按字符范围分片，页面用到哪片才下载哪片；下载完之前先用系统字体（macOS 上是 SF Pro 与苹方，Windows 上是 Segoe UI 与微软雅黑）。数字一律用等宽数字（tabular），计数、时间、表格的列上下对齐，不再为数字换成等宽字体。等宽字体 IBM Plex Mono 只用于代码：代码块、终端输出和差异。从不合成粗体；字重只用 400、500、600。</p>
 <demo title="字号阶梯" layout="fill" grid="none">{{gen typeScale}}</demo>
+<demo title="辅助文字的两种大小" note="说明行、列表行的事实、路径、统计数字的名称和说明、图表的说明和图例、字段的提示和出错、悬停提示用 --t-note，表头和分区标签用 --t-head：默认是 caption（12 像素）和标签样式（12 像素）。产品的根元素写上 data-notes 属性、值为 small 时，是 small（13 像素）和 13 像素的标签样式，控制台这样写；控件里的字（标签、页签、计数、时间）不变" layout="fill">
+  <div class="g-notes">
+    <div class="g-notes-col">
+      <span class="g-note">默认</span>
+      <h3 class="ch-section-label">来源</h3>
+      <p class="ch-meta">今天 10:24 更新 · 张三</p>
+      <div class="ch-field"><label class="ch-field-label" for="g-notes-a">名称</label><div class="ch-input"><input id="g-notes-a" value="接口规范" aria-describedby="g-notes-a-hint"></div><p class="ch-field-hint" id="g-notes-a-hint">在知识库里显示的名字，团队成员搜索时也用它</p></div>
+      <div class="ch-table-wrap"><div class="ch-table-scroll" tabindex="0" role="region" aria-label="默认大小的表格"><table class="ch-table"><caption class="ch-visually-hidden">默认大小的表格</caption><thead><tr><th scope="col">工作流</th><th scope="col" class="is-num">运行次数</th></tr></thead><tbody><tr><td>接口规范 › 认证</td><td class="is-num">1,284</td></tr></tbody></table></div></div>
+    </div>
+    <div class="g-notes-col" data-notes="small">
+      <span class="g-note"><code>data-notes="small"</code></span>
+      <h3 class="ch-section-label">来源</h3>
+      <p class="ch-meta">今天 10:24 更新 · 张三</p>
+      <div class="ch-field"><label class="ch-field-label" for="g-notes-b">名称</label><div class="ch-input"><input id="g-notes-b" value="接口规范" aria-describedby="g-notes-b-hint"></div><p class="ch-field-hint" id="g-notes-b-hint">在知识库里显示的名字，团队成员搜索时也用它</p></div>
+      <div class="ch-table-wrap"><div class="ch-table-scroll" tabindex="0" role="region" aria-label="大一级的表格"><table class="ch-table"><caption class="ch-visually-hidden">大一级的表格</caption><thead><tr><th scope="col">工作流</th><th scope="col" class="is-num">运行次数</th></tr></thead><tbody><tr><td>接口规范 › 认证</td><td class="is-num">1,284</td></tr></tbody></table></div></div>
+    </div>
+  </div>
+</demo>
 <demo title="中文与英文一样大" note="中文字占满整个方块，同一字号下比西文显大：IBM Plex Sans SC 的字有 Plex Sans 大写字母的 1.28 倍高，缩到 92% 后是 1.18 倍，和西文、数字看起来一样大。字体还没下载完时，Circle CJK 取系统自带的中文字体，同样缩到 92%" layout="fill">
   <div class="g-cjk">
     <span class="g-note">缩放后</span><span>近 30 天被引用 1,284 次 · Circle 1.22.0</span>

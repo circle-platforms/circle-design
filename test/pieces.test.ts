@@ -114,3 +114,66 @@ test('states that must read 3:1: a pressed chip and a checked option keep a focu
   assert.doesNotMatch(css, /--seg-lift/);
   assert.match(css, /\.ch-row:hover \.ch-row-time, \.ch-row\.is-selected \.ch-row-time, \.ch-row\.is-checked \.ch-row-time \{ color: var\(--text-secondary\); \}/);
 });
+
+test('notes and heads read one step larger where the product asks: data-notes="small" on its root, nothing else changes', async () => {
+  const { cssFor } = await import('../lib/render.mjs');
+  const css = cssFor(['list-row', 'breadcrumb', 'stat', 'chart-parts', 'text-field', 'tooltip', 'data-table', 'section']);
+  // By default the notes are the caption size and the heads the label style, as before.
+  assert.match(css, /--t-note: var\(--t-caption\);\n  --t-head: var\(--t-label\);/);
+  assert.match(css, /\[data-notes="small"\] \{\n  --t-note: var\(--t-small\);\n  --t-head: 500 calc\(13px \+ var\(--type-shift\)\)\/calc\(18px \+ var\(--type-shift\)\) var\(--font-sans\);\n\}/);
+  for (const selector of ['.ch-meta', '.ch-row-meta', '.ch-crumbs', '.ch-stat-label', '.ch-stat-note, .ch-stat-foot', '.ch-figure-note', '.ch-legend', '.ch-field-hint', '.ch-field-error']) {
+    assert.match(css, new RegExp(`\\n${selector.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')} \\{[^}]*font: var\\(--t-note\\);`), selector);
+  }
+  assert.match(css, /\.ch-tip-bubble \{[^}]*font: var\(--t-note\);\n  font-weight: 400;/);
+  assert.match(css, /\.ch-table th \{[^}]*font: var\(--t-head\);\n  letter-spacing: var\(--t-label-ls\);/);
+  assert.match(css, /\.ch-table th\.is-num \{ font: var\(--t-head\); letter-spacing: var\(--t-label-ls\); \}/);
+  assert.match(css, /\.ch-section-label \{[^}]*font: var\(--t-head\); letter-spacing: var\(--t-label-ls\);/);
+  // The other caption and label text stays where it was: the stat's unit and the field's label are 13px already.
+  assert.match(css, /\.ch-stat-value small, \.ch-stat-unit \{ font: 500 calc\(13px/);
+  assert.doesNotMatch(css, /\.ch-field-opt \{[^}]*--t-note/);
+});
+
+test('a row that opens a page as a whole points as a link while scripting is on; its href is the product script\'s to follow', async () => {
+  const { cssFor } = await import('../lib/render.mjs');
+  const { table } = await import('../components/data-table/markup.ts');
+  assert.match(toHtml(table({ label: '任务', columns: [{ head: '任务' }], rows: [{ cells: [{ value: 'a' }], href: '/console/runs/r1' }] })), /<tr data-row-href="\/console\/runs\/r1"><td>a<\/td><\/tr>/);
+  assert.match(cssFor(['data-table']), /@media \(scripting: enabled\) \{ \.ch-table tbody tr\[data-row-href\] \{ cursor: pointer; \} \}/);
+});
+
+test('a marked value is edged as well as tinted: its tint alone is about 1.3:1 against the ground', async () => {
+  const { cssFor } = await import('../lib/render.mjs');
+  assert.match(cssFor(['source-block']), /\.ch-source-quote mark, \.ch-source-mark \{[^}]*outline: 1px solid var\(--focus-ring\); scroll-margin-block: var\(--space-4\);/);
+});
+
+test('the frame: a detail page keeps its level-one heading where the detail stands alone; the skip target draws no ring', async () => {
+  const { cssFor } = await import('../lib/render.mjs');
+  const { appShell } = await import('../components/app-shell/markup.ts');
+  const out = toHtml(appShell({ detail: true, nav: h('nav', null), main: 'm', mainAttrs: { id: 'main', tabindex: '-1' }, skip: '跳到主要内容', side: { label: '详情', heading: '知识库', content: h('div', { class: 'ch-inspector' }) } }));
+  assert.match(out, /<aside class="ch-app-side" aria-label="详情"><h1 class="ch-visually-hidden ch-app-heading">知识库<\/h1><div class="ch-inspector"><\/div><\/aside>/);
+  assert.doesNotMatch(toHtml(appShell({ nav: 'n', main: 'm', side: { label: '概况', content: 'c' } })), /<h1/, 'no heading unless asked');
+  const css = cssFor(['app-shell']);
+  assert.match(css, /\.ch-app-heading \{ display: none; \}\n@container ch-app \(width < 1180px\) \{ \.ch-app\.is-detail \.ch-app-heading \{ display: block; \} \}/);
+  assert.match(css, /\.ch-app-pane\[tabindex="-1"\]:focus \{ outline: none; \}/);
+});
+
+test('pages without element rules of their own: hidden stays hidden, bold is 600, code reads monospaced and pre wraps', async () => {
+  const { cssFor } = await import('../lib/render.mjs');
+  const css = cssFor([]);
+  assert.match(css, /\[hidden\]:where\(:not\(\[hidden="until-found"\]\)\) \{ display: none !important; \}/);
+  assert.match(css, /\nb, strong \{ font-weight: 600; \}/);
+  assert.match(css, /\ncode, pre \{ font-family: var\(--font-mono\); \}\ncode \{ font-size: calc\(12px \+ var\(--type-shift\)\); overflow-wrap: anywhere; \}\npre \{ max-width: 100%; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; \}\npre code \{ font-size: inherit; overflow-wrap: inherit; \}/);
+  // The workbench has element rules of its own and takes none of these.
+  assert.doesNotMatch(cssFor([], { elements: false }), /\[hidden\]:where|b, strong \{/);
+});
+
+test('touch screens: summaries, tooltip triggers and check and radio rows reach 24px; fields read at 16px on touch and narrow', async () => {
+  const { cssFor } = await import('../lib/render.mjs');
+  const css = cssFor(['tooltip', 'checkbox', 'radio']);
+  assert.match(css, /@media \(pointer: coarse\) \{\n  summary \{ min-height: 24px; align-content: center; \}\n\}/);
+  assert.match(css, /@media \(pointer: coarse\), \(max-width: 760px\) \{\n  :root :is\(input:not\(\[type="checkbox"\], \[type="radio"\], \[type="hidden"\]\), select, textarea\) \{ font-size: 16px; \}\n\}/);
+  assert.match(css, /@media \(pointer: coarse\) \{ \.ch-tip \{ min-width: 24px; min-height: 24px; \} \}/);
+  assert.match(css, /@media \(pointer: coarse\) \{ \.ch-check \{ min-height: 24px; \} \}/);
+  assert.match(css, /@media \(pointer: coarse\) \{ \.ch-radio \{ min-height: 24px; \} \}/);
+  // The workbench loads no element rules: the 16px fields of a narrow window are not its.
+  assert.doesNotMatch(cssFor(['tooltip'], { elements: false }), /max-width: 760px\) \{\n  :root :is\(input/);
+});

@@ -1,4 +1,4 @@
-/* Circle 组件库 · 底座（二）全局元素：body、标题、链接、图片、焦点框、滚动条、等宽数字。
+/* Circle 组件库 · 底座（二）全局元素：body、标题、粗体、代码、链接、图片、hidden、焦点框、滚动条、触屏上的点按范围和字段字号、等宽数字。
    只给自己没有全局元素规则的页面用：展示站、控制台。工作台有自己的元素规则，不加载这一份。 */
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -14,14 +14,38 @@ body {
   text-rendering: optimizeLegibility;
 }
 h1, h2, h3, h4, p, ul, ol, dl, figure, blockquote { margin: 0; }
+/* Strong words are 600, the heaviest weight the interface uses; the browser's bolder would ask for 700. */
+b, strong { font-weight: 600; }
+/* Code reads in the monospaced face: inline at the code size, breaking anywhere rather than widening its line; a block
+   keeps its lines, wraps where they run out of room and scrolls in its own box rather than widening the page, and the
+   code in it takes the block's size and wrapping. */
+code, pre { font-family: var(--font-mono); }
+code { font-size: calc(12px + var(--type-shift)); overflow-wrap: anywhere; }
+pre { max-width: 100%; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; }
+pre code { font-size: inherit; overflow-wrap: inherit; }
 button, input, select, textarea { font: inherit; color: inherit; letter-spacing: inherit; }
 button { cursor: pointer; }
 img, svg { display: block; }
+/* Hidden stays hidden: a component that lays itself out (a flex row, a grid) still goes when it carries the hidden
+   attribute, as the live indicator and a chart's tip do until a script shows them. hidden="until-found" stays the
+   browser's, which finds and opens it. */
+[hidden]:where(:not([hidden="until-found"])) { display: none !important; }
 a { color: var(--text-link); text-decoration: none; }
 a:hover { text-decoration: underline; text-underline-offset: 2px; }
 :focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 ::selection { background: color-mix(in srgb, var(--focus-ring) 32%, transparent); }
 * { scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--line-control) 60%, transparent) transparent; }
+
+/* Touch screens. A disclosure's summary is at least 24 px high (WCAG 2.2, 2.5.8): two of them stand close enough for a
+   finger to take the wrong one (a chart's two table views), and a component that wants more keeps its own. A phone's
+   browser zooms the page in when a field whose text is under 16 px is tapped, so fields read at 16 px on a touch screen,
+   and in a window narrow as a phone's so the two do not differ (:root lifts the rule over a field box's own type). */
+@media (pointer: coarse) {
+  summary { min-height: 24px; align-content: center; }
+}
+@media (pointer: coarse), (max-width: 760px) {
+  :root :is(input:not([type="checkbox"], [type="radio"], [type="hidden"]), select, textarea) { font-size: 16px; }
+}
 
 /* One typeface for everything people read: IBM Plex Sans, Chinese in IBM Plex Sans SC. Digits are tabular everywhere so
    counts, times and columns line up without a monospaced face (the font shorthand would reset this per element,

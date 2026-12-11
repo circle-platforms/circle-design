@@ -1,5 +1,5 @@
 /* Where the page sits: area › … › current, one line, caption size. */
-.ch-crumbs { min-width: 0; font: var(--t-caption); color: var(--text-tertiary); }
+.ch-crumbs { min-width: 0; font: var(--t-note); color: var(--text-tertiary); }
 /* Without script a trail that does not fit wraps: between levels first, inside a long name when it must, so the page
    never scrolls sideways. */
 .ch-crumbs-list { display: flex; flex-wrap: wrap; align-items: center; min-width: 0; margin: 0; padding: 0; list-style: none; }

@@ -1,4 +1,6 @@
-/* A radio row: the circle, then the words; the whole row is the label. */
+/* A radio row: the circle, then the words; the whole row is the label. On a touch screen it is at least 24 px high
+   (WCAG 2.2, 2.5.8), as a check row is. */
+@media (pointer: coarse) { .ch-radio { min-height: 24px; } }
 .ch-radio { --radio-on: var(--inverse-surface); --radio-dot: var(--text-inverse); display: inline-flex; align-items: flex-start; gap: 10px; min-width: 0; font: var(--t-small); color: var(--text-primary); cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .ch-radio > input {
   appearance: none;

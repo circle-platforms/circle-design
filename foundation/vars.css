@@ -88,10 +88,23 @@
   /* Pages without an area stay neutral; their charts use chart-1. */
   --area: var(--text-secondary);
   --area-chart: var(--chart-1);
+
+  /* The words around the content: a line of facts, a row's facts, the trail, a stat's name and note, a figure's note and
+     legend, a field's hint and error, a tooltip (--t-note, the caption size), and the heads of tables and the labels of
+     sections (--t-head, the label style). Text inside controls (badges, chips, tabs, counts, times) keeps its own size. */
+  --t-note: var(--t-caption);
+  --t-head: var(--t-label);
 }
 
 [data-theme="light"] { color-scheme: light; }
 [data-theme="dark"] { color-scheme: dark; }
+
+/* A product whose pages are read more than worked in sets data-notes="small" on its root (the console): those words take
+   the small size, 13 px on 20, and the heads 13 px on 18, one step up the same scale. Without it nothing changes. */
+[data-notes="small"] {
+  --t-note: var(--t-small);
+  --t-head: 500 calc(13px + var(--type-shift))/calc(18px + var(--type-shift)) var(--font-sans);
+}
 
 /* Reduced motion: nothing moves. Durations collapse to zero, so every transition and animation that uses
    them lands on its end state at once; the changed-row highlight keeps its colour fade. */
