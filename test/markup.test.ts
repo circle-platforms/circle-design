@@ -467,6 +467,7 @@ test('the workbench knowledge page\'s class helpers name classes their style she
   assert.equal((await m('sync-conflict')).conflictClass(), 'ch-conflict');
   assert.equal((await m('page-header')).pageHeadClass(), 'ch-page-head');
   const sets: [string, string][] = [
+    ['empty-state', 'EMPTY_PARTS'],
     ['knowledge-row', 'ENTRY_PARTS'],
     ['memory-item', 'MEMORY_PARTS'],
     ['source-block', 'SOURCE_PARTS'],
