@@ -109,6 +109,16 @@ test('select box: a native select in the input box with the chevron; a field hol
   assert.equal(toHtml(field({ label: 'S', control: h('select', { class: 'ch-select' }) })), '<label class="ch-field"><span class="ch-field-label">S</span><span class="ch-input"><select class="ch-select"></select></span></label>');
 });
 
+test('toolbar filters: a GET form of controls each named by its visible label, the caller\'s button last', async () => {
+  const { toolbarField, toolbarFilters } = await import('../components/toolbar/markup.ts');
+  assert.equal(toHtml(toolbarField({ label: '成员', control: h('input', { class: 'ch-control', name: 'user' }) })), '<label class="ch-toolbar-field">成员<input class="ch-control" name="user"></label>');
+  assert.equal(toHtml(toolbarField({ label: '从', title: 'hint', control: raw('<input name="from">') })), '<label class="ch-toolbar-field" title="hint">从<input name="from"></label>');
+  assert.equal(toHtml(toolbarField({ label: '关键词', grow: true, control: raw('<input name="q">') })), '<label class="ch-toolbar-field ch-toolbar-grow">关键词<input name="q"></label>');
+  assert.equal(toHtml(toolbarFilters({ action: '/console/records?x=1&y=2', label: '筛选调用记录', attrs: { 'data-filters': true }, children: [raw('<label></label>'), raw('<button type="submit">筛选</button>')] })),
+    '<form class="ch-toolbar-filters" method="get" action="/console/records?x=1&amp;y=2" aria-label="筛选调用记录" data-filters><label></label><button type="submit">筛选</button></form>');
+  assert.equal(toHtml(toolbarFilters({ action: '/s', children: '' })), '<form class="ch-toolbar-filters" method="get" action="/s"></form>');
+});
+
 test('tip: the bubble describes the trigger by reference and is never read on its own', () => {
   assert.equal(toHtml(tip({ start: true, id: 'h', label: 'L', text: 'a "b"' })), '<span class="ch-tip ch-tip--start" tabindex="0" aria-describedby="h">L<span class="ch-tip-bubble" id="h" role="tooltip" aria-hidden="true">a &quot;b&quot;</span></span>');
   assert.match(toHtml(tip({ start: true, id: 's', className: 'ch-capacity-value', label: '1 KB', text: '1,024 字节' })), /^<span class="ch-tip ch-tip--start ch-capacity-value" tabindex="0"/);

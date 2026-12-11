@@ -49,3 +49,10 @@
     <p class="ch-toolbar-result">本页 <b>50</b> 条 · 新的在前</p>
   </div>
 </demo>
+
+<demo title="控制台：要填写的筛选" note="由 markup.ts 生成，不用脚本：筛选是一个 GET 表单，每个控件旁边写着它的名字（成员、工具、任务、从 / 到），点名字也到控件；排在时间范围后面时靠这一行的末尾，单独一行时（搜索页的关键词）留在行首。按“窄屏”看：换行，没有横向滚动" layout="fill">
+  <div class="g-col g-toolbar-cases">
+    {{case toolbar/records}}
+    {{case toolbar/search}}
+  </div>
+</demo>
