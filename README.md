@@ -62,7 +62,7 @@ npm install https://github.com/circle-platforms/circle-design/releases/download/
 | 入口 | 内容 |
 | --- | --- |
 | `circle-design/markup` | 标记运行时：`h()`、`toHtml()`、`raw()`、`cx()` |
-| `circle-design/components/<id>` | 组件的标记函数和类名函数，目前有 `activity-feed`、`app-shell`、`badge`、`breadcrumb`、`data-table`、`description-list`、`dialog`、`empty-state`、`filter-chip`、`icon-button`、`inspector`、`list-row`、`page-header`、`section`、`segmented`、`source-block`、`switch`、`tabs`、`text-field`、`tooltip` |
+| `circle-design/components/<id>` | 组件的标记函数和类名函数，目前有 `activity-feed`、`app-shell`、`badge`、`breadcrumb`、`data-table`、`description-list`、`dialog`、`empty-state`、`filter-chip`、`icon-button`、`inspector`、`list-row`、`page-header`、`section`、`segmented`、`sidebar`、`source-block`、`switch`、`tabs`、`text-field`、`tooltip` |
 | `circle-design/console-css` | 控制台的样式，导出成 JavaScript 字符串（控制台运行时不读文件） |
 | `circle-design/console.css`、`circle-design/workbench.css` | 两个产品各自的样式，组件按 `products/console.json`、`products/workbench.json` 取；工作台的样式整个在 `design` 层里，不含全局元素规则 |
 | `circle-design/icons` | Lucide 图标，按名字导出（`ArrowRight` 这样的写法） |

@@ -21,6 +21,11 @@
     "activity-feed",
     "source-block",
     "app-shell",
-    "inspector"
+    "inspector",
+    "sidebar",
+    "logo",
+    "search-field",
+    "avatar",
+    "kbd"
   ]
 }

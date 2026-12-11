@@ -22,6 +22,7 @@ import { source, sources } from '../components/source-block/markup.ts';
 import { feed } from '../components/activity-feed/markup.ts';
 import { appShell } from '../components/app-shell/markup.ts';
 import { inspector } from '../components/inspector/markup.ts';
+import { navigation, navSub, navTree, hubMark } from '../components/sidebar/markup.ts';
 
 test('text and attribute values are escaped with the five entities', () => {
   assert.equal(toHtml(h('a', { href: `?a=1&b="x"'` }, '<b> & \'q\'')), '<a href="?a=1&amp;b=&quot;x&quot;&#39;">&lt;b&gt; &amp; &#39;q&#39;</a>');
@@ -169,6 +170,26 @@ test('app shell: the navigation, the main area and the detail column; without a 
   // No detail column: no aside, data-without-inspector, and is-detail has nothing to take the page.
   assert.equal(toHtml(appShell({ detail: true, nav: 'N', main: 'M' })),
     '<div class="ch-app" data-without-inspector><div class="ch-app-layout"><div class="ch-app-nav">N</div><main class="ch-app-pane">M</main></div></div>');
+});
+
+test('navigation: a script-free menu, search, named groups, the current place with its spaces, who is signed in', () => {
+  const nav = toHtml(navigation({
+    label: '主导航', menu: { id: 't', label: '展开导航', controls: 'places' }, brand: { word: 'circle-hub', mark: raw('<svg></svg>') },
+    search: { action: '/s', label: '搜索', placeholder: '搜索', id: 'q', shortcut: '⌘K' },
+    groups: [{ label: '工作', places: [{ href: '/o', label: '总览', icon: raw('<i></i>') }, { href: '/k', label: '知识库', icon: raw('<i></i>'), area: 'area-knowledge', current: true, sub: raw('<div>S</div>') }] }],
+    me: { initials: '张', name: '张三', role: '管理员', nameAttrs: { 'data-evidence': '', title: 'zhang' }, out: raw('<form></form>') },
+  }));
+  assert.equal(nav, '<nav class="ch-nav" aria-label="主导航"><input class="ch-nav-toggle ch-visually-hidden" type="checkbox" id="t" aria-controls="places" aria-label="展开导航"><div class="ch-nav-head"><span class="ch-nav-brand"><svg></svg><span class="ch-nav-word">circle-hub</span></span><label class="ch-icon-btn ch-icon-btn--sm ch-nav-menu" for="t" title="展开导航" aria-hidden="true"><svg class="ch-i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg></label></div><form class="ch-nav-find" role="search" method="get" action="/s"><label class="ch-input ch-search"><svg class="ch-i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input id="q" type="search" name="q" maxlength="100" placeholder="搜索" aria-label="搜索"><kbd class="ch-kbd ch-kbd--sm" aria-hidden="true">⌘K</kbd></label></form><div class="ch-nav-scroll" id="places"><div class="ch-nav-list"><div class="ch-nav-label">工作</div><a class="ch-nav-item" href="/o"><i></i><span class="ch-nav-text">总览</span></a><a class="ch-nav-item area-knowledge" href="/k" aria-current="page"><i></i><span class="ch-nav-text">知识库</span></a><div>S</div></div></div><div class="ch-nav-foot"><span class="ch-avatar ch-avatar--sm" aria-hidden="true">张</span><span class="ch-nav-me"><span class="ch-nav-name" data-evidence="" title="zhang">张三</span><small>管理员</small></span><form></form></div></nav>');
+  // A place that is not current shows no spaces even when given some.
+  assert.ok(!toHtml(navigation({ label: 'n', menu: { id: 'a', label: 'b', controls: 'c' }, brand: { word: 'w', mark: '' }, search: { action: '/', label: 's' }, groups: [{ label: 'g', places: [{ href: '/', label: 'p', icon: '', sub: raw('<div>S</div>') }] }] })).includes('<div>S</div>'));
+  assert.match(toHtml(hubMark(22)), /^<svg class="ch-hubmark" width="22" height="22" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><circle class="o"/);
+});
+
+test('spaces and folders: counts, the current space lists its folders as nested lists, a sharer heads a group', () => {
+  assert.equal(toHtml(navSub({ label: '空间', spaces: [{ href: '/a', label: '全部', count: '3' }, { href: '/m', label: '我的', count: '1', current: true, tree: navTree([{ href: '/f', label: 'F', title: 'F', folders: [{ href: '/g', label: 'G', current: true }] }]) }] })),
+    '<div class="ch-nav-sub" role="group" aria-label="空间"><a class="ch-nav-subitem" href="/a"><span class="ch-nav-text">全部</span> <span class="ch-nav-count">3</span></a><a class="ch-nav-subitem" href="/m" aria-current="page"><span class="ch-nav-text">我的</span> <span class="ch-nav-count">1</span></a><div class="ch-nav-tree"><ul class="ch-nav-folders"><li><a class="ch-nav-subitem" href="/f" title="F">F</a><ul class="ch-nav-folders"><li><a class="ch-nav-subitem" href="/g" aria-current="page">G</a></li></ul></li></ul></div></div>');
+  assert.equal(toHtml(navTree([{ label: '李四', folders: [{ href: '/x', label: 'X' }] }])), '<ul class="ch-nav-folders"><li><span class="ch-nav-owner">李四</span><ul class="ch-nav-folders"><li><a class="ch-nav-subitem" href="/x">X</a></li></ul></li></ul>');
+  assert.equal(navTree([]), null);
 });
 
 test('section: the heading line with its count and actions, a text under it; named by the heading when it has an id', () => {

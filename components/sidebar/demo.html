@@ -35,3 +35,11 @@
   <div class="ch-nav-foot"><span class="ch-avatar ch-avatar--sm" data-name="张三"></span><span class="ch-nav-me">张三<small>管理员</small></span><button type="button" class="ch-icon-btn ch-icon-btn--sm" aria-label="退出登录" title="退出登录"><svg class="ch-i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></svg></button></div>
 </nav></div></div></div>
 </demo>
+
+<demo title="控制台写出的导航" note="由 markup.ts 生成：窄屏的菜单是勾选框和它的标签，不用脚本也能展开；当前区域下面是空间和数量，当前空间的文件夹是嵌套列表；“与我共享”按分享人分组" layout="center" grid="none" surface="0">
+  {{case sidebar/console}}
+</demo>
+
+<demo title="与我共享的文件夹" note="由 markup.ts 生成：分享人的名字是标签，下面是他分享的文件夹" layout="center" grid="none" surface="0">
+  <div class="ch-nav-tree">{{case sidebar/shared}}</div>
+</demo>

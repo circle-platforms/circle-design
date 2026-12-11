@@ -75,10 +75,26 @@
 .ch-nav-tree > .ch-nav-subitem[data-depth="2"][aria-current] { padding-left: 34px; }
 .ch-nav-tree > .ch-nav-subitem[aria-current]::before { content: ""; width: 5px; height: 5px; margin-right: -3px; flex: none; border-radius: 50%; background: var(--area); }
 
+/* Folders written as nested lists (the console's): every folder is always shown, the folders inside a folder are a list
+   inside its item, each level 12 px further in. A name that heads a group (who shared the folders under it) is a label. */
+.ch-nav-folders { display: flex; flex-direction: column; gap: 1px; min-width: 0; margin: 0; padding: 0; list-style: none; }
+.ch-nav-folders .ch-nav-folders { padding-left: 12px; }
+.ch-nav-folders li { min-width: 0; }
+.ch-nav-folders .ch-nav-subitem { display: block; min-height: 28px; padding: 0 10px 0 20px; line-height: 28px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ch-nav-folders .ch-nav-subitem[aria-current] { padding-left: 10px; color: var(--area); font-weight: 500; }
+.ch-nav-folders .ch-nav-subitem[aria-current]::before { content: ""; display: inline-block; width: 5px; height: 5px; margin-right: 5px; border-radius: 50%; background: var(--area); vertical-align: middle; }
+.ch-nav-owner { display: block; padding: 6px 10px 2px 20px; font: var(--t-caption); color: var(--text-tertiary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
 /* Who is signed in, and the way out. */
 .ch-nav-foot { display: flex; align-items: center; gap: 10px; flex: none; margin: 0 -12px; padding: 12px 12px 0 20px; box-shadow: inset 0 1px 0 var(--line-hairline); }
 .ch-nav-me { display: flex; flex-direction: column; min-width: 0; flex: 1; font: 500 calc(13px + var(--type-shift))/calc(18px + var(--type-shift)) var(--font-sans); color: var(--text-primary); }
 .ch-nav-me small { font: var(--t-caption); color: var(--text-tertiary); }
+.ch-nav-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ch-nav-foot > form { flex: none; margin: 0; }
+
+/* The console's menu opens without a script: a checkbox at the start of the navigation, the menu button its label. */
+.ch-nav-toggle:focus-visible ~ .ch-nav-head .ch-nav-menu { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+label.ch-nav-menu { cursor: pointer; }
 
 /* The workbench's workspace switcher (its session list is the workbench shell's). */
 .ch-nav-workspace { display: flex; align-items: center; gap: 10px; width: 100%; flex: none; padding: 8px 10px; border: 0; border-radius: var(--radius-lg); background: transparent; box-shadow: inset 0 0 0 1px var(--line-control); color: var(--text-primary); text-align: left; cursor: pointer; transition: background-color var(--dur-fast) var(--ease-standard); }
@@ -93,4 +109,9 @@
   .ch-nav-head { flex: 1; }
   .ch-nav-find, .ch-nav-scroll, .ch-nav-foot { display: none; }
   .ch-nav-menu { display: inline-grid; }
+  /* Opened by its checkbox: the brand row, then search, places and who is signed in, scrolling inside the window. */
+  .ch-nav:has(> .ch-nav-toggle:checked) { flex-direction: column; align-items: stretch; height: auto; max-height: var(--app-h, 100dvh); padding: 10px 12px 14px; overflow-y: auto; overscroll-behavior: contain; }
+  .ch-nav-toggle:checked ~ .ch-nav-head { flex: none; }
+  .ch-nav-toggle:checked ~ .ch-nav-find, .ch-nav-toggle:checked ~ .ch-nav-foot { display: flex; }
+  .ch-nav-toggle:checked ~ .ch-nav-scroll { display: block; flex: none; overflow: visible; }
 }
