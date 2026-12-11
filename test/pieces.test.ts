@@ -155,3 +155,13 @@ test('the frame: a detail page keeps its level-one heading where the detail stan
   assert.match(css, /\.ch-app-heading \{ display: none; \}\n@container ch-app \(width < 1180px\) \{ \.ch-app\.is-detail \.ch-app-heading \{ display: block; \} \}/);
   assert.match(css, /\.ch-app-pane\[tabindex="-1"\]:focus \{ outline: none; \}/);
 });
+
+test('pages without element rules of their own: hidden stays hidden, bold is 600, code reads monospaced and pre wraps', async () => {
+  const { cssFor } = await import('../lib/render.mjs');
+  const css = cssFor([]);
+  assert.match(css, /\[hidden\]:where\(:not\(\[hidden="until-found"\]\)\) \{ display: none !important; \}/);
+  assert.match(css, /\nb, strong \{ font-weight: 600; \}/);
+  assert.match(css, /\ncode, pre \{ font-family: var\(--font-mono\); \}\ncode \{ font-size: calc\(12px \+ var\(--type-shift\)\); overflow-wrap: anywhere; \}\npre \{ max-width: 100%; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; \}\npre code \{ font-size: inherit; overflow-wrap: inherit; \}/);
+  // The workbench has element rules of its own and takes none of these.
+  assert.doesNotMatch(cssFor([], { elements: false }), /\[hidden\]:where|b, strong \{/);
+});
