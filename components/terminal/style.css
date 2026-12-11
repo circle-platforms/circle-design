@@ -36,3 +36,14 @@
 .ch-term-more:hover { background: var(--surface-hover); color: var(--text-secondary); }
 .ch-term-more > .ch-i { width: 12px; height: 12px; }
 .ch-term.is-open .ch-term-more { display: none; }
+
+/* The workbench's terminal mode (its tabs are the drawer's): quiet lines under the tabs, then the screen. A service says
+   its command and where it is ready in a line with a hairline under it; an ended terminal says how it ended (the exit
+   code, the reason; where it ran in the tooltip); what went wrong is a line in the failure colour with what to do about
+   it at its end and the details folded under it. */
+.ch-term-details { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 6px 10px; box-shadow: inset 0 -1px 0 var(--line-hairline); color: var(--text-tertiary); font: var(--t-caption); }
+.ch-term-details > code { flex: 1 1 200px; min-width: 0; overflow: hidden; font: var(--t-code); text-overflow: ellipsis; white-space: nowrap; }
+.ch-term-details > span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ch-term-exit { flex: none; padding: 2px 14px 4px; color: var(--text-tertiary); font: var(--t-caption); }
+.ch-term-error { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 7px 10px; color: var(--status-fail-text); font: var(--t-body); overflow-wrap: anywhere; }
+.ch-term-error > span { flex: 1; min-width: 0; }

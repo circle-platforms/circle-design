@@ -52,3 +52,25 @@
     <div class="ch-term-dead" tabindex="0"><p>这个终端已退出</p><p>按 Enter 重新启动</p><button type="button" class="ch-btn ch-btn--secondary ch-btn--sm">重启</button></div>
   </figure>
 </demo>
+
+<demo title="工作台的终端模式" note="终端的标签是抽屉的标签，屏幕外面是抽屉的框；标签下面是安静的一行：服务写命令和在哪里就绪，结束的终端写怎么结束的（在哪里运行、进程号在悬停提示里）；出错写一行失败色的字，右端是“重试”，详情收在下面" layout="stack" surface="1">
+  <div class="g-term-mode">
+    <div class="ch-drawer-bar ch-drawer-bar--tight">
+      <div class="ch-drawer-tabs" role="tablist" aria-label="终端标签页">
+        <div class="ch-drawer-tab"><button type="button" role="tab" aria-selected="true" tabindex="0"><span class="ch-dot ch-dot--info"></span><span class="ch-drawer-tab-name">dev server · 5173</span></button><button type="button" class="ch-drawer-tab-close" aria-label="关闭终端">{{i x 12}}</button></div>
+        <div class="ch-drawer-tab"><button type="button" role="tab" aria-selected="false" tabindex="-1"><span class="ch-drawer-tab-name">终端 2</span></button><button type="button" class="ch-drawer-tab-close" aria-label="关闭终端">{{i x 12}}</button></div>
+      </div>
+      <button type="button" class="ch-icon-btn ch-icon-btn--sm" aria-label="新建终端或连接设备">{{i plus 15}}</button>
+      <span class="ch-drawer-bar-end"><button type="button" class="ch-icon-btn ch-icon-btn--sm" aria-label="终端菜单">{{i ellipsis 14}}</button></span>
+    </div>
+    <div class="ch-term-details"><code title="npm run dev -- --port 5173">npm run dev -- --port 5173</code><span>localhost:5173</span><span title="ready in">就绪日志文字：ready in</span></div>
+    <div class="ch-drawer-frame g-term-frame" data-state="run"><span class="g-term-screen">  VITE v8.3.4  ready in 674 ms<br>  ➜  Local:   http://127.0.0.1:5173/</span></div>
+  </div>
+  <div class="g-term-mode">
+    <div class="ch-term-exit" role="status" title="~/work/circle-auth · 进程 41001">已退出（代码 0）</div>
+    <div class="ch-term-dead" tabindex="0"><p>这个终端已退出</p><p>按 Enter 重新启动</p><button type="button" class="ch-btn ch-btn--secondary ch-btn--sm">重启</button></div>
+  </div>
+  <div class="g-term-mode">
+    <div class="ch-term-error" role="alert"><span>未连接</span><button type="button" class="ch-btn ch-btn--secondary ch-btn--sm">重试</button></div>
+  </div>
+</demo>
