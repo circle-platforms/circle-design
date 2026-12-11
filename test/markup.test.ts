@@ -266,6 +266,16 @@ test('meter: drawn without style, the amount and the reminder line as the SVG re
   assert.doesNotMatch(toHtml(meter({ label: 'x', used: 0, max: 10, valueText: 'v' })), /ch-meter-bar-fill|style=/);
 });
 
+test('version history: the versions from the newest down, the earlier ones, a comparison that needs no script', async () => {
+  const { versionHistory, versionCompare } = await import('../components/version-history/markup.ts');
+  assert.equal(toHtml(versionHistory({ label: '版本记录', items: [{ href: '/v?a=1&b=2', what: 'V2', state: raw('<span class="ch-badge">已启用</span>'), who: '张三', current: true }, { what: 'V1', who: '李四' }], older: { href: '/o', label: '更早的版本' }, compare: raw('<form></form>') })),
+    '<div class="ch-versions ch-versions--plain"><ol class="ch-versions-list" aria-label="版本记录"><li class="ch-versions-item is-current"><span class="ch-versions-rail" aria-hidden="true"><span class="ch-versions-dot"></span></span><div class="ch-versions-body"><div class="ch-versions-head"><a class="ch-versions-what" href="/v?a=1&amp;b=2">V2</a><span class="ch-badge">已启用</span></div><span class="ch-versions-who">张三</span></div></li><li class="ch-versions-item"><span class="ch-versions-rail" aria-hidden="true"><span class="ch-versions-dot"></span></span><div class="ch-versions-body"><div class="ch-versions-head"><span class="ch-versions-what">V1</span></div><span class="ch-versions-who">李四</span></div></li></ol><a class="ch-versions-older" href="/o">更早的版本</a><form></form></div>');
+  const form = toHtml(versionCompare({ action: '/diff', label: '比较知识版本', hidden: { space: 's<1>' }, submit: '比较知识版本', from: { label: '从', name: 'from', options: [{ value: 'a', label: 'A' }, { value: 'b', label: 'B', selected: true }] }, to: { label: '到', name: 'to', options: [{ value: 'a', label: 'A' }] } }));
+  assert.match(form, /^<form class="ch-versions-form" method="get" action="\/diff" aria-label="比较知识版本"><input type="hidden" name="space" value="s&lt;1&gt;"><label class="ch-versions-field">从<span class="ch-input ch-input--sm ch-input--select"><select name="from"><option value="a">A<\/option><option value="b" selected>B<\/option><\/select><svg/);
+  assert.match(form, /<label class="ch-versions-field">到<span class="ch-input ch-input--sm ch-input--select"><select name="to"><option value="a">A<\/option><\/select>/);
+  assert.match(form, /<button type="submit" class="ch-btn ch-btn--secondary ch-btn--sm"><svg class="ch-i" width="14" height="14"[^>]*>.*<\/svg>比较知识版本<\/button><\/form>$/);
+});
+
 test('every gallery case renders', async () => {
   const { readdirSync, existsSync } = await import('node:fs');
   let count = 0;
