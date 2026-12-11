@@ -167,6 +167,7 @@
   <div class="g-change"><span class="g-change-was">斜杠命令和提及的补全列表用 .is-active 标出按键所在的一项；产品照列表框的写法用 aria-selected 时，菜单项会画出勾</span><span class="g-change-now">补全列表里 aria-selected 就是按键所在的一项（0.14.0）：同样的底色，不画勾</span></div>
   <div class="g-change"><span class="g-change-was">计划卡片的标题行没有地方写是哪个子代理问的；输入区的发送键只认 aria-disabled</span><span class="g-change-now">补上 ch-plan-card-from（0.14.0），和提问卡片的 ch-ask-from 一样；发送键用原生 disabled 也画成不可用；等待状态里很长的“在等什么”（比如一条命令）在行内截短，不再把行撑出去</span></div>
   <div class="g-change"><span class="g-change-was">对话、输入区、请求、概览和子代理这些组件没有类名函数，也不在工作台的清单里，工作台用不上</span><span class="g-change-now">补上 17 个组件的类名函数和各部分的类名（TOOLCALL_PARTS、TOOLGROUP_PARTS、STREAM_PARTS、COMPOSER_PARTS、OVERVIEW_PARTS、REPLY_PARTS、PROSE、MSG_PARTS 等，0.14.0），工作台的清单加上这 19 个组件</span></div>
+  <div class="g-change"><span class="g-change-was">图标入口 circle-design/icons 加载不了：Lucide 的图标表里留着旧名字作别名（arrow-down-01 和 arrow-down-0-1 画的是同一个），两个名字都写成导出名 ArrowDown01，同一个名字声明了两次，共 4 处；打包时没有发现</span><span class="g-change-now">导出名相同时只留排在前面的名字，别名不再导出（0.15.0）：ArrowDown01 是 arrow-down-0-1，共 2137 个图标；打包写完以后逐个加载包里的模块，有一个加载不了就停下，不出包</span></div>
   <div class="g-change"><span class="g-change-was">字体用系统自带的：SF Pro 与苹方、Segoe UI 与微软雅黑，中文由 Circle CJK 缩到 92%，不带字体文件，各平台长得不一样</span><span class="g-change-now">字体是 IBM Plex Sans、IBM Plex Sans SC 和 IBM Plex Mono（所有者 2026-12-09 定，0.9.0）：文件随包发布，按字符范围分片，页面用到哪片才下载哪片；中文同样缩到 92%；系统字体留作下载完之前的后备</span></div>
   <div class="g-change"><span class="g-change-was">文字规则在旧规范的“文字”一节</span><span class="g-change-now">搬成基础里的“用语”一页，规范只在这里改</span></div>
 </div>
