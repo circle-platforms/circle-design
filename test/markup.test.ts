@@ -276,6 +276,15 @@ test('version history: the versions from the newest down, the earlier ones, a co
   assert.match(form, /<button type="submit" class="ch-btn ch-btn--secondary ch-btn--sm"><svg class="ch-i" width="14" height="14"[^>]*>.*<\/svg>比较知识版本<\/button><\/form>$/);
 });
 
+test('form without sections: fields two to a row, one across it, a part folded away that opens without script', async () => {
+  const { formGrid, formWide, formFold } = await import('../components/form/markup.ts');
+  assert.equal(toHtml(formGrid({ attrs: { 'data-fields': true }, children: [raw('<label class="ch-field">a</label>'), formWide(raw('<label class="ch-field">b</label>'))] })),
+    '<div class="ch-form-grid" data-fields><label class="ch-field">a</label><div class="ch-form-wide"><label class="ch-field">b</label></div></div>');
+  assert.match(toHtml(formFold({ title: '结构化数据与适用条件', hint: '都可以留空', attrs: { 'data-editor-advanced': true }, children: 'F' })),
+    /^<details class="ch-form-fold" data-editor-advanced><summary><svg class="ch-i ch-form-fold-chev" width="14" height="14"[^>]*><path d="m9 18 6-6-6-6"\/><\/svg><span class="ch-form-fold-title">结构化数据与适用条件<\/span><span class="ch-form-fold-hint">都可以留空<\/span><\/summary><div class="ch-form-fold-body">F<\/div><\/details>$/);
+  assert.match(toHtml(formFold({ title: 'T', open: true, children: '' })), /^<details class="ch-form-fold" open><summary>/);
+});
+
 test('every gallery case renders', async () => {
   const { readdirSync, existsSync } = await import('node:fs');
   let count = 0;
@@ -367,8 +376,9 @@ test('class functions for the workbench\'s own elements', async () => {
   assert.equal(countClass({ tone: 'new' }), 'ch-count ch-count--new');
   assert.equal(countClass({ pill: true }), 'ch-count ch-count--pill');
   const { meterClass, METER_PARTS } = await import('../components/meter/markup.ts');
+  const { FORM_PARTS } = await import('../components/form/markup.ts');
   assert.equal(meterClass({ thin: true }), 'ch-meter ch-meter--thin');
-  for (const [id, parts] of [['banner', BANNER_PARTS], ['error-state', ERROR_PARTS], ['meter', METER_PARTS], ['text-field', FIELD_PARTS], ['section', SECTION_PARTS], ['section', SETTING_PARTS], ['code-block', CODE_PARTS], ['code-block', CODE_TOKENS], ['tech-details', TECH_PARTS], ['toolbar', TOOLBAR_PARTS], ['data-table', TABLE_PARTS], ['list-row', ROW_PARTS], ['radio', RADIO_PARTS], ['checkbox', CHECK_PARTS], ['tree-view', TREE_PARTS], ['drawer', DRAWER_PARTS], ['thinking', THINK_PARTS], ['diff', Object.fromEntries(Object.entries(DIFF_PARTS).filter(([key]) => key !== 'add' && key !== 'del'))]] as const) {
+  for (const [id, parts] of [['banner', BANNER_PARTS], ['error-state', ERROR_PARTS], ['meter', METER_PARTS], ['text-field', FIELD_PARTS], ['section', SECTION_PARTS], ['section', SETTING_PARTS], ['code-block', CODE_PARTS], ['code-block', CODE_TOKENS], ['tech-details', TECH_PARTS], ['toolbar', TOOLBAR_PARTS], ['data-table', TABLE_PARTS], ['form', FORM_PARTS], ['list-row', ROW_PARTS], ['radio', RADIO_PARTS], ['checkbox', CHECK_PARTS], ['tree-view', TREE_PARTS], ['drawer', DRAWER_PARTS], ['thinking', THINK_PARTS], ['diff', Object.fromEntries(Object.entries(DIFF_PARTS).filter(([key]) => key !== 'add' && key !== 'del'))]] as const) {
     const css = readFileSync(new URL(`../components/${id}/style.css`, import.meta.url), 'utf8');
     for (const name of Object.values(parts)) assert.match(css, new RegExp(`\\.${name}\\b`), `${id}: ${name}`);
   }
