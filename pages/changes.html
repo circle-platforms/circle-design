@@ -217,6 +217,7 @@
   <div class="g-change"><span class="g-change-was">图表放在有标题的卡片里时，卡片标题和图自己的标题重复（“每日运行”下面又是“每日运行次数”）；控制台用自己的规则把图的标题藏起来只给读屏</span><span class="g-change-now">图表补上 untitled（0.17.0，chart()、curve()、timeline()、parts() 都能写，ch-figure--untitled）：图自己的标题只给读屏，标题行不留高度</span></div>
   <div class="g-change"><span class="g-change-was">统计数字的名字前放状态的圆点时，圆点落在文字的基线上，和名字隔一个空格；两排数字上下摆在一起时贴在一起；这两样控制台都用自己的规则排</span><span class="g-change-now">统计数字补上 lead（0.17.0，stat({ lead })，名字带 has-lead）：圆点和名字的那一行居中对齐，隔 8 像素；两排数字上下摆在一起时隔开 8 像素</span></div>
   <div class="g-change"><span class="g-change-was">表格的外框在一行或网格里可能比所在区域宽；格子里文字下面的一行说明（p.ch-meta）紧贴着文字；重新加载时整个表格变淡到 55%，控制台要文字保持 4.5:1，自己写了 90%：这三样控制台都用自己的规则</span><span class="g-change-now">表格补上（0.17.0）：外框和所在区域一样宽、可以缩；格子里的说明行离上面 2 像素；legible（ch-table-wrap--legible，table({ legible })）重新加载时变淡到 90%</span></div>
+  <div class="g-change"><span class="g-change-was">详情栏底部的按钮和别处一样左右各留 12 像素，三个按钮放不进一行；控制台命令对话框里的命令点一下只选中一部分：这两样控制台都用自己的规则改</span><span class="g-change-now">详情栏底部的按钮左右各留 8 像素（0.17.0）；代码块补上 selectAll（ch-code--select-all）：点一下选中整段命令</span></div>
   <div class="g-change"><span class="g-change-was">字体用系统自带的：SF Pro 与苹方、Segoe UI 与微软雅黑，中文由 Circle CJK 缩到 92%，不带字体文件，各平台长得不一样</span><span class="g-change-now">字体是 IBM Plex Sans、IBM Plex Sans SC 和 IBM Plex Mono（所有者 2026-12-09 定，0.9.0）：文件随包发布，按字符范围分片，页面用到哪片才下载哪片；中文同样缩到 92%；系统字体留作下载完之前的后备</span></div>
   <div class="g-change"><span class="g-change-was">文字规则在旧规范的“文字”一节</span><span class="g-change-now">搬成基础里的“用语”一页，规范只在这里改</span></div>
 </div>

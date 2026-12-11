@@ -96,3 +96,11 @@ test('a table frame as wide as its region, a meta line under a cell\'s words, a 
   assert.match(css, /\.ch-table td > p\.ch-meta \{ margin: 2px 0 0; \}/);
   assert.match(css, /\.ch-table-wrap--legible\[aria-busy="true"\] tbody \{ opacity: \.9; \}/);
 });
+
+test('a command copied as one selects whole; the detail column\'s foot pads its buttons less', async () => {
+  assert.match(toHtml(codeBlock({ code: 'a', wrap: true, selectAll: true })), /^<figure class="ch-code ch-code--plain ch-code--wrap ch-code--select-all">/);
+  const { cssFor } = await import('../lib/render.mjs');
+  const css = cssFor(['code-block', 'inspector']);
+  assert.match(css, /\.ch-code--select-all \.ch-code-body \{ user-select: all; \}/);
+  assert.match(css, /\.ch-inspector-foot :is\(a, button\) \{ --btn-px: var\(--space-2\); \}/);
+});

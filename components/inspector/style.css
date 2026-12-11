@@ -34,6 +34,8 @@
 
 .ch-inspector-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: auto; margin-inline: -24px; padding: 14px 24px 0; box-shadow: inset 0 1px 0 var(--line-hairline); }
 .ch-inspector-foot > :last-child { margin-left: auto; }
+/* Its buttons pad 8 px each side, so three fit on one line in the column's width. */
+.ch-inspector-foot :is(a, button) { --btn-px: var(--space-2); }
 
 /* In a console shell narrower than 1180 px the inspector is the page: full width, no rule on its left. */
 @container ch-app (width < 1180px) {
