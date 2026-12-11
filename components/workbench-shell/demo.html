@@ -162,6 +162,39 @@
   </div>
 </demo>
 
+<demo title="列出内容的页面" note="知识库这样的页面：上部（页头、范围、搜索、筛选，ch-wb-page-top）下面一条细线，列表在下面滚动；右边的详情栏（ch-wb-detail）是抬起的底色，左边一条细线，第一行（ch-wb-detail-bar）下面一条细线。窄于 1180 像素时详情取代列表，左边不画线" layout="fill" pad="none">
+  <div class="g-wbs-page">
+    <div class="g-wbs-page-list">
+      <div class="ch-wb-page-top g-wbs-page-top">
+        <header class="ch-page-head"><div class="ch-page-head-top"><div class="ch-page-head-main"><h1 class="ch-page-head-title">知识库</h1><p class="ch-page-head-facts"><span>12 条</span><span>已同步</span></p></div><div class="ch-page-head-actions"><button type="button" class="ch-btn ch-btn--primary ch-btn--sm">新建…</button></div></div></header>
+      </div>
+      <ul class="g-wbs-page-rows">
+        <li>接口规范 › 认证</li>
+        <li class="is-current">错误码对照表.xlsx · 第 12–14 行</li>
+        <li>刷新令牌的过期时间</li>
+        <li>分页参数的上限</li>
+      </ul>
+    </div>
+    <aside class="ch-wb-detail" aria-label="详情">
+      <div class="ch-wb-detail-bar"><span class="ch-meta">详情</span><button type="button" class="ch-icon-btn ch-icon-btn--sm" aria-label="更多操作">{{i ellipsis 14}}</button></div>
+      <div class="g-wbs-page-detail"><h2 class="ch-section-title">错误码对照表</h2><p class="ch-section-text">刷新令牌过期时接口返回 401，并带上错误码 token_expired。</p></div>
+    </aside>
+  </div>
+</demo>
+
+<demo title="列表和选中的一项" note="技能、命令这样一边是列表、一边是选中的一项的页面：列表右边一条细线（ch-wb-catalog），选中的那个在右边；窄于 760 像素时选中的那个排到列表下面，上面一条细线（ch-wb-catalog-detail）" layout="fill" pad="none">
+  <div class="g-wbs-catalog">
+    <div class="ch-wb-catalog g-wbs-catalog-list">
+      <ul class="g-wbs-page-rows">
+        <li class="is-current">review</li>
+        <li>release-notes</li>
+        <li>tests</li>
+      </ul>
+    </div>
+    <div class="ch-wb-catalog-detail g-wbs-page-detail"><h2 class="ch-section-title">review</h2><p class="ch-section-text">审阅当前分支的改动，按严重程度列出问题。</p></div>
+  </div>
+</demo>
+
 <demo title="新会话的欢迎" note="会话还没有消息时：大号色环、欢迎语（在项目里写项目名，名字下面一条线）；下面是会话所在文件夹的小标签（信任状态、文件夹名、从开头省略的路径），点开是信任设置；连着 Hub 时多一个“我的机器人”；最下一行小字是 Circle 在这个文件夹里读的说明文件，点名字打开" layout="center" surface="1">
   <div class="g-wbs-welcome">
     <span class="ch-logo" data-size="40" aria-hidden="true"></span>

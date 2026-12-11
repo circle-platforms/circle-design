@@ -14,3 +14,18 @@
 .g-wbs-side { --nav-width: 240px; width: 240px; border-radius: 10px; }
 .g-wbs-side .ch-wb-side-scroll { padding-top: 6px; }
 .g-wbs-navdialog { width: 300px; }
+.g-wbs-page { display: grid; grid-template-columns: minmax(0, 1fr) 280px; height: 340px; background: var(--surface-1); }
+.g-wbs-page-list { display: flex; flex-direction: column; min-width: 0; }
+.g-wbs-page-top { padding: 20px 24px 14px; }
+.g-wbs-page-rows { display: flex; flex-direction: column; gap: 2px; margin: 0; padding: 10px 12px; list-style: none; }
+.g-wbs-page-rows > li { padding: 8px 12px; border-radius: var(--radius-md); font: var(--t-small); color: var(--text-primary); }
+.g-wbs-page-rows > li.is-current { background: var(--surface-pressed); }
+.g-wbs-page-detail { display: flex; flex-direction: column; gap: 8px; padding: 18px 20px; }
+.g-wbs-catalog { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 20px; min-height: 220px; padding: 16px 20px; background: var(--surface-1); }
+.g-wbs-catalog-list { padding-right: 16px; }
+@media (max-width: 760px) {
+  .g-wbs-page { grid-template-columns: minmax(0, 1fr); }
+  .g-wbs-page > .ch-wb-detail { display: none; }
+  .g-wbs-catalog { display: block; }
+  .g-wbs-catalog-list { padding: 0 0 12px; }
+}
