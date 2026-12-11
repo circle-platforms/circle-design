@@ -1,5 +1,5 @@
 {
-  "$comment": "circle-hub 控制台用到的组件库组件。控制台的样式是底座（含全局元素规则）加上这里列出的组件，全部是组件库的写法；原来原样搬来的旧样式（foundation/console-legacy.css）在 0.10.0 删掉了。",
+  "$comment": "circle-hub 控制台用到的组件库组件。控制台的样式是底座（含全局元素规则）加上这里列出的组件，全部是组件库的写法；原来原样搬来的旧样式（foundation/console-legacy.css）在 0.10.1 删掉了。",
   "components": [
     "badge",
     "button",
