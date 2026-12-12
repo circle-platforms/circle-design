@@ -188,12 +188,12 @@ test('words that report a failure where no component says it read in the failure
   assert.match(cssFor([]), /\n\.ch-failed \{ color: var\(--status-fail-text\); \}/);
 });
 
-test('a product\'s own running text keeps the spacing of running text where its body asks for it (ch-flow)', async () => {
+test('a product\'s own running text keeps the spacing of running text where its body asks for it (ch-running-text)', async () => {
   const { cssFor } = await import('../lib/render.mjs');
   const css = cssFor([]);
-  assert.match(css, /:where\(\.ch-flow\) :is\(ul, ol\):is\(:not\(\[class\*="ch-"\]\), \.ch-meta, \.ch-list--lines, \.ch-list--plain\) \{ margin-block: 1em; \}\n:where\(\.ch-flow\) h2:not\(\[class\]\) \{ margin-block: \.83em; \}\n:where\(\.ch-flow\) h3:not\(\[class\]\) \{ margin-block: 1em; \}/);
+  assert.match(css, /:where\(\.ch-running-text\) :is\(ul, ol\):is\(:not\(\[class\*="ch-"\]\), \.ch-meta, \.ch-list--lines, \.ch-list--plain\) \{ margin-block: 1em; \}\n:where\(\.ch-running-text\) h2:not\(\[class\]\) \{ margin-block: \.83em; \}\n:where\(\.ch-running-text\) h3:not\(\[class\]\) \{ margin-block: 1em; \}/);
   // Only the element rules carry it: the workbench, which has element rules of its own, does not.
-  assert.doesNotMatch(cssFor([], { elements: false }), /ch-flow/);
+  assert.doesNotMatch(cssFor([], { elements: false }), /ch-running-text/);
 });
 
 test('a list of short lines rather than rows: no marker, 10px apart, small secondary words, a time at a line\'s end on the right', async () => {
