@@ -5,8 +5,9 @@ import { cx, h, escapeHtml, type Child, type El } from '../../lib/markup.ts';
 
 export interface Column {
   head: Child;
-  /** A column of numbers: the head and the cells right-aligned in tabular figures, on one line. A cell's own num: false
-   *  keeps that cell as text. */
+  /** A column of numbers, or of one measure with its unit (a size, a duration): the head and the cells right-aligned in
+   *  tabular figures, on one line. A ratio (17 / 20) or a number in a sentence is text. A cell's own num: false keeps that
+   *  cell as text. */
   num?: boolean;
   /** The column's cells keep their text on one line (who, a time, a short state). */
   nowrap?: boolean;
