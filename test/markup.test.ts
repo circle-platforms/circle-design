@@ -429,6 +429,8 @@ test('the conversation, composer and overview helpers name classes their style s
   assert.equal(call.toolCallClass(), 'ch-toolcall');
   assert.equal(call.toolCallsClass({ stack: true }), 'ch-toolcalls ch-toolcalls--stack');
   assert.equal((await m('response')).replyClass({ interim: true }), 'ch-reply is-interim');
+  assert.equal((await m('response')).replyActionsClass(), 'ch-reply-actions');
+  assert.equal((await m('response')).replyActionsClass({ quiet: true }), 'ch-reply-actions is-quiet');
   assert.equal((await m('response')).PROSE, 'ch-prose');
   assert.equal((await m('user-message')).msgClass({ shell: true }), 'ch-msg ch-msg--shell');
   assert.equal((await m('model-picker')).modelMenuClass({ effort: true }), 'ch-model-menu ch-model-menu--effort');

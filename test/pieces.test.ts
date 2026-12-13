@@ -224,6 +224,17 @@ test('the message box reads at 16 px in a window as narrow as a phone\'s, whatev
   assert.ok(workbenchSheet(['composer']).includes(narrow));
 });
 
+test('a turn\'s own actions fade in 150 ms; an older turn\'s are unseen until the turn or its row is pointed at or one has the keyboard', async () => {
+  const { cssFor } = await import('../lib/render.mjs');
+  const css = cssFor(['link', 'response'], { elements: false });
+  // The same time and curve as before the library drew it (150 ms, ease); the duration token makes it 0 under reduced motion.
+  assert.match(css, /\n\.ch-reply-actions > :is\(a, button\) \{ transition: opacity calc\(var\(--dur-fast\) \* 1\.25\) ease; \}/);
+  assert.match(css, /\n\.ch-reply-actions\.is-quiet > :is\(a, button\) \{ opacity: 0; \}/);
+  assert.match(css, /\n:is\(\.ch-reply, \.ch-reply-foot\):hover \.ch-reply-actions\.is-quiet > :is\(a, button\), \.ch-reply-actions\.is-quiet > :is\(a, button\):focus-visible \{ opacity: 1; \}/);
+  // Its own transition outweighs the link's (0,1,1 over 0,1,0) wherever the two come in the sheet.
+  assert.match(css, /\n\.ch-link \{[^}]*transition: text-decoration-color/);
+});
+
 test('a value that could not be read is written 未知 in the secondary colour at 600 (ch-unknown)', async () => {
   const { cssFor } = await import('../lib/render.mjs');
   assert.match(cssFor([]), /\n\.ch-unknown \{ color: var\(--text-secondary\); font-weight: 600; \}/);

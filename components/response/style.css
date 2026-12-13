@@ -32,5 +32,10 @@
 /* Words on the way to more work read with what follows: their row takes no place and shows on hover. */
 .ch-reply.is-interim .ch-reply-foot { position: absolute; top: 100%; right: 0; padding-left: 8px; background: var(--ground, var(--surface-1)); opacity: 0; pointer-events: none; transition: opacity var(--dur-fast) var(--ease-standard); }
 .ch-reply.is-interim:hover .ch-reply-foot, .ch-reply.is-interim .ch-reply-foot:focus-within { opacity: 1; pointer-events: auto; }
+/* A turn's own actions on its foot's row (the workbench's file undo) fade in and out. An older turn's (quiet) are unseen
+   until the turn or its row is pointed at, or one of them has the keyboard; they keep their place on the row. */
+.ch-reply-actions > :is(a, button) { transition: opacity calc(var(--dur-fast) * 1.25) ease; }
+.ch-reply-actions.is-quiet > :is(a, button) { opacity: 0; }
+:is(.ch-reply, .ch-reply-foot):hover .ch-reply-actions.is-quiet > :is(a, button), .ch-reply-actions.is-quiet > :is(a, button):focus-visible { opacity: 1; }
 /* A reply that was stopped keeps what it wrote; the line under it says so. */
 .ch-reply-stopped { margin: 0; font: var(--t-small); color: var(--text-tertiary); }

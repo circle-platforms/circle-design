@@ -11,4 +11,11 @@ export function replyClass({ interim }: { interim?: boolean } = {}): string {
  *  text, the thinking body. */
 export const PROSE = 'ch-prose';
 
+/** The class of a turn's own actions on its foot's row (the workbench's file undo), which fade in and out. quiet: an
+ *  older turn's, unseen until the turn or its row is pointed at, or one of them has the keyboard; they keep their place
+ *  on the row. */
+export function replyActionsClass({ quiet }: { quiet?: boolean } = {}): string {
+  return cx('ch-reply-actions', quiet && 'is-quiet');
+}
+
 export const REPLY_PARTS = { body: 'ch-reply-body', foot: 'ch-reply-foot', stopped: 'ch-reply-stopped', table: 'ch-reply-table', usage: 'ch-reply-usage' } as const;
