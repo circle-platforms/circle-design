@@ -365,6 +365,16 @@ test('the console\'s lockup: the hub\'s mark at 22 and the word; the classes of 
   assert.equal(brandClass(), 'ch-brand');
 });
 
+test('a segmented choice a product\'s script drives: the group\'s attributes after its class, radios with aria-checked, one Tab stop', async () => {
+  const { segmented } = await import('../components/segmented/markup.ts');
+  assert.equal(toHtml(segmented({ label: '主题', attrs: { 'data-theme-switch': true, hidden: true }, choices: [{ label: '跟随系统', checked: true, attrs: { 'data-theme-choice': 'system' } }, { label: '浅色', attrs: { 'data-theme-choice': 'light' } }, { label: '深色', attrs: { 'data-theme-choice': 'dark' } }] })),
+    '<div class="ch-seg" data-theme-switch hidden role="radiogroup" aria-label="主题"><button type="button" role="radio" data-theme-choice="system" aria-checked="true" tabindex="0">跟随系统</button><button type="button" role="radio" data-theme-choice="light" aria-checked="false" tabindex="-1">浅色</button><button type="button" role="radio" data-theme-choice="dark" aria-checked="false" tabindex="-1">深色</button></div>');
+  // None checked: the first choice is the Tab stop. The size and the block width as segClass() gives them.
+  assert.equal(toHtml(segmented({ label: 'l', size: 'sm', block: true, choices: [{ label: 'a' }, { label: 'b', checked: false }] })),
+    '<div class="ch-seg ch-seg--sm ch-seg--block" role="radiogroup" aria-label="l"><button type="button" role="radio" aria-checked="false" tabindex="0">a</button><button type="button" role="radio" aria-checked="false" tabindex="-1">b</button></div>');
+  assert.match(toHtml(segmented({ label: 'l', choices: [{ label: 'a' }, { label: 'b', checked: true }] })), /aria-checked="false" tabindex="-1">a<\/button><button type="button" role="radio" aria-checked="true" tabindex="0">b</);
+});
+
 test('every gallery case renders', async () => {
   const { readdirSync, existsSync } = await import('node:fs');
   let count = 0;

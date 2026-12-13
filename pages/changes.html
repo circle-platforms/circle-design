@@ -299,6 +299,7 @@
   <div class="g-change"><span class="g-change-was">实时更新没有标记函数：控制台的页面自己写连接中断时的那一行（藏着的 ch-live、圆点、状态的字、分隔和空的时间）</span><span class="g-change-now">实时更新补上 liveIndicator() 和类名函数 liveClass()（0.20.1）：不能暂停的页面写出时藏着，状态 live，是读屏的状态区，没有按钮，字和分隔由页面传入，时间留给页面的脚本；写出的和控制台原来的逐字节相同，控制台的页面改用它</span></div>
   <div class="g-change"><span class="g-change-was">标志没有标记函数：控制台的 brand() 自己写登录面板顶上的标志组合（div.ch-brand 里的轨道和字标）</span><span class="g-change-now">标志补上 brand() 和类名函数 brandClass()（0.20.1）：22 像素的轨道（hubMark()）和字标，字标由页面传入；写出的和控制台原来的逐字节相同，控制台的 brand() 转给它</span></div>
   <div class="g-change"><span class="g-change-was">色环（底座的 ch-logo）没有类名函数：工作台侧栏底部的色环直接写类名</span><span class="g-change-now">标志补上 logoClass()（0.20.1，ch-logo）：工作台写自己的元素时用它，类名不变，大小照旧写在 data-size 上</span></div>
+  <div class="g-change"><span class="g-change-was">分段选择只有类名（segClass()）：控制台的 themeSwitch() 自己写主题切换的单选组：藏着的 ch-seg、role="radio" 的按钮、aria-checked 和只留一个 Tab 位的 tabindex</span><span class="g-change-now">分段选择补上 segmented()（0.20.1）：给由产品自己的脚本操作的分段选择，组带页面给的属性和名字，每个选项是带 aria-checked 的单选按钮，选中的一项是唯一的 Tab 位（没有选中时是第一项）；写出的和控制台原来的逐字节相同，控制台的 themeSwitch() 转给它</span></div>
   <div class="g-change"><span class="g-change-was">字体用系统自带的：SF Pro 与苹方、Segoe UI 与微软雅黑，中文由 Circle CJK 缩到 92%，不带字体文件，各平台长得不一样</span><span class="g-change-now">字体是 IBM Plex Sans、IBM Plex Sans SC 和 IBM Plex Mono（所有者 2026-12-09 定，0.9.0）：文件随包发布，按字符范围分片，页面用到哪片才下载哪片；中文同样缩到 92%；系统字体留作下载完之前的后备</span></div>
   <div class="g-change"><span class="g-change-was">文字规则在旧规范的“文字”一节</span><span class="g-change-now">搬成基础里的“用语”一页，规范只在这里改</span></div>
 </div>
