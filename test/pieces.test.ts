@@ -382,3 +382,13 @@ test('the classes the console still wrote by hand have names: each is defined in
   assert.equal(avatarClass(), 'ch-avatar');
   defined('avatar', [avatarClass({ size: 'xs' }), avatarClass({ size: 'sm', me: true }), avatarClass({ size: 'lg', off: true, more: true })]);
 });
+
+test('a page\'s script that makes a tip of an element already there takes the trigger\'s class and the bubble\'s from the library', async () => {
+  const { readFileSync } = await import('node:fs');
+  const { tip, tipClass, TIP_PARTS } = await import('../components/tooltip/markup.ts');
+  assert.equal(tipClass(), 'ch-tip');
+  assert.equal(tipClass({ start: true }), 'ch-tip ch-tip--start');
+  assert.match(readFileSync(new URL('../components/tooltip/style.css', import.meta.url), 'utf8'), new RegExp(`\\.${TIP_PARTS.bubble} \\{`));
+  // tip() writes the same bytes as before it took them from here.
+  assert.equal(toHtml(tip({ label: 'L', text: 'T', id: 'i', start: true, className: 'x' })), '<span class="ch-tip ch-tip--start x" tabindex="0" aria-describedby="i">L<span class="ch-tip-bubble" id="i" role="tooltip" aria-hidden="true">T</span></span>');
+});

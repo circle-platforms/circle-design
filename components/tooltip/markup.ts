@@ -10,10 +10,19 @@ import { cx, h, type Child, type El } from '../../lib/markup.ts';
  * its own tooltip over this one. start: the bubble lines up with the trigger's start instead of its middle.
  */
 export function tip(p: { label: Child; text: string; id: string; start?: boolean; className?: string }): El {
-  return h('span', { class: cx('ch-tip', p.start && 'ch-tip--start', p.className), tabindex: '0', 'aria-describedby': p.id },
+  return h('span', { class: cx(tipClass({ start: p.start }), p.className), tabindex: '0', 'aria-describedby': p.id },
     p.label,
-    h('span', { class: 'ch-tip-bubble', id: p.id, role: 'tooltip', 'aria-hidden': 'true' }, p.text));
+    h('span', { class: TIP_PARTS.bubble, id: p.id, role: 'tooltip', 'aria-hidden': 'true' }, p.text));
 }
+
+/** The class of tip()'s trigger, for a page's script that makes one of an element already there (the console's script
+ *  gives a button's title this form). start: the bubble lines up with the trigger's start. */
+export function tipClass({ start }: { start?: boolean } = {}): string {
+  return cx('ch-tip', start && 'ch-tip--start');
+}
+
+/** tip()'s parts: the bubble that holds the words. */
+export const TIP_PARTS = { bubble: 'ch-tip-bubble' } as const;
 
 /** The class of a tooltip, for products that write their own element (the workbench's Radix tooltips). below: it hangs
  *  under its trigger; lines: a few short lines, each child one line, under one another. */
