@@ -4,6 +4,7 @@
   display: inline-flex;
   align-items: center;
   gap: 4px;
+  font: var(--t-note);
   padding: 2px 6px 2px 2px;
   margin-left: -2px;
   border-radius: var(--radius-sm);

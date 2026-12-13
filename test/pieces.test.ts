@@ -32,11 +32,11 @@ test('a code block keeps each line and escapes the text; wrapped, it says so', (
     '<figure class="ch-code ch-code--plain"><pre class="ch-code-body"><code><span class="ch-code-line">{</span>\n<span class="ch-code-line">  &quot;url&quot;: &quot;&lt;x&gt;&quot;</span>\n<span class="ch-code-line">}</span></code></pre></figure>');
 });
 
-test('the bar of checked rows without script: the count, the actions at its end, shown only while a box is checked', async () => {
+test('the bar of checked rows without script: the count read out when it changes, the actions at its end, shown only while a box is checked', async () => {
   const { bulkBar, bulkBarClass } = await import('../components/bulk-bar/markup.ts');
   assert.equal(toHtml(bulkBar({ auto: true, count: h('span', { 'data-bulk-count': true }, '已选条目'), actions: h('button', { type: 'submit' }, '分享') })),
-    '<div class="ch-bulkbar ch-bulkbar--auto"><span class="ch-bulkbar-count"><span data-bulk-count>已选条目</span></span><div class="ch-bulkbar-actions"><button type="submit">分享</button></div></div>');
-  // Named, it is a toolbar.
+    '<div class="ch-bulkbar ch-bulkbar--auto"><span class="ch-bulkbar-count" role="status"><span data-bulk-count>已选条目</span></span><div class="ch-bulkbar-actions"><button type="submit">分享</button></div></div>');
+  // Named (for three actions or more), it is a toolbar.
   assert.match(toHtml(bulkBar({ label: '对已选条目的操作', count: '已选 2 条', actions: '' })), /^<div class="ch-bulkbar" role="toolbar" aria-label="对已选条目的操作">/);
   assert.equal(bulkBarClass({ sticky: true }), 'ch-bulkbar ch-bulkbar--sticky');
   const { cssFor } = await import('../lib/render.mjs');
@@ -117,11 +117,11 @@ test('states that must read 3:1: a pressed chip and a checked option keep a focu
 
 test('notes and heads read one step larger where the product asks: data-notes="small" on its root, nothing else changes', async () => {
   const { cssFor } = await import('../lib/render.mjs');
-  const css = cssFor(['list-row', 'breadcrumb', 'stat', 'chart-parts', 'text-field', 'tooltip', 'data-table', 'section']);
+  const css = cssFor(['list-row', 'breadcrumb', 'stat', 'chart-parts', 'text-field', 'tooltip', 'data-table', 'section', 'tech-details']);
   // By default the notes are the caption size and the heads the label style, as before.
   assert.match(css, /--t-note: var\(--t-caption\);\n  --t-head: var\(--t-label\);/);
   assert.match(css, /\[data-notes="small"\] \{\n  --t-note: var\(--t-small\);\n  --t-head: 500 calc\(13px \+ var\(--type-shift\)\)\/calc\(18px \+ var\(--type-shift\)\) var\(--font-sans\);\n\}/);
-  for (const selector of ['.ch-meta', '.ch-row-meta', '.ch-crumbs', '.ch-stat-label', '.ch-stat-note, .ch-stat-foot', '.ch-figure-note', '.ch-legend', '.ch-field-hint', '.ch-field-error']) {
+  for (const selector of ['.ch-meta', '.ch-row-meta', '.ch-crumbs', '.ch-stat-label', '.ch-stat-note, .ch-stat-foot', '.ch-figure-note', '.ch-legend', '.ch-field-hint', '.ch-field-error', 'details.ch-figure-tableview > summary', '.ch-tech > summary']) {
     assert.match(css, new RegExp(`\\n${selector.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')} \\{[^}]*font: var\\(--t-note\\);`), selector);
   }
   assert.match(css, /\.ch-tip-bubble \{[^}]*font: var\(--t-note\);\n  font-weight: 400;/);
@@ -321,4 +321,23 @@ test('a banner\'s actions: extra-small ghost buttons, the step it asks for now a
   assert.ok(meta.rules.some((rule: string) => rule.includes('bannerActionClass({ main: true })') && rule.includes('两到三个回答')));
   assert.ok(meta.rules.some((rule: string) => rule.includes('ch-kv') && rule.includes('ch-actions')));
   assert.doesNotMatch(meta.rules.join(''), /最多一个操作/);
+});
+
+test('the original shown in the page scrolls inside a region at most 55 % of the window high; a section in the sign-in panel stands as far from its body as the panel\'s blocks', async () => {
+  const { cssFor } = await import('../lib/render.mjs');
+  const { SOURCE_PARTS } = await import('../components/source-block/markup.ts');
+  assert.equal(SOURCE_PARTS.preview, 'ch-source-preview');
+  assert.match(cssFor(['source-block']), /\n\.ch-source-preview \{ max-height: 55vh; overflow: auto; \}/);
+  const css = cssFor(['section', 'app-shell']);
+  assert.match(css, /\n\.ch-section \{ display: flex; flex-direction: column; gap: var\(--section-gap, 12px\); min-width: 0; \}/);
+  assert.match(css, /\n\.ch-app-signin \{ --section-gap: var\(--space-4\);/);
+});
+
+test('sections stand 24 px apart in the main area and 20 px in a detail panel, by the spacing tokens; so do the detail column\'s blocks', async () => {
+  const { cssFor } = await import('../lib/render.mjs');
+  const css = cssFor(['section', 'inspector']);
+  assert.match(css, /\n\.ch-sections \{ display: flex; flex-direction: column; gap: var\(--space-6\); min-width: 0; \}\n\.ch-sections--panel \{ gap: var\(--space-5\); \}/);
+  assert.match(css, /\n\.ch-inspector \{\n  display: flex;\n  flex-direction: column;\n  gap: var\(--space-5\);/);
+  assert.match(css, /\n\.ch-inspector-body \{ display: flex; flex-direction: column; gap: var\(--space-5\); min-height: 0; \}/);
+  assert.doesNotMatch(css, /gap: 2[28]px/);
 });

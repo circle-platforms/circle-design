@@ -119,7 +119,7 @@
 .ch-charttip--inline { position: absolute; inset: var(--space-2) var(--space-2) auto auto; z-index: 1; max-width: calc(100% - 16px); }
 .ch-charttip--inline[hidden], .ch-charttip--inline > [hidden] { display: none; }
 .ch-charttip--inline :is(.ch-charttip-when, .ch-charttip-line) { margin: 0; overflow-wrap: anywhere; }
-details.ch-figure-tableview > summary { width: fit-content; font: var(--t-caption); color: var(--text-link); cursor: pointer; list-style: none; }
+details.ch-figure-tableview > summary { width: fit-content; font: var(--t-note); color: var(--text-link); cursor: pointer; list-style: none; }
 details.ch-figure-tableview > summary::-webkit-details-marker { display: none; }
 details.ch-figure-tableview[open] > summary { margin-bottom: var(--space-2); }
 

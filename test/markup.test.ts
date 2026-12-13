@@ -295,11 +295,14 @@ test('form without sections: fields two to a row, one across it, a part folded a
   assert.equal(toHtml(formGrid({ single: true, children: '' })), '<div class="ch-form-grid ch-form-grid--single"></div>');
 });
 
-test('who it is shared with, without script: radio choices, the one asking for a member opens its field', async () => {
+test('who it is shared with, without script: a fieldset named by a visible legend, radio choices, the one asking for a member opens its field', async () => {
   const { shareAudience } = await import('../components/share-panel/markup.ts');
+  const { cssFor } = await import('../lib/render.mjs');
   const out = toHtml(shareAudience({ name: 'audience', label: '分享给', people: raw('<label>M</label>'), modes: [{ value: 'member', name: '指定成员', desc: 'd', people: true, checked: true }, { value: 'administrators', name: '全体管理员', icon: raw('<i></i>') }] }));
-  assert.match(out, /^<div class="ch-share-audience"><div class="ch-share-modes" role="radiogroup" aria-label="分享给"><label class="ch-share-mode ch-share-mode--people"><input type="radio" name="audience" value="member" checked><span class="ch-share-mode-icon"><svg class="ch-i" width="14" height="14"[^>]*>.+?<\/svg><\/span><span class="ch-share-mode-text"><span class="ch-share-mode-name">指定成员<\/span><span class="ch-share-mode-desc">d<\/span><\/span><\/label>/);
-  assert.match(out, /<label class="ch-share-mode"><input type="radio" name="audience" value="administrators"><span class="ch-share-mode-icon"><i><\/i><\/span><span class="ch-share-mode-text"><span class="ch-share-mode-name">全体管理员<\/span><\/span><\/label><\/div><div class="ch-share-people-wrap"><div class="ch-share-people-inner"><label>M<\/label><\/div><\/div><\/div>$/);
+  assert.match(out, /^<fieldset class="ch-share-audience"><legend>分享给<\/legend><div class="ch-share-modes"><label class="ch-share-mode ch-share-mode--people"><input type="radio" name="audience" value="member" checked><span class="ch-share-mode-icon"><svg class="ch-i" width="14" height="14"[^>]*>.+?<\/svg><\/span><span class="ch-share-mode-text"><span class="ch-share-mode-name">指定成员<\/span><span class="ch-share-mode-desc">d<\/span><\/span><\/label>/);
+  assert.match(out, /<label class="ch-share-mode"><input type="radio" name="audience" value="administrators"><span class="ch-share-mode-icon"><i><\/i><\/span><span class="ch-share-mode-text"><span class="ch-share-mode-name">全体管理员<\/span><\/span><\/label><\/div><div class="ch-share-people-wrap"><div class="ch-share-people-inner"><label>M<\/label><\/div><\/div><\/fieldset>$/);
+  // The fieldset's own frame is gone; its legend reads as a field's label.
+  assert.match(cssFor(['share-panel']), /\.ch-share-audience \{[^}]*margin: 0; padding: 0; border: 0; \}\n\.ch-share-audience > legend \{ padding: 0; margin-bottom: 6px; font: 500 calc\(13px \+ var\(--type-shift\)\)/);
 });
 
 test('a date range without script: from and to as two boxes named beside them, for the page\'s filter form', async () => {
@@ -307,6 +310,21 @@ test('a date range without script: from and to as two boxes named beside them, f
   assert.equal(toHtml(dateRangeFields({ label: '自定义时间范围', from: { label: '从', name: 'from', value: '2026-11-01', placeholder: '2026-11-01' }, to: { label: '到', name: 'to', attrs: { 'aria-invalid': 'true' } } })),
     '<span class="ch-daterange-fields" role="group" aria-label="自定义时间范围"><label class="ch-toolbar-field">从<input class="ch-control" name="from" value="2026-11-01" placeholder="2026-11-01" autocomplete="off"></label><label class="ch-toolbar-field">到<input class="ch-control" name="to" value="" autocomplete="off" aria-invalid="true"></label></span>');
   assert.match(toHtml(dateRangeFields({ from: { label: 'a', name: 'f' }, to: { label: 'b', name: 't' } })), /^<span class="ch-daterange-fields"><label/);
+});
+
+test('steps: each step\'s state said in words after its name, for assistive technology; the step in progress or that failed marked', async () => {
+  const { stepper, stepsClass } = await import('../components/stepper/markup.ts');
+  const words = { done: '已完成', current: '进行中', pending: '未开始', failed: '失败' };
+  assert.equal(toHtml(stepper({ label: '步骤', words, steps: [{ title: '上传', state: 'done' }, { title: ['发布', ' ', raw('<span class="ch-tag">T</span>')], state: 'current' }, { title: '完成', state: 'pending', meta: 'm' }] })),
+    '<ol class="ch-steps" aria-label="步骤"><li class="ch-steps-item" data-state="done"><span class="ch-steps-mark"><svg class="ch-i" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ch-steps-text"><span class="ch-steps-title">上传<span class="ch-visually-hidden">，已完成</span></span></span></li><li class="ch-steps-item" data-state="current" aria-current="step"><span class="ch-steps-mark">2</span><span class="ch-steps-text"><span class="ch-steps-title">发布 <span class="ch-tag">T</span><span class="ch-visually-hidden">，进行中</span></span></span></li><li class="ch-steps-item" data-state="pending"><span class="ch-steps-mark">3</span><span class="ch-steps-text"><span class="ch-steps-title">完成<span class="ch-visually-hidden">，未开始</span></span><span class="ch-steps-meta">m</span></span></li></ol>');
+  // The step that failed: a cross, marked as the step; the steps after it not begun.
+  assert.match(toHtml(stepper({ label: 's', words, vertical: true, steps: [{ title: 'a', state: 'failed' }, { title: 'b', state: 'pending' }] })),
+    /^<ol class="ch-steps ch-steps--vertical" aria-label="s"><li class="ch-steps-item" data-state="failed" aria-current="step"><span class="ch-steps-mark"><svg class="ch-i" width="12" height="12"[^>]*><path d="M18 6 6 18"\/><path d="m6 6 12 12"\/><\/svg><\/span><span class="ch-steps-text"><span class="ch-steps-title">a<span class="ch-visually-hidden">，失败<\/span><\/span><\/span><\/li><li class="ch-steps-item" data-state="pending"><span class="ch-steps-mark">2<\/span>/);
+  // Every step done: no step is in progress.
+  assert.doesNotMatch(toHtml(stepper({ label: 's', words, steps: [{ title: 'a', state: 'done' }, { title: 'b', state: 'done' }] })), /aria-current/);
+  // A state without its word is refused rather than left unsaid.
+  assert.throws(() => stepper({ label: 's', words: { done: 'd', current: 'c', pending: 'p' }, steps: [{ title: 'a', state: 'failed' }] }), /failed step needs its word/);
+  assert.equal(stepsClass({ vertical: true }), 'ch-steps ch-steps--vertical');
 });
 
 test('every gallery case renders', async () => {

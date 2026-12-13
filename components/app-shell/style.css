@@ -44,9 +44,10 @@
    there into the content, whose controls show their rings. */
 .ch-app-pane[tabindex="-1"]:focus { outline: none; }
 
-/* A page nobody is signed in to (signInShell()): one panel in the middle of the page's ground, without the frame. */
+/* A page nobody is signed in to (signInShell()): one panel in the middle of the page's ground, without the frame. Its
+   blocks stand 16 px apart, and so do the head and the body of a section in it (--section-gap). */
 body:has(> .ch-app-signin) { display: flex; min-height: 100vh; padding: var(--space-6) 0; box-sizing: border-box; background: var(--surface-0); }
-.ch-app-signin { display: flex; flex-direction: column; gap: var(--space-4); box-sizing: border-box; width: min(440px, calc(100% - 32px)); min-width: 0; margin: auto; padding: var(--space-6); border-radius: var(--radius-xl); background: var(--surface-2); }
+.ch-app-signin { --section-gap: var(--space-4); display: flex; flex-direction: column; gap: var(--space-4); box-sizing: border-box; width: min(440px, calc(100% - 32px)); min-width: 0; margin: auto; padding: var(--space-6); border-radius: var(--radius-xl); background: var(--surface-2); }
 .ch-app-signin--wide { width: min(720px, calc(100% - 32px)); }
 .ch-app-signin-body { display: flex; flex-direction: column; gap: var(--space-4); min-width: 0; }
 /* A form in the panel stacks its fields and its button, each as wide as the panel. */

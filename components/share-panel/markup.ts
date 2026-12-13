@@ -19,14 +19,15 @@ export interface ShareMode {
 }
 
 /**
- * Who it is shared with, without script (ch-share-audience): a group of radio choices (ch-share-modes, named by label)
- * and the member field (people, the caller's field) that is open while the choice marked people is checked, opening and
- * closing in place. The radios submit with the form under name; the member field stays in the form when closed, so it
- * must not be required.
+ * Who it is shared with, without script (ch-share-audience): a fieldset whose legend is the group's visible name (label,
+ * 分享给), the radio choices (ch-share-modes) and the member field (people, the caller's field) that is open while the
+ * choice marked people is checked, opening and closing in place. The radios submit with the form under name; the member
+ * field stays in the form when closed, so it must not be required.
  */
-export function shareAudience(p: { name: string; label: string; modes: readonly ShareMode[]; people: Child }): El {
-  return h('div', { class: 'ch-share-audience' },
-    h('div', { class: 'ch-share-modes', role: 'radiogroup', 'aria-label': p.label }, p.modes.map((mode) => h('label', { class: cx('ch-share-mode', mode.people && 'ch-share-mode--people') },
+export function shareAudience(p: { name: string; label: Child; modes: readonly ShareMode[]; people: Child }): El {
+  return h('fieldset', { class: 'ch-share-audience' },
+    h('legend', null, p.label),
+    h('div', { class: 'ch-share-modes' }, p.modes.map((mode) => h('label', { class: cx('ch-share-mode', mode.people && 'ch-share-mode--people') },
       h('input', { type: 'radio', name: p.name, value: mode.value, checked: mode.checked || undefined }),
       h('span', { class: 'ch-share-mode-icon' }, mode.icon ?? icon(mode.people ? PEOPLE : GROUP, { size: 14 })),
       h('span', { class: 'ch-share-mode-text' },

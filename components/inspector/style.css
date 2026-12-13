@@ -2,7 +2,7 @@
 .ch-inspector {
   display: flex;
   flex-direction: column;
-  gap: 22px;
+  gap: var(--space-5);
   width: 100%;
   max-width: var(--inspector-width);
   min-width: 0;
@@ -13,7 +13,7 @@
   font: var(--t-small);
   box-shadow: inset 1px 0 0 var(--line-hairline);
 }
-.ch-inspector-body { display: flex; flex-direction: column; gap: 22px; min-height: 0; }
+.ch-inspector-body { display: flex; flex-direction: column; gap: var(--space-5); min-height: 0; }
 .ch-inspector-body.is-entering { animation: ch-swap-in var(--dur-slow) var(--ease-enter) both; }
 .ch-inspector-head { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 .ch-inspector-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 26px; margin-right: -6px; }

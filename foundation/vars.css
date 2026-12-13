@@ -90,8 +90,9 @@
   --area-chart: var(--chart-1);
 
   /* The words around the content: a line of facts, a row's facts, the trail, a stat's name and note, a figure's note and
-     legend, a field's hint and error, a tooltip (--t-note, the caption size), and the heads of tables and the labels of
-     sections (--t-head, the label style). Text inside controls (badges, chips, tabs, counts, times) keeps its own size. */
+     legend, a field's hint and error, a tooltip, the toggles that show a chart as a table and open technical details
+     (--t-note, the caption size), and the heads of tables and the labels of sections (--t-head, the label style). Text
+     inside controls (badges, chips, tabs, counts, times) keeps its own size. */
   --t-note: var(--t-caption);
   --t-head: var(--t-label);
 }

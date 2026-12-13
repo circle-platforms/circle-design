@@ -66,12 +66,11 @@
 <p>左边是代码现在的样子，右边是组件库的设计。</p>
 <div class="g-change-list">
   <div class="g-change"><span class="g-change-was">图表下面“以表格查看”折叠框</span><span class="g-change-now">标题行右侧 [图表 | 表格] 切换</span></div>
-  <div class="g-change"><span class="g-change-was">曲线线尾不写数；容量只有文字</span><span class="g-change-now">线尾写最新值；容量画用量条，80% 提醒线，“即将超额”</span></div>
+  <div class="g-change"><span class="g-change-was">曲线线尾不写数</span><span class="g-change-now">线尾写最新值</span></div>
   <div class="g-change"><span class="g-change-was">导航搜索框的 ⌘K 提示一直显示，Windows 上也写 ⌘K</span><span class="g-change-now">获得焦点时让位，Windows 写 Ctrl K</span></div>
   <div class="g-change"><span class="g-change-was">一次分享给一位成员，精确输入用户名</span><span class="g-change-now">多人选择，带建议列表</span></div>
   <div class="g-change"><span class="g-change-was">批量操作条在表格上方，没有全选</span><span class="g-change-now">全选框，操作条浮在列表底部</span></div>
   <div class="g-change"><span class="g-change-was">搜索只做子串匹配，没有结果写“无结果”</span><span class="g-change-now">拼音首字母、分组标题</span></div>
-  <div class="g-change"><span class="g-change-was">实时更新在线时不显示，断线后一直重连</span><span class="g-change-now">在线圆点、暂停、“无法重连 / 重试”</span></div>
   <div class="g-change"><span class="g-change-was">表单在服务器端检查；令牌明文显示一次；文件夹用文本框填路径；面包屑换行</span><span class="g-change-now">浏览器端逐项检查；令牌默认遮住、可临时显示；文件夹树选位置；面包屑中间收成“…”</span></div>
   <div class="g-change"><span class="g-change-was">版本比较用“从 / 到”两个下拉；知识条目表窄于 760 像素折叠</span><span class="g-change-now">勾选两条再比较；数据表格窄于 560 像素折叠</span></div>
   <div class="g-change"><span class="g-change-was">悬停提示：工作台 300 毫秒，控制台立即出现</span><span class="g-change-now">0.45 秒</span></div>
@@ -284,6 +283,16 @@
   <div class="g-change"><span class="g-change-was">问要不要信任一个没人核对过的密钥或证书用哪种语气没有写：工作台终端的设备密钥和 Hub 的证书用注意，以前的设备密钥是工作台自己的灰条</span><span class="g-change-now">提示条的语气写明（2026-12-13 定）：问要不要信任一个没人核对过的密钥或证书是注意（橙），和权限请求的注意色框一致</span></div>
   <div class="g-change"><span class="g-change-was">提示条的规则写“最多一个操作”，示例只有特小号的幽灵按钮；工作台的更新提示条有“立即更新”（主按钮）和“稍后”，设备密钥的问题有三个回答，保存失败的提示条最多三个按钮，用的是工作台自己的 BANNER_ACTION、BANNER_MAIN_ACTION；Hub 的证书核对（证书主机、指纹……再选怎么信任）和重新登录（用户名、密码、登录）在提示条里用工作台自己的按钮行 hub-actions，组件库没有这种写法</span><span class="g-change-now">提示条补上主操作和回答（0.20.0，bannerActionClass()：特小号幽灵按钮；bannerActionClass({ main: true })：要人现在走的一步，特小号主按钮，最多一个），规则改成问一个问题时可以给两到三个回答；补上带事实或表单的提示条：正文是一块（div 的 ch-banner-body），标题、事实（ch-kv）或输入框、一行小号按钮（ch-actions，主按钮最多一个）一块一块往下排，间隔 10 像素，表单本身可以不占框（ch-contents）。示例画出更新、设备密钥、证书核对和重新登录（2026-12-13 定；私有地址的证书仍以“永久信任并连接”为主按钮：先给出指纹，也只有内网地址能永久记住）</span></div>
   <div class="g-change"><span class="g-change-was">工作台元素默认样式里普通输入框的圆角读工作台自己的 --radius（7 像素，组件库的圆角里没有这一档）；工作台现在没有一个普通输入框（84 个输入框都带组件库的类或在组件库的部件里），这个圆角画不出任何东西</span><span class="g-change-now">普通输入框用组件库的 8 像素圆角（0.20.0，--radius-md，和别的输入框一样；2026-12-13 定），工作台的 --radius 可以去掉；屏幕上没有变化</span></div>
+  <div class="g-change"><span class="g-change-was">步骤条没有标记函数：控制台自己写步骤条，每一步的状态只有图形和正在进行那一步的 aria-current，读屏听不出哪一步已完成、哪一步还没开始，失败也没有写法</span><span class="g-change-now">步骤条补上 stepper()（0.20.0）：每一步的状态也写成只给读屏的字，跟在步骤名后面（“，已完成”“，进行中”“，未开始”“，失败”，文字由页面传入）；正在进行或失败的一步带 aria-current；做完以后每一步都已完成，被拒绝或出错的那一步是失败</span></div>
+  <div class="g-change"><span class="g-change-was">表格的规则写着带单位的数（“380 毫秒”）照文字左对齐；控制台运行状况的表把大小和时长放在数字列里靠右，和规则不一致</span><span class="g-change-now">规则改成（0.20.0）：一列只放一种带单位的度量（大小、时长）是数字列，右对齐；比值（“17 / 20”）和写在句子里的数照文字左对齐</span></div>
+  <div class="g-change"><span class="g-change-was">实时更新的规则只写了四种情况；控制台的页面不能暂停、断开后一直重连，连着时不显示，断开时自己写一句“连接中断，数据截至 13:15:59，正在重新连接”，放在“领先于代码”的表里待定</span><span class="g-change-now">规则写明（0.20.0）：不能暂停、一直重连的页面（控制台）只有“连接中断”这一种，写“连接中断，正在重新连接 · 数据截至 13:15”，时间写到分钟，由页面的脚本填上；连着的时候不显示</span></div>
+  <div class="g-change"><span class="g-change-was">用量条的规则写着控制台只用一行文字写容量，“领先于代码”的表里列着“容量画用量条，80% 提醒线，“即将超额””待定</span><span class="g-change-now">规则改成（0.20.0）：容量自成一行或一项的地方用用量条（名字的悬停提示说明统计范围，到 80% 写“即将超额：剩余……”，超出写超出多少和会怎样），写在句子里的容量照旧写成一行文字</span></div>
+  <div class="g-change"><span class="g-change-was">shareAudience() 的“分享给”只是这组单选给读屏的名字（aria-label），看不见：控制台的分享对话框要一个看得见的“分享给”，只好还用两个选项的下拉框</span><span class="g-change-now">外面改成 fieldset，legend 是看得见的“分享给”，样子和字段的名字一样（0.20.0，单选的规则也要求外面用 fieldset 与 legend）；仍然不用脚本</span></div>
+  <div class="g-change"><span class="g-change-was">批量操作条的规则要它一律是 role="toolbar"、名字写“对已选条目的操作”；控制台的操作条只有一个操作，WAI-ARIA 的工具栏模式说三个或更多控件才用工具栏，所以控制台没有加；数量改了也不播报</span><span class="g-change-now">规则改成（0.20.0）：三个或更多操作时才是工具栏，带名字；bulkBar() 把数量写在 role="status" 里，页面的脚本改写数量时读屏读出“已选 3 条”；展示站两个操作的示例不再写工具栏</span></div>
+  <div class="g-change"><span class="g-change-was">图表下面的“以表格查看”和技术详情的“查看技术信息”这两种开关的字固定是 12 像素：产品的根元素写了 data-notes="small" 也不变大（控制台的所有者决定 151 把它们算作 13 像素的辅助文字）</span><span class="g-change-now">两种开关的字改用 --t-note（0.20.0）：平时仍是 12 像素，写了 data-notes="small" 的产品（控制台）是 13 像素；工作台不写它，不变</span></div>
+  <div class="g-change"><span class="g-change-was">页面里显示的原文没有写法：控制台的原文页让原文预览最高窗口的 55%、在框里滚动，是控制台自己的规则</span><span class="g-change-now">来源块补上原文预览（0.20.0，SOURCE_PARTS.preview，ch-source-preview）：最高窗口的 55%，在框里滚动，样子不变</span></div>
+  <div class="g-change"><span class="g-change-was">登录前面板里分区的标题和内容之间是分区自己的 12 像素，控制台用自己的规则改成面板里块与块之间的 16 像素</span><span class="g-change-now">signInShell() 的面板替里面的分区设好（0.20.0）：标题和内容之间 16 像素（分区读 --section-gap，没有设时仍是 12 像素）</span></div>
+  <div class="g-change"><span class="g-change-was">分区之间留 28 像素（主区）或 22 像素（详情栏），详情栏的块与块之间也是 22 像素：和设定（space-6“区块之间”24、space-5“详情面板分区之间”20）、“间距”一页（以 4 为单位，详情的分区之间 20–24）对不上，22 也不在 4 的格子上</span><span class="g-change-now">照设定改成 24 和 20（0.20.0）：ch-sections 用 space-6，ch-sections--panel、详情栏和它的内容（ch-inspector、ch-inspector-body）用 space-5；工作台不用这几个类，不变</span></div>
   <div class="g-change"><span class="g-change-was">字体用系统自带的：SF Pro 与苹方、Segoe UI 与微软雅黑，中文由 Circle CJK 缩到 92%，不带字体文件，各平台长得不一样</span><span class="g-change-now">字体是 IBM Plex Sans、IBM Plex Sans SC 和 IBM Plex Mono（所有者 2026-12-09 定，0.9.0）：文件随包发布，按字符范围分片，页面用到哪片才下载哪片；中文同样缩到 92%；系统字体留作下载完之前的后备</span></div>
   <div class="g-change"><span class="g-change-was">文字规则在旧规范的“文字”一节</span><span class="g-change-now">搬成基础里的“用语”一页，规范只在这里改</span></div>
 </div>
