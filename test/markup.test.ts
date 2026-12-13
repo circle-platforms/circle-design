@@ -327,6 +327,17 @@ test('steps: each step\'s state said in words after its name, for assistive tech
   assert.equal(stepsClass({ vertical: true }), 'ch-steps ch-steps--vertical');
 });
 
+test('a part folded away: an accordion of one item, the arrow and the title in its summary, the page\'s attributes on the item', async () => {
+  const { accordion } = await import('../components/accordion/markup.ts');
+  const chev = '<svg class="ch-i ch-accordion-chev" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg>';
+  assert.equal(toHtml(accordion({ title: '说明', children: raw('<p>x</p>') })),
+    `<div class="ch-accordion"><details class="ch-accordion-item"><summary>${chev}<span class="ch-accordion-title">说明</span></summary><div class="ch-accordion-body"><p>x</p></div></details></div>`);
+  // Every option: the compact size, open from the start, the id and the page's attributes on the item, the summary's title.
+  assert.equal(toHtml(accordion({ sm: true, open: true, id: 'h', attrs: { 'data-guide': true, 'data-n': '2' }, summaryTitle: '"提示"', title: raw('<span>T</span>'), children: 'b' })),
+    `<div class="ch-accordion ch-accordion--sm"><details class="ch-accordion-item" id="h" data-guide data-n="2" open><summary title="&quot;提示&quot;">${chev}<span class="ch-accordion-title"><span>T</span></span></summary><div class="ch-accordion-body">b</div></details></div>`);
+  assert.doesNotMatch(toHtml(accordion({ title: 't', open: false })), / open|title=/);
+});
+
 test('every gallery case renders', async () => {
   const { readdirSync, existsSync } = await import('node:fs');
   let count = 0;
