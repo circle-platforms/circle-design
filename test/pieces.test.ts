@@ -341,3 +341,20 @@ test('sections stand 24 px apart in the main area and 20 px in a detail panel, b
   assert.match(css, /\n\.ch-inspector-body \{ display: flex; flex-direction: column; gap: var\(--space-5\); min-height: 0; \}/);
   assert.doesNotMatch(css, /gap: 2[28]px/);
 });
+
+test('the foundation names its own small parts and the areas once, for products to take from circle-design/base', async () => {
+  const { readFileSync } = await import('node:fs');
+  const read = (path: string) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
+  const { BASE, AREA } = await import('../lib/base.ts');
+  const foundation = read('foundation/base.css') + read('foundation/elements.css') + read('foundation/workbench-elements.css');
+  for (const [key, value] of Object.entries(BASE)) assert.match(foundation, new RegExp(`\\.${value}(?![a-z0-9-])`), key);
+  const vars = read('foundation/vars.css');
+  for (const [key, value] of Object.entries(AREA)) assert.match(vars, new RegExp(`\\.${value}(?![a-z0-9-])`), key);
+  const { KV_PARTS } = await import('../components/description-list/markup.ts');
+  assert.match(read('components/description-list/style.css'), new RegExp(`\\.${KV_PARTS.muted} \\{`));
+  const { ERROR_PARTS } = await import('../components/error-state/markup.ts');
+  assert.match(read('components/error-state/style.css'), new RegExp(`\\.${ERROR_PARTS.art} \\{`));
+  // The package exports the file.
+  const pkg = JSON.parse(read('package.json'));
+  assert.deepEqual(pkg.exports['./base'], { types: './dist/lib/base.d.ts', default: './dist/lib/base.js' });
+});

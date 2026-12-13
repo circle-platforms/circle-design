@@ -1,6 +1,6 @@
 {
   "name": "circle-design",
-  "version": "0.20.1",
+  "version": "0.20.2",
   "private": true,
   "type": "module",
   "description": "Circle 工作台与 circle-hub 控制台共用的设计规范、组件库和精选画面",
@@ -21,6 +21,10 @@
     "./markup": {
       "types": "./dist/lib/markup.d.ts",
       "default": "./dist/lib/markup.js"
+    },
+    "./base": {
+      "types": "./dist/lib/base.d.ts",
+      "default": "./dist/lib/base.js"
     },
     "./components/*": {
       "types": "./dist/components/*/markup.d.ts",

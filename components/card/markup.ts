@@ -1,5 +1,6 @@
 // 卡片. Words come from the caller; this file holds no wording.
 import { cx, h, type Child, type El } from '../../lib/markup.ts';
+import { BASE } from '../../lib/base.ts';
 
 /** The class of a card: a bordered surface with a head line, a body and an optional foot. */
 export function cardClass(): string {
@@ -21,7 +22,7 @@ export function card(p: { head?: { title: Child; meta?: Child; tail?: Child }; c
   return h('section', { class: cardClass() },
     p.head === undefined ? null : h('div', { class: CARD_PARTS.head },
       h('h2', { class: CARD_PARTS.title }, p.head.title),
-      p.head.meta === undefined ? null : h('span', { class: 'ch-meta' }, p.head.meta),
+      p.head.meta === undefined ? null : h('span', { class: BASE.meta }, p.head.meta),
       p.head.tail === undefined ? null : h('span', { class: CARD_PARTS.tail }, p.head.tail)),
     h('div', { class: CARD_PARTS.body, 'data-flush': p.flush || undefined }, p.children),
     p.foot === undefined ? null : h('div', { class: CARD_PARTS.foot }, p.foot));

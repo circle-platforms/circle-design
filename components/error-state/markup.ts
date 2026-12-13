@@ -10,4 +10,4 @@ export function errorClass({ inline, framed, center }: { inline?: boolean; frame
 }
 
 /** The classes of an error state's parts: icon (inline only), body > title, text, fix, actions. */
-export const ERROR_PARTS = { icon: 'ch-error-icon', body: 'ch-error-body', title: 'ch-error-title', text: 'ch-error-text', fix: 'ch-error-fix', actions: 'ch-error-actions', server: 'ch-error-server', more: 'ch-error-more' } as const;
+export const ERROR_PARTS = { art: 'ch-error-art', icon: 'ch-error-icon', body: 'ch-error-body', title: 'ch-error-title', text: 'ch-error-text', fix: 'ch-error-fix', actions: 'ch-error-actions', server: 'ch-error-server', more: 'ch-error-more' } as const;
