@@ -295,11 +295,14 @@ test('form without sections: fields two to a row, one across it, a part folded a
   assert.equal(toHtml(formGrid({ single: true, children: '' })), '<div class="ch-form-grid ch-form-grid--single"></div>');
 });
 
-test('who it is shared with, without script: radio choices, the one asking for a member opens its field', async () => {
+test('who it is shared with, without script: a fieldset named by a visible legend, radio choices, the one asking for a member opens its field', async () => {
   const { shareAudience } = await import('../components/share-panel/markup.ts');
+  const { cssFor } = await import('../lib/render.mjs');
   const out = toHtml(shareAudience({ name: 'audience', label: '分享给', people: raw('<label>M</label>'), modes: [{ value: 'member', name: '指定成员', desc: 'd', people: true, checked: true }, { value: 'administrators', name: '全体管理员', icon: raw('<i></i>') }] }));
-  assert.match(out, /^<div class="ch-share-audience"><div class="ch-share-modes" role="radiogroup" aria-label="分享给"><label class="ch-share-mode ch-share-mode--people"><input type="radio" name="audience" value="member" checked><span class="ch-share-mode-icon"><svg class="ch-i" width="14" height="14"[^>]*>.+?<\/svg><\/span><span class="ch-share-mode-text"><span class="ch-share-mode-name">指定成员<\/span><span class="ch-share-mode-desc">d<\/span><\/span><\/label>/);
-  assert.match(out, /<label class="ch-share-mode"><input type="radio" name="audience" value="administrators"><span class="ch-share-mode-icon"><i><\/i><\/span><span class="ch-share-mode-text"><span class="ch-share-mode-name">全体管理员<\/span><\/span><\/label><\/div><div class="ch-share-people-wrap"><div class="ch-share-people-inner"><label>M<\/label><\/div><\/div><\/div>$/);
+  assert.match(out, /^<fieldset class="ch-share-audience"><legend>分享给<\/legend><div class="ch-share-modes"><label class="ch-share-mode ch-share-mode--people"><input type="radio" name="audience" value="member" checked><span class="ch-share-mode-icon"><svg class="ch-i" width="14" height="14"[^>]*>.+?<\/svg><\/span><span class="ch-share-mode-text"><span class="ch-share-mode-name">指定成员<\/span><span class="ch-share-mode-desc">d<\/span><\/span><\/label>/);
+  assert.match(out, /<label class="ch-share-mode"><input type="radio" name="audience" value="administrators"><span class="ch-share-mode-icon"><i><\/i><\/span><span class="ch-share-mode-text"><span class="ch-share-mode-name">全体管理员<\/span><\/span><\/label><\/div><div class="ch-share-people-wrap"><div class="ch-share-people-inner"><label>M<\/label><\/div><\/div><\/fieldset>$/);
+  // The fieldset's own frame is gone; its legend reads as a field's label.
+  assert.match(cssFor(['share-panel']), /\.ch-share-audience \{[^}]*margin: 0; padding: 0; border: 0; \}\n\.ch-share-audience > legend \{ padding: 0; margin-bottom: 6px; font: 500 calc\(13px \+ var\(--type-shift\)\)/);
 });
 
 test('a date range without script: from and to as two boxes named beside them, for the page\'s filter form', async () => {
