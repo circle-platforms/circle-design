@@ -313,3 +313,12 @@ test('the original shown in the page scrolls inside a region at most 55 % of the
   assert.match(css, /\n\.ch-section \{ display: flex; flex-direction: column; gap: var\(--section-gap, 12px\); min-width: 0; \}/);
   assert.match(css, /\n\.ch-app-signin \{ --section-gap: var\(--space-4\);/);
 });
+
+test('sections stand 24 px apart in the main area and 20 px in a detail panel, by the spacing tokens; so do the detail column\'s blocks', async () => {
+  const { cssFor } = await import('../lib/render.mjs');
+  const css = cssFor(['section', 'inspector']);
+  assert.match(css, /\n\.ch-sections \{ display: flex; flex-direction: column; gap: var\(--space-6\); min-width: 0; \}\n\.ch-sections--panel \{ gap: var\(--space-5\); \}/);
+  assert.match(css, /\n\.ch-inspector \{\n  display: flex;\n  flex-direction: column;\n  gap: var\(--space-5\);/);
+  assert.match(css, /\n\.ch-inspector-body \{ display: flex; flex-direction: column; gap: var\(--space-5\); min-height: 0; \}/);
+  assert.doesNotMatch(css, /gap: 2[28]px/);
+});
