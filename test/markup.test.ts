@@ -338,6 +338,17 @@ test('a part folded away: an accordion of one item, the arrow and the title in i
   assert.doesNotMatch(toHtml(accordion({ title: 't', open: false })), / open|title=/);
 });
 
+test('a card as the console writes it: the head\'s parts only when given, its meta as a note, a flush body, a foot; a tile with a link over it', async () => {
+  const { card, tile } = await import('../components/card/markup.ts');
+  assert.equal(toHtml(card({ children: 'b' })), '<section class="ch-card"><div class="ch-card-body">b</div></section>');
+  assert.equal(toHtml(card({ head: { title: 'T' }, children: 'b', flush: false })), '<section class="ch-card"><div class="ch-card-head"><h2 class="ch-card-title">T</h2></div><div class="ch-card-body">b</div></section>');
+  assert.equal(toHtml(card({ head: { title: raw('<span>T</span>'), meta: '3 条', tail: raw('<a href="/x">x</a>') }, flush: true, children: 'b', foot: raw('<a href="/f">f</a>') })),
+    '<section class="ch-card"><div class="ch-card-head"><h2 class="ch-card-title"><span>T</span></h2><span class="ch-meta">3 条</span><span class="ch-card-tail"><a href="/x">x</a></span></div><div class="ch-card-body" data-flush>b</div><div class="ch-card-foot"><a href="/f">f</a></div></section>');
+  assert.equal(toHtml(tile({ children: raw('<div class="ch-stat"></div>'), link: { href: '/r?a=1&b=2', label: '查看任务列表' } })),
+    '<div class="ch-card ch-tile"><div class="ch-stat"></div><a class="ch-tile-link" href="/r?a=1&amp;b=2" aria-label="查看任务列表"></a></div>');
+  assert.equal(toHtml(tile({ children: 'f' })), '<div class="ch-card ch-tile">f</div>');
+});
+
 test('every gallery case renders', async () => {
   const { readdirSync, existsSync } = await import('node:fs');
   let count = 0;
