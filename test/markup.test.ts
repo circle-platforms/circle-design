@@ -349,6 +349,14 @@ test('a card as the console writes it: the head\'s parts only when given, its me
   assert.equal(toHtml(tile({ children: 'f' })), '<div class="ch-card ch-tile">f</div>');
 });
 
+test('the live indicator of a page that never pauses: hidden in its live state, a status, the words from the page, an empty time, no button', async () => {
+  const { liveIndicator, liveClass } = await import('../components/live-indicator/markup.ts');
+  assert.equal(toHtml(liveIndicator({ id: 'live-state', word: '连接中断，正在重新连接', sep: '· 数据截至' })),
+    '<span class="ch-live" id="live-state" data-state="live" role="status" hidden><span class="ch-live-dot" aria-hidden="true"></span><span class="ch-live-text"><span class="ch-live-word">连接中断，正在重新连接</span><span class="ch-live-sep">· 数据截至</span><time class="ch-live-time"></time></span></span>');
+  assert.match(toHtml(liveIndicator({ word: 'w', sep: 's' })), /^<span class="ch-live" data-state="live" role="status" hidden>/);
+  assert.equal(liveClass(), 'ch-live');
+});
+
 test('every gallery case renders', async () => {
   const { readdirSync, existsSync } = await import('node:fs');
   let count = 0;

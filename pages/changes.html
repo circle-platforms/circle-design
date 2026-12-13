@@ -296,6 +296,7 @@
   <div class="g-change"><span class="g-change-was">折叠面板只有类名（accordionClass()、ACCORDION_PARTS）：控制台的 fold() 用它们自己写一段折叠面板的标记</span><span class="g-change-now">折叠面板补上 accordion()（0.20.1）：一个折叠面板只有一段，摘要里是箭头和标题，可以是紧凑版、一开始就展开、在 details 上带 id 和页面要的属性、摘要带 title；写出的和控制台原来的逐字节相同，控制台的 fold() 转给它</span></div>
   <div class="g-change"><span class="g-change-was">卡片只有类名（cardClass()、CARD_PARTS）：控制台的 box() 自己写卡片的标题行、正文和底部一行</span><span class="g-change-now">卡片补上 card()（0.20.1）：标题行（标题由页面写好，可以带悬停提示；说明；右端）、正文（可以贴边）和底部一行，没给的部分不写；写出的和控制台原来的逐字节相同，控制台的 box() 转给它</span></div>
   <div class="g-change"><span class="g-change-was">数字卡没有标记函数：控制台的 tile() 自己写卡片和盖在整张卡上的链接</span><span class="g-change-now">卡片补上 tile()（0.20.1）：数字卡里放统计数字，点进它数的那份列表时整张卡盖一层链接，链接的名字由页面给；写出的和控制台原来的逐字节相同，控制台的 tile() 转给它</span></div>
+  <div class="g-change"><span class="g-change-was">实时更新没有标记函数：控制台的页面自己写连接中断时的那一行（藏着的 ch-live、圆点、状态的字、分隔和空的时间）</span><span class="g-change-now">实时更新补上 liveIndicator() 和类名函数 liveClass()（0.20.1）：不能暂停的页面写出时藏着，状态 live，是读屏的状态区，没有按钮，字和分隔由页面传入，时间留给页面的脚本；写出的和控制台原来的逐字节相同，控制台的页面改用它</span></div>
   <div class="g-change"><span class="g-change-was">字体用系统自带的：SF Pro 与苹方、Segoe UI 与微软雅黑，中文由 Circle CJK 缩到 92%，不带字体文件，各平台长得不一样</span><span class="g-change-now">字体是 IBM Plex Sans、IBM Plex Sans SC 和 IBM Plex Mono（所有者 2026-12-09 定，0.9.0）：文件随包发布，按字符范围分片，页面用到哪片才下载哪片；中文同样缩到 92%；系统字体留作下载完之前的后备</span></div>
   <div class="g-change"><span class="g-change-was">文字规则在旧规范的“文字”一节</span><span class="g-change-now">搬成基础里的“用语”一页，规范只在这里改</span></div>
 </div>

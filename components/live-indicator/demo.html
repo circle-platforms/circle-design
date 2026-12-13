@@ -25,3 +25,7 @@
     <span class="ch-live" data-state="offline"><span class="ch-live-dot" aria-hidden="true"></span><span class="ch-live-text"><span class="ch-live-word">无法重连</span><span class="ch-live-sep">· 截至</span><time class="ch-live-time">10:24</time></span><button type="button" class="ch-btn ch-btn--ghost ch-btn--xs ch-live-btn" aria-label="重新连接">重试</button></span>
   </div>
 </demo>
+
+<demo title="控制台的写法" note="由 liveIndicator() 生成：写出时藏着，状态 live，role 是 status，没有按钮；连接中断时页面的脚本显示它，状态改成 reconnecting，写上最后一次收到更新的时间，到分钟。这里由演示脚本照这样显示出来" layout="stack">
+  <div data-g-live-console>{{case live-indicator/console}}</div>
+</demo>

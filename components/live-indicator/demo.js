@@ -32,3 +32,13 @@ CH.init('[data-g-live-demo]', (box) => {
     CH.live(live, { state: 'live', time: clock() });
   });
 });
+
+/* The console's form (liveIndicator()) is written hidden; the console's script shows it while the connection is down, as
+   reconnecting, with the time of the last update to the minute. Here the demo does what that script does. */
+CH.init('[data-g-live-console] .ch-live', (live) => {
+  live.hidden = false;
+  live.dataset.state = 'reconnecting';
+  const stamp = live.querySelector('.ch-live-time');
+  stamp.dateTime = '2026-12-08T10:24';
+  stamp.textContent = '10:24';
+});
