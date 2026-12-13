@@ -309,6 +309,21 @@ test('a date range without script: from and to as two boxes named beside them, f
   assert.match(toHtml(dateRangeFields({ from: { label: 'a', name: 'f' }, to: { label: 'b', name: 't' } })), /^<span class="ch-daterange-fields"><label/);
 });
 
+test('steps: each step\'s state said in words after its name, for assistive technology; the step in progress or that failed marked', async () => {
+  const { stepper, stepsClass } = await import('../components/stepper/markup.ts');
+  const words = { done: '已完成', current: '进行中', pending: '未开始', failed: '失败' };
+  assert.equal(toHtml(stepper({ label: '步骤', words, steps: [{ title: '上传', state: 'done' }, { title: ['发布', ' ', raw('<span class="ch-tag">T</span>')], state: 'current' }, { title: '完成', state: 'pending', meta: 'm' }] })),
+    '<ol class="ch-steps" aria-label="步骤"><li class="ch-steps-item" data-state="done"><span class="ch-steps-mark"><svg class="ch-i" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ch-steps-text"><span class="ch-steps-title">上传<span class="ch-visually-hidden">，已完成</span></span></span></li><li class="ch-steps-item" data-state="current" aria-current="step"><span class="ch-steps-mark">2</span><span class="ch-steps-text"><span class="ch-steps-title">发布 <span class="ch-tag">T</span><span class="ch-visually-hidden">，进行中</span></span></span></li><li class="ch-steps-item" data-state="pending"><span class="ch-steps-mark">3</span><span class="ch-steps-text"><span class="ch-steps-title">完成<span class="ch-visually-hidden">，未开始</span></span><span class="ch-steps-meta">m</span></span></li></ol>');
+  // The step that failed: a cross, marked as the step; the steps after it not begun.
+  assert.match(toHtml(stepper({ label: 's', words, vertical: true, steps: [{ title: 'a', state: 'failed' }, { title: 'b', state: 'pending' }] })),
+    /^<ol class="ch-steps ch-steps--vertical" aria-label="s"><li class="ch-steps-item" data-state="failed" aria-current="step"><span class="ch-steps-mark"><svg class="ch-i" width="12" height="12"[^>]*><path d="M18 6 6 18"\/><path d="m6 6 12 12"\/><\/svg><\/span><span class="ch-steps-text"><span class="ch-steps-title">a<span class="ch-visually-hidden">，失败<\/span><\/span><\/span><\/li><li class="ch-steps-item" data-state="pending"><span class="ch-steps-mark">2<\/span>/);
+  // Every step done: no step is in progress.
+  assert.doesNotMatch(toHtml(stepper({ label: 's', words, steps: [{ title: 'a', state: 'done' }, { title: 'b', state: 'done' }] })), /aria-current/);
+  // A state without its word is refused rather than left unsaid.
+  assert.throws(() => stepper({ label: 's', words: { done: 'd', current: 'c', pending: 'p' }, steps: [{ title: 'a', state: 'failed' }] }), /failed step needs its word/);
+  assert.equal(stepsClass({ vertical: true }), 'ch-steps ch-steps--vertical');
+});
+
 test('every gallery case renders', async () => {
   const { readdirSync, existsSync } = await import('node:fs');
   let count = 0;

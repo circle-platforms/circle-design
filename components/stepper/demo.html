@@ -33,3 +33,9 @@
     </ol>
   </div>
 </demo>
+
+<demo title="控制台的写法" note="由 stepper() 生成：每一步的状态也写成只给读屏的字，跟在步骤名后面；正在进行或失败的一步带 aria-current。连接请求被拒绝时，拒绝的那一步是失败；允许以后每一步都完成" layout="stack">
+  {{case stepper/console}}
+  {{case stepper/refused}}
+  {{case stepper/approved}}
+</demo>
