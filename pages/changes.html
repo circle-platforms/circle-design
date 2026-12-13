@@ -71,7 +71,6 @@
   <div class="g-change"><span class="g-change-was">一次分享给一位成员，精确输入用户名</span><span class="g-change-now">多人选择，带建议列表</span></div>
   <div class="g-change"><span class="g-change-was">批量操作条在表格上方，没有全选</span><span class="g-change-now">全选框，操作条浮在列表底部</span></div>
   <div class="g-change"><span class="g-change-was">搜索只做子串匹配，没有结果写“无结果”</span><span class="g-change-now">拼音首字母、分组标题</span></div>
-  <div class="g-change"><span class="g-change-was">实时更新在线时不显示，断线后一直重连</span><span class="g-change-now">在线圆点、暂停、“无法重连 / 重试”</span></div>
   <div class="g-change"><span class="g-change-was">表单在服务器端检查；令牌明文显示一次；文件夹用文本框填路径；面包屑换行</span><span class="g-change-now">浏览器端逐项检查；令牌默认遮住、可临时显示；文件夹树选位置；面包屑中间收成“…”</span></div>
   <div class="g-change"><span class="g-change-was">版本比较用“从 / 到”两个下拉；知识条目表窄于 760 像素折叠</span><span class="g-change-now">勾选两条再比较；数据表格窄于 560 像素折叠</span></div>
   <div class="g-change"><span class="g-change-was">悬停提示：工作台 300 毫秒，控制台立即出现</span><span class="g-change-now">0.45 秒</span></div>
@@ -269,6 +268,7 @@
   <div class="g-change"><span class="g-change-was">较早一轮的“撤销文件改动”平时不显示、指针移到那一轮或键盘移到它时才出现（淡入淡出 150 毫秒），是工作台自己的规则</span><span class="g-change-now">回复补上一轮自己的操作（0.19.0，replyActionsClass()，ch-reply-actions）：在下面一行里淡入淡出，150 毫秒，减少动态效果时直接出现；quiet（is-quiet）是较早一轮的，平时不显示，指针移到那一轮或它那一行、或键盘移到它时才出现，位置不变。展示站“较早一轮的撤销”把较早一轮和最近一轮并排</span></div>
   <div class="g-change"><span class="g-change-was">步骤条没有标记函数：控制台自己写步骤条，每一步的状态只有图形和正在进行那一步的 aria-current，读屏听不出哪一步已完成、哪一步还没开始，失败也没有写法</span><span class="g-change-now">步骤条补上 stepper()（0.20.0）：每一步的状态也写成只给读屏的字，跟在步骤名后面（“，已完成”“，进行中”“，未开始”“，失败”，文字由页面传入）；正在进行或失败的一步带 aria-current；做完以后每一步都已完成，被拒绝或出错的那一步是失败</span></div>
   <div class="g-change"><span class="g-change-was">表格的规则写着带单位的数（“380 毫秒”）照文字左对齐；控制台运行状况的表把大小和时长放在数字列里靠右，和规则不一致</span><span class="g-change-now">规则改成（0.20.0）：一列只放一种带单位的度量（大小、时长）是数字列，右对齐；比值（“17 / 20”）和写在句子里的数照文字左对齐</span></div>
+  <div class="g-change"><span class="g-change-was">实时更新的规则只写了四种情况；控制台的页面不能暂停、断开后一直重连，连着时不显示，断开时自己写一句“连接中断，数据截至 13:15:59，正在重新连接”，放在“领先于代码”的表里待定</span><span class="g-change-now">规则写明（0.20.0）：不能暂停、一直重连的页面（控制台）只有“连接中断”这一种，写“连接中断，正在重新连接 · 数据截至 13:15”，时间写到分钟，由页面的脚本填上；连着的时候不显示</span></div>
   <div class="g-change"><span class="g-change-was">字体用系统自带的：SF Pro 与苹方、Segoe UI 与微软雅黑，中文由 Circle CJK 缩到 92%，不带字体文件，各平台长得不一样</span><span class="g-change-now">字体是 IBM Plex Sans、IBM Plex Sans SC 和 IBM Plex Mono（所有者 2026-12-09 定，0.9.0）：文件随包发布，按字符范围分片，页面用到哪片才下载哪片；中文同样缩到 92%；系统字体留作下载完之前的后备</span></div>
   <div class="g-change"><span class="g-change-was">文字规则在旧规范的“文字”一节</span><span class="g-change-now">搬成基础里的“用语”一页，规范只在这里改</span></div>
 </div>
