@@ -33,7 +33,8 @@ const list = (product) => {
 const consoleIds = list('console'), workbenchIds = list('workbench');
 // The console's style sheet: the foundation with the element rules (the console's pages have no others), then the
 // components it takes. Its earlier styles (foundation/console-legacy.css) are gone, every component in the library's form.
-// The workbench's: its element defaults in the reset layer, then the foundation and its components in the design layer.
+// The workbench's: its element defaults in the reset layer, the foundation and its components in the design layer, then
+// its components' skins for Monaco and xterm, unlayered (workbenchSheet in lib/render.mjs).
 const consoleCss = cssFor(consoleIds);
 const workbenchCss = workbenchSheet(workbenchIds);
 writeFileSync(join(dist, 'console.css'), consoleCss);
