@@ -214,6 +214,16 @@ test('touch screens: summaries, tooltip triggers and check and radio rows reach 
   assert.doesNotMatch(cssFor(['tooltip'], { elements: false }), /max-width: 760px\) \{\n  :root :is\(input/);
 });
 
+test('the message box reads at 16 px in a window as narrow as a phone\'s, whatever the base size, and wins over its own type', async () => {
+  const { cssFor, workbenchSheet } = await import('../lib/render.mjs');
+  const css = cssFor(['composer'], { elements: false });
+  const narrow = '\n@media (max-width: 760px) { .ch-composer-input { font-size: 16px; } }';
+  assert.ok(css.includes(narrow));
+  // After the box's own type in the same layer (the workbench's design layer), so it is the one that holds.
+  assert.ok(css.indexOf(narrow) > css.indexOf('\n.ch-composer-input {\n'));
+  assert.ok(workbenchSheet(['composer']).includes(narrow));
+});
+
 test('a value that could not be read is written 未知 in the secondary colour at 600 (ch-unknown)', async () => {
   const { cssFor } = await import('../lib/render.mjs');
   assert.match(cssFor([]), /\n\.ch-unknown \{ color: var\(--text-secondary\); font-weight: 600; \}/);

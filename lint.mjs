@@ -94,8 +94,11 @@ for (const id of ids) {
   for (const d of css.match(/(?:transition|animation)[^;{}]*?\b(?!0m?s\b)\d+(?:\.\d+)?m?s\b/g) || []) add('warn', `写死的时长：${d.trim().slice(0, 80)}（用 --dur-*）`);
   if (/font-weight:\s*(700|800|900|bold)|\b(700|800|900)\s+\d+px/.test(css)) add('error', '字重超过 600');
   if (/@media\s*\(prefers-reduced-motion/.test(css)) add('warn', '组件里不必判断减少动效：时长变量会自动归零');
-  // Type follows the base size (--type-base): every pixel size in a font declaration moves with --type-shift.
-  for (const d of css.match(/\bfont(?:-size)?:[^;{}]*/g) || []) {
+  // Type follows the base size (--type-base): every pixel size in a font declaration moves with --type-shift. One size
+  // is fixed, and only here: a field's 16 px in a window as narrow as a phone's or on a touch screen, where a phone's
+  // browser zooms the page in on a field whose text is smaller, whatever the base size.
+  const zoomSafe = css.replace(/@media[^{]*\((?:max-width:\s*760px|pointer:\s*coarse)\)[^{]*\{(?:[^{}]|\{[^{}]*\})*\}/g, (block) => block.replace(/font-size:\s*16px/g, ''));
+  for (const d of zoomSafe.match(/\bfont(?:-size)?:[^;{}]*/g) || []) {
     const bare = d.replace(/calc\([^)]*var\(--type-shift\)\)/g, '');
     if (/\b[\d.]+px\b/.test(bare)) add('error', `写死的字号：${d.trim().slice(0, 70)}（写成 calc(13px + var(--type-shift)) 或用 --t-*）`);
   }
