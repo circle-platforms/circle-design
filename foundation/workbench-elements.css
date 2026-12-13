@@ -21,9 +21,9 @@ select:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px
 a { color: inherit; text-decoration: none; }
 svg { flex-shrink: 0; vertical-align: middle; }
 h1, h2, h3, h4, p { margin: 0; }
-/* A plain field: a control line on the sunken ground, at the workbench's own control corner (--radius, 7 px, a size the
-   library's radii do not have). */
-input, select, textarea { border: 1px solid var(--line-control); background: var(--surface-sunken); border-radius: var(--radius); padding: 8px 10px; min-width: 0; }
+/* A plain field: a control line on the sunken ground, at the library's control corner (--radius-md, 8 px), as every
+   text control has. */
+input, select, textarea { border: 1px solid var(--line-control); background: var(--surface-sunken); border-radius: var(--radius-md); padding: 8px 10px; min-width: 0; }
 pre, code, kbd { font-family: var(--font-mono); }
 ::selection { background: var(--surface-pressed); }
 * { scrollbar-width: thin; scrollbar-color: var(--line-hairline) transparent; }

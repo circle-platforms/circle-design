@@ -176,7 +176,7 @@ test('the workbench\'s element defaults: its reset layer before the design layer
   assert.match(reset, /\nbutton, input, textarea, select \{ font: inherit; color: inherit; \}\nbutton \{ border: 0; background: none; cursor: pointer; \}\nbutton:disabled \{ opacity: 0\.4; cursor: not-allowed; \}/);
   // The keyboard's ring, except on the library's fields and the message box, which draw their own.
   assert.match(reset, /\ntextarea:not\(\.ch-control, \.ch-input > textarea, \.ch-composer-input\):focus-visible,\nselect:focus-visible \{ outline: 2px solid var\(--focus-ring\); outline-offset: 2px; \}/);
-  assert.match(reset, /\ninput, select, textarea \{ border: 1px solid var\(--line-control\); background: var\(--surface-sunken\); border-radius: var\(--radius\); padding: 8px 10px; min-width: 0; \}/);
+  assert.match(reset, /\ninput, select, textarea \{ border: 1px solid var\(--line-control\); background: var\(--surface-sunken\); border-radius: var\(--radius-md\); padding: 8px 10px; min-width: 0; \}/);
   assert.match(reset, /\npre, code, kbd \{ font-family: var\(--font-mono\); \}\n::selection \{ background: var\(--surface-pressed\); \}\n\* \{ scrollbar-width: thin; scrollbar-color: var\(--line-hairline\) transparent; \}/);
   // The workbench's older names for the same values are not the library's.
   assert.doesNotMatch(reset, /var\(--(fg|bg|input|active|border|control-border|mono|ui-size)\b/);
