@@ -32,11 +32,11 @@ test('a code block keeps each line and escapes the text; wrapped, it says so', (
     '<figure class="ch-code ch-code--plain"><pre class="ch-code-body"><code><span class="ch-code-line">{</span>\n<span class="ch-code-line">  &quot;url&quot;: &quot;&lt;x&gt;&quot;</span>\n<span class="ch-code-line">}</span></code></pre></figure>');
 });
 
-test('the bar of checked rows without script: the count, the actions at its end, shown only while a box is checked', async () => {
+test('the bar of checked rows without script: the count read out when it changes, the actions at its end, shown only while a box is checked', async () => {
   const { bulkBar, bulkBarClass } = await import('../components/bulk-bar/markup.ts');
   assert.equal(toHtml(bulkBar({ auto: true, count: h('span', { 'data-bulk-count': true }, '已选条目'), actions: h('button', { type: 'submit' }, '分享') })),
-    '<div class="ch-bulkbar ch-bulkbar--auto"><span class="ch-bulkbar-count"><span data-bulk-count>已选条目</span></span><div class="ch-bulkbar-actions"><button type="submit">分享</button></div></div>');
-  // Named, it is a toolbar.
+    '<div class="ch-bulkbar ch-bulkbar--auto"><span class="ch-bulkbar-count" role="status"><span data-bulk-count>已选条目</span></span><div class="ch-bulkbar-actions"><button type="submit">分享</button></div></div>');
+  // Named (for three actions or more), it is a toolbar.
   assert.match(toHtml(bulkBar({ label: '对已选条目的操作', count: '已选 2 条', actions: '' })), /^<div class="ch-bulkbar" role="toolbar" aria-label="对已选条目的操作">/);
   assert.equal(bulkBarClass({ sticky: true }), 'ch-bulkbar ch-bulkbar--sticky');
   const { cssFor } = await import('../lib/render.mjs');

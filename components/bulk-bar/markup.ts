@@ -16,11 +16,13 @@ export const BULKBAR_PARTS = { count: 'ch-bulkbar-count', actions: 'ch-bulkbar-a
 /**
  * The bar as a page without script writes it (the console): what is checked, then the actions at the bar's end. Put it
  * in the block that holds the list's checkboxes, beside the list (a form whose submit buttons are the actions), and
- * give it auto so that it shows only while one of them is checked. label: its name for assistive technology, which
- * makes it a toolbar. attrs: the product's own.
+ * give it auto so that it shows only while one of them is checked. The count is a polite live region (role="status"):
+ * when the page's script writes the new count, it is read out. label: its name for assistive technology, which makes it
+ * a toolbar; give one only when the bar holds three or more actions (the WAI-ARIA toolbar pattern): with fewer, the
+ * count and the buttons say what the bar is for. attrs: the product's own.
  */
 export function bulkBar(p: { count: Child; actions: Child; label?: string; auto?: boolean; sticky?: boolean; attrs?: Attrs }): El {
   return h('div', { class: bulkBarClass({ sticky: p.sticky, auto: p.auto }), role: p.label ? 'toolbar' : undefined, 'aria-label': p.label || undefined, ...p.attrs },
-    h('span', { class: BULKBAR_PARTS.count }, p.count),
+    h('span', { class: BULKBAR_PARTS.count, role: 'status' }, p.count),
     h('div', { class: BULKBAR_PARTS.actions }, p.actions));
 }
