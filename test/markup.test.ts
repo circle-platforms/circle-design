@@ -375,6 +375,18 @@ test('a segmented choice a product\'s script drives: the group\'s attributes aft
   assert.match(toHtml(segmented({ label: 'l', choices: [{ label: 'a' }, { label: 'b', checked: true }] })), /aria-checked="false" tabindex="-1">a<\/button><button type="button" role="radio" aria-checked="true" tabindex="0">b</);
 });
 
+test('paging for a list read by cursor: what this page shows, the steps as small secondary link buttons with their chevrons, a missing step left out', async () => {
+  const { pager, pagerClass } = await import('../components/pagination/markup.ts');
+  const left = '<svg class="ch-i" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m15 18-6-6 6-6"/></svg>';
+  const right = '<svg class="ch-i" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg>';
+  assert.equal(toHtml(pager({ label: '分页', info: raw('本页 <b>30</b> 次运行'), previous: { href: '/r?o=0&v=1', label: '上一页' }, next: { href: '/r?o=60', label: '下一页' } })),
+    `<nav class="ch-pager" aria-label="分页"><span class="ch-pager-info">本页 <b>30</b> 次运行</span><div class="ch-pager-pages"><a class="ch-btn ch-btn--secondary ch-btn--sm" href="/r?o=0&amp;v=1">${left}上一页</a><a class="ch-btn ch-btn--secondary ch-btn--sm" href="/r?o=60">下一页${right}</a></div></nav>`);
+  assert.equal(toHtml(pager({ label: '分页', next: { href: '/n', label: '下一页' } })),
+    `<nav class="ch-pager" aria-label="分页"><div class="ch-pager-pages"><a class="ch-btn ch-btn--secondary ch-btn--sm" href="/n">下一页${right}</a></div></nav>`);
+  assert.equal(toHtml(pager({ label: '分页', info: 'i' })), '<nav class="ch-pager" aria-label="分页"><span class="ch-pager-info">i</span></nav>');
+  assert.equal(pagerClass(), 'ch-pager');
+});
+
 test('every gallery case renders', async () => {
   const { readdirSync, existsSync } = await import('node:fs');
   let count = 0;
