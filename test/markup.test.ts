@@ -393,10 +393,19 @@ test('class functions for the workbench\'s own elements', async () => {
   assert.equal(checkGroupClass(), 'ch-check-group');
   const { treeClass, TREE_PARTS } = await import('../components/tree-view/markup.ts');
   assert.equal(treeClass(), 'ch-tree');
-  const { DRAWER_PARTS, drawerBarClass, drawerFrameClass } = await import('../components/drawer/markup.ts');
+  const { DRAWER_PARTS, drawerBarClass, drawerFrameClass, drawerFileMarkClass } = await import('../components/drawer/markup.ts');
   assert.equal(drawerBarClass({ tight: true }), 'ch-drawer-bar ch-drawer-bar--tight');
   assert.equal(drawerFrameClass({ page: true }), 'ch-drawer-frame ch-drawer-frame--page');
   assert.equal(DRAWER_PARTS.fileHead, 'ch-drawer-file-head');
+  assert.equal(DRAWER_PARTS.fileEditor, 'ch-drawer-file-editor');
+  // The editor's change marks: one class for each kind, each drawn in the drawer's style sheet.
+  const drawerCss = (await import('node:fs')).readFileSync(new URL('../components/drawer/style.css', import.meta.url), 'utf8');
+  for (const kind of ['changed', 'added', 'deleted', 'deleted-below'] as const) {
+    assert.equal(drawerFileMarkClass(kind), `ch-drawer-file-mark ch-drawer-file-mark--${kind}`);
+    assert.match(drawerCss, new RegExp(`\\.ch-drawer-file-mark--${kind}::before`));
+  }
+  const { TERM_PARTS } = await import('../components/terminal/markup.ts');
+  assert.equal(TERM_PARTS.screen, 'ch-term-screen');
   const { countClass } = await import('../components/count/markup.ts');
   const { thinkClass, THINK_PARTS } = await import('../components/thinking/markup.ts');
   assert.equal(thinkClass(), 'ch-think');

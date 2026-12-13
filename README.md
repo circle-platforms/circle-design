@@ -64,7 +64,7 @@ npm install https://github.com/circle-platforms/circle-design/releases/download/
 | `circle-design/markup` | 标记运行时：`h()`、`toHtml()`、`raw()`、`cx()` |
 | `circle-design/components/<id>` | 组件的标记函数和类名函数，目前有 `activity-feed`、`app-shell`、`badge`、`banner`、`breadcrumb`、`chart-parts`、`code-block`、`data-table`、`description-list`、`dialog`、`dropdown-menu`、`empty-state`、`file-chip`、`filter-chip`、`icon-button`、`inspector`、`kbd`、`link`、`list-row`、`page-header`、`progress`、`search-field`、`section`、`segmented`、`sidebar`、`source-block`、`spinner`、`stat`、`switch`、`tabs`、`tag`、`text-field`、`toast`、`tooltip` |
 | `circle-design/console-css` | 控制台的样式，导出成 JavaScript 字符串（控制台不从磁盘读样式表） |
-| `circle-design/console.css`、`circle-design/workbench.css` | 两个产品各自的样式，组件按 `products/console.json`、`products/workbench.json` 取；工作台的样式开头是它的元素默认样式（`reset` 层），然后是设定、底座和组件（`design` 层），工作台先写 `@layer reset, design;` 再引入它，自己的规则不在层里 |
+| `circle-design/console.css`、`circle-design/workbench.css` | 两个产品各自的样式，组件按 `products/console.json`、`products/workbench.json` 取；工作台的样式开头是它的元素默认样式（`reset` 层），然后是设定、底座和组件（`design` 层），最后是组件给第三方部件（Monaco、xterm）的样子，不在层里；工作台先写 `@layer reset, design;` 再引入它，自己的规则不在层里 |
 | `circle-design/icons` | Lucide 图标，按名字导出（`ArrowRight` 这样的写法） |
 | `circle-design/fonts.css`、`circle-design/fonts/*` | IBM Plex Sans、IBM Plex Sans SC、IBM Plex Mono 的字体文件（IBM 按字符范围分好的 .woff2，400、500、600 三个字重）和引用它们的 @font-face，地址相对于 fonts.css |
 | `circle-design/fonts-index` | 每个字体文件的字体、字重、字符范围、大小和 SHA-256，以及写 @font-face 的函数：产品把文件放在自己的地址下时用 |
@@ -98,7 +98,7 @@ npm install https://github.com/circle-platforms/circle-design/releases/download/
 
 | 位置 | 内容 |
 | --- | --- |
-| `components/<id>/` | `meta.json`、`demo.html`、`card.html`、`style.css`、`script.js`、产品调用的 `markup.ts` 和它的示例 `demos.ts`，以及只给展示站用的 `demo.css`、`demo.js` |
+| `components/<id>/` | `meta.json`、`demo.html`、`card.html`、`style.css`、`script.js`、产品调用的 `markup.ts` 和它的示例 `demos.ts`，给第三方部件的 `skin.css`，以及只给展示站用的 `demo.css`、`demo.js` |
 | `products/` | 每个产品用到的组件清单，打包时按它取样式 |
 | `test/` | 标记函数的测试 |
 | `showcase/` | 精选画面：窗口、步骤脚本和各自的样式；写法见 `showcase/SCENES.md` |

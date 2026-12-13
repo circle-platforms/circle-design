@@ -185,6 +185,23 @@ test('the workbench\'s element defaults: its reset layer before the design layer
   assert.doesNotMatch(cssFor(['button', 'text-field']), /@layer|scrollbar-color: var\(--line-hairline\)|::selection \{ background: var\(--surface-pressed\); \}|button:disabled \{ opacity: 0\.4/);
 });
 
+test('the workbench\'s sheet ends with its components\' skins for Monaco and xterm, unlayered, each from a library class', async () => {
+  const { cssFor, workbenchSheet } = await import('../lib/render.mjs');
+  const ids = ['button', 'drawer', 'terminal'];
+  const sheet = workbenchSheet(ids);
+  const design = `@layer design {\n${cssFor(ids, { elements: false })}\n}\n`;
+  assert.ok(sheet.includes(design));
+  // What follows the design layer is in no layer: Monaco's and xterm's own rules are not, and the skins must beat them.
+  const skins = sheet.slice(sheet.indexOf(design) + design.length);
+  assert.doesNotMatch(skins, /@layer/);
+  assert.match(skins, /\n\.ch-drawer-file-editor \.shadow-root-host,\n\.ch-drawer-file-editor \.suggest-widget \{ --vscode-cornerRadius-large: var\(--radius-lg\); --vscode-cornerRadius-medium: var\(--radius-sm\); --vscode-shadow-lg: var\(--shadow-popover\); font-family: var\(--font-sans\); \}/);
+  // xterm's own rules are .xterm .xterm-…: a skin's selector is one class stronger, wherever the product loads xterm's sheet.
+  assert.match(skins, /\n\.ch-term-screen \.xterm \.xterm-helper-textarea \{ left: 0; top: 0; width: 1px; height: 1px; opacity: 0; \}\n\.ch-term-screen \.xterm \.xterm-viewport \{ background: var\(--surface-1\); \}/);
+  // A sheet without those components has no skins; the console's never has them, nor do the design layer's components.
+  assert.ok(workbenchSheet(['button']).endsWith(`@layer design {\n${cssFor(['button'], { elements: false })}\n}\n`));
+  assert.doesNotMatch(cssFor(ids), /\.suggest-widget|\.xterm/);
+});
+
 test('touch screens: summaries, tooltip triggers and check and radio rows reach 24px; fields read at 16px on touch and narrow', async () => {
   const { cssFor } = await import('../lib/render.mjs');
   const css = cssFor(['tooltip', 'checkbox', 'radio']);

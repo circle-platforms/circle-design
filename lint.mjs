@@ -16,6 +16,18 @@ const SHARED = new Set(['ch-gradtext', 'ch-m-rise', 'ch-m-pop', 'ch-m-swap', 'ch
 const MOTION = new Set(['rise', 'pop', 'swap', 'fade', 'out', 'glide', 'slide', 'expand', 'reorder', 'page', 'press', 'count', 'grow', 'line', 'flash', 'blip', 'draw', 'pulse', 'sheen', 'caret', 'progress', 'sweep', 'beam', 'ring', 'orbit', 'drape', 'floor']);
 const BANNED = [['共享给我的', '与我共享'], ['出处', '来源'], ['依据', '来源'], ['可见范围', '分享'], ['授权', '分享'], ['提交共享', '分享到团队'], ['添加条目', '新建'], ['已核验', '已验证'], ['未核验', '待验证'], ['修订引文', '更新了来源'], ['目录', '文件夹'], ['种类', '类型'], ['继承自上级', '同文件夹设置'], ['暂无数据', '说清楚这里会出现什么'], ['等待你', '等待处理'], ['你的', '我的 / 不写主语'], ['请稍候', '等待××中 / 正在××'], ['加载中...', '正在××']];
 
+// A component's skin (skin.css) is how it draws a third-party widget a product puts inside it, whose own rules are
+// unlayered: the workbench's sheet ends with the skins, outside its layers, so they can win. Each selector starts from
+// one of the component's own classes; the only other classes a skin may name are the widgets' own, listed here one by
+// one with what they are. A name not listed is an error, and style.css never takes these.
+const THIRD_PARTY = new Map([
+  ['shadow-root-host', "Monaco: the element whose shadow root holds the editor's context menu"],
+  ['suggest-widget', "Monaco: the editor's suggest list"],
+  ['xterm', 'xterm: the terminal'],
+  ['xterm-helper-textarea', 'xterm: the textarea that takes the keyboard'],
+  ['xterm-viewport', 'xterm: the scrolling viewport behind the rows'],
+]);
+
 const owner = new Map();
 const report = [];
 for (const id of builtIds()) for (const k of loadComponent(id).meta?.classes || []) {
@@ -65,12 +77,19 @@ for (const id of ids) {
   }
   const demoSelectors = c.demoCss.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\{[^{}]*\}/g, ',').split(',').map((x) => x.trim()).filter((x) => x && !x.startsWith('@') && !/^(from|to|\d+%)$/.test(x));
   for (const sel of new Set(demoSelectors)) if (/\.[a-z]/.test(sel) && !/\.g-/.test(sel)) add('error', `demo.css 的选择器要落在 g- 类上：${sel}`);
+  const skin = c.skin.replace(/\/\*[\s\S]*?\*\//g, '');
+  if (/@/.test(skin)) add('error', 'skin.css 只写规则，不写 @media 这类块');
+  for (const sel of new Set(skin.replace(/\{[^{}]*\}/g, ',').split(',').map((x) => x.trim()).filter(Boolean))) {
+    const first = sel.split(/\s*[\s>+~]\s*/)[0];
+    if (![...first.matchAll(/\.(-?[a-z][a-z0-9_-]*)/g)].some((x) => ownerOf(x[1]) === id)) add('error', `skin.css 的选择器要从本组件的类开始：${sel}`);
+    for (const [, cls] of sel.matchAll(/\.(-?[a-z][a-z0-9_-]*)/g)) if (ownerOf(cls) !== id && !THIRD_PARTY.has(cls)) add('error', `skin.css 用了 .${cls}：只能是本组件的类，或 lint.mjs 的第三方名单里的类`);
+  }
 
   for (const [f, code] of [['script.js', c.js], ['demo.js', c.demoJs]]) { const e = code && syntaxError(code); if (e) add('error', `${f} 语法错误：${e}`); }
   if (demos(c.demo).some((d) => d.html.includes('<demo')) || (c.demo.match(/<demo\b/g) || []).length !== (c.demo.match(/<\/demo>/g) || []).length) add('error', 'demo 段不能嵌套，开闭要成对');
 
-  // Tokens, not literals.
-  const css = c.css.replace(/\/\*[\s\S]*?\*\//g, '');
+  // Tokens, not literals, in the skin as in the style sheet.
+  const css = (c.css + '\n' + c.skin).replace(/\/\*[\s\S]*?\*\//g, '');
   for (const lit of css.match(/#[0-9a-fA-F]{3,8}\b|\brgba?\([^)]*\)|\bhsla?\([^)]*\)/g) || []) add('warn', `写死的颜色 ${lit}（用设定名）`);
   for (const d of css.match(/(?:transition|animation)[^;{}]*?\b(?!0m?s\b)\d+(?:\.\d+)?m?s\b/g) || []) add('warn', `写死的时长：${d.trim().slice(0, 80)}（用 --dur-*）`);
   if (/font-weight:\s*(700|800|900|bold)|\b(700|800|900)\s+\d+px/.test(css)) add('error', '字重超过 600');

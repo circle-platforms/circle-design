@@ -6,9 +6,9 @@ import { cx } from '../../lib/markup.ts';
  *  close button), the panel under them; a mode's toolbar (its title and the buttons at its end), a mode's list over or
  *  beside what it opens (list), and the frame round what Circle can work in. A file open in the files mode: file holds its head (titles: the name line with the file's icon,
  *  its name in a strong and its state, over the from line of where it is from; the mode's buttons in barEnd), its tools
- *  (with state, whether it is saved), what it shows (the editor, read for a document read as a page, picture for a
- *  picture) and its foot. */
-export const DRAWER_PARTS = { dock: 'ch-drawer-dock', inner: 'ch-drawer-dock-inner', icons: 'ch-drawer-icons', close: 'ch-drawer-close', tabs: 'ch-drawer-tabs', tab: 'ch-drawer-tab', tabIcon: 'ch-drawer-tab-icon', tabName: 'ch-drawer-tab-name', tabClose: 'ch-drawer-tab-close', panel: 'ch-drawer-panel', head: 'ch-drawer-head', title: 'ch-drawer-title', body: 'ch-drawer-body', foot: 'ch-drawer-foot', bar: 'ch-drawer-bar', barTitle: 'ch-drawer-bar-title', barEnd: 'ch-drawer-bar-end', list: 'ch-drawer-list', frame: 'ch-drawer-frame', file: 'ch-drawer-file', fileHead: 'ch-drawer-file-head', fileTitles: 'ch-drawer-file-titles', fileName: 'ch-drawer-file-name', fileFrom: 'ch-drawer-file-from', fileTools: 'ch-drawer-file-tools', fileState: 'ch-drawer-file-state', fileRead: 'ch-drawer-file-read', filePicture: 'ch-drawer-file-picture', fileFoot: 'ch-drawer-file-foot' } as const;
+ *  (with state, whether it is saved), what it shows (editor for the room the code editor is mounted in, read for a
+ *  document read as a page, picture for a picture) and its foot. */
+export const DRAWER_PARTS = { dock: 'ch-drawer-dock', inner: 'ch-drawer-dock-inner', icons: 'ch-drawer-icons', close: 'ch-drawer-close', tabs: 'ch-drawer-tabs', tab: 'ch-drawer-tab', tabIcon: 'ch-drawer-tab-icon', tabName: 'ch-drawer-tab-name', tabClose: 'ch-drawer-tab-close', panel: 'ch-drawer-panel', head: 'ch-drawer-head', title: 'ch-drawer-title', body: 'ch-drawer-body', foot: 'ch-drawer-foot', bar: 'ch-drawer-bar', barTitle: 'ch-drawer-bar-title', barEnd: 'ch-drawer-bar-end', list: 'ch-drawer-list', frame: 'ch-drawer-frame', file: 'ch-drawer-file', fileHead: 'ch-drawer-file-head', fileTitles: 'ch-drawer-file-titles', fileName: 'ch-drawer-file-name', fileFrom: 'ch-drawer-file-from', fileTools: 'ch-drawer-file-tools', fileState: 'ch-drawer-file-state', fileRead: 'ch-drawer-file-read', filePicture: 'ch-drawer-file-picture', fileEditor: 'ch-drawer-file-editor', fileFoot: 'ch-drawer-file-foot' } as const;
 
 /** The class of a drawer mode's toolbar, its first row. tight: it starts with tabs or buttons, 8 pixels in, rather than
  *  with a name or a filter. */
@@ -20,4 +20,11 @@ export function drawerBarClass({ tight }: { tight?: boolean } = {}): string {
  *  it waits for the person. page: a page's frame, a hairline at rest and a wider ring. */
 export function drawerFrameClass({ page }: { page?: boolean } = {}): string {
   return cx('ch-drawer-frame', page && 'ch-drawer-frame--page');
+}
+
+/** The classes of a mark beside the code editor's line numbers where the file differs from the last commit, for the
+ *  editor's line decorations: a changed line, a new one, or the line after the place lines were deleted (deleted-below:
+ *  under the last line, when they went from the end). */
+export function drawerFileMarkClass(kind: 'changed' | 'added' | 'deleted' | 'deleted-below'): string {
+  return cx('ch-drawer-file-mark', `ch-drawer-file-mark--${kind}`);
 }
