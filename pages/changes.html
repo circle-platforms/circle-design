@@ -66,7 +66,7 @@
 <p>左边是代码现在的样子，右边是组件库的设计。</p>
 <div class="g-change-list">
   <div class="g-change"><span class="g-change-was">图表下面“以表格查看”折叠框</span><span class="g-change-now">标题行右侧 [图表 | 表格] 切换</span></div>
-  <div class="g-change"><span class="g-change-was">曲线线尾不写数；容量只有文字</span><span class="g-change-now">线尾写最新值；容量画用量条，80% 提醒线，“即将超额”</span></div>
+  <div class="g-change"><span class="g-change-was">曲线线尾不写数</span><span class="g-change-now">线尾写最新值</span></div>
   <div class="g-change"><span class="g-change-was">导航搜索框的 ⌘K 提示一直显示，Windows 上也写 ⌘K</span><span class="g-change-now">获得焦点时让位，Windows 写 Ctrl K</span></div>
   <div class="g-change"><span class="g-change-was">一次分享给一位成员，精确输入用户名</span><span class="g-change-now">多人选择，带建议列表</span></div>
   <div class="g-change"><span class="g-change-was">批量操作条在表格上方，没有全选</span><span class="g-change-now">全选框，操作条浮在列表底部</span></div>
@@ -269,6 +269,7 @@
   <div class="g-change"><span class="g-change-was">步骤条没有标记函数：控制台自己写步骤条，每一步的状态只有图形和正在进行那一步的 aria-current，读屏听不出哪一步已完成、哪一步还没开始，失败也没有写法</span><span class="g-change-now">步骤条补上 stepper()（0.20.0）：每一步的状态也写成只给读屏的字，跟在步骤名后面（“，已完成”“，进行中”“，未开始”“，失败”，文字由页面传入）；正在进行或失败的一步带 aria-current；做完以后每一步都已完成，被拒绝或出错的那一步是失败</span></div>
   <div class="g-change"><span class="g-change-was">表格的规则写着带单位的数（“380 毫秒”）照文字左对齐；控制台运行状况的表把大小和时长放在数字列里靠右，和规则不一致</span><span class="g-change-now">规则改成（0.20.0）：一列只放一种带单位的度量（大小、时长）是数字列，右对齐；比值（“17 / 20”）和写在句子里的数照文字左对齐</span></div>
   <div class="g-change"><span class="g-change-was">实时更新的规则只写了四种情况；控制台的页面不能暂停、断开后一直重连，连着时不显示，断开时自己写一句“连接中断，数据截至 13:15:59，正在重新连接”，放在“领先于代码”的表里待定</span><span class="g-change-now">规则写明（0.20.0）：不能暂停、一直重连的页面（控制台）只有“连接中断”这一种，写“连接中断，正在重新连接 · 数据截至 13:15”，时间写到分钟，由页面的脚本填上；连着的时候不显示</span></div>
+  <div class="g-change"><span class="g-change-was">用量条的规则写着控制台只用一行文字写容量，“领先于代码”的表里列着“容量画用量条，80% 提醒线，“即将超额””待定</span><span class="g-change-now">规则改成（0.20.0）：容量自成一行或一项的地方用用量条（名字的悬停提示说明统计范围，到 80% 写“即将超额：剩余……”，超出写超出多少和会怎样），写在句子里的容量照旧写成一行文字</span></div>
   <div class="g-change"><span class="g-change-was">字体用系统自带的：SF Pro 与苹方、Segoe UI 与微软雅黑，中文由 Circle CJK 缩到 92%，不带字体文件，各平台长得不一样</span><span class="g-change-now">字体是 IBM Plex Sans、IBM Plex Sans SC 和 IBM Plex Mono（所有者 2026-12-09 定，0.9.0）：文件随包发布，按字符范围分片，页面用到哪片才下载哪片；中文同样缩到 92%；系统字体留作下载完之前的后备</span></div>
   <div class="g-change"><span class="g-change-was">文字规则在旧规范的“文字”一节</span><span class="g-change-now">搬成基础里的“用语”一页，规范只在这里改</span></div>
 </div>
