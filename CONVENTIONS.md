@@ -11,6 +11,7 @@
 | `meta.json` | 是 | `name` `en` `group` `products`（`w` 工作台、`c` 控制台，如 `"wc"`）`summary` `motion`（动效编号数组）`classes`（本组件拥有的块类名）`rules` `a11y` `states`（`[["状态","说明"],…]`） |
 | `demo.html` | 是 | 若干 `<demo>` 段，每段一个舞台 |
 | `style.css` | 是 | 组件样式，只定义自己 `classes` 里的块及其 `-部件` `--变体`，状态用 `is-*` / `has-*` 或属性 |
+| `skin.css` | 否 | 产品放进这个组件的第三方部件（Monaco、xterm）的样子。这些部件自己的样式不在层里，所以这一份也不进 `design` 层，打包时接在 `workbench.css` 的最后；每个选择器从本组件的类开始，别的类只能是 `lint.mjs` 第三方名单里列出的那几个；只写普通规则 |
 | `script.js` | 否 | 产品里真要用的行为（键盘、开合、状态更新） |
 | `card.html` | 建议 | 目录卡片里的小预览，约 260×130 内放得下 |
 | `demo.css` | 否 | 只为摆放示例用的样式，类名一律 `g-<id>-…` |

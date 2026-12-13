@@ -6,7 +6,7 @@ import { execFileSync } from 'node:child_process';
 import { rmSync, mkdirSync, writeFileSync, readFileSync, readdirSync, existsSync, copyFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { ROOT, builtIds, cssFor } from './lib/render.mjs';
+import { ROOT, builtIds, cssFor, workbenchSheet } from './lib/render.mjs';
 import { fontFaces, fontFaceCss, faceRule, fontsInstalled, FONT_LICENSES } from './lib/fonts.mjs';
 
 const dist = join(ROOT, 'dist');
@@ -33,8 +33,10 @@ const list = (product) => {
 const consoleIds = list('console'), workbenchIds = list('workbench');
 // The console's style sheet: the foundation with the element rules (the console's pages have no others), then the
 // components it takes. Its earlier styles (foundation/console-legacy.css) are gone, every component in the library's form.
+// The workbench's: its element defaults in the reset layer, the foundation and its components in the design layer, then
+// its components' skins for Monaco and xterm, unlayered (workbenchSheet in lib/render.mjs).
 const consoleCss = cssFor(consoleIds);
-const workbenchCss = `/* Circle 组件库 · 工作台：设定、共用小部件和组件样式，全部在 design 层里。不含全局元素规则。 */\n@layer design {\n${cssFor(workbenchIds, { elements: false })}\n}\n`;
+const workbenchCss = workbenchSheet(workbenchIds);
 writeFileSync(join(dist, 'console.css'), consoleCss);
 writeFileSync(join(dist, 'workbench.css'), workbenchCss);
 writeFileSync(join(dist, 'console-css.js'), `export const css = ${JSON.stringify(consoleCss)};\nexport default css;\n`);

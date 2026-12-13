@@ -16,6 +16,18 @@ const SHARED = new Set(['ch-gradtext', 'ch-m-rise', 'ch-m-pop', 'ch-m-swap', 'ch
 const MOTION = new Set(['rise', 'pop', 'swap', 'fade', 'out', 'glide', 'slide', 'expand', 'reorder', 'page', 'press', 'count', 'grow', 'line', 'flash', 'blip', 'draw', 'pulse', 'sheen', 'caret', 'progress', 'sweep', 'beam', 'ring', 'orbit', 'drape', 'floor']);
 const BANNED = [['共享给我的', '与我共享'], ['出处', '来源'], ['依据', '来源'], ['可见范围', '分享'], ['授权', '分享'], ['提交共享', '分享到团队'], ['添加条目', '新建'], ['已核验', '已验证'], ['未核验', '待验证'], ['修订引文', '更新了来源'], ['目录', '文件夹'], ['种类', '类型'], ['继承自上级', '同文件夹设置'], ['暂无数据', '说清楚这里会出现什么'], ['等待你', '等待处理'], ['你的', '我的 / 不写主语'], ['请稍候', '等待××中 / 正在××'], ['加载中...', '正在××']];
 
+// A component's skin (skin.css) is how it draws a third-party widget a product puts inside it, whose own rules are
+// unlayered: the workbench's sheet ends with the skins, outside its layers, so they can win. Each selector starts from
+// one of the component's own classes; the only other classes a skin may name are the widgets' own, listed here one by
+// one with what they are. A name not listed is an error, and style.css never takes these.
+const THIRD_PARTY = new Map([
+  ['shadow-root-host', "Monaco: the element whose shadow root holds the editor's context menu"],
+  ['suggest-widget', "Monaco: the editor's suggest list"],
+  ['xterm', 'xterm: the terminal'],
+  ['xterm-helper-textarea', 'xterm: the textarea that takes the keyboard'],
+  ['xterm-viewport', 'xterm: the scrolling viewport behind the rows'],
+]);
+
 const owner = new Map();
 const report = [];
 for (const id of builtIds()) for (const k of loadComponent(id).meta?.classes || []) {
@@ -31,9 +43,11 @@ const ownerOf = (cls) => {
 // The foundation's own classes (the element rules' ch-running-text, ch-nowrap…) never take a component's name: a product
 // that loads both would get the component's look where it asked for the foundation's rule (0.18.1's ch-flow was the
 // workflow card's block). The running text's spacing names two of the list row's forms on purpose, to space them too.
+// A class inside :not() is one a rule leaves alone, never one it draws: the workbench's element defaults leave the
+// library's own fields to their own focus ring that way.
 const FOUNDATION_REFERS = new Set(['ch-list--lines', 'ch-list--plain']);
-for (const f of ['base.css', 'elements.css', 'vars.css']) {
-  const css = readFileSync(new URL(`./foundation/${f}`, import.meta.url), 'utf8').replace(/url\([^)]*\)/g, 'url()').replace(/\/\*[\s\S]*?\*\//g, '');
+for (const f of ['base.css', 'elements.css', 'vars.css', 'workbench-elements.css']) {
+  const css = readFileSync(new URL(`./foundation/${f}`, import.meta.url), 'utf8').replace(/url\([^)]*\)/g, 'url()').replace(/\/\*[\s\S]*?\*\//g, '').replace(/:not\((?:[^()]|\([^()]*\))*\)/g, '');
   for (const cls of new Set([...css.matchAll(/\.(-?[a-z][a-z0-9_-]*)/g)].map((x) => x[1]))) {
     if (FOUNDATION_REFERS.has(cls)) continue;
     const o = ownerOf(cls);
@@ -63,18 +77,28 @@ for (const id of ids) {
   }
   const demoSelectors = c.demoCss.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\{[^{}]*\}/g, ',').split(',').map((x) => x.trim()).filter((x) => x && !x.startsWith('@') && !/^(from|to|\d+%)$/.test(x));
   for (const sel of new Set(demoSelectors)) if (/\.[a-z]/.test(sel) && !/\.g-/.test(sel)) add('error', `demo.css 的选择器要落在 g- 类上：${sel}`);
+  const skin = c.skin.replace(/\/\*[\s\S]*?\*\//g, '');
+  if (/@/.test(skin)) add('error', 'skin.css 只写规则，不写 @media 这类块');
+  for (const sel of new Set(skin.replace(/\{[^{}]*\}/g, ',').split(',').map((x) => x.trim()).filter(Boolean))) {
+    const first = sel.split(/\s*[\s>+~]\s*/)[0];
+    if (![...first.matchAll(/\.(-?[a-z][a-z0-9_-]*)/g)].some((x) => ownerOf(x[1]) === id)) add('error', `skin.css 的选择器要从本组件的类开始：${sel}`);
+    for (const [, cls] of sel.matchAll(/\.(-?[a-z][a-z0-9_-]*)/g)) if (ownerOf(cls) !== id && !THIRD_PARTY.has(cls)) add('error', `skin.css 用了 .${cls}：只能是本组件的类，或 lint.mjs 的第三方名单里的类`);
+  }
 
   for (const [f, code] of [['script.js', c.js], ['demo.js', c.demoJs]]) { const e = code && syntaxError(code); if (e) add('error', `${f} 语法错误：${e}`); }
   if (demos(c.demo).some((d) => d.html.includes('<demo')) || (c.demo.match(/<demo\b/g) || []).length !== (c.demo.match(/<\/demo>/g) || []).length) add('error', 'demo 段不能嵌套，开闭要成对');
 
-  // Tokens, not literals.
-  const css = c.css.replace(/\/\*[\s\S]*?\*\//g, '');
+  // Tokens, not literals, in the skin as in the style sheet.
+  const css = (c.css + '\n' + c.skin).replace(/\/\*[\s\S]*?\*\//g, '');
   for (const lit of css.match(/#[0-9a-fA-F]{3,8}\b|\brgba?\([^)]*\)|\bhsla?\([^)]*\)/g) || []) add('warn', `写死的颜色 ${lit}（用设定名）`);
   for (const d of css.match(/(?:transition|animation)[^;{}]*?\b(?!0m?s\b)\d+(?:\.\d+)?m?s\b/g) || []) add('warn', `写死的时长：${d.trim().slice(0, 80)}（用 --dur-*）`);
   if (/font-weight:\s*(700|800|900|bold)|\b(700|800|900)\s+\d+px/.test(css)) add('error', '字重超过 600');
   if (/@media\s*\(prefers-reduced-motion/.test(css)) add('warn', '组件里不必判断减少动效：时长变量会自动归零');
-  // Type follows the base size (--type-base): every pixel size in a font declaration moves with --type-shift.
-  for (const d of css.match(/\bfont(?:-size)?:[^;{}]*/g) || []) {
+  // Type follows the base size (--type-base): every pixel size in a font declaration moves with --type-shift. One size
+  // is fixed, and only here: a field's 16 px in a window as narrow as a phone's or on a touch screen, where a phone's
+  // browser zooms the page in on a field whose text is smaller, whatever the base size.
+  const zoomSafe = css.replace(/@media[^{]*\((?:max-width:\s*760px|pointer:\s*coarse)\)[^{]*\{(?:[^{}]|\{[^{}]*\})*\}/g, (block) => block.replace(/font-size:\s*16px/g, ''));
+  for (const d of zoomSafe.match(/\bfont(?:-size)?:[^;{}]*/g) || []) {
     const bare = d.replace(/calc\([^)]*var\(--type-shift\)\)/g, '');
     if (/\b[\d.]+px\b/.test(bare)) add('error', `写死的字号：${d.trim().slice(0, 70)}（写成 calc(13px + var(--type-shift)) 或用 --t-*）`);
   }

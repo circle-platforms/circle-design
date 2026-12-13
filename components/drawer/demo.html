@@ -107,7 +107,7 @@
   </div>
 </demo>
 
-<demo title="打开的文件" note="文件模式里打开一个文件：头一行是文件名和它的状态，下面一行小字写它在哪个文件夹、属于哪个工作区或子代理，只读时加一个柔和的“只读”标签，右端是模式的按钮；第二行是查看方式、是否已保存和保存；保存不了时整宽一条失败提示条；最下面一行写语言和行数。文档可以按页面阅读，图片完整地画在凹下的底上" layout="stack" surface="1">
+<demo title="打开的文件" note="文件模式里打开一个文件：头一行是文件名和它的状态，下面一行小字写它在哪个文件夹、属于哪个工作区或子代理，只读时加一个柔和的“只读”标签，右端是模式的按钮；第二行是查看方式、是否已保存和保存；保存不了时整宽一条失败提示条；中间是编辑器，行号旁标出和上次提交不同的地方：改过的行一条橙色竖条，新加的行一条蓝色竖条，删掉行的地方一个红色小三角；最下面一行写语言和行数。文档可以按页面阅读，图片完整地画在凹下的底上" layout="stack" surface="1">
   <div class="g-drawer-files-open">
     <section class="ch-drawer-file g-drawer-file" aria-label="refresh.ts">
       <header class="ch-drawer-file-head">
@@ -123,7 +123,7 @@
         <button type="button" class="ch-btn ch-btn--primary ch-btn--sm">{{i save 13}}保存</button>
       </div>
       <div class="ch-banner ch-banner--page ch-banner--fail" role="alert"><div class="ch-banner-in">{{i circle-alert 16 ch-banner-icon}}<p class="ch-banner-body"><span class="ch-banner-text">磁盘上的文件已改变，编辑内容仍保留</span></p><div class="ch-banner-actions"><button type="button" class="ch-btn ch-btn--secondary ch-btn--sm">审阅磁盘改动</button></div></div></div>
-      <pre class="g-drawer-code"><span>export async function refresh(token: string) {</span><span>  const session = await sessions.find(token);</span><span>  if (session.expired) throw new AuthError(401);</span><span>  return issue(session);</span><span>}</span></pre>
+      <div class="ch-drawer-file-editor g-drawer-editor"><div class="g-drawer-gutter" aria-hidden="true"><span>1</span><span>2<i class="ch-drawer-file-mark ch-drawer-file-mark--changed"></i></span><span>3<i class="ch-drawer-file-mark ch-drawer-file-mark--added"></i></span><span>4</span><span>5<i class="ch-drawer-file-mark ch-drawer-file-mark--deleted"></i></span></div><pre class="g-drawer-code"><span>export async function refresh(token: string) {</span><span>  const session = await sessions.find(token);</span><span>  if (session.expired) throw new AuthError(401);</span><span>  return issue(session);</span><span>}</span></pre></div>
       <footer class="ch-drawer-file-foot"><span>typescript · 24 行</span></footer>
     </section>
     <section class="ch-drawer-file g-drawer-file" aria-label="README.md">

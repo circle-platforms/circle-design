@@ -166,6 +166,42 @@ test('pages without element rules of their own: hidden stays hidden, bold is 600
   assert.doesNotMatch(cssFor([], { elements: false }), /\[hidden\]:where|b, strong \{/);
 });
 
+test('the workbench\'s element defaults: its reset layer before the design layer, in the library\'s tokens; never the console\'s', async () => {
+  const { cssFor, workbenchSheet } = await import('../lib/render.mjs');
+  const sheet = workbenchSheet(['button', 'text-field']);
+  // Two layers, reset first: the workbench declares `@layer reset, design;` and its own rules stay unlayered.
+  assert.deepEqual(sheet.match(/^@layer \w+/gm), ['@layer reset', '@layer design']);
+  const reset = sheet.slice(sheet.indexOf('\n@layer reset {'), sheet.indexOf('\n@layer design {'));
+  assert.match(reset, /\n:root \{ font-family: var\(--font-sans\); font-size: var\(--type-base\); color: var\(--text-primary\); background: var\(--surface-1\); font-synthesis: none; \}/);
+  assert.match(reset, /\nbutton, input, textarea, select \{ font: inherit; color: inherit; \}\nbutton \{ border: 0; background: none; cursor: pointer; \}\nbutton:disabled \{ opacity: 0\.4; cursor: not-allowed; \}/);
+  // The keyboard's ring, except on the library's fields and the message box, which draw their own.
+  assert.match(reset, /\ntextarea:not\(\.ch-control, \.ch-input > textarea, \.ch-composer-input\):focus-visible,\nselect:focus-visible \{ outline: 2px solid var\(--focus-ring\); outline-offset: 2px; \}/);
+  assert.match(reset, /\ninput, select, textarea \{ border: 1px solid var\(--line-control\); background: var\(--surface-sunken\); border-radius: var\(--radius\); padding: 8px 10px; min-width: 0; \}/);
+  assert.match(reset, /\npre, code, kbd \{ font-family: var\(--font-mono\); \}\n::selection \{ background: var\(--surface-pressed\); \}\n\* \{ scrollbar-width: thin; scrollbar-color: var\(--line-hairline\) transparent; \}/);
+  // The workbench's older names for the same values are not the library's.
+  assert.doesNotMatch(reset, /var\(--(fg|bg|input|active|border|control-border|mono|ui-size)\b/);
+  // The design layer holds what cssFor gives the workbench; the console's sheet has neither layer nor these rules.
+  assert.ok(sheet.includes(`@layer design {\n${cssFor(['button', 'text-field'], { elements: false })}\n}`));
+  assert.doesNotMatch(cssFor(['button', 'text-field']), /@layer|scrollbar-color: var\(--line-hairline\)|::selection \{ background: var\(--surface-pressed\); \}|button:disabled \{ opacity: 0\.4/);
+});
+
+test('the workbench\'s sheet ends with its components\' skins for Monaco and xterm, unlayered, each from a library class', async () => {
+  const { cssFor, workbenchSheet } = await import('../lib/render.mjs');
+  const ids = ['button', 'drawer', 'terminal'];
+  const sheet = workbenchSheet(ids);
+  const design = `@layer design {\n${cssFor(ids, { elements: false })}\n}\n`;
+  assert.ok(sheet.includes(design));
+  // What follows the design layer is in no layer: Monaco's and xterm's own rules are not, and the skins must beat them.
+  const skins = sheet.slice(sheet.indexOf(design) + design.length);
+  assert.doesNotMatch(skins, /@layer/);
+  assert.match(skins, /\n\.ch-drawer-file-editor \.shadow-root-host,\n\.ch-drawer-file-editor \.suggest-widget \{ --vscode-cornerRadius-large: var\(--radius-lg\); --vscode-cornerRadius-medium: var\(--radius-sm\); --vscode-shadow-lg: var\(--shadow-popover\); font-family: var\(--font-sans\); \}/);
+  // xterm's own rules are .xterm .xterm-…: a skin's selector is one class stronger, wherever the product loads xterm's sheet.
+  assert.match(skins, /\n\.ch-term-screen \.xterm \.xterm-helper-textarea \{ left: 0; top: 0; width: 1px; height: 1px; opacity: 0; \}\n\.ch-term-screen \.xterm \.xterm-viewport \{ background: var\(--surface-1\); \}/);
+  // A sheet without those components has no skins; the console's never has them, nor do the design layer's components.
+  assert.ok(workbenchSheet(['button']).endsWith(`@layer design {\n${cssFor(['button'], { elements: false })}\n}\n`));
+  assert.doesNotMatch(cssFor(ids), /\.suggest-widget|\.xterm/);
+});
+
 test('touch screens: summaries, tooltip triggers and check and radio rows reach 24px; fields read at 16px on touch and narrow', async () => {
   const { cssFor } = await import('../lib/render.mjs');
   const css = cssFor(['tooltip', 'checkbox', 'radio']);
@@ -176,6 +212,27 @@ test('touch screens: summaries, tooltip triggers and check and radio rows reach 
   assert.match(css, /@media \(pointer: coarse\) \{ \.ch-radio \{ min-height: 24px; \} \}/);
   // The workbench loads no element rules: the 16px fields of a narrow window are not its.
   assert.doesNotMatch(cssFor(['tooltip'], { elements: false }), /max-width: 760px\) \{\n  :root :is\(input/);
+});
+
+test('the message box reads at 16 px in a window as narrow as a phone\'s, whatever the base size, and wins over its own type', async () => {
+  const { cssFor, workbenchSheet } = await import('../lib/render.mjs');
+  const css = cssFor(['composer'], { elements: false });
+  const narrow = '\n@media (max-width: 760px) { .ch-composer-input { font-size: 16px; } }';
+  assert.ok(css.includes(narrow));
+  // After the box's own type in the same layer (the workbench's design layer), so it is the one that holds.
+  assert.ok(css.indexOf(narrow) > css.indexOf('\n.ch-composer-input {\n'));
+  assert.ok(workbenchSheet(['composer']).includes(narrow));
+});
+
+test('a turn\'s own actions fade in 150 ms; an older turn\'s are unseen until the turn or its row is pointed at or one has the keyboard', async () => {
+  const { cssFor } = await import('../lib/render.mjs');
+  const css = cssFor(['link', 'response'], { elements: false });
+  // The same time and curve as before the library drew it (150 ms, ease); the duration token makes it 0 under reduced motion.
+  assert.match(css, /\n\.ch-reply-actions > :is\(a, button\) \{ transition: opacity calc\(var\(--dur-fast\) \* 1\.25\) ease; \}/);
+  assert.match(css, /\n\.ch-reply-actions\.is-quiet > :is\(a, button\) \{ opacity: 0; \}/);
+  assert.match(css, /\n:is\(\.ch-reply, \.ch-reply-foot\):hover \.ch-reply-actions\.is-quiet > :is\(a, button\), \.ch-reply-actions\.is-quiet > :is\(a, button\):focus-visible \{ opacity: 1; \}/);
+  // Its own transition outweighs the link's (0,1,1 over 0,1,0) wherever the two come in the sheet.
+  assert.match(css, /\n\.ch-link \{[^}]*transition: text-decoration-color/);
 });
 
 test('a value that could not be read is written 未知 in the secondary colour at 600 (ch-unknown)', async () => {

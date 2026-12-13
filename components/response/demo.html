@@ -45,6 +45,25 @@
   </article>
 </demo>
 
+<demo title="较早一轮的撤销" note="改过文件的每一轮都能撤销：最近一轮的“撤销文件改动”一直显示；较早一轮的平时不显示，指针移到那一轮、或用 Tab 移到它时才出现，位置不变" layout="stack">
+  <article class="ch-reply" aria-label="Circle 的回复 · 10:12">
+    <div class="ch-reply-body"><p>登录接口在会话过期时返回 401，新补的 2 条测试通过。</p></div>
+    <footer class="ch-reply-foot">
+      <span class="ch-time">10:12</span>
+      <span class="ch-reply-usage">48 秒 · ↑ 21,406 · ↓ 1,288 · $0.06</span>
+      <span class="ch-reply-actions is-quiet"><button type="button" class="ch-link ch-link--quiet">撤销文件改动</button></span>
+    </footer>
+  </article>
+  <article class="ch-reply" aria-label="Circle 的回复 · 10:43">
+    <div class="ch-reply-body"><p>改好了：过期与吊销都返回 401 和 <code>AUTH_REFRESH_EXPIRED</code>。</p></div>
+    <footer class="ch-reply-foot">
+      <span class="ch-time">10:43</span>
+      <span class="ch-reply-usage">2 分 18 秒 · ↑ 64,310 · ↓ 3,902 · $0.21</span>
+      <span class="ch-reply-actions"><button type="button" class="ch-link ch-link--quiet">撤销文件改动</button></span>
+    </footer>
+  </article>
+</demo>
+
 <demo title="已中断" note="停下的回复保留已写出的部分，下面一行写“✖ 已中断”" layout="stack">
   <article class="ch-reply is-stopped" aria-label="Circle 的回复 · 已中断">
     <div class="ch-reply-body">

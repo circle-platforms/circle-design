@@ -1,0 +1,7 @@
+/* Monaco in the file's editor takes the library's floating look where Monaco lets it. Its context menu is drawn in a
+   shadow root of its own, which no page rule reaches, and it and the suggest list read VS Code's corner and shadow
+   variables, which the standalone editor leaves undefined: they get the library's floating corners and shadow through
+   those, and the library's type by inheritance. Their colours come from the editor's theme (the product's); the rest of
+   the menu is Monaco's. */
+.ch-drawer-file-editor .shadow-root-host,
+.ch-drawer-file-editor .suggest-widget { --vscode-cornerRadius-large: var(--radius-lg); --vscode-cornerRadius-medium: var(--radius-sm); --vscode-shadow-lg: var(--shadow-popover); font-family: var(--font-sans); }

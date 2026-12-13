@@ -1,0 +1,30 @@
+/* Circle 组件库 · 底座（四）工作台的元素默认样式：窗口的字体、字号、颜色和底色，控件继承字体，按钮清零，不能用的按钮变淡，
+   键盘的焦点环，链接清零，普通输入框的框，代码的字体，选中文字的底色，细滚动条，标题、段落和 fieldset 清零。
+   只给工作台：打包时放进 workbench.css 开头的 reset 层（@layer reset），在设定和组件的 design 层下面，组件库的部件落在这些元素上时用
+   它自己的字、颜色、间距和焦点环；工作台自己的规则不在层里，压过两层。展示站和控制台用 elements.css，不加载这一份。 */
+
+/* The window: the library's type at the size the workbench's text-size setting gives --type-base, its text on its ground.
+   The workbench sets every colour token at run time, and its older names (--fg, --bg…) to the same values. */
+:root { font-family: var(--font-sans); font-size: var(--type-base); color: var(--text-primary); background: var(--surface-1); font-synthesis: none; }
+/* Controls take the type and colour around them; a bare button draws nothing of its own, and one that cannot be used fades. */
+button, input, textarea, select { font: inherit; color: inherit; }
+button { border: 0; background: none; cursor: pointer; }
+button:disabled { opacity: 0.4; cursor: not-allowed; }
+/* The keyboard's ring on what has none of its own. The library's text controls and input boxes draw their own, and so do
+   its find bar, the browser's address field and the message box; its menu's search row needs none. A library part with a
+   ring of its own keeps it: it sits in the design layer, above this one. */
+button:focus-visible,
+a:focus-visible,
+input:not(.ch-control, .ch-input > input, .ch-menu-search > input, .ch-search-find > input, .ch-browser-url input):focus-visible,
+textarea:not(.ch-control, .ch-input > textarea, .ch-composer-input):focus-visible,
+select:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+a { color: inherit; text-decoration: none; }
+svg { flex-shrink: 0; vertical-align: middle; }
+h1, h2, h3, h4, p { margin: 0; }
+/* A plain field: a control line on the sunken ground, at the workbench's own control corner (--radius, 7 px, a size the
+   library's radii do not have). */
+input, select, textarea { border: 1px solid var(--line-control); background: var(--surface-sunken); border-radius: var(--radius); padding: 8px 10px; min-width: 0; }
+pre, code, kbd { font-family: var(--font-mono); }
+::selection { background: var(--surface-pressed); }
+* { scrollbar-width: thin; scrollbar-color: var(--line-hairline) transparent; }
+fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }

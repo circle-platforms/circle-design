@@ -1,0 +1,6 @@
+/* xterm on a terminal's screen. It parks the textarea that takes the keyboard far off the screen; inside a screen that
+   clips, that focus does not stick and the first key falls through, so the textarea stays on the screen, a pixel wide
+   and unseen. Its viewport is black behind the rows, and shows as a strip at the foot where the rows end short of the
+   screen: it takes the page's ground. */
+.ch-term-screen .xterm .xterm-helper-textarea { left: 0; top: 0; width: 1px; height: 1px; opacity: 0; }
+.ch-term-screen .xterm .xterm-viewport { background: var(--surface-1); }

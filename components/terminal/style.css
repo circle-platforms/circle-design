@@ -47,3 +47,6 @@
 .ch-term-exit { flex: none; padding: 2px 14px 4px; color: var(--text-tertiary); font: var(--t-caption); }
 .ch-term-error { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 7px 10px; color: var(--status-fail-text); font: var(--t-body); overflow-wrap: anywhere; }
 .ch-term-error > span { flex: 1; min-width: 0; }
+/* The screen a terminal emulator draws in (xterm in the workbench: a shell's, a device console's): it fills the room
+   under the tabs and clips what the emulator draws. The emulator keeps its keyboard and its ground there (skin.css). */
+.ch-term-screen { flex: 1; min-width: 0; min-height: 0; overflow: hidden; }
