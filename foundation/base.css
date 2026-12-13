@@ -6,6 +6,9 @@
 .ch-mono { font-family: var(--font-mono); }
 .ch-num { font-variant-numeric: tabular-nums; }
 .ch-time { font: var(--t-num-small); color: var(--text-tertiary); white-space: nowrap; }
+/* A wrapper a product needs for its own reasons (an id and data for its script, as the console's live modules) that adds
+   no box of its own: its children are laid out as the parent's. */
+.ch-contents { display: contents; }
 .ch-visually-hidden { position: absolute !important; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
 
 /* A line of quiet facts next to the thing it describes (a time, a count, who did it): the note size (--t-note, the

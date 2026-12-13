@@ -240,3 +240,9 @@ test('a field in a row takes the width its box gives it, so its own default widt
     assert.match(css, new RegExp(`${field.replace(/[.>]/g, (c) => '\\' + c)} \\{ flex: 1; width: 100%; min-width: `), field);
   }
 });
+
+test('a wrapper that adds no box, and the secondary bit of a cell that a narrow window drops', async () => {
+  const { cssFor } = await import('../lib/render.mjs');
+  assert.match(cssFor([]), /\n\.ch-contents \{ display: contents; \}/);
+  assert.match(cssFor(['data-table']), /@media \(max-width: 760px\) \{ \.ch-table \.ch-table-aside \{ display: none; \} \}/);
+});

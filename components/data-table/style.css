@@ -90,6 +90,9 @@ a.ch-table-title:hover { color: var(--text-link); text-decoration: none; }
 .ch-table td > p.ch-meta { margin: 2px 0 0; }
 /* A tool's own name, an error code: as the console writes them, in code type. */
 .ch-table-code { font: var(--t-code-small); color: var(--text-tertiary); }
+/* A secondary bit of a cell (a background task's code name beside its name) that a window as narrow as a phone's drops, so
+   the cell keeps the name. */
+@media (max-width: 760px) { .ch-table .ch-table-aside { display: none; } }
 /* A status with its companion on one line, as 已交付 · 2 项未决. */
 .ch-table-inline { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
 
