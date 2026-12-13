@@ -153,6 +153,25 @@
   </div>
 </demo>
 
+<demo title="文件旁边的文件索引" note="抽屉宽到 620 像素以上时，打开的文件旁边是文件索引（抬起的底色）：索引的工具栏和文件头一样高（59 像素），两条细线连成一条" layout="stack" surface="1">
+  <div class="g-drawer-beside">
+    <section class="ch-drawer-file" aria-label="refresh.ts">
+      <header class="ch-drawer-file-head">
+        <div class="ch-drawer-file-titles">
+          <div class="ch-drawer-file-name">{{i file-text 15}}<strong>refresh.ts</strong></div>
+          <div class="ch-drawer-file-from"><span>src/auth</span><span>circle-auth</span></div>
+        </div>
+        <span class="ch-drawer-bar-end"><button type="button" class="ch-icon-btn ch-icon-btn--sm" aria-label="完整视图">{{i maximize-2 14}}</button><button type="button" class="ch-icon-btn ch-icon-btn--sm" aria-label="关闭文件">{{i x 15}}</button></span>
+      </header>
+      <div class="g-drawer-lines"><span></span><span class="g-drawer-short"></span><span></span><span class="g-drawer-short"></span></div>
+    </section>
+    <aside class="ch-split-side ch-drawer-file-index g-drawer-index" aria-label="文件">
+      <div class="ch-drawer-bar"><label class="ch-input ch-input--sm ch-search g-drawer-filter">{{i search 14}}<input type="search" placeholder="查找文件…" aria-label="查找文件"></label></div>
+      <ul class="g-drawer-files g-drawer-index-files"><li>{{i folder 13}}src/auth</li><li class="g-drawer-in">{{i file-code 13}}login.ts</li><li class="g-drawer-in g-drawer-on">{{i file-code 13}}refresh.ts</li><li>{{i folder 13}}tests/auth</li></ul>
+    </aside>
+  </div>
+</demo>
+
 <demo title="Circle 在里面工作时的框" note="终端和网页外面一圈框：Circle 在里面操作时是蓝色，等人回应时是橙色；没有颜色时也留着这圈的位置，里面的内容不变大小。网页的框平时是一条细线，颜色圈宽 4 像素" layout="row" surface="1">
   <div class="g-grid g-drawer-frames">
     <div class="g-ex"><div class="ch-drawer-frame g-drawer-frame-in" data-state="run"><span class="g-drawer-screen">$ npm test -- auth<br>✔ 登录成功后返回令牌</span></div><span class="g-ex-label">run</span></div>

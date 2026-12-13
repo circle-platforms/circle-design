@@ -562,3 +562,18 @@ test('the plan written in plan mode opens as the drawer\'s file; the plan docume
   const meta = JSON.parse(read('components/plan/meta.json'));
   assert.ok(meta.rules.some((rule: string) => rule.includes('ch-drawer-file') && rule.includes('Circle 还没有在这个会话里写计划。')));
 });
+
+test('an open file\'s head is 59 px, and the file index beside it takes that height for its toolbar so their rules meet', async () => {
+  const { DRAWER_PARTS, drawerBarClass } = await import('../components/drawer/markup.ts');
+  assert.equal(DRAWER_PARTS.fileIndex, 'ch-drawer-file-index');
+  assert.equal(drawerBarClass(), 'ch-drawer-bar');
+  const { cssFor } = await import('../lib/render.mjs');
+  const css = cssFor(['drawer']);
+  const height = (selector: string) => css.match(new RegExp(`\\n${selector.replace(/[.-]/g, (c) => '\\' + c)} \\{[^}]*?height: (\\d+)px`))?.[1];
+  assert.equal(height('.ch-drawer-bar'), '44');
+  assert.equal(height('.ch-drawer-file-head'), '59');
+  assert.equal(height('.ch-drawer-file-index .ch-drawer-bar'), height('.ch-drawer-file-head'));
+  const { readFileSync } = await import('node:fs');
+  const meta = JSON.parse(readFileSync(new URL('../components/drawer/meta.json', import.meta.url), 'utf8'));
+  assert.ok(meta.rules.some((rule: string) => rule.includes('ch-drawer-bar') && rule.includes('59 像素') && rule.includes('ch-drawer-file-index')));
+});
