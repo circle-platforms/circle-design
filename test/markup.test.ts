@@ -357,6 +357,14 @@ test('the live indicator of a page that never pauses: hidden in its live state, 
   assert.equal(liveClass(), 'ch-live');
 });
 
+test('the console\'s lockup: the hub\'s mark at 22 and the word; the classes of Circle\'s mark and of a lockup', async () => {
+  const { brand, brandClass, logoClass } = await import('../components/logo/markup.ts');
+  assert.equal(toHtml(brand({ word: 'circle-hub' })),
+    '<div class="ch-brand"><svg class="ch-hubmark" width="22" height="22" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><circle class="o" cx="32" cy="32" r="20"></circle><circle class="k" cx="32" cy="32" r="8"></circle><g class="sats"><circle class="s1" cx="32" cy="12" r="6.5"></circle><circle class="s2" cx="52" cy="32" r="6.5"></circle><circle class="s3" cx="32" cy="52" r="6.5"></circle><circle class="s4" cx="12" cy="32" r="6.5"></circle></g></svg><span class="ch-brand-word">circle-hub</span></div>');
+  assert.equal(logoClass(), 'ch-logo');
+  assert.equal(brandClass(), 'ch-brand');
+});
+
 test('every gallery case renders', async () => {
   const { readdirSync, existsSync } = await import('node:fs');
   let count = 0;
