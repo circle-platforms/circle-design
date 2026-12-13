@@ -303,3 +303,22 @@ test('a wrapper that adds no box, and the secondary bit of a cell that a narrow 
   assert.match(cssFor([]), /\n\.ch-contents \{ display: contents; \}/);
   assert.match(cssFor(['data-table']), /@media \(max-width: 760px\) \{ \.ch-table \.ch-table-aside \{ display: none; \} \}/);
 });
+
+test('a banner\'s actions: extra-small ghost buttons, the step it asks for now an extra-small primary; facts or a form fill its body', async () => {
+  const { bannerActionClass, BANNER_PARTS } = await import('../components/banner/markup.ts');
+  assert.equal(bannerActionClass(), 'ch-btn ch-btn--ghost ch-btn--xs');
+  assert.equal(bannerActionClass({ main: true }), 'ch-btn ch-btn--primary ch-btn--xs');
+  assert.equal(BANNER_PARTS.body, 'ch-banner-body');
+  const { cssFor } = await import('../lib/render.mjs');
+  const css = cssFor(['banner', 'button', 'description-list']);
+  // A body that holds facts or a form is a block: its parts one under another, 10 px apart, the actions row last.
+  assert.match(css, /\ndiv\.ch-banner-body \{ display: flex; flex-direction: column; gap: 10px; min-width: 0; \}/);
+  assert.match(css, /\n\.ch-actions \{ display: flex; flex-wrap: wrap; align-items: center; gap: var\(--space-2\); \}/);
+  // A sentence's body stays a paragraph with no such layout.
+  assert.doesNotMatch(css, /\n\.ch-banner-body \{[^}]*display: flex/);
+  const { readFileSync } = await import('node:fs');
+  const meta = JSON.parse(readFileSync(new URL('../components/banner/meta.json', import.meta.url), 'utf8'));
+  assert.ok(meta.rules.some((rule: string) => rule.includes('bannerActionClass({ main: true })') && rule.includes('两到三个回答')));
+  assert.ok(meta.rules.some((rule: string) => rule.includes('ch-kv') && rule.includes('ch-actions')));
+  assert.doesNotMatch(meta.rules.join(''), /最多一个操作/);
+});

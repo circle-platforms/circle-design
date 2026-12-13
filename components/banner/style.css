@@ -44,6 +44,9 @@
 .ch-banner-in:not(:has(> .ch-banner-close)) { grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "icon body actions"; padding-right: 8px; }
 .ch-banner-icon { grid-area: icon; width: 16px; height: 16px; margin-top: 5px; color: var(--banner-ink, var(--text-tertiary)); }
 .ch-banner-body { grid-area: body; margin: 0; padding-block: 3px; text-wrap: pretty; }
+/* A banner that holds facts or a form: its body is a block, the title, then the facts (ch-kv) or the fields, a note
+   when one is needed, and last the actions row (ch-actions) of small buttons, one under another. */
+div.ch-banner-body { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
 .ch-banner-title { font-weight: 600; color: var(--text-primary); margin-right: 6px; }
 .ch-banner-text { color: var(--text-secondary); }
 .ch-banner-actions { grid-area: actions; display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }

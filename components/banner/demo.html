@@ -76,6 +76,51 @@
   </div>
 </demo>
 
+<demo title="主操作与几个回答" note="要人现在走一步时，这一步是特小号的主按钮（bannerActionClass({ main: true })），其余是特小号的幽灵按钮；问一个问题时可以给两到三个回答" layout="stack">
+  <div class="ch-banner ch-banner--info" role="region" aria-label="Circle 更新">
+    <div class="ch-banner-in">
+      {{i arrow-down-to-line 16 ch-banner-icon}}
+      <p class="ch-banner-body"><strong class="ch-banner-title">当前 Circle 1.18.1 低于 http://192.0.2.10:7420 要求的最低版本 1.20.0，升级后需要重启 Circle。</strong></p>
+      <div class="ch-banner-actions"><button type="button" class="ch-btn ch-btn--primary ch-btn--xs">立即更新</button><button type="button" class="ch-btn ch-btn--ghost ch-btn--xs">稍后</button></div>
+    </div>
+  </div>
+  <div class="ch-banner ch-banner--warn" role="alert">
+    <div class="ch-banner-in">
+      {{i key-round 16 ch-banner-icon}}
+      <p class="ch-banner-body"><span class="ch-banner-text">信任这台设备的密钥吗？ <strong>core-switch</strong> · 192.0.2.30 · ssh-ed25519<br><code>SHA256:qN0n3D9xVb8mZ4p1Lk7sTq2uWc5eYh6r</code></span></p>
+      <div class="ch-banner-actions"><button type="button" class="ch-btn ch-btn--ghost ch-btn--xs">仅本次连接</button><button type="button" class="ch-btn ch-btn--ghost ch-btn--xs">永久信任</button><button type="button" class="ch-btn ch-btn--ghost ch-btn--xs">拒绝</button></div>
+    </div>
+  </div>
+</demo>
+
+<demo title="带事实或表单" note="先读事实再选：正文一块一块往下排，标题、事实（ch-kv）或输入框，最后一行小号按钮（ch-actions），主按钮最多一个。表单本身不占框（ch-contents），它的几块照正文排" layout="stack">
+  <div class="ch-banner ch-banner--warn" role="region" aria-label="连接前请先核对证书指纹。">
+    <div class="ch-banner-in">
+      {{i triangle-alert 16 ch-banner-icon}}
+      <div class="ch-banner-body">
+        <strong class="ch-banner-title">连接前请先核对证书指纹。</strong>
+        <dl class="ch-kv"><dt>证书主机</dt><dd><code>192.0.2.20:7420</code></dd><dt>SHA-256 指纹</dt><dd><code>AA:BB:CC:DD:EE:FF:00:11:22:33:44:55:66:77:88:99</code></dd><dt>证书主体</dt><dd>CN=192.0.2.20</dd><dt>证书有效期至</dt><dd>2030-01-01</dd></dl>
+        <div class="ch-actions"><button type="button" class="ch-btn ch-btn--primary ch-btn--sm">永久信任并连接</button><button type="button" class="ch-btn ch-btn--secondary ch-btn--sm">仅本次信任并连接</button><button type="button" class="ch-btn ch-btn--secondary ch-btn--sm">取消</button></div>
+      </div>
+    </div>
+  </div>
+  <div class="ch-banner ch-banner--warn" role="region" aria-label="Hub 连接">
+    <div class="ch-banner-in">
+      {{i triangle-alert 16 ch-banner-icon}}
+      <div class="ch-banner-body">
+        <form class="ch-contents" action="#">
+          <p class="ch-banner-text">Hub 登录已失效或被撤销，输入密码即可原地重连，当前对话不会丢失。</p>
+          <div class="ch-form-row">
+            <div class="ch-field"><label class="ch-field-label" for="bn-user">用户名</label><input class="ch-control" id="bn-user" name="username" value="zhangsan" autocomplete="username"></div>
+            <div class="ch-field"><label class="ch-field-label" for="bn-pass">密码</label><input class="ch-control" id="bn-pass" name="password" type="password" autocomplete="current-password"></div>
+          </div>
+          <div class="ch-actions"><button type="submit" class="ch-btn ch-btn--primary ch-btn--sm">登录</button></div>
+        </form>
+      </div>
+    </div>
+  </div>
+</demo>
+
 <demo title="控制台写出的提示条" note="由 markup.ts 生成：信息、注意和没有色调的三种，图标跟着色调；文字和下一步由调用方给" layout="stack">
   {{case banner/console}}
 </demo>

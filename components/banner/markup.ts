@@ -1,6 +1,8 @@
-// 提示条, as the console writes it: a line in the page that says what state something is in and, at most, one thing to
-// do about it. The tone colours the band and its icon; text and actions come from the caller.
+// 提示条, as the console writes it: a line in the page that says what state something is in and what to do about it
+// (one action, or the answers to the question it asks). The tone colours the band and its icon; text and actions come
+// from the caller.
 import { classed, cx, h, icon, type Attrs, type Child, type El } from '../../lib/markup.ts';
+import { btnClass } from '../button/markup.ts';
 
 /** Lucide icons (vendor/lucide), one per tone: info, triangle-alert, circle-alert, circle-check; no tone uses info. */
 const ICONS = {
@@ -25,5 +27,13 @@ export function bannerClass({ tone, page }: { tone?: BannerTone; page?: boolean 
   return cx('ch-banner', tone && tone !== 'neutral' && `ch-banner--${tone}`, page && 'ch-banner--page');
 }
 
-/** The classes of a banner's parts, in the order banner() writes them: in > icon, body (title, text), actions, close. */
+/** The classes of a banner's action: an extra-small ghost button. main: the step the banner asks the person to take
+ *  now, an extra-small primary button; at most one in a banner. */
+export function bannerActionClass({ main }: { main?: boolean } = {}): string {
+  return btnClass({ variant: main ? 'primary' : 'ghost', size: 'xs' });
+}
+
+/** The classes of a banner's parts, in the order banner() writes them: in > icon, body (title, text), actions, close.
+ *  A banner that holds facts or a form has a div for its body: the title, then the facts (ch-kv) or the fields, then
+ *  the actions row (ch-actions) of small buttons, one under another; its actions are not in BANNER_PARTS.actions. */
 export const BANNER_PARTS = { in: 'ch-banner-in', icon: 'ch-banner-icon', body: 'ch-banner-body', title: 'ch-banner-title', text: 'ch-banner-text', actions: 'ch-banner-actions', close: 'ch-banner-close' } as const;
