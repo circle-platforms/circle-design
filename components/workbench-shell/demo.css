@@ -1,4 +1,6 @@
 .g-wbs { display: flex; flex-direction: column; gap: 14px; }
+/* The drawer buttons at the head's end: a row of toggle icon buttons, as the workbench lays them out. */
+.g-wbs-modes { display: flex; align-items: center; gap: 3px; min-width: 0; }
 .g-wbs-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
 .g-wbs-view { position: relative; overflow: hidden; border-radius: 12px; box-shadow: 0 0 0 1px var(--line-hairline); }
 .g-wbs-app { position: absolute; top: 0; left: 0; transform-origin: 0 0; }

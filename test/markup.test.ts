@@ -505,3 +505,33 @@ test('the workbench knowledge page\'s class helpers name classes their style she
     for (const value of Object.values(parts)) assert.match(css, new RegExp(`\\.${value}\\b`), `${id}: ${value}`);
   }
 });
+
+test('the drawer buttons are toggle icon buttons: one form, in the workbench\'s sheet, with no tab form or arrow keys left', async () => {
+  const { readFileSync } = await import('node:fs');
+  const read = (path: string) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
+  const { toggleClass } = await import('../components/toggle-button/markup.ts');
+  assert.equal(toggleClass(), 'ch-toggle');
+  assert.equal(toggleClass({ accent: true }), 'ch-toggle ch-toggle--accent');
+  assert.equal(toggleClass({ plan: true }), 'ch-toggle ch-toggle--plan');
+  assert.equal(`${iconBtnClass({ away: true })} ${toggleClass()}`, 'ch-icon-btn ch-icon-btn--away ch-toggle');
+  // The workbench takes the toggle: pressed, the pressed ground and a 1-pixel line in the focus colour.
+  const products = JSON.parse(read('products/workbench.json')).components as string[];
+  assert.ok(products.includes('toggle-button'));
+  const { workbenchSheet } = await import('../lib/render.mjs');
+  assert.match(workbenchSheet(products), /\n\.ch-toggle\[aria-pressed="true"\] \{ background-color: var\(--surface-pressed\); color: var\(--text-primary\); box-shadow: inset 0 0 0 1px var\(--focus-ring\); \}/);
+  // The overview's tabs, its count pill and their arrow keys are gone, and so are the tabs' icon tabs and the drawer's.
+  const { OVERVIEW_PARTS } = await import('../components/overview-panel/markup.ts');
+  for (const gone of ['tab', 'tabs', 'badge']) assert.equal(gone in OVERVIEW_PARTS, false, gone);
+  assert.doesNotMatch(read('components/overview-panel/style.css'), /ch-overview-(tab|badge)/);
+  assert.doesNotMatch(read('components/tabs/style.css'), /ch-tabs--icons/);
+  assert.doesNotMatch(read('components/drawer/style.css'), /\.ch-drawer-icons [^{]*role="tab/);
+  for (const path of ['components/overview-panel/script.js', 'components/drawer/script.js']) assert.doesNotMatch(read(path), /ArrowRight|ArrowLeft/, path);
+  // Every drawing of the row is the toggle form; a count on a button is part of its name.
+  for (const path of ['components/overview-panel/demo.html', 'components/workbench-shell/demo.html', 'components/workbench-shell/card.html', 'showcase/show-circle.html', 'showcase/show-agents.html']) {
+    const html = read(path);
+    assert.doesNotMatch(html, /ch-overview-tab|ch-overview-badge/, path);
+    const row = html.slice(html.indexOf('aria-label="工作抽屉"'), html.indexOf('</nav>', html.indexOf('aria-label="工作抽屉"')));
+    assert.equal(row.match(/class="ch-icon-btn ch-toggle"/g)?.length, 7, path);
+    assert.match(row, /aria-label="后台任务 面板，\d 个任务运行中"[^>]*>\{\{i activity\}\}<span class="ch-count" aria-hidden="true"/, path);
+  }
+});

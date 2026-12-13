@@ -280,6 +280,7 @@ CH.ready(() => {
         O.state(row, 'done', '完成');
         O.swapText(c.$('[data-sw-jobsum]'), '1');
         O.swapText(c.$('[data-sw-jobbadge]'), '1');
+        c.$('[data-sw-jobbtn]').setAttribute('aria-label', '后台任务 面板，1 个任务运行中');
         peek(c, row);
       } },
     { label: '回复逐词由虚到实地流出来，末尾光标跟着走', motion: ['swap', 'caret'], hold: 2900,

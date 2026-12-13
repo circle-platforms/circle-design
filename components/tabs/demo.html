@@ -53,25 +53,6 @@
   </div>
 </demo>
 
-<demo title="图标标签" note="工作台工作抽屉的头部：只有图标，每个都有名字和提示" surface="2">
-  <div class="ch-tabs ch-tabs--icons">
-    <div class="ch-tabs-list" role="tablist" aria-label="工作抽屉">
-      <button type="button" class="ch-tabs-tab" role="tab" aria-selected="true" aria-label="文件 面板" interestfor="tb-t1">{{i folder}}</button>
-      <div popover="hint" id="tb-t1" class="ch-tooltip">文件</div>
-      <button type="button" class="ch-tabs-tab" role="tab" aria-selected="false" aria-label="改动 面板" interestfor="tb-t2">{{i file-diff}}</button>
-      <div popover="hint" id="tb-t2" class="ch-tooltip">改动</div>
-      <button type="button" class="ch-tabs-tab" role="tab" aria-selected="false" aria-label="浏览器 面板" interestfor="tb-t3">{{i globe}}</button>
-      <div popover="hint" id="tb-t3" class="ch-tooltip">浏览器</div>
-      <button type="button" class="ch-tabs-tab" role="tab" aria-selected="false" aria-label="子代理 面板" interestfor="tb-t4">{{i bot}}</button>
-      <div popover="hint" id="tb-t4" class="ch-tooltip">子代理</div>
-      <button type="button" class="ch-tabs-tab" role="tab" aria-selected="false" aria-label="后台任务 面板" interestfor="tb-t5">{{i activity}}</button>
-      <div popover="hint" id="tb-t5" class="ch-tooltip">后台任务</div>
-      <button type="button" class="ch-tabs-tab" role="tab" aria-selected="false" aria-label="终端 面板" interestfor="tb-t6">{{i square-terminal}}</button>
-      <div popover="hint" id="tb-t6" class="ch-tooltip">终端</div>
-    </div>
-  </div>
-</demo>
-
 <demo title="控制台的页签条" note="由 markup.ts 生成，控制台的 segments() 输出的就是这些：页签和时间范围都是链接，当前的一块抬起、带焦点色细边，点一下滑过去" layout="stack" surface="1">
   {{case tabs/console}}
 </demo>

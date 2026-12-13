@@ -2,7 +2,7 @@
 import { cx } from '../../lib/markup.ts';
 
 /** The classes of a drawer's parts for products that write their own: the docked drawer of the workbench and its
- *  inside, its row of icon tabs, its own text tabs (each a tab with an icon or a dot, a name and, when it can close, a
+ *  inside, its row of mode buttons (toggle icon buttons), its own text tabs (each a tab with an icon or a dot, a name and, when it can close, a
  *  close button), the panel under them; a mode's toolbar (its title and the buttons at its end), a mode's list over or
  *  beside what it opens (list), and the frame round what Circle can work in. A file open in the files mode: file holds its head (titles: the name line with the file's icon,
  *  its name in a strong and its state, over the from line of where it is from; the mode's buttons in barEnd), its tools

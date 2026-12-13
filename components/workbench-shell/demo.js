@@ -12,6 +12,11 @@ CH.init('[data-g-wbs]', (box) => {
     view.style.setProperty('height', `${Math.round(H * s)}px`);
   };
   box.querySelector('[data-g-wbs-width]')?.addEventListener('ch-change', (e) => { W = Number(e.detail.value); fit(); });
+  /* The drawer buttons only show their pressed state here: the modes one at a time (“概览” is the frame's own). */
+  box.querySelector('[data-g-wbs-modes]')?.addEventListener('ch-change', (e) => {
+    if (!e.detail.pressed) return;
+    for (const other of box.querySelectorAll('[data-g-wbs-modes] .ch-toggle:not([data-ch-wb-open])')) if (other !== e.target) other.setAttribute('aria-pressed', 'false');
+  });
   new ResizeObserver(fit).observe(view);
   fit();
 });

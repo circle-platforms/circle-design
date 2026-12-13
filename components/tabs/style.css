@@ -71,13 +71,6 @@
 .ch-tabs--sm .ch-tabs-list { --tab-h: 32px; gap: 16px; }
 .ch-tabs--sm .ch-tabs-tab { font-size: calc(12px + var(--type-shift)); }
 
-/* Icon tabs: square targets for tight drawer heads; the underline still names the choice. */
-.ch-tabs--icons .ch-tabs-list { --tab-h: 34px; gap: 2px; box-shadow: none; }
-.ch-tabs--icons .ch-tabs-tab { justify-content: center; width: 32px; padding: 0; border-radius: var(--radius-sm); }
-.ch-tabs--icons .ch-tabs-tab:hover { background: var(--surface-hover); }
-.ch-tabs--icons .ch-tabs-tab > .ch-i { width: 16px; height: 16px; }
-.ch-tabs--icons .ch-tabs-bar { left: 8px; width: calc(var(--tab-w, 16px) - 16px); }
-
 @media (forced-colors: active) {
   .ch-tabs-bar { background: Highlight; }
   /* Forced colours drop box shadows: without the script the selected tab is outlined instead. */

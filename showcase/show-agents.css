@@ -3,8 +3,8 @@
 .g-sagent-app .ch-wb-convo, .g-sagent-app .ch-overview-list { scrollbar-width: none; }
 .g-sagent-app .ch-wb-convo::-webkit-scrollbar, .g-sagent-app .ch-overview-list::-webkit-scrollbar { display: none; }
 .g-sagent-app .ch-wb-thread { padding-bottom: 8px; }
-/* The 子代理 count shows only while a subagent works. */
-.g-sagent-badge[hidden] { display: none; }
+/* The drawer buttons in the head: a row of toggle icon buttons, as the workbench lays them out. */
+.g-sagent-modes { display: flex; align-items: center; gap: 3px; min-width: 0; }
 /* The calls line and the links to its subagents read as one item. */
 .g-sagent-calls { display: flex; flex-direction: column; gap: 2px; }
 .g-sagent-calls .ch-toolcall-agents { padding-left: 0; }

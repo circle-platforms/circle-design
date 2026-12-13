@@ -15,6 +15,7 @@ CH.init('[data-g-ov]', (box) => {
       CH.overview.swapText($('[data-g-ov-jobs-sum]'), '');
       CH.overview.swapText($('[data-g-ov-jobs-badge]'), '');
       $('[data-g-ov-jobs-badge]').hidden = true;
+      $('[data-g-ov-jobs]').setAttribute('aria-label', '后台任务 面板');
     },
     () => {
       const row = `<button type="button" class="ch-overview-row" title="tests/auth/refresh.test.ts">${CH.icon('file-code', 16)}<span class="ch-overview-name">refresh.test.ts</span><span class="ch-overview-path">tests/auth</span><span class="ch-overview-end"><span class="ch-overview-letter" data-letter="A" title="新增">A</span><span class="ch-changes-n"><span class="is-add">+48</span></span></span></button>`;
@@ -45,12 +46,16 @@ CH.init('[data-g-ov]', (box) => {
     const badge = $('[data-g-ov-jobs-badge]');
     badge.hidden = false;
     badge.textContent = '1';
+    $('[data-g-ov-jobs]').setAttribute('aria-label', '后台任务 面板，1 个任务运行中');
     CH.scan($('[data-g-ov-list]'));
     n = 0;
     say();
   });
-  /* The buttons only show their pressed state here; a page opens the drawer on ch-change. */
-  $('[data-g-ov-tabs]').addEventListener('ch-change', (e) => {
-    if (e.detail.value === 'overview') CH.announce(e.detail.pressed ? '已显示概览' : '已隐藏概览');
+  /* The buttons only show their pressed state here; a page opens the drawer on ch-change. “概览” switches on and off,
+     the modes one at a time. */
+  $('[data-g-ov-modes]').addEventListener('ch-change', (e) => {
+    const button = e.target;
+    if (button.dataset.value === 'overview') { CH.announce(e.detail.pressed ? '已显示概览' : '已隐藏概览'); return; }
+    if (e.detail.pressed) for (const other of box.querySelectorAll('[data-g-ov-modes] .ch-toggle')) if (other !== button && other.dataset.value !== 'overview') other.setAttribute('aria-pressed', 'false');
   });
 });

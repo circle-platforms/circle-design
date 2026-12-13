@@ -1,4 +1,4 @@
-/* The overview column: the drawer buttons, and small helpers that scenes and live updates use to change a card in place. */
+/* The overview column: small helpers that scenes and live updates use to change a card in place. */
 (() => {
   const swapText = (el, text) => {
     if (!el || el.textContent === text) return;
@@ -59,36 +59,4 @@
       row.classList.toggle('is-done', state === 'done');
     },
   };
-
-  /* The drawer buttons: “概览” switches the overview column on and off; each other button opens its mode in the
-     drawer and closes it when pressed again, one mode at a time. ← → move between the buttons. */
-  CH.init('.ch-overview-tabs', (bar) => {
-    const tabs = () => [...bar.querySelectorAll('.ch-overview-tab')];
-    const press = (tab) => {
-      const value = tab.dataset.value;
-      let on;
-      if (value === 'overview') {
-        on = tab.getAttribute('aria-pressed') !== 'true';
-        tab.setAttribute('aria-pressed', String(on));
-      } else {
-        on = tab.getAttribute('aria-pressed') !== 'true';
-        for (const t of tabs()) if (t.dataset.value !== 'overview') t.setAttribute('aria-pressed', String(t === tab && on));
-      }
-      bar.dispatchEvent(new CustomEvent('ch-change', { bubbles: true, detail: { value, pressed: on } }));
-    };
-    const rove = (tab) => { for (const t of tabs()) t.tabIndex = t === tab ? 0 : -1; };
-    bar.addEventListener('click', (e) => { const t = e.target.closest('.ch-overview-tab'); if (t) { rove(t); press(t); } });
-    bar.addEventListener('keydown', (e) => {
-      const list = tabs(), i = list.indexOf(document.activeElement);
-      if (i < 0) return;
-      const n = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: list.length - 1 }[e.key];
-      if (n === undefined) return;
-      e.preventDefault();
-      const next = list[(n + list.length) % list.length];
-      rove(next);
-      next.focus();
-    });
-    const start = tabs().find((t) => t.getAttribute('aria-pressed') === 'true') || tabs()[0];
-    if (start) rove(start);
-  });
 })();

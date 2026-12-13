@@ -1,22 +1,22 @@
-<demo title="概览一栏" note="点“模拟进展”：计划推进一步、子代理拿到批准、上下文量条长、后台任务结束、改动里出现新文件，最后 PR 建好。点卡片标题展开收起；顶上一排按钮：概览开关这一栏，其余打开抽屉，再点一次关上" layout="center" surface="0" height="800" replay>
+<demo title="概览一栏" note="点“模拟进展”：计划推进一步、子代理拿到批准、上下文量条长、后台任务结束、改动里出现新文件，最后 PR 建好。点卡片标题展开收起；顶上一排切换按钮：概览开关这一栏，其余打开抽屉，再点一次关上，一次只开一个" layout="center" surface="0" height="800" replay>
   <div class="g-ov-wrap" data-g-ov>
     <div class="g-ov-frame">
       <aside class="ch-overview" aria-label="概览">
-        <nav class="ch-overview-tabs" aria-label="工作抽屉" data-g-ov-tabs>
-          <button type="button" class="ch-overview-tab" aria-pressed="true" aria-label="概览 面板" data-value="overview" interestfor="ov-t1">{{i layout-dashboard}}</button>
+        <nav class="g-ov-modes" aria-label="工作抽屉" data-g-ov-modes>
+          <button type="button" class="ch-icon-btn ch-toggle" aria-pressed="true" aria-label="概览 面板" data-value="overview" interestfor="ov-t1">{{i layout-dashboard}}</button>
           <div popover="hint" id="ov-t1" class="ch-tooltip ch-tooltip--below">概览</div>
           <span class="ch-overview-sep" role="separator" aria-orientation="vertical"></span>
-          <button type="button" class="ch-overview-tab" aria-pressed="false" aria-label="文件 面板" data-value="files" interestfor="ov-t2">{{i folder}}</button>
+          <button type="button" class="ch-icon-btn ch-toggle" aria-pressed="false" aria-label="文件 面板" data-value="files" interestfor="ov-t2">{{i folder}}</button>
           <div popover="hint" id="ov-t2" class="ch-tooltip ch-tooltip--below">文件</div>
-          <button type="button" class="ch-overview-tab" aria-pressed="false" aria-label="改动 面板" data-value="changes" interestfor="ov-t3">{{i file-diff}}</button>
+          <button type="button" class="ch-icon-btn ch-toggle" aria-pressed="false" aria-label="改动 面板" data-value="changes" interestfor="ov-t3">{{i file-diff}}</button>
           <div popover="hint" id="ov-t3" class="ch-tooltip ch-tooltip--below">改动</div>
-          <button type="button" class="ch-overview-tab" aria-pressed="false" aria-label="浏览器 面板" data-value="browser" interestfor="ov-t4">{{i globe}}</button>
+          <button type="button" class="ch-icon-btn ch-toggle" aria-pressed="false" aria-label="浏览器 面板" data-value="browser" interestfor="ov-t4">{{i globe}}</button>
           <div popover="hint" id="ov-t4" class="ch-tooltip ch-tooltip--below">浏览器</div>
-          <button type="button" class="ch-overview-tab" aria-pressed="false" aria-label="子代理 面板" data-value="agents" interestfor="ov-t5">{{i bot}}<span class="ch-overview-badge" aria-hidden="true">1</span></button>
+          <button type="button" class="ch-icon-btn ch-toggle" aria-pressed="false" aria-label="子代理 面板，正在运行 1 个子代理" data-value="agents" interestfor="ov-t5">{{i bot}}<span class="ch-count" aria-hidden="true">1</span></button>
           <div popover="hint" id="ov-t5" class="ch-tooltip ch-tooltip--below">子代理</div>
-          <button type="button" class="ch-overview-tab" aria-pressed="false" aria-label="后台任务 面板" data-value="jobs" interestfor="ov-t6">{{i activity}}<span class="ch-overview-badge" aria-hidden="true" data-g-ov-jobs-badge>1</span></button>
+          <button type="button" class="ch-icon-btn ch-toggle" aria-pressed="false" aria-label="后台任务 面板，1 个任务运行中" data-value="jobs" interestfor="ov-t6" data-g-ov-jobs>{{i activity}}<span class="ch-count" aria-hidden="true" data-g-ov-jobs-badge>1</span></button>
           <div popover="hint" id="ov-t6" class="ch-tooltip ch-tooltip--below">后台任务</div>
-          <button type="button" class="ch-overview-tab" aria-pressed="false" aria-label="终端 面板" data-value="terminal" interestfor="ov-t7">{{i square-terminal}}</button>
+          <button type="button" class="ch-icon-btn ch-toggle" aria-pressed="false" aria-label="终端 面板" data-value="terminal" interestfor="ov-t7">{{i square-terminal}}</button>
           <div popover="hint" id="ov-t7" class="ch-tooltip ch-tooltip--below">终端</div>
         </nav>
         <div class="ch-overview-list" data-g-ov-list>

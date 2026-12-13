@@ -30,12 +30,13 @@ CH.ready(() => {
       : state === 'wait' ? '<span class="ch-dot ch-dot--warn"></span><span class="ch-visually-hidden">，等待回应中</span>' : '';
     for (const el of c.$$('[data-sa-navstate]')) el.innerHTML = html;
   };
-  /* The 子代理 button in the head counts the subagents still at work. */
+  /* The 子代理 button in the head counts the subagents still at work, and its name says so. */
   const agentBadge = (c, n) => {
     const b = c.$('[data-sa-agentbadge]');
     if (!b) return;
     b.hidden = !n;
     if (n) O.swapText(b, String(n));
+    c.$('[data-sa-agentbtn]')?.setAttribute('aria-label', n ? `子代理 面板，正在运行 ${n} 个子代理` : '子代理 面板');
   };
 
   setInterval(() => {
