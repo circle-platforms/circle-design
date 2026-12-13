@@ -547,3 +547,18 @@ test('a page\'s request in the browser stays one line under the page, and its se
   const { cssFor } = await import('../lib/render.mjs');
   assert.match(cssFor(['browser']), /\.ch-browser-ask \{ display: flex; align-items: center;/);
 });
+
+test('the plan written in plan mode opens as the drawer\'s file; the plan document of its own is gone', async () => {
+  const { readFileSync } = await import('node:fs');
+  const read = (path: string) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
+  const { PLAN_PARTS } = await import('../components/plan/markup.ts');
+  for (const gone of ['doc', 'docHead', 'docWhen', 'docBody']) assert.equal(gone in PLAN_PARTS, false, gone);
+  assert.doesNotMatch(read('components/plan/style.css'), /ch-plan-doc/);
+  // The demo draws it with the drawer's parts: the file's head (计划, 更新于) and its reading view.
+  const demo = read('components/plan/demo.html');
+  assert.match(demo, /<section class="ch-drawer-file g-plan-doc" aria-label="计划">\s*<header class="ch-drawer-file-head">[\s\S]*?<strong>计划<\/strong>[\s\S]*?<div class="ch-drawer-file-from"><span>更新于 10:24<\/span><\/div>[\s\S]*?<div class="ch-drawer-file-read" role="region"/);
+  const { DRAWER_PARTS } = await import('../components/drawer/markup.ts');
+  for (const part of ['file', 'fileHead', 'fileFrom', 'fileRead'] as const) assert.match(demo, new RegExp(`class="${DRAWER_PARTS[part]}[ "]`), part);
+  const meta = JSON.parse(read('components/plan/meta.json'));
+  assert.ok(meta.rules.some((rule: string) => rule.includes('ch-drawer-file') && rule.includes('Circle 还没有在这个会话里写计划。')));
+});

@@ -29,18 +29,16 @@
   <p class="ch-plan-done">计划已完成 · 5 个步骤</p>
 </demo>
 
-<demo title="计划模式" note="计划写成文档在文件区打开；写好后会话里问接下来怎么做，选“需要修改”时出现输入框" layout="stack">
-  <section class="ch-plan-doc" aria-label="计划">
-    <header class="ch-plan-doc-head">{{i clipboard-list 15}}<strong>计划</strong><span class="ch-plan-doc-when">更新于 10:24</span><button type="button" class="ch-icon-btn ch-icon-btn--sm" aria-label="关闭计划">{{i x 15}}</button></header>
-    <div class="ch-plan-doc-body ch-reply-body">
-      <h3>补上刷新令牌过期的处理</h3>
-      <ol>
-        <li>读出错误码对照表“认证”一页的第 12–14 行</li>
-        <li>对照接口规范 › 认证，列出不一致的地方</li>
-        <li>把过期与吊销分开判断，都返回 401</li>
-        <li>补三条测试并运行 npm test -- auth</li>
-      </ol>
-    </div>
+<demo title="计划模式" note="计划写成文档，在抽屉的文件区像打开的文件一样打开（抽屉的 ch-drawer-file 和它的阅读视图）；写好后会话里问接下来怎么做，选“需要修改”时出现输入框" layout="stack">
+  <section class="ch-drawer-file g-plan-doc" aria-label="计划">
+    <header class="ch-drawer-file-head">
+      <div class="ch-drawer-file-titles">
+        <div class="ch-drawer-file-name">{{i clipboard-list 15}}<strong>计划</strong></div>
+        <div class="ch-drawer-file-from"><span>更新于 10:24</span></div>
+      </div>
+      <span class="ch-drawer-bar-end"><button type="button" class="ch-icon-btn ch-icon-btn--sm" aria-label="关闭计划">{{i x 15}}</button></span>
+    </header>
+    <div class="ch-drawer-file-read" role="region" aria-label="文档阅读视图" tabindex="0"><div class="ch-prose"><h3>补上刷新令牌过期的处理</h3><ol><li>读出错误码对照表“认证”一页的第 12–14 行</li><li>对照接口规范 › 认证，列出不一致的地方</li><li>把过期与吊销分开判断，都返回 401</li><li>补三条测试并运行 npm test -- auth</li></ol></div></div>
   </section>
   <section class="ch-plan-card" aria-labelledby="plan-q">
     <header class="ch-plan-card-head">{{i clipboard-list 14}}<strong id="plan-q">计划写好了，接下来怎么做？</strong><span class="ch-plan-card-from">子代理“审查”问的</span></header>

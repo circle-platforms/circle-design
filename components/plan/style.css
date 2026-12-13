@@ -55,15 +55,6 @@
 /* Done: the plan leaves "in progress"; one quiet line in the conversation says so. */
 .ch-plan-done { margin: 0; font: var(--t-small); color: var(--text-tertiary); }
 
-/* Plan mode: the plan as a document where files open, kept current while Circle writes it. */
-.ch-plan-doc { display: flex; flex-direction: column; min-width: 0; border-radius: var(--radius-lg); background: var(--surface-1); box-shadow: inset 0 0 0 1px var(--line-hairline); overflow: hidden; }
-.ch-plan-doc-head { display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 6px 0 14px; box-shadow: inset 0 -1px 0 var(--line-hairline); font: var(--t-small); color: var(--text-secondary); }
-.ch-plan-doc-head > .ch-i { flex: none; width: 15px; height: 15px; color: var(--text-tertiary); }
-.ch-plan-doc-head > strong { font-weight: 500; color: var(--text-primary); }
-.ch-plan-doc-when { font: var(--t-caption); color: var(--text-tertiary); }
-.ch-plan-doc-head > button { margin-left: auto; }
-.ch-plan-doc-body { padding: 14px 16px 16px; }
-
 /* Plan mode: what to do with a finished plan — one choice, the plan file beside it, then send. */
 .ch-plan-card { display: flex; flex-direction: column; gap: 10px; min-width: 0; padding: 12px 14px 14px; border-radius: var(--radius-lg); background: var(--surface-2); font: var(--t-small); color: var(--text-secondary); animation: ch-rise var(--dur-emph) var(--ease-pop) both; }
 .ch-plan-card-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; }
