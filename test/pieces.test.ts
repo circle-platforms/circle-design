@@ -358,3 +358,27 @@ test('the foundation names its own small parts and the areas once, for products 
   const pkg = JSON.parse(read('package.json'));
   assert.deepEqual(pkg.exports['./base'], { types: './dist/lib/base.d.ts', default: './dist/lib/base.js' });
 });
+
+test('the classes the console still wrote by hand have names: each is defined in its component\'s style, and a class function returns what the component\'s markup writes', async () => {
+  const { readFileSync } = await import('node:fs');
+  const style = (id: string) => readFileSync(new URL(`../components/${id}/style.css`, import.meta.url), 'utf8');
+  const defined = (id: string, names: readonly string[]) => { for (const name of names) for (const cls of name.split(' ')) assert.match(style(id), new RegExp(`\\.${cls}(?![a-z0-9-])`), `${id}: ${cls}`); };
+  const { INSPECTOR_PARTS } = await import('../components/inspector/markup.ts');
+  defined('inspector', Object.values(INSPECTOR_PARTS));
+  const { statClass, statsClass, STAT_PARTS, stat, stats } = await import('../components/stat/markup.ts');
+  defined('stat', [statClass(), statsClass({ compact: true, plain: true }), ...Object.values(STAT_PARTS)]);
+  for (const flags of [{}, { compact: true }, { plain: true }, { compact: true, plain: true }]) assert.ok(toHtml(stats({ ...flags, items: [] })).startsWith(`<section class="${statsClass(flags)}"`), JSON.stringify(flags));
+  assert.equal(toHtml(stat({ label: '名', value: '8', unit: '毫秒', note: '注' })), `<div class="${statClass()}"><span class="${STAT_PARTS.label}">名</span><span class="${STAT_PARTS.value}">8 <span class="${STAT_PARTS.unit}">毫秒</span></span><span class="${STAT_PARTS.note}">注</span></div>`);
+  const { FIGURE_PARTS } = await import('../components/chart-parts/markup.ts');
+  defined('chart-parts', Object.values(FIGURE_PARTS));
+  const { cardClass, CARD_PARTS, tilesClass, boardClass } = await import('../components/card/markup.ts');
+  assert.equal(cardClass(), 'ch-card');
+  defined('card', [cardClass({ split: true }), CARD_PARTS.owed, CARD_PARTS.owedCount, tilesClass(), boardClass()]);
+  const { refusalsClass, REFUSALS_PARTS } = await import('../components/refusal/markup.ts');
+  defined('refusal', [refusalsClass(), ...Object.values(REFUSALS_PARTS)]);
+  const { evidenceClass, EVIDENCE_PARTS } = await import('../components/evidence/markup.ts');
+  defined('evidence', [evidenceClass(), ...Object.values(EVIDENCE_PARTS)]);
+  const { avatarClass } = await import('../components/avatar/markup.ts');
+  assert.equal(avatarClass(), 'ch-avatar');
+  defined('avatar', [avatarClass({ size: 'xs' }), avatarClass({ size: 'sm', me: true }), avatarClass({ size: 'lg', off: true, more: true })]);
+});

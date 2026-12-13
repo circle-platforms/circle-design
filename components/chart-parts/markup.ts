@@ -36,6 +36,10 @@ export interface FigureText {
 
 const figureClass = (text: FigureText) => cx('ch-figure', text.legible && 'ch-figure--legible', text.untitled && 'ch-figure--untitled');
 
+/** A figure's parts, for products that write their own: the title row (head) with the title and the note, and the table
+ *  view (tableview: the same numbers as a table, behind a summary). */
+export const FIGURE_PARTS = { head: 'ch-figure-head', title: 'ch-figure-title', note: 'ch-figure-note', tableview: 'ch-figure-tableview' } as const;
+
 // Drawn at its own size at most (the text stays the size it was drawn at); narrower where the plot is narrower.
 const svgAttrs = (width: number, height: number, label: string, role = 'img') => ({ class: 'ch-figure-svg', width, height, viewBox: `0 0 ${width} ${height}`, role, 'aria-label': label });
 const finite = (n: number) => { if (!Number.isFinite(n) || n < 0) throw new RangeError('Chart values must be finite non-negative observations'); return n; };

@@ -19,6 +19,20 @@ export interface StatItem {
   attrs?: Attrs;
 }
 
+/** The class of one number (stat()), for products that write their own element. */
+export function statClass(): string {
+  return 'ch-stat';
+}
+
+/** The class of a row of numbers (stats()): compact, the detail pane's size, two to a row; plain, without the frame and
+ *  the lines between them. */
+export function statsClass({ compact, plain }: { compact?: boolean; plain?: boolean } = {}): string {
+  return cx('ch-stats', compact && 'ch-stats--compact', plain && 'ch-stats--plain');
+}
+
+/** A number's parts: the name (label), the value and its unit after it (value, unit), and the line under it (note). */
+export const STAT_PARTS = { label: 'ch-stat-label', value: 'ch-stat-value', unit: 'ch-stat-unit', note: 'ch-stat-note' } as const;
+
 function present(child: Child): boolean {
   return child !== undefined && child !== null && child !== false && child !== '' && !(Array.isArray(child) && child.length === 0);
 }

@@ -6,6 +6,11 @@ export function inspector(p: { children: Child; attrs?: Attrs }): El {
   return h('div', { class: 'ch-inspector', ...p.attrs }, p.children);
 }
 
+/** The column's parts, for products that write their own: the head (head), whose top line (top) holds facts on the left
+ *  (the kind's tag and the state) and the tools at its end (tools), then the title (title) and a line of facts (facts);
+ *  the actions at the foot, under a line (foot). */
+export const INSPECTOR_PARTS = { head: 'ch-inspector-head', top: 'ch-inspector-top', facts: 'ch-inspector-facts', tools: 'ch-inspector-tools', title: 'ch-inspector-title', foot: 'ch-inspector-foot' } as const;
+
 function present(child: Child): boolean {
   return child !== undefined && child !== null && child !== false && child !== '' && !(Array.isArray(child) && child.length === 0);
 }
