@@ -47,6 +47,10 @@
 .ch-source-more:hover { text-decoration: underline; text-underline-offset: 2px; }
 .ch-source-more[hidden] { display: none; }
 
+/* The original's text shown in the page (the console's original page): at most 55 % of the window high, scrolling inside,
+   so a long original never pushes the rest of the page out of reach. Its text keeps the look of preformatted text. */
+.ch-source-preview { max-height: 55vh; overflow: auto; }
+
 /* A source withdrawn or unreadable: said above the list, in the warning colour. */
 .ch-source-note { display: flex; align-items: flex-start; gap: 6px; margin: 0; font: var(--t-caption); color: var(--status-warn-text); }
 .ch-source-note > .ch-i { width: 13px; height: 13px; margin-top: 2px; }

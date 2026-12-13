@@ -303,3 +303,13 @@ test('a wrapper that adds no box, and the secondary bit of a cell that a narrow 
   assert.match(cssFor([]), /\n\.ch-contents \{ display: contents; \}/);
   assert.match(cssFor(['data-table']), /@media \(max-width: 760px\) \{ \.ch-table \.ch-table-aside \{ display: none; \} \}/);
 });
+
+test('the original shown in the page scrolls inside a region at most 55 % of the window high; a section in the sign-in panel stands as far from its body as the panel\'s blocks', async () => {
+  const { cssFor } = await import('../lib/render.mjs');
+  const { SOURCE_PARTS } = await import('../components/source-block/markup.ts');
+  assert.equal(SOURCE_PARTS.preview, 'ch-source-preview');
+  assert.match(cssFor(['source-block']), /\n\.ch-source-preview \{ max-height: 55vh; overflow: auto; \}/);
+  const css = cssFor(['section', 'app-shell']);
+  assert.match(css, /\n\.ch-section \{ display: flex; flex-direction: column; gap: var\(--section-gap, 12px\); min-width: 0; \}/);
+  assert.match(css, /\n\.ch-app-signin \{ --section-gap: var\(--space-4\);/);
+});

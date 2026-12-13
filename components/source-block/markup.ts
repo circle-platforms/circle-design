@@ -63,5 +63,7 @@ export function sourceClass({ wrap, compact }: { wrap?: boolean; compact?: boole
  * A source's parts: the head line with the icon, the name and the place in it, the state when it cannot be placed, the
  * way to the original (a link, or in the workbench a button: the desktop opens it), the quotation and the value marked in
  * it, the button that unfolds a long quotation, a quiet line under it (the rest left out), and the note above the list.
+ * preview: the original's text shown in the page (the console's original page), a region at most 55 % of the window high
+ * that scrolls inside, the quoted value marked in it.
  */
-export const SOURCE_PARTS = { head: 'ch-source-head', icon: 'ch-source-icon', loc: 'ch-source-loc', file: 'ch-source-file', at: 'ch-source-at', state: 'ch-source-state', open: 'ch-source-open', quote: 'ch-source-quote', mark: 'ch-source-mark', more: 'ch-source-more', foot: 'ch-source-foot', note: 'ch-source-note' } as const;
+export const SOURCE_PARTS = { head: 'ch-source-head', icon: 'ch-source-icon', loc: 'ch-source-loc', file: 'ch-source-file', at: 'ch-source-at', state: 'ch-source-state', open: 'ch-source-open', quote: 'ch-source-quote', mark: 'ch-source-mark', more: 'ch-source-more', foot: 'ch-source-foot', note: 'ch-source-note', preview: 'ch-source-preview' } as const;

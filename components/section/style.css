@@ -1,7 +1,8 @@
 /* A part of a page: a heading line (title or label, count, actions) and its content. */
 .ch-sections { display: flex; flex-direction: column; gap: 28px; min-width: 0; }
 .ch-sections--panel { gap: 22px; }
-.ch-section { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+/* The head to the body: 12 px, or what the panel around asks (--section-gap; the sign-in panel's 16). */
+.ch-section { display: flex; flex-direction: column; gap: var(--section-gap, 12px); min-width: 0; }
 /* When the title and the actions do not fit on one line, the actions move under the title. */
 .ch-section-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; min-height: 26px; min-width: 0; }
 .ch-section-title { display: flex; align-items: baseline; gap: 8px; min-width: 0; margin: 0; font: var(--t-section-title); color: var(--text-primary); }
