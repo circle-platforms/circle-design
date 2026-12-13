@@ -535,3 +535,15 @@ test('the drawer buttons are toggle icon buttons: one form, in the workbench\'s 
     assert.match(row, /aria-label="后台任务 面板，\d 个任务运行中"[^>]*>\{\{i activity\}\}<span class="ch-count" aria-hidden="true"/, path);
   }
 });
+
+test('a page\'s request in the browser stays one line under the page, and its sentence is a status a screen reader reads', async () => {
+  const { readFileSync } = await import('node:fs');
+  const demo = readFileSync(new URL('../components/browser/demo.html', import.meta.url), 'utf8');
+  const asks = [...demo.matchAll(/<div class="ch-browser-ask">([\s\S]*?)<\/div>/g)].map((m) => m[1]);
+  assert.equal(asks.length, 2);
+  for (const ask of asks) assert.match(ask, /^\{\{i [a-z-]+ 14\}\}<span role="status">[^<]+<\/span><button /);
+  const meta = JSON.parse(readFileSync(new URL('../components/browser/meta.json', import.meta.url), 'utf8'));
+  assert.ok(meta.a11y.some((line: string) => line.includes('role="status"') && line.includes('网页在请求一个文件')));
+  const { cssFor } = await import('../lib/render.mjs');
+  assert.match(cssFor(['browser']), /\.ch-browser-ask \{ display: flex; align-items: center;/);
+});
