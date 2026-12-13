@@ -166,6 +166,25 @@ test('pages without element rules of their own: hidden stays hidden, bold is 600
   assert.doesNotMatch(cssFor([], { elements: false }), /\[hidden\]:where|b, strong \{/);
 });
 
+test('the workbench\'s element defaults: its reset layer before the design layer, in the library\'s tokens; never the console\'s', async () => {
+  const { cssFor, workbenchSheet } = await import('../lib/render.mjs');
+  const sheet = workbenchSheet(['button', 'text-field']);
+  // Two layers, reset first: the workbench declares `@layer reset, design;` and its own rules stay unlayered.
+  assert.deepEqual(sheet.match(/^@layer \w+/gm), ['@layer reset', '@layer design']);
+  const reset = sheet.slice(sheet.indexOf('\n@layer reset {'), sheet.indexOf('\n@layer design {'));
+  assert.match(reset, /\n:root \{ font-family: var\(--font-sans\); font-size: var\(--type-base\); color: var\(--text-primary\); background: var\(--surface-1\); font-synthesis: none; \}/);
+  assert.match(reset, /\nbutton, input, textarea, select \{ font: inherit; color: inherit; \}\nbutton \{ border: 0; background: none; cursor: pointer; \}\nbutton:disabled \{ opacity: 0\.4; cursor: not-allowed; \}/);
+  // The keyboard's ring, except on the library's fields and the message box, which draw their own.
+  assert.match(reset, /\ntextarea:not\(\.ch-control, \.ch-input > textarea, \.ch-composer-input\):focus-visible,\nselect:focus-visible \{ outline: 2px solid var\(--focus-ring\); outline-offset: 2px; \}/);
+  assert.match(reset, /\ninput, select, textarea \{ border: 1px solid var\(--line-control\); background: var\(--surface-sunken\); border-radius: var\(--radius\); padding: 8px 10px; min-width: 0; \}/);
+  assert.match(reset, /\npre, code, kbd \{ font-family: var\(--font-mono\); \}\n::selection \{ background: var\(--surface-pressed\); \}\n\* \{ scrollbar-width: thin; scrollbar-color: var\(--line-hairline\) transparent; \}/);
+  // The workbench's older names for the same values are not the library's.
+  assert.doesNotMatch(reset, /var\(--(fg|bg|input|active|border|control-border|mono|ui-size)\b/);
+  // The design layer holds what cssFor gives the workbench; the console's sheet has neither layer nor these rules.
+  assert.ok(sheet.includes(`@layer design {\n${cssFor(['button', 'text-field'], { elements: false })}\n}`));
+  assert.doesNotMatch(cssFor(['button', 'text-field']), /@layer|scrollbar-color: var\(--line-hairline\)|::selection \{ background: var\(--surface-pressed\); \}|button:disabled \{ opacity: 0\.4/);
+});
+
 test('touch screens: summaries, tooltip triggers and check and radio rows reach 24px; fields read at 16px on touch and narrow', async () => {
   const { cssFor } = await import('../lib/render.mjs');
   const css = cssFor(['tooltip', 'checkbox', 'radio']);

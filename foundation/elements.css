@@ -1,5 +1,5 @@
 /* Circle 组件库 · 底座（二）全局元素：body、标题、产品自己正文的间距（ch-running-text）、粗体、代码、链接、图片、hidden、焦点框、滚动条、触屏上的点按范围和字段字号、等宽数字。
-   只给自己没有全局元素规则的页面用：展示站、控制台。工作台有自己的元素规则，不加载这一份。 */
+   只给展示站和控制台用。工作台不加载这一份：它的元素默认样式是 workbench-elements.css，放在它自己的 reset 层里。 */
 
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }

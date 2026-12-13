@@ -31,9 +31,11 @@ const ownerOf = (cls) => {
 // The foundation's own classes (the element rules' ch-running-text, ch-nowrap…) never take a component's name: a product
 // that loads both would get the component's look where it asked for the foundation's rule (0.18.1's ch-flow was the
 // workflow card's block). The running text's spacing names two of the list row's forms on purpose, to space them too.
+// A class inside :not() is one a rule leaves alone, never one it draws: the workbench's element defaults leave the
+// library's own fields to their own focus ring that way.
 const FOUNDATION_REFERS = new Set(['ch-list--lines', 'ch-list--plain']);
-for (const f of ['base.css', 'elements.css', 'vars.css']) {
-  const css = readFileSync(new URL(`./foundation/${f}`, import.meta.url), 'utf8').replace(/url\([^)]*\)/g, 'url()').replace(/\/\*[\s\S]*?\*\//g, '');
+for (const f of ['base.css', 'elements.css', 'vars.css', 'workbench-elements.css']) {
+  const css = readFileSync(new URL(`./foundation/${f}`, import.meta.url), 'utf8').replace(/url\([^)]*\)/g, 'url()').replace(/\/\*[\s\S]*?\*\//g, '').replace(/:not\((?:[^()]|\([^()]*\))*\)/g, '');
   for (const cls of new Set([...css.matchAll(/\.(-?[a-z][a-z0-9_-]*)/g)].map((x) => x[1]))) {
     if (FOUNDATION_REFERS.has(cls)) continue;
     const o = ownerOf(cls);
