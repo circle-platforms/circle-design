@@ -9,9 +9,12 @@
 .ch-parts-seg.is-rest { background: var(--chart-grid); }
 .ch-parts:hover .ch-parts-seg[data-tip]:not(:hover) { opacity: .5; }
 
-/* Drawn on a server as an SVG (parts() in chart-parts/markup.ts): the same bar, its segments rects sized by their counts. */
+/* Drawn on a server as an SVG (partsBar() in chart-parts/markup.ts): the same bar, each segment in a viewport as wide as its share. */
 .ch-parts--svg { display: block; width: 100%; }
-.ch-parts--svg > .ch-parts-seg { fill: var(--s, var(--area-chart)); transform-box: fill-box; }
+.ch-parts--svg .ch-parts-seg { width: calc(100% - 2px); fill: var(--s, var(--area-chart)); transform-box: fill-box; }
+.ch-parts--svg > :last-child > .ch-parts-seg { width: 100%; }
+.ch-parts--svg .ch-parts-seg.is-hollow { x: .75px; y: .75px; width: calc(100% - 3.5px); height: 6.5px; fill: none; stroke: var(--s); stroke-width: 1.5px; box-shadow: none; }
+.ch-parts--svg > :last-child > .ch-parts-seg.is-hollow { width: calc(100% - 1.5px); }
 
 /* With its words: a heading line (what and how many) above, the legend with values below. */
 .ch-parts-box { display: flex; flex-direction: column; gap: 10px; min-width: 0; }

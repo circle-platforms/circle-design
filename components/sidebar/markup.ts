@@ -36,8 +36,8 @@ export function navigation(p: {
   brand: { href?: string; word: Child; mark?: Child };
   search: { action: string; label: string; placeholder?: string; id?: string; shortcut?: Child };
   groups: readonly NavGroup[];
-  /** Who is signed in: the avatar's letters, the name, the role, and the way out (a form with its button). */
-  me?: { initials: Child; name: Child; role: Child; nameAttrs?: Attrs; out: Child };
+  /** Who is signed in: the avatar's letters, the name, the role, and the way out (a form with its button). href: the account's own page, with what it is called. */
+  me?: { initials: Child; name: Child; role: Child; nameAttrs?: Attrs; href?: string; title?: string; out: Child };
 }): El {
   const brand = h(p.brand.href === undefined ? 'span' : 'a', { class: 'ch-nav-brand', href: p.brand.href }, p.brand.mark ?? hubMark(22), h('span', { class: 'ch-nav-word' }, p.brand.word));
   return h('nav', { class: 'ch-nav', 'aria-label': p.label },
@@ -58,7 +58,7 @@ export function navigation(p: {
       ]))),
     p.me === undefined ? null : h('div', { class: 'ch-nav-foot' },
       h('span', { class: 'ch-avatar ch-avatar--sm', 'aria-hidden': 'true' }, p.me.initials),
-      h('span', { class: 'ch-nav-me' }, h('span', { class: 'ch-nav-name', ...p.me.nameAttrs }, p.me.name), h('small', null, p.me.role)),
+      h(p.me.href === undefined ? 'span' : 'a', { class: 'ch-nav-me', href: p.me.href, title: p.me.title }, h('span', { class: 'ch-nav-name', ...p.me.nameAttrs }, p.me.name), h('small', null, p.me.role)),
       p.me.out));
 }
 

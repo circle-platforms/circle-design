@@ -2,7 +2,7 @@
 import { h } from '../../lib/markup.ts';
 import { CARD_PARTS, cardClass } from '../card/markup.ts';
 import { emptyState } from '../empty-state/markup.ts';
-import { chart, curve, parts, timeline } from './markup.ts';
+import { chart, curve, figureSwitch, parts, partsBox, timeline } from './markup.ts';
 
 const fmt = (n: number) => n.toLocaleString('en-US');
 const days = ['12/2', '12/3', '12/4', '12/5', '12/6', '12/7', '12/8', '12/9', '12/10', '12/11', '12/12', '12/13', '12/14', '12/15'];
@@ -56,6 +56,14 @@ export const cases = {
     h('div', { class: CARD_PARTS.body }, chart({ kind: 'bar', title: '每日运行次数', level: 3, tableLabel: '以表格查看', axisLabel: '日期', format: fmt, legible: true, untitled: true,
       points: days.slice(-7).map((label, i) => ({ label, values: [runs[i + 7]] })), series: [{ name: '运行', column: '运行次数', unit: '次运行' }],
       empty: emptyState({ title: '没有可绘制的记录' }) }))),
+  // 记录的“每日调用”卡片：切换在卡片标题行的最右侧，图和表在同一个位置，不用脚本也能切换。
+  switched: () => h('section', { class: cardClass() },
+    h('div', { class: CARD_PARTS.head }, h('h2', { class: CARD_PARTS.title }, '每日调用'), figureSwitch({ name: 'demo-calls', label: '每日调用的显示方式', chart: '图表', table: '表格' })),
+    h('div', { class: CARD_PARTS.body }, chart({ kind: 'bar', title: '每日调用次数', level: 3, tableLabel: '以表格查看', axisLabel: '日期', format: fmt, legible: true, untitled: true, switched: true,
+      points: days.slice(-7).map((label, i) => ({ label, values: [runs[i + 7]] })), series: [{ name: '调用', column: '调用次数', unit: '次' }],
+      empty: emptyState({ title: '没有可绘制的记录' }) }))),
+  // 任务页的“检查结果”：卡片的标题已经说了整体是什么，只有分段条和图例；没有结果的一段是空心的。
+  box: () => partsBox({ title: '检查结果', format: fmt, rows: [{ name: '通过', value: 8, s: 'pass' }, { name: '未通过', value: 2, s: 'fail' }, { name: '没有结果', value: 4, s: 'muted', hollow: true }] }),
   // 没有点时，调用方给的空状态代替整张图。
   empty: () => h('div', null, chart({ kind: 'bar', title: '每日运行', tableLabel: '以表格查看', axisLabel: '日期', format: fmt, points: [], series: [{ name: '运行' }], empty: emptyState({ title: '没有可绘制的记录', compact: true }) })),
 };

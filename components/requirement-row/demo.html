@@ -39,3 +39,7 @@
     <li><details class="ch-req" data-result="none" data-g-req-to="fail"><summary><span class="ch-req-mark" aria-hidden="true">{{i circle-dashed 16}}</span><span class="ch-req-text">期望结果与知识一致</span><span class="ch-req-side"><span class="ch-req-result">未决</span></span>{{i chevron-right 14 ch-req-chev}}</summary><div class="ch-req-body"><ul class="ch-req-layers"><li data-kind="fail">✗ 引用校验：未通过，QUOTE_MISMATCH，阻断项</li><li data-kind="na">沙箱复验：本层不适用</li></ul><figure class="ch-evidence" data-verdict="fail"><figcaption class="ch-evidence-head"><span class="ch-evidence-verdict">{{i x 13}}未通过</span><span class="ch-evidence-judge">程序 · 已确认</span></figcaption><blockquote class="ch-evidence-quote">预期结果：接口<mark>返回 500</mark>，页面提示“服务异常”。</blockquote><div class="ch-evidence-foot">{{i file-spreadsheet 13}}<span class="ch-evidence-loc">登录-会话过期.xlsx · 第 11 行</span></div></figure></div></details></li>
   </ul>
 </demo>
+
+<demo title="控制台的写法" note="由 requirements() 生成：每项是一个能展开的行，不用脚本。放在卡片或详情栏里写 flush，标记和上面的标题对齐" layout="stack">
+  {{case requirement-row/console}}
+</demo>

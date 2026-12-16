@@ -57,6 +57,10 @@
     "accordion",
     "form",
     "date-range",
-    "share-panel"
+    "share-panel",
+    "session-row",
+    "client-mark",
+    "requirement-row",
+    "timeline"
   ]
 }

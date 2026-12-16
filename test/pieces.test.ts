@@ -6,6 +6,10 @@ import { inspectorHead, inspectorFoot } from '../components/inspector/markup.ts'
 import { banner } from '../components/banner/markup.ts';
 import { toast } from '../components/toast/markup.ts';
 import { codeBlock } from '../components/code-block/markup.ts';
+import { client, clientMark } from '../components/client-mark/markup.ts';
+import { requirements } from '../components/requirement-row/markup.ts';
+import { timeline } from '../components/timeline/markup.ts';
+import { navigation } from '../components/sidebar/markup.ts';
 
 test('the detail column\'s head: the kind as a tag and the state on one line, the title, the facts under it', () => {
   assert.equal(toHtml(inspectorHead({ kind: '成员', state: h('span', { class: 'ch-badge' }, '已停用'), title: '张三', titleAttrs: { 'data-evidence': true } })),
@@ -391,4 +395,37 @@ test('a page\'s script that makes a tip of an element already there takes the tr
   assert.match(readFileSync(new URL('../components/tooltip/style.css', import.meta.url), 'utf8'), new RegExp(`\\.${TIP_PARTS.bubble} \\{`));
   // tip() writes the same bytes as before it took them from here.
   assert.equal(toHtml(tip({ label: 'L', text: 'T', id: 'i', start: true, className: 'x' })), '<span class="ch-tip ch-tip--start x" tabindex="0" aria-describedby="i">L<span class="ch-tip-bubble" id="i" role="tooltip" aria-hidden="true">T</span></span>');
+});
+
+test('a client\'s mark: the one the page script draws from the same name, whatever its case; Circle its ring, no name a plug', async () => {
+  const { readFile } = await import('node:fs/promises');
+  const CH: Record<string, unknown> = { icon: () => 'plug', init: () => {} };
+  new Function('CH', await readFile(new URL('../components/client-mark/script.js', import.meta.url), 'utf8'))(CH);
+  const drawn = CH.clientMark as (name: string) => string;
+  const cells = (html: string) => [...html.matchAll(/<rect class="([^"]*)" x="([^"]*)" y="([^"]*)"/g)].map((cell) => cell.slice(1).map((value, i) => i === 0 ? value : Number(value).toFixed(1)).join(' '));
+  for (const name of ['claude-code', 'Cursor', 'kimi-code', '合成客户端', 'a']) {
+    assert.deepEqual(cells(toHtml(clientMark({ name }))), cells(drawn(name)), name);
+    assert.equal(toHtml(clientMark({ name })), toHtml(clientMark({ name: name.toUpperCase() })), name);
+  }
+  assert.equal(toHtml(clientMark({ name: 'Circle on demo-host', size: 24 })), '<span class="ch-client-mark ch-client-mark--24" aria-hidden="true"><span class="ch-logo"></span></span>');
+  assert.match(toHtml(clientMark({ name: null })), /<svg class="ch-i"/);
+  assert.match(toHtml(client({ name: 'cursor', version: '1.0' })), /<span class="ch-client-name">cursor<\/span><span class="ch-client-ver">1\.0<\/span><\/span>$/);
+});
+
+test('checks: a row each that opens without a script, its mark for how it came out and the words at the end', () => {
+  const out = toHtml(requirements({ label: '检查项', flush: true, rows: [{ name: '步骤可执行', mark: 'fail', state: '未通过', more: '说明', open: true }, { name: '设备上复验', mark: 'none', more: '' }] }));
+  assert.match(out, /^<ul class="ch-reqs ch-reqs--flush" aria-label="检查项"><li><details class="ch-req" data-result="fail" open><summary><span class="ch-req-mark" aria-hidden="true">/);
+  assert.match(out, /<span class="ch-req-side"><span class="ch-req-result">未通过<\/span><\/span>/);
+  assert.match(out, /<details class="ch-req" data-result="none"><summary>/);
+});
+
+test('a timeline of steps: a mark in the tone of each, the sentence, the time at the end', () => {
+  const out = toHtml(timeline({ label: '过程', compact: true, steps: [{ title: '开始', time: '10:02' }, { title: '交付', tone: 'todo' }] }));
+  assert.equal(out, '<ol class="ch-timeline ch-timeline--compact" aria-label="过程"><li class="ch-timeline-item"><span class="ch-timeline-mark" aria-hidden="true"></span><div class="ch-timeline-body"><p class="ch-timeline-title">开始</p></div><span class="ch-timeline-time">10:02</span></li><li class="ch-timeline-item" data-tone="todo"><span class="ch-timeline-mark" aria-hidden="true"></span><div class="ch-timeline-body"><p class="ch-timeline-title">交付</p></div></li></ol>');
+});
+
+test('the sidebar\'s foot: the account is a link when it has a page', () => {
+  const base = { label: '导航', menu: { id: 'menu', label: '菜单', controls: 'nav' }, brand: { word: 'circle-hub' }, search: { action: '/search', label: '搜索' }, groups: [] };
+  assert.match(toHtml(navigation({ ...base, me: { initials: 'a', name: 'admin', role: '管理员', href: '/me', title: '设置', out: '' } })), /<a class="ch-nav-me" href="\/me" title="设置"><span class="ch-nav-name">admin<\/span><small>管理员<\/small><\/a>/);
+  assert.match(toHtml(navigation({ ...base, me: { initials: 'a', name: 'admin', role: '管理员', out: '' } })), /<span class="ch-nav-me"><span class="ch-nav-name">/);
 });

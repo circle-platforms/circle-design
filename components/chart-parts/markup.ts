@@ -3,7 +3,8 @@
 // area that takes the keyboard in turn and names its values for readers; its readout is written out too, hidden, for a
 // product's script to show one at a time in the plot's corner. Without a script the names and the table still read.
 // Values come from the caller as observations; text comes from the caller too (words); this file holds no wording.
-import { cx, h, type Child, type El } from '../../lib/markup.ts';
+import { cx, h, icon, type Child, type El } from '../../lib/markup.ts';
+import { BASE } from '../../lib/base.ts';
 import { table } from '../data-table/markup.ts';
 
 /** One series. s is its colour (data-s: 1–4 the chart palette, or pass, fail, warn, info, muted, other, area). */
@@ -32,6 +33,8 @@ export interface FigureText {
   /** The figure shows no title of its own: the head of the card it fills already names it. The title stays for assistive
    *  technology (ch-figure--untitled). */
   untitled?: boolean;
+  /** The card's head carries figureSwitch(): the table stands in the plot's place when it is chosen, without a summary. */
+  switched?: boolean;
 }
 
 const figureClass = (text: FigureText) => cx('ch-figure', text.legible && 'ch-figure--legible', text.untitled && 'ch-figure--untitled');
@@ -50,16 +53,32 @@ function head(text: FigureText, legend: El | null): El {
   return h('figcaption', { class: 'ch-figure-head' }, title, text.note == null ? null : h('span', { class: 'ch-figure-note' }, text.note), legend);
 }
 
-/** The legend: squares for bars and areas, short strokes for lines. Only for two series or more. */
-export function legend(items: readonly { name: Child; s?: string; value?: Child }[], line = false): El {
-  return h('ul', { class: cx('ch-legend', line && 'ch-legend--line') }, items.map((item) => h('li', { class: 'ch-legend-item', 'data-s': item.s }, item.name, item.value == null ? null : [' ', h('b', null, item.value)])));
+/** The legend: squares for bars and areas, short strokes for lines. Only for two series or more. hollow: an outline, as its part
+ *  is drawn. */
+export function legend(items: readonly { name: Child; s?: string; value?: Child; hollow?: boolean }[], line = false): El {
+  return h('ul', { class: cx('ch-legend', line && 'ch-legend--line') }, items.map((item) => h('li', { class: cx('ch-legend-item', item.hollow && 'is-hollow'), 'data-s': item.s }, item.name, item.value == null ? null : [' ', h('b', null, item.value)])));
 }
 
 /** The same numbers as a table, named by the chart, behind a summary that opens it without a script; legible as the
  *  figure is. */
-export function tableView(label: string, name: string, head: readonly string[], rows: readonly (readonly Child[])[], numeric: readonly number[] = [], legible = false): El {
-  return h('details', { class: 'ch-figure-tableview' }, h('summary', null, label),
-    table({ label: name, legible, columns: head.map((name, i) => ({ head: name, num: numeric.includes(i) })), rows: rows.map((row) => ({ cells: row.map((value, i) => ({ value, num: numeric.includes(i) })) })) }));
+export function tableView(label: string, name: string, head: readonly string[], rows: readonly (readonly Child[])[], numeric: readonly number[] = [], legible = false, switched = false): El {
+  const numbers = table({ label: name, legible, columns: head.map((name, i) => ({ head: name, num: numeric.includes(i) })), rows: rows.map((row) => ({ cells: row.map((value, i) => ({ value, num: numeric.includes(i) })) })) });
+  return switched ? h('div', { class: 'ch-figure-tableview is-switched' }, numbers) : h('details', { class: 'ch-figure-tableview' }, h('summary', null, label), numbers);
+}
+
+const VIEW_ICONS = {
+  chart: '<path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/>',
+  table: '<path d="M3 9h18"/><path d="M9 3v18"/><rect x="3" y="3" width="18" height="18" rx="2"/>',
+} as const;
+
+/**
+ * The switch between a figure and its numbers, two icons at the end of the card's head, for a figure written switched.
+ * Native radio buttons, so it works without a script: the card shows the view that is chosen, in the same place. name
+ * is unique on the page; chart and table are the choices' words, read out and shown on hover.
+ */
+export function figureSwitch(p: { name: string; label: string; chart: string; table: string }): El {
+  return h('div', { class: 'ch-figure-views', role: 'radiogroup', 'aria-label': p.label }, (['chart', 'table'] as const).map((view) =>
+    h('label', { class: 'ch-figure-view', title: p[view] }, h('input', { type: 'radio', name: p.name, value: view, checked: view === 'chart' }), icon(VIEW_ICONS[view], { size: 14 }), h('span', { class: BASE.visuallyHidden }, p[view]))));
 }
 
 /** One readout: when, then each value with its name; extra lines after. */
@@ -145,23 +164,49 @@ export function chart(p: FigureText & { kind: 'bar' | 'line'; points: readonly C
   return h('figure', { class: figureClass(p), 'data-chart': '' },
     head(p, series.length < 2 ? null : legend(series.map((s) => ({ name: s.name, s: s.s })), !bar)),
     h('div', { class: 'ch-figure-body' }, h('div', { class: 'ch-figure-plot' }, h('svg', svgAttrs(W, H, p.title), grid, marks, dates, names, keys, targets), tips)),
-    tableView(p.tableLabel, p.title, [p.axisLabel, ...series.map((s) => s.column ?? s.name)], points.map((point) => [point.label, ...point.values.map(fmt)]), series.map((_, k) => k + 1), p.legible));
+    tableView(p.tableLabel, p.title, [p.axisLabel, ...series.map((s) => s.column ?? s.name)], points.map((point) => [point.label, ...point.values.map(fmt)]), series.map((_, k) => k + 1), p.legible, p.switched));
 }
 
-/** The parts of one whole: a thin bar of segments by their counts, the legend with the values, the same as a table. */
-export function parts(p: FigureText & { rows: readonly { name: string; value: number; s: string }[]; format: Format; head: readonly [string, string] }): El {
-  const sum = p.rows.reduce((total, row) => total + finite(row.value), 0);
+/** A part of a whole. hollow: drawn as an outline, for the part nothing is known of. */
+export interface Part { name: string; value: number; s: string; hollow?: boolean }
+
+/** The least share a part that is not nothing is drawn with, in percent: a segment gives 2 px to the gap after it, an outline 1.5 px more. */
+const LEAST_SHARE = 1.5;
+/** Each part's share of the bar in percent; what the least share adds to small parts comes off the others by their size. */
+function sharesOf(values: readonly number[]): number[] {
+  const sum = values.reduce((total, value) => total + value, 0);
+  if (sum <= 0) return values.map(() => 0);
+  const small = values.map((value) => value > 0 && value / sum * 100 < LEAST_SHARE), taken = small.filter(Boolean).length * LEAST_SHARE;
+  const rest = values.reduce((total, value, i) => small[i] ? total : total + value, 0);
+  return values.map((value, i) => small[i] ? LEAST_SHARE : rest > 0 ? value / rest * (100 - taken) : 0);
+}
+
+/** A thin bar of segments by their counts: title says the parts to who cannot see it. Each segment is a viewport of its own, as
+ *  wide as its share, so the gaps and the outline keep their pixels at any width. */
+export function partsBar(p: { title: string; rows: readonly Part[]; format: Format }): El {
+  const shares = sharesOf(p.rows.map((row) => finite(row.value)));
   let x = 0;
-  const segments = p.rows.map((row) => {
-    const width = sum ? finite(row.value) / sum * 100 : 0, from = x;
+  return h('svg', { class: 'ch-parts ch-parts--svg', role: 'img', 'aria-label': p.title }, p.rows.map((row, i) => {
+    const width = shares[i], from = x;
     x += width;
-    return width ? h('rect', { class: 'ch-parts-seg', 'data-s': row.s, x: n2(from), y: 0, width: n2(width), height: 8 }, h('title', null, `${p.format(row.value)} ${row.name}`)) : null;
-  });
+    return width ? h('svg', { x: `${n2(from)}%`, width: `${n2(width)}%`, height: 8 }, h('rect', { class: cx('ch-parts-seg', row.hollow && 'is-hollow'), 'data-s': row.s, width: '100%', height: 8 }, h('title', null, `${p.format(row.value)} ${row.name}`))) : null;
+  }));
+}
+
+const partsLegend = (p: { rows: readonly Part[]; format: Format }): El => legend(p.rows.map((row) => ({ name: row.name, s: row.s, hollow: row.hollow, value: p.format(row.value) })));
+
+/** The bar with its legend, for a card whose head already names the whole: every part is written, one of 0 too. */
+export function partsBox(p: { title: string; rows: readonly Part[]; format: Format }): El {
+  return h('div', { class: 'ch-parts-box' }, partsBar(p), partsLegend(p));
+}
+
+/** The parts of one whole: the bar, the legend with the values, the same as a table. */
+export function parts(p: FigureText & { rows: readonly Part[]; format: Format; head: readonly [string, string] }): El {
   return h('figure', { class: figureClass(p) },
     head(p, null),
-    h('svg', { class: 'ch-parts ch-parts--svg', viewBox: '0 0 100 8', preserveAspectRatio: 'none', role: 'img', 'aria-label': p.title }, segments),
-    legend(p.rows.map((row) => ({ name: row.name, s: row.s, value: p.format(row.value) }))),
-    tableView(p.tableLabel, p.title, p.head, p.rows.map((row) => [row.name, p.format(row.value)]), [1], p.legible));
+    partsBar(p),
+    partsLegend(p),
+    tableView(p.tableLabel, p.title, p.head, p.rows.map((row) => [row.name, p.format(row.value)]), [1], p.legible, p.switched));
 }
 
 /** One line of a curve. A null value is an interval nobody has a reading for: the line breaks there, never drawn as 0. */
@@ -206,7 +251,7 @@ function gaps(series: readonly CurveSeries[], count: number): [number, number][]
 /** A line that may break, with readouts and a table like chart()'s. */
 export function curve(input: Curve): El {
   const lineLegend = input.series.length < 2 ? null : legend(input.series.map((s) => ({ name: s.name, s: s.s })), true);
-  const fallback = input.table ? tableView(input.tableLabel, input.title, input.table.head, input.table.rows, input.table.numeric, input.legible) : null;
+  const fallback = input.table ? tableView(input.tableLabel, input.title, input.table.head, input.table.rows, input.table.numeric, input.legible, input.switched) : null;
   if (!input.series.some((line) => line.values.some((value) => value !== null)) && !input.points?.length) {
     const moments = (input.marks ?? []).filter((mark) => mark.label);
     return h('figure', { class: figureClass(input) }, head(input, lineLegend), input.empty,
@@ -286,5 +331,5 @@ export function timeline(p: FigureText & {
             h('rect', { class: 'ch-figure-hit', x: 0, y, width, height: row }, h('title', null, text)));
         })),
       readouts(p.spans.map((span) => { const r = p.readout(span); return { when: span.label, rows: [{ value: r.value, name: r.name }], lines: r.lines }; })))),
-    tableView(p.tableLabel, p.title, p.table.head, p.table.rows, p.table.numeric, p.legible));
+    tableView(p.tableLabel, p.title, p.table.head, p.table.rows, p.table.numeric, p.legible, p.switched));
 }
