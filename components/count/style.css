@@ -25,6 +25,12 @@
 .ch-count[hidden] { display: none; }
 .ch-count.is-popping { animation: ch-pop var(--dur-slow) var(--ease-pop) both; }
 
+/* In an icon button ("this many at work here"; icon-button places it on the icon's top-right): filled in the information
+   colour, or the failure colour for --alert, and cut out of the button like the dot. */
+.ch-icon-btn > .ch-count { min-width: calc(13px + var(--type-shift)); height: calc(13px + var(--type-shift)); padding: 0 3px; border-radius: var(--radius-pill); background: var(--status-info); color: var(--ground); font: 600 calc(9px + var(--type-shift))/calc(13px + var(--type-shift)) var(--font-sans); font-variant-numeric: tabular-nums; box-shadow: 0 0 0 2px var(--ground); pointer-events: none; }
+.ch-icon-btn > .ch-count--alert { background: var(--status-fail); }
+
 @media (forced-colors: active) {
   .ch-count--pill, .ch-count--new, .ch-count--alert { border: 1px solid CanvasText; }
+  .ch-icon-btn > .ch-count { border: 1px solid CanvasText; }
 }

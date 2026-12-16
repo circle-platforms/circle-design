@@ -113,6 +113,10 @@ npm install https://github.com/circle-platforms/circle-design/releases/download/
 
 写新组件前先读 `CONVENTIONS.md`。
 
+## 参与
+
+怎么提问题、改代码、提拉取请求见 [CONTRIBUTING.md](CONTRIBUTING.md)（英文，与 circle、circle-hub 同一格式），安全问题见 [SECURITY.md](SECURITY.md)，编程助手先读 [AGENTS.md](AGENTS.md)。展示站由 `.github/workflows/pages.yml` 发布到 <https://circle-platforms.github.io/circle-design/>（仓库设置里把 Pages 的来源设为 GitHub Actions 后才部署）。
+
 ## 来源与授权
 
 - 代码按 Apache-2.0 授权，见 `LICENSE` 与 `NOTICE`。

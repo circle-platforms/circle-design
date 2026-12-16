@@ -1,0 +1,43 @@
+name: Bug report
+description: A component, page or rule of circle-design does not look or work the way its page says it should.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Keep it short and concrete. Do not paste credentials, internal addresses or real business content; see SECURITY.md for anything sensitive.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: State the bug in a few sentences. A screenshot helps; say what it shows.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+      description: Quote the rule or the example on the component's page if there is one.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: The component or page, and the smallest markup or sequence that shows it.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: The circle-design release or commit, and the product that uses it (the Circle workbench or the circle-hub console) if one is involved.
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Where it shows
+      description: Browser or desktop app, theme (dark or light), window width and text size, for example "Safari 19, light, 375 px".
+    validations:
+      required: true

@@ -193,3 +193,9 @@
 :where(.ch-menu) :where([role^="menuitem"])[data-highlighted] > svg { color: var(--text-secondary); }
 :where(.ch-menu) :where([role^="menuitem"])[data-disabled] { opacity: .45; cursor: not-allowed; background: transparent; }
 :where(.ch-menu) :where([role="separator"]) { height: 1px; margin: 4px -4px; border: 0; background: var(--line-hairline); flex: none; }
+
+/* In a completion list (the slash commands', the mention picker's), the list is a listbox and aria-selected marks the
+   option the keys are on, as .is-active does: the same tint, and no check column, since nothing is chosen for good. */
+:is(.ch-slash, .ch-mention) > .ch-menu-item[aria-selected="true"] { background: var(--surface-pressed); }
+:is(.ch-slash, .ch-mention) > .ch-menu-item[aria-selected]::before { content: none; }
+:is(.ch-slash, .ch-mention) > .ch-menu-item[aria-selected] > .ch-i { margin-left: 0; }
