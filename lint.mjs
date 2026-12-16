@@ -40,6 +40,60 @@ const ownerOf = (cls) => {
   return null;
 };
 
+// Another component's class may be composed with, never redrawn (CONVENTIONS.md, 类名). A rule redraws it when the class is
+// in the element the rule styles (its selector's last compound, outside :not() and :has()) and the rule sets more than
+// where that element sits in its parent: a class in the context (".ch-card:has(…) .ch-figure-…", ".ch-icon-btn > .ch-count"
+// written by count) or only placed (".ch-setting > .ch-switch { flex: 1 }") is composition.
+const PLACEMENT = /^(?:flex|flex-grow|flex-shrink|flex-basis|order|align-self|justify-self|place-self|grid-area|grid-column(?:-start|-end)?|grid-row(?:-start|-end)?|margin(?:-[a-z-]+)?|position|inset(?:-[a-z-]+)?|top|right|bottom|left|min-width|max-width)$/;
+function styleRules(css) {
+  const rules = [];
+  const walk = (text) => {
+    let i = 0;
+    while (i < text.length) {
+      const open = text.indexOf('{', i);
+      if (open < 0) break;
+      const prelude = text.slice(i, open).trim();
+      let depth = 1, j = open + 1;
+      for (; j < text.length && depth; j++) depth += text[j] === '{' ? 1 : text[j] === '}' ? -1 : 0;
+      const body = text.slice(open + 1, j - 1);
+      if (/^@(?:media|container|supports|layer|scope)\b/.test(prelude)) walk(body);
+      else if (!prelude.startsWith('@')) rules.push([prelude, body]);
+      i = j;
+    }
+  };
+  walk(css);
+  return rules;
+}
+const topLevel = (text, sep) => {
+  const parts = [];
+  let depth = 0, from = 0;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (ch === '(' || ch === '[') depth++;
+    else if (ch === ')' || ch === ']') depth--;
+    else if (!depth && sep.test(ch)) { parts.push(text.slice(from, i)); from = i + 1; }
+  }
+  parts.push(text.slice(from));
+  return parts;
+};
+function restyled(css, id) {
+  const found = new Map();
+  for (const [prelude, body] of styleRules(css)) {
+    const props = body.split(';').map((d) => d.split(':')[0].trim().toLowerCase()).filter(Boolean);
+    if (props.every((prop) => PLACEMENT.test(prop))) continue;
+    for (const selector of topLevel(prelude, /,/)) {
+      const subject = topLevel(selector.trim(), /[\s>+~]/).filter((x) => x.trim()).pop() ?? '';
+      const drawn = subject.replace(/:(?:not|has)\((?:[^()]|\([^()]*\))*\)/g, '').replace(/\[[^\]]*\]/g, '');
+      for (const [, cls] of drawn.matchAll(/\.(-?[a-z][a-z0-9_-]*)/g)) {
+        if (/^(is|has)-/.test(cls)) continue;
+        const o = ownerOf(cls);
+        if (o !== null && o !== id && o !== '*') found.set(cls, o);
+      }
+    }
+  }
+  return found;
+}
+
 // The foundation's own classes (the element rules' ch-running-text, ch-nowrap…) never take a component's name: a product
 // that loads both would get the component's look where it asked for the foundation's rule (0.18.1's ch-flow was the
 // workflow card's block). The running text's spacing names two of the list row's forms on purpose, to space them too.
@@ -71,10 +125,9 @@ for (const id of ids) {
   const cssNoUrls = c.css.replace(/url\([^)]*\)/g, 'url()').replace(/\/\*[\s\S]*?\*\//g, '');
   for (const cls of new Set([...cssNoUrls.matchAll(/\.(-?[a-z][a-z0-9_-]*)/g)].map((x) => x[1]))) {
     if (/^(is|has)-/.test(cls)) continue;
-    const o = ownerOf(cls);
-    if (o === null) add('error', `style.css 定义了未登记的类 .${cls}（写进 meta.classes 或改名）`);
-    else if (o !== id && o !== '*') add('warn', `style.css 改了别的组件的类 .${cls}（${o}）`);
+    if (ownerOf(cls) === null) add('error', `style.css 定义了未登记的类 .${cls}（写进 meta.classes 或改名）`);
   }
+  for (const [cls, o] of restyled(cssNoUrls, id)) add('warn', `style.css 改了别的组件的类 .${cls}（${o}）`);
   const demoSelectors = c.demoCss.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\{[^{}]*\}/g, ',').split(',').map((x) => x.trim()).filter((x) => x && !x.startsWith('@') && !/^(from|to|\d+%)$/.test(x));
   for (const sel of new Set(demoSelectors)) if (/\.[a-z]/.test(sel) && !/\.g-/.test(sel)) add('error', `demo.css 的选择器要落在 g- 类上：${sel}`);
   const skin = c.skin.replace(/\/\*[\s\S]*?\*\//g, '');
@@ -119,9 +172,13 @@ for (const id of ids) {
   for (const name of scriptIcons(c.js + c.demoJs)) if (!hasIcon(name)) add('error', `脚本声明的图标不存在：${name}`);
   for (const name of new Set([...(c.js + c.demoJs).matchAll(/CH\.icon\('([a-z0-9-]+)'/g)].map((x) => x[1]))) if (!scriptIcons(c.js + c.demoJs).has(name)) add('error', `脚本用了 CH.icon('${name}') 但没在 /* icons: */ 里声明`);
   const text = html.replace(/<[^>]+>/g, ' ') + JSON.stringify(m);
-  for (const [bad, good] of BANNED) if (text.includes(bad)) add('warn', `用词“${bad}”→“${good}”`);
-  if (/[一-鿿][A-Za-z0-9]|[A-Za-z0-9][一-鿿]/.test(html.replace(/<[^>]+>|\{\{[^}]+\}\}|&[a-z]+;/g, ' ').replace(/[A-Za-z0-9]+\.[A-Za-z]+/g, ''))) {
-    const sample = html.replace(/<[^>]+>|\{\{[^}]+\}\}/g, ' ').match(/.{0,6}(?:[一-鿿][A-Za-z0-9]|[A-Za-z0-9][一-鿿]).{0,6}/);
+  // 依据等级 is the Hub's name for a claim's grade of evidence (the console's 性质与依据等级), a field's name, not a word for a source.
+  const worded = text.replaceAll('依据等级', '');
+  for (const [bad, good] of BANNED) if (worded.includes(bad)) add('warn', `用词“${bad}”→“${good}”`);
+  // A date is written without spaces (“12月7日 16:05”, “2026年12月”, as the session row's rule says): its numbers are not words.
+  const DATE = /\d{4}年|\d{1,2}月(?:\d{1,2}日)?|\d{1,2}日/g;
+  if (/[一-鿿][A-Za-z0-9]|[A-Za-z0-9][一-鿿]/.test(html.replace(/<[^>]+>|\{\{[^}]+\}\}|&[a-z]+;/g, ' ').replace(/[A-Za-z0-9]+\.[A-Za-z]+/g, '').replace(DATE, ' '))) {
+    const sample = html.replace(/<[^>]+>|\{\{[^}]+\}\}/g, ' ').replace(DATE, ' ').match(/.{0,6}(?:[一-鿿][A-Za-z0-9]|[A-Za-z0-9][一-鿿]).{0,6}/);
     add('warn', `中文与英文或数字之间少空格：“${sample?.[0]?.trim()}”`);
   }
   if (!c.card) add('info', '没有 card.html，目录里用第一个示例');
