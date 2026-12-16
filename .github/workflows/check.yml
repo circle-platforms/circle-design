@@ -4,6 +4,8 @@ on:
   push:
     branches: [main]
   pull_request:
+  # The merge queue waits for these checks on the commit that would become main.
+  merge_group:
   # release.yml runs these same checks on a version tag before it publishes anything.
   workflow_call:
 
