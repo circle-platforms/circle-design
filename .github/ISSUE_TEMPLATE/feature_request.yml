@@ -1,0 +1,24 @@
+name: Feature request
+description: Something the library should offer that it does not offer today.
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem
+      description: Which page of which product needs it, and what gets in the way today? Describe the situation, not the solution.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What you would like
+      description: If an existing component could do it with a new form, say which, or why it cannot.
+    validations:
+      required: true
+  - type: checkboxes
+    id: implement
+    attributes:
+      label: Implementation
+      options:
+        - label: I am willing to implement this myself.

@@ -1,0 +1,52 @@
+name: pages
+
+# Publishes the gallery (node build.mjs, the static site/) to https://circle-platforms.github.io/circle-design/.
+# Pull requests build the site and stop there. A push to main also deploys it, once Pages is set to GitHub Actions
+# in the repository settings. A manual run deploys from main too.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# The IBM Plex font packages (development only) bring IBM's telemetry tool; this turns it off, as check.yml does.
+env:
+  IBM_TELEMETRY_DISABLED: 'true'
+
+# A newer push to a pull request replaces the run of the older one. Runs on main share one group, so deployments never
+# overlap: a waiting deployment gives way to a newer one, and a running one is never cancelled.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: node build.mjs
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    permissions:
+      pages: write
+      id-token: write
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
