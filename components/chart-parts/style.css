@@ -127,3 +127,16 @@ details.ch-figure-tableview[open] > summary { margin-bottom: var(--space-2); }
   .ch-legend-item::before, .ch-charttip-row::before { forced-color-adjust: none; }
   .ch-figure-span { fill: CanvasText; }
 }
+
+/* Written on a server (figureSwitch() in markup.ts), the switch between the figure and its numbers: two icons in one track at the end of the card's head. */
+.ch-figure-views { display: inline-flex; flex: none; gap: 2px; margin-left: auto; padding: 2px; border-radius: var(--radius-md); background: var(--surface-sunken); box-shadow: inset 0 0 0 1px var(--line-hairline); }
+.ch-figure-view { position: relative; display: inline-grid; place-items: center; width: 28px; height: 24px; border-radius: var(--radius-sm); color: var(--text-tertiary); cursor: pointer; transition: color var(--dur-fast) var(--ease-standard), background-color var(--dur-base) var(--ease-standard), box-shadow var(--dur-base) var(--ease-standard); }
+.ch-figure-view > input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+.ch-figure-view:hover { color: var(--text-primary); }
+.ch-figure-view:has(:checked) { color: var(--text-primary); background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--focus-ring); }
+.ch-figure-view:has(:focus-visible) { outline: 2px solid var(--focus-ring); outline-offset: 1px; }
+.ch-card:has(.ch-figure-views [value="chart"]:checked) .ch-figure-tableview.is-switched { display: none; }
+.ch-card:has(.ch-figure-views [value="table"]:checked) .ch-figure:has(> .is-switched) > :not(.ch-figure-head, .is-switched) { display: none; }
+.ch-card:has(.ch-figure-views) .ch-figure > :not(.ch-figure-head) { animation: ch-rise var(--dur-base) var(--ease-enter) both; }
+.ch-figure-tableview.is-switched { align-self: stretch; }
+@media (forced-colors: active) { .ch-figure-view:has(:checked) { outline: 1px solid Highlight; outline-offset: -1px; } }

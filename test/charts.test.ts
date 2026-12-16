@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { h, toHtml } from '../lib/markup.ts';
-import { chart, curve, parts, pointText, timeline } from '../components/chart-parts/markup.ts';
+import { chart, curve, figureSwitch, parts, partsBox, pointText, timeline } from '../components/chart-parts/markup.ts';
 import { stat, stats } from '../components/stat/markup.ts';
 
 const fmt = (n: number) => n.toLocaleString('en-US');
@@ -69,8 +69,36 @@ test('a timeline: one row a step, a span or a dot, a link where the step has a p
 
 test('parts: a segment a part by its count, the legend with the values, the same as a table', () => {
   const out = toHtml(parts({ title: '检查项结果', tableLabel: '以表格查看', format: fmt, head: ['状态', '数量'], rows: [{ name: '正确', value: 3, s: 'pass' }, { name: '未知', value: 0, s: 'muted' }, { name: '错误', value: 1, s: 'fail' }] }));
-  assert.match(out, /<svg class="ch-parts ch-parts--svg" viewBox="0 0 100 8" preserveAspectRatio="none" role="img" aria-label="检查项结果"><rect class="ch-parts-seg" data-s="pass" x="0" y="0" width="75" height="8"><title>3 正确<\/title><\/rect><rect class="ch-parts-seg" data-s="fail" x="75" y="0" width="25" height="8">/);
+  assert.match(out, /<svg class="ch-parts ch-parts--svg" role="img" aria-label="检查项结果"><svg x="0%" width="75%" height="8"><rect class="ch-parts-seg" data-s="pass" width="100%" height="8"><title>3 正确<\/title><\/rect><\/svg><svg x="75%" width="25%" height="8"><rect class="ch-parts-seg" data-s="fail" width="100%" height="8">/);
   assert.match(out, /<li class="ch-legend-item" data-s="muted">未知 <b>0<\/b><\/li>/);
+});
+
+test('a parts box: the bar and its legend without a figure; the part nothing is known of is hollow in both', () => {
+  const out = toHtml(partsBox({ title: '检查结果', format: fmt, rows: [{ name: '通过', value: 1, s: 'pass' }, { name: '没有结果', value: 1, s: 'muted', hollow: true }] }));
+  assert.match(out, /^<div class="ch-parts-box"><svg class="ch-parts ch-parts--svg" role="img" aria-label="检查结果">/);
+  assert.match(out, /<rect class="ch-parts-seg is-hollow" data-s="muted"/);
+  assert.match(out, /<li class="ch-legend-item is-hollow" data-s="muted">没有结果 <b>1<\/b><\/li>/);
+  assert.doesNotMatch(out, /<figure|<details/);
+});
+
+test('a parts bar: a part of one in hundreds is still drawn, and the parts fill the bar', () => {
+  const widths = (values: number[]) => [...toHtml(partsBox({ title: 'P', format: fmt, rows: values.map((value, i) => ({ name: `n${i}`, value, s: 'pass' })) })).matchAll(/<svg x="[\d.]+%" width="([\d.]+)%"/g)].map((m) => Number(m[1]));
+  assert.deepEqual(widths([498, 1, 0, 1]), [97, 1.5, 1.5]);
+  assert.deepEqual(widths([3, 1]), [75, 25]);
+  assert.deepEqual(widths([0, 0]), []);
+});
+
+test('a switched figure: two radio buttons in the card\'s head choose between the plot and the table, which has no summary of its own', async () => {
+  const out = toHtml(figureSwitch({ name: 'calls', label: '显示方式', chart: '图表', table: '表格' }));
+  assert.match(out, /^<div class="ch-figure-views" role="radiogroup" aria-label="显示方式">/);
+  assert.equal(count(out, /<input type="radio" name="calls"/g), 2);
+  assert.match(out, /value="chart" checked/);
+  assert.doesNotMatch(out, /value="table" checked/);
+  const figure = toHtml(chart({ ...words, kind: 'bar', title: 'T', switched: true, points: [{ label: 'a', values: [1] }], series: [{ name: 'n' }] }));
+  assert.match(figure, /<div class="ch-figure-tableview is-switched"><div class="ch-table-wrap">/);
+  assert.doesNotMatch(figure, /<summary>/);
+  const { cssFor } = await import('../lib/render.mjs');
+  assert.doesNotMatch(cssFor(['chart-parts']), /\.ch-figure-switch \{[^}]*background/, 'the switch script.js builds keeps the segmented control\'s look');
 });
 
 test('stats: a name, the value with its unit, a note; a value without a reading is drawn quiet', () => {
