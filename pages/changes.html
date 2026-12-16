@@ -311,6 +311,7 @@
   <div class="g-change"><span class="g-change-was">侧栏底部的账户只是一行字</span><span class="g-change-now">navigation() 的 me 可以带 href 和 title（0.21.0）：账户有自己的页面时，名字和角色是一个链接；不给时不变</span></div>
   <div class="g-change"><span class="g-change-was">字体用系统自带的：SF Pro 与苹方、Segoe UI 与微软雅黑，中文由 Circle CJK 缩到 92%，不带字体文件，各平台长得不一样</span><span class="g-change-now">字体是 IBM Plex Sans、IBM Plex Sans SC 和 IBM Plex Mono（所有者 2026-12-09 定，0.9.0）：文件随包发布，按字符范围分片，页面用到哪片才下载哪片；中文同样缩到 92%；系统字体留作下载完之前的后备</span></div>
   <div class="g-change"><span class="g-change-was">文字规则在旧规范的“文字”一节</span><span class="g-change-now">搬成基础里的“用语”一页，规范只在这里改</span></div>
+  <div class="g-change"><span class="g-change-was">勾选两条再比较版本要脚本：控制台不用脚本，只能用“从 / 到”两个下拉选择（“领先于代码”里这一行，所有者 2026-12-16 定为以后再说，理由是勾选要脚本）</span><span class="g-change-now">版本记录补上 versionPicks()（0.21.1）：整个版本记录是一个 GET 表单，每个版本前一个勾选框，勾上的行只靠 CSS 就有区域色淡底，列表下面是“比较知识版本”和提示“勾选两个版本再比较”；服务器收到的不是两个版本时把同一页写回来，刚才勾的仍然勾着，提示的位置换成失败色、role="alert" 的一句话（problem）。不用脚本；versionCompare() 照旧可用，控制台改不改用由所有者定</span></div>
 </div>
 
 <h2>字体：IBM Plex（所有者 2026-12-09 定）</h2>

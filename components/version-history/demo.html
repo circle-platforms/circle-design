@@ -79,6 +79,14 @@
   {{case version-history/console}}
 </demo>
 
+<demo title="控制台：勾选两条比较，不用脚本" note="由 versionPicks() 生成：整个版本记录是一个 GET 表单，每个版本前一个勾选框，勾上的行用区域色淡底（只靠 CSS）；列表下面是“比较知识版本”和一句提示。服务器收到的正好是两个版本时打开比较结果" layout="stack" surface="2">
+  {{case version-history/picks}}
+</demo>
+
+<demo title="控制台：勾选的不是两条" note="服务器收到的不是两个版本时，同一页写回来：刚才勾的仍然勾着，提示的位置换成失败色的一句话，说明勾了几个、怎么改" layout="stack" surface="2">
+  {{case version-history/picks-problem}}
+</demo>
+
 <demo title="Circle 工作台：版本记录" note="详情里的“版本记录”：最新的是第 1 次更改；点一条打开那次的内容，更早的不在这里显示" layout="stack" surface="2">
   <div class="ch-versions ch-versions--plain">
     <ol class="ch-versions-list" aria-label="版本记录">

@@ -1,5 +1,6 @@
 // 版本记录, as the console writes it: the versions from the newest down, the way to earlier ones and, without script, the
-// form that compares two of them. Words come from the caller; this file holds no wording.
+// form that compares two of them (from and to as two selects, or two ticked versions). Words come from the caller; this
+// file holds no wording.
 import { cx, h, icon, type Child, type El } from '../../lib/markup.ts';
 import { btnClass } from '../button/markup.ts';
 import { selectBox } from '../text-field/markup.ts';
@@ -58,6 +59,54 @@ export function versionCompare(p: {
     pick(p.from),
     pick(p.to),
     h('button', { type: 'submit', class: btnClass({ size: 'sm' }) }, icon(COMPARE, { size: 14 }), p.submit));
+}
+
+export interface VersionPickItem extends VersionItem {
+  /** The value the form sends for this version when it is ticked. */
+  value: string;
+  /** The pick box's name for assistive technology (选择 知识版本 4). */
+  pickLabel: string;
+  /** Ticked when the page is written: the server sends the page back with the versions that were ticked. */
+  picked?: boolean;
+}
+
+// Lucide's circle-alert.
+const ALERT = '<circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/>';
+
+/**
+ * Comparing two versions by ticking them, without script: the whole history is a GET form (ch-versions--picks). Each
+ * version has a pick box named name with its value; a ticked row gets the picked background from CSS alone. Under the
+ * list are the link to the earlier ones, then the button that compares and, beside it, the hint. The server compares
+ * when exactly two arrive; otherwise it writes the page again with the ticked versions picked and problem in the hint's
+ * place (a role="alert" line in the failure colour). label names the list.
+ */
+export function versionPicks(p: {
+  action: string;
+  label: string;
+  name: string;
+  hidden?: Readonly<Record<string, string>>;
+  items: readonly VersionPickItem[];
+  older?: { href: string; label: Child };
+  submit: Child;
+  hint: Child;
+  problem?: Child;
+}): El {
+  return h('form', { class: 'ch-versions ch-versions--picks', method: 'get', action: p.action },
+    Object.entries(p.hidden ?? {}).map(([name, value]) => h('input', { type: 'hidden', name, value })),
+    h('ol', { class: 'ch-versions-list', 'aria-label': p.label }, p.items.map((item) => h('li', { class: cx('ch-versions-item', item.current && 'is-current') },
+      h('label', { class: 'ch-versions-pick' }, h('input', { type: 'checkbox', name: p.name, value: item.value, 'aria-label': item.pickLabel, checked: item.picked || undefined })),
+      h('span', { class: 'ch-versions-rail', 'aria-hidden': 'true' }, h('span', { class: 'ch-versions-dot' })),
+      h('div', { class: 'ch-versions-body' },
+        h('div', { class: 'ch-versions-head' },
+          item.href === undefined ? h('span', { class: 'ch-versions-what' }, item.what) : h('a', { class: 'ch-versions-what', href: item.href }, item.what),
+          item.state),
+        h('span', { class: 'ch-versions-who' }, item.who))))),
+    p.older === undefined ? null : h('a', { class: 'ch-versions-older', href: p.older.href }, p.older.label),
+    h('div', { class: 'ch-versions-submit' },
+      h('button', { type: 'submit', class: btnClass({ size: 'sm' }) }, icon(COMPARE, { size: 14 }), p.submit),
+      p.problem === undefined
+        ? h('span', { class: 'ch-versions-hint' }, p.hint)
+        : h('span', { class: 'ch-versions-hint is-problem', role: 'alert' }, icon(ALERT, { size: 13 }), p.problem)));
 }
 
 /** The class of a version history for products that write their own elements: plain has no pick boxes (an entry's own
