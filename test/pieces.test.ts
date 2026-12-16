@@ -429,3 +429,13 @@ test('the sidebar\'s foot: the account is a link when it has a page', () => {
   assert.match(toHtml(navigation({ ...base, me: { initials: 'a', name: 'admin', role: '管理员', href: '/me', title: '设置', out: '' } })), /<a class="ch-nav-me" href="\/me" title="设置"><span class="ch-nav-name">admin<\/span><small>管理员<\/small><\/a>/);
   assert.match(toHtml(navigation({ ...base, me: { initials: 'a', name: 'admin', role: '管理员', out: '' } })), /<span class="ch-nav-me"><span class="ch-nav-name">/);
 });
+
+test('a secret: masked and read-only from the start, its buttons named, the plain value only where no script runs', async () => {
+  const { secretField, secretOnce } = await import('../components/secret-field/markup.ts');
+  const out = toHtml(secretField({ id: 't', label: '访问令牌', value: 'a"b', show: '显示令牌', copy: '复制令牌', facts: ['只用于连接客户端'], unscripted: 'a"b' }));
+  assert.match(out, /<input id="t" type="password" readonly(="")? value="a&quot;b" autocomplete="off" spellcheck="false" aria-describedby="t-facts">/);
+  assert.match(out, /<button type="button" class="ch-secret-toggle" aria-pressed="false" aria-label="显示令牌">/);
+  assert.match(out, /class="ch-copy" aria-label="复制令牌" data-copy-target="#t"/);
+  assert.match(out, /<noscript>a(&quot;|")b<\/noscript><\/div>$/);
+  assert.match(toHtml(secretOnce('只显示这一次')), /^<p class="ch-secret-once" role="note"><svg[^]*<span>只显示这一次<\/span><\/p>$/);
+});

@@ -55,6 +55,19 @@ test('a curve breaks where nobody has a reading and names the gap; with no readi
   assert.match(none, /<p>没有样本<\/p><ul><li>异常退出 · 3:00<\/li><\/ul>/);
 });
 
+test('a curve of one series writes its latest value at the line end, in the room it leaves for it; several series do not', () => {
+  const base = { title: '堆已用', tableLabel: '以表格查看', unknown: '未知', max: 4, ticks: [0, 2, 4], tick: String, value: (v: number) => `${v} GB`, empty: h('p', null, '没有样本'), labels: ['0:00', '1:00', '2:00'], xLabels: [[0, '0:00'], [2, '2:00']] as const };
+  const label = /<text class="ch-figure-label" x="([\d.]+)" y="[\d.]+" text-anchor="(start|end)">([^<]*)<\/text>/g;
+  const ends = (html: string) => [...html.matchAll(label)].map(([, x, anchor, text]) => ({ x: Number(x), anchor, text }));
+  const [whole] = ends(toHtml(curve({ ...base, series: [{ name: '堆', values: [1, 2, 3] }] })));
+  assert.equal(whole.text, '3 GB');
+  assert.equal(whole.anchor, 'start');
+  assert.ok(whole.x + 4 * 6.9 <= 360, 'the value stays inside the drawing');
+  const [cut] = ends(toHtml(curve({ ...base, series: [{ name: '堆', values: [1, 2, null] }] })));
+  assert.deepEqual([cut.text, cut.anchor], ['2 GB', 'end'], 'the latest reading, not the missing one');
+  assert.equal(ends(toHtml(curve({ ...base, series: [{ name: '堆', values: [1, 2, 3] }, { name: '上限', values: [4, 4, 4] }] }))).length, 0);
+});
+
 test('a timeline: one row a step, a span or a dot, a link where the step has a page', () => {
   const t0 = Date.UTC(2026, 11, 11, 2);
   const out = toHtml(timeline({ title: '执行过程', tableLabel: '以表格查看', time: () => '时间', empty: null,

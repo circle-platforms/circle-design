@@ -22,3 +22,7 @@
     <li><span class="g-secret-name">测试床 · 登录密码</span><span class="ch-secret-tail g-secret-tail">{{i key-round 13}}•••••••• 已加密</span><span class="g-secret-meta">张三 · 11-20 更新</span></li>
   </ul>
 </demo>
+
+<demo title="控制台的写法" note="由 markup.ts 生成：遮住的只读输入框、显示按钮和复制按钮；没有脚本时在 noscript 里给出原值" layout="stack">
+  {{case secret-field/console}}
+</demo>
