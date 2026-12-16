@@ -65,7 +65,6 @@
 <h2>组件库领先于代码的地方（保留，待所有者定）</h2>
 <p>左边是代码现在的样子，右边是组件库的设计。</p>
 <div class="g-change-list">
-  <div class="g-change"><span class="g-change-was">图表下面“以表格查看”折叠框</span><span class="g-change-now">标题行右侧 [图表 | 表格] 切换</span></div>
   <div class="g-change"><span class="g-change-was">曲线线尾不写数</span><span class="g-change-now">线尾写最新值</span></div>
   <div class="g-change"><span class="g-change-was">导航搜索框的 ⌘K 提示一直显示，Windows 上也写 ⌘K</span><span class="g-change-now">获得焦点时让位，Windows 写 Ctrl K</span></div>
   <div class="g-change"><span class="g-change-was">一次分享给一位成员，精确输入用户名</span><span class="g-change-now">多人选择，带建议列表</span></div>
@@ -82,6 +81,7 @@
 <h2>这一轮定下的（2026-12-13）</h2>
 <p>所有者 2026-12-13 交代按最优的方式定下这些问题并实现（“按照你认为的最优方式优化和实现”）。上面“领先于代码”里这一轮定下的移到这里，写明怎么定的；各处的改动写在“组件库成为两个产品界面的来源”里，标 0.20.0。</p>
 <div class="g-change-list">
+  <div class="g-change"><span class="g-change-was">图表下面“以表格查看”折叠框；组件库的设计是标题行右侧 [图表 | 表格] 切换</span><span class="g-change-now">按组件库的设计（0.21.0）：服务端写出的图用 figureSwitch() 和图的 switched，切换在卡片标题行的最右侧，不用脚本；不写 switched 的图照旧用折叠框</span></div>
   <div class="g-change"><span class="g-change-was">代码里没有结构化数据树（json-view）：工具调用的参数、输入和接口返回在技术详情里是整块原文</span><span class="g-change-now">不用树，保留代码块：这些块照技术详情和工具调用的规则整块原样显示；结构化数据的说明写明两个产品现在都不用它</span></div>
 </div>
 
