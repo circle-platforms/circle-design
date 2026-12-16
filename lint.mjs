@@ -175,7 +175,8 @@ for (const id of ids) {
   // 依据等级 is the Hub's name for a claim's grade of evidence (the console's 性质与依据等级), a field's name, not a word for a source.
   const worded = text.replaceAll('依据等级', '');
   for (const [bad, good] of BANNED) if (worded.includes(bad)) add('warn', `用词“${bad}”→“${good}”`);
-  // A date is written without spaces (“12月7日 16:05”, “2026年12月”, as the session row's rule says): its numbers are not words.
+  // A Chinese date takes no spaces (“12月7日”, “2026年12月”): its numbers are not words. Which date format a page uses is the
+  // wording page's question, recorded in pages/changes.html, not this check's.
   const DATE = /\d{4}年|\d{1,2}月(?:\d{1,2}日)?|\d{1,2}日/g;
   if (/[一-鿿][A-Za-z0-9]|[A-Za-z0-9][一-鿿]/.test(html.replace(/<[^>]+>|\{\{[^}]+\}\}|&[a-z]+;/g, ' ').replace(/[A-Za-z0-9]+\.[A-Za-z]+/g, '').replace(DATE, ' '))) {
     const sample = html.replace(/<[^>]+>|\{\{[^}]+\}\}/g, ' ').replace(DATE, ' ').match(/.{0,6}(?:[一-鿿][A-Za-z0-9]|[A-Za-z0-9][一-鿿]).{0,6}/);
