@@ -326,6 +326,8 @@
   <div class="g-change"><span class="g-change-was">服务端写出的分段条是一个拉伸的 SVG，段与段之间没有间隔，没有结果的一段也不能画成空心</span><span class="g-change-now">每一段是一个按占比定宽的视口（0.21.0）：间隔和空心的边在任何宽度下都是原来的像素；单独的分段条是 partsBar()，加图例是 partsBox()，没有结果的一段写 hollow，图例跟着空心；占比再小的一段也至少画出一点，不会看不见。parts() 写出的 SVG 随之改变</span></div>
   <div class="g-change"><span class="g-change-was">控制台的会话行在中等宽度下把次数和结果挤在一起，窄屏时几项的先后不定</span><span class="g-change-now">会话行（控制台）分三档（0.21.0）：宽时四列，760 到 1180 像素时次数移到标题下面，更窄时依次是标题、次数和时间、结果；表头改用 --t-head</span></div>
   <div class="g-change"><span class="g-change-was">侧栏底部的账户只是一行字</span><span class="g-change-now">navigation() 的 me 可以带 href 和 title（0.21.0）：账户有自己的页面时，名字和角色是一个链接；不给时不变</span></div>
+  <div class="g-change"><span class="g-change-was">令牌框没有标记函数，控制台的样式里也没有它和复制按钮</span><span class="g-change-now">补上 secretField() 和 secretOnce()（0.21.0）：在服务端写好，默认遮住；显示、遮回和复制由产品的脚本做，不开脚本时给出调用方写的内容；控制台的清单加上令牌框和复制按钮</span></div>
+  <div class="g-change"><span class="g-change-was">服务端写出的单系列曲线线尾不写数</span><span class="g-change-now">curve() 只有一个系列时在线尾写最新值（0.21.0），绘图区右边按字宽让出位置；最后一段没有读数时写在最后一个读数旁边；几个系列的不变</span></div>
   <div class="g-change"><span class="g-change-was">字体用系统自带的：SF Pro 与苹方、Segoe UI 与微软雅黑，中文由 Circle CJK 缩到 92%，不带字体文件，各平台长得不一样</span><span class="g-change-now">字体是 IBM Plex Sans、IBM Plex Sans SC 和 IBM Plex Mono（所有者 2026-12-09 定，0.9.0）：文件随包发布，按字符范围分片，页面用到哪片才下载哪片；中文同样缩到 92%；系统字体留作下载完之前的后备</span></div>
   <div class="g-change"><span class="g-change-was">文字规则在旧规范的“文字”一节</span><span class="g-change-now">搬成基础里的“用语”一页，规范只在这里改</span></div>
 </div>
