@@ -65,17 +65,26 @@
 <h2>组件库领先于代码的地方（保留，待所有者定）</h2>
 <p>左边是代码现在的样子，右边是组件库的设计。</p>
 <div class="g-change-list">
-  <div class="g-change"><span class="g-change-was">曲线线尾不写数</span><span class="g-change-now">线尾写最新值</span></div>
-  <div class="g-change"><span class="g-change-was">导航搜索框的 ⌘K 提示一直显示，Windows 上也写 ⌘K</span><span class="g-change-now">获得焦点时让位，Windows 写 Ctrl K</span></div>
   <div class="g-change"><span class="g-change-was">一次分享给一位成员，精确输入用户名</span><span class="g-change-now">多人选择，带建议列表</span></div>
-  <div class="g-change"><span class="g-change-was">批量操作条在表格上方，没有全选</span><span class="g-change-now">全选框，操作条浮在列表底部</span></div>
   <div class="g-change"><span class="g-change-was">搜索只做子串匹配，没有结果写“无结果”</span><span class="g-change-now">拼音首字母、分组标题</span></div>
-  <div class="g-change"><span class="g-change-was">表单在服务器端检查；令牌明文显示一次；文件夹用文本框填路径；面包屑换行</span><span class="g-change-now">浏览器端逐项检查；令牌默认遮住、可临时显示；文件夹树选位置；面包屑中间收成“…”</span></div>
+  <div class="g-change"><span class="g-change-was">文件夹用文本框填路径</span><span class="g-change-now">文件夹树选位置</span></div>
+  <div class="g-change"><span class="g-change-was">批量操作条在表格上方</span><span class="g-change-now">操作条浮在列表底部</span></div>
   <div class="g-change"><span class="g-change-was">版本比较用“从 / 到”两个下拉；知识条目表窄于 760 像素折叠</span><span class="g-change-now">勾选两条再比较；数据表格窄于 560 像素折叠</span></div>
-  <div class="g-change"><span class="g-change-was">悬停提示：工作台 300 毫秒，控制台立即出现</span><span class="g-change-now">0.45 秒</span></div>
-  <div class="g-change"><span class="g-change-was">时长写“12.4s / 1m 4s”</span><span class="g-change-now">“12.4 秒 / 1 分 4 秒”</span></div>
-  <div class="g-change"><span class="g-change-was">工作台会话里没有任务清单（write_todos 的步骤在概览“计划”里）</span><span class="g-change-now">任务清单组件：删掉，或并入计划</span></div>
   <div class="g-change"><span class="g-change-new">代码里没有</span><span class="g-change-now">会话时间线、事件泳道、活动记录、结果矩阵、悬停名片、时间线、引用标注、迷你图、排行条、热力图、分布图、插图、按钮组、组合框、占位、日历、页内导航，以及七个动效组件</span></div>
+</div>
+
+<h2>这一轮定下的（2026-12-16）</h2>
+<p>所有者 2026-12-16 在决定清单里定下，看过示例后同意实现。产品代码要跟上的写在“代码要跟上规范的地方”。</p>
+<div class="g-change-list">
+  <div class="g-change"><span class="g-change-was">导航搜索框的 ⌘K 提示一直显示，Windows 上也写 ⌘K</span><span class="g-change-now">采用：聚焦或有内容时隐去，Windows 写 Ctrl K</span></div>
+  <div class="g-change"><span class="g-change-was">悬停提示：工作台 300 毫秒，控制台立即出现</span><span class="g-change-now">采用：两个产品都悬停约 0.45 秒出现，键盘聚焦时立即出现</span></div>
+  <div class="g-change"><span class="g-change-was">时长写“12.4s / 1m 4s”</span><span class="g-change-now">采用：中文界面写“12.4 秒 / 1 分 4 秒”（用语页）；终端照旧</span></div>
+  <div class="g-change"><span class="g-change-was">令牌明文显示一次</span><span class="g-change-now">采用：默认遮住，可临时显示，旁边是复制按钮（secret-field）</span></div>
+  <div class="g-change"><span class="g-change-was">面包屑换行</span><span class="g-change-now">采用：放不下时保留第一层和最后两层，中间收成“…”</span></div>
+  <div class="g-change"><span class="g-change-was">表单只在服务器端检查</span><span class="g-change-now">采用：浏览器端逐项提示，服务器的检查照旧是准；不开脚本时不变</span></div>
+  <div class="g-change"><span class="g-change-was">曲线线尾不写数</span><span class="g-change-now">采用：单个系列线尾写最新值，几个系列写名字</span></div>
+  <div class="g-change"><span class="g-change-was">表格没有全选</span><span class="g-change-now">采用：表头的全选框，勾一部分时半选；操作条的位置以后再说</span></div>
+  <div class="g-change"><span class="g-change-was">工作台会话里没有任务清单（write_todos 的步骤在概览“计划”里）；组件库有“任务清单”组件</span><span class="g-change-now">并入计划：删掉任务清单组件（todo-list），步骤只用“计划”显示</span></div>
 </div>
 
 <h2>这一轮定下的（2026-12-13）</h2>
@@ -88,6 +97,14 @@
 <h2>代码要跟上规范的地方</h2>
 <p>左边是代码现在的样子（出处写在括号里），右边是规范的要求。</p>
 <div class="g-change-list">
+  <div class="g-change"><span class="g-change-was">控制台导航搜索框的提示一直写 ⌘K（html.ts）</span><span class="g-change-now">聚焦或有内容时隐去，Windows 写 Ctrl K</span></div>
+  <div class="g-change"><span class="g-change-was">悬停提示：工作台 300 毫秒，控制台立即出现</span><span class="g-change-now">悬停约 0.45 秒，键盘聚焦立即</span></div>
+  <div class="g-change"><span class="g-change-was">控制台和工作台中文界面的时长写“12.4s / 1m 4s”</span><span class="g-change-now">“12.4 秒 / 1 分 4 秒”</span></div>
+  <div class="g-change"><span class="g-change-was">控制台签发令牌后明文显示一次</span><span class="g-change-now">secret-field：默认遮住，可临时显示，可复制</span></div>
+  <div class="g-change"><span class="g-change-was">控制台的面包屑放不下时换行</span><span class="g-change-now">中间收成“…”</span></div>
+  <div class="g-change"><span class="g-change-was">控制台表单只在提交后由服务器检查</span><span class="g-change-now">浏览器端逐项提示，服务器照旧是准</span></div>
+  <div class="g-change"><span class="g-change-was">控制台曲线线尾不写数</span><span class="g-change-now">单个系列写最新值</span></div>
+  <div class="g-change"><span class="g-change-was">控制台表格的勾选没有全选</span><span class="g-change-now">表头全选框，部分勾选时半选</span></div>
   <div class="g-change"><span class="g-change-was">控制台 9 处写“暂无数据”（overview.ts、tasks.ts、spaces.ts、health.ts、runs-pages.ts、knowledge-pages.ts）</span><span class="g-change-now">读不到时写“未知”，并写缺什么</span></div>
   <div class="g-change"><span class="g-change-was">运行详情“过程”页签的时间是原始 ISO 串（runs-pages.ts）</span><span class="g-change-now">“今天 10:24 / 昨天 / 10-30”，悬停看完整时间</span></div>
   <div class="g-change"><span class="g-change-was">工作台知识分享写“分享到团队…”（i18n/zh-CN/knowledge.ts）</span><span class="g-change-now">“分享到公共空间…”，与控制台和术语表一致</span></div>
