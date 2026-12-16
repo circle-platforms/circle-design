@@ -1,5 +1,8 @@
 .ch-reqs { display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; container-type: inline-size; }
 .ch-reqs > li + li { box-shadow: inset 0 1px 0 var(--line-hairline); }
+/* In a card or the detail pane: a row's own inset hangs outside, so its mark and the hairlines line up with the title above. */
+.ch-reqs--flush { margin-inline: -10px; }
+.ch-reqs--flush > li + li { box-shadow: none; background: linear-gradient(var(--line-hairline), var(--line-hairline)) center top / calc(100% - 20px) 1px no-repeat; }
 
 .ch-req { border-radius: var(--radius-md); }
 .ch-req > summary {
