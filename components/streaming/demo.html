@@ -8,7 +8,7 @@
   </div>
 </demo>
 
-<demo title="几种结束方式" note="完成后转为普通回复；停下保留已写出的部分，写“✖ 已中断”；出错是一行失败色的原因，点开看详情和下一步" layout="stack">
+<demo title="几种结束方式" note="完成后转为普通回复；停下保留已写出的部分，写“✖ 已中断”；出错时完整写出原因，下面是要检查什么和能做什么，箭头打开端点的原话" layout="stack">
   <div class="ch-stream" data-state="streaming" aria-busy="true">
     <div class="ch-stream-text"><p>刷新令牌过期时有两条路径会进入 <code>refreshSession()</code>：一条来自定时续期，另一条来自<span class="ch-stream-caret" aria-hidden="true"></span></p></div>
     <div class="ch-stream-bar"><span class="ch-stream-ring" aria-hidden="true"></span><span class="ch-stream-status">等待重试中（网络错误）2/10 · 9.6 秒</span></div>
@@ -19,23 +19,24 @@
     <p class="ch-stream-note">本地对话已暂停 · 远端状态未确认</p>
   </div>
   <div class="ch-stream" data-state="error">
-    <details class="ch-stream-fail" role="alert" aria-label="操作失败">
-      <summary><span class="ch-stream-cause">✖ 无法连接到模型端点</span>{{i chevron-right 13 ch-stream-chev}}</summary>
+    <div class="ch-stream-fail" role="alert" aria-atomic="false" aria-label="操作失败">
+      <div class="ch-stream-fail-line"><p class="ch-stream-cause">✖ 无法连接到模型端点</p><button type="button" class="ch-icon-btn ch-icon-btn--sm" aria-label="错误详情" aria-expanded="false" aria-controls="sf-said" interestfor="sf-t1">{{i chevron-right 13 ch-stream-chev}}</button></div><div popover="hint" id="sf-t1" class="ch-tooltip">错误详情</div>
       <div class="ch-stream-fail-body">
-        <pre class="ch-stream-detail">fetch failed: ECONNRESET</pre>
+        <pre class="ch-stream-detail" id="sf-said" hidden>fetch failed: ECONNRESET</pre>
         <p class="ch-stream-hint">请检查网络连接、VPN、HTTPS_PROXY / HTTP_PROXY 代理配置，以及连接配置中的 API 地址是否可达。</p>
-        <div class="ch-stream-acts"><button type="button" class="ch-btn ch-btn--secondary ch-btn--sm">返回输入框</button><button type="button" class="ch-btn ch-btn--secondary ch-btn--sm">检查连接配置</button></div>
+        <div class="ch-stream-acts"><button type="button" class="ch-btn ch-btn--secondary ch-btn--sm">继续对话</button><button type="button" class="ch-btn ch-btn--secondary ch-btn--sm">检查连接配置</button></div>
       </div>
-    </details>
+    </div>
     <span class="ch-stream-copy"><button type="button" class="ch-copy" aria-label="复制错误详情"><span class="ch-copy-marks">{{i copy 14 ch-copy-idle}}{{i check 14 ch-copy-done}}</span></button></span>
   </div>
 </demo>
 
-<demo title="按钮开合的失败行" note="产品自己开合时，失败行的头是按钮：样子不变，箭头跟着 aria-expanded 转" layout="stack">
+<demo title="没有更多内容的失败行" note="端点没说别的：原因和网址完整写出，没有箭头；限额用完时只给“继续对话”" layout="stack">
   <div class="ch-stream" data-state="error">
-    <div class="ch-stream-fail" role="alert" aria-label="操作失败">
-      <button type="button" class="ch-stream-fail-head" aria-expanded="true" aria-controls="sf-btn-body"><span class="ch-stream-cause">✖ 无法连接到模型端点</span>{{i chevron-right 13 ch-stream-chev}}</button>
-      <div class="ch-stream-fail-body" id="sf-btn-body"><pre class="ch-stream-detail">fetch failed: ECONNRESET</pre></div>
+    <div class="ch-stream-fail" role="alert" aria-atomic="false" aria-label="操作失败">
+      <div class="ch-stream-fail-line"><p class="ch-stream-cause">✖ Usage limit reached · your ChatGPT plan, or Circle's limit within it · Manage usage: <a href="https://chatgpt.com/settings/usage" target="_blank" rel="noreferrer">https://chatgpt.com/settings/usage</a></p></div>
+      <div class="ch-stream-fail-body"><div class="ch-stream-acts"><button type="button" class="ch-btn ch-btn--secondary ch-btn--sm">继续对话</button></div></div>
     </div>
+    <span class="ch-stream-copy"><button type="button" class="ch-copy" aria-label="复制错误详情"><span class="ch-copy-marks">{{i copy 14 ch-copy-idle}}{{i check 14 ch-copy-done}}</span></button></span>
   </div>
 </demo>
