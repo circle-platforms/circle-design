@@ -64,8 +64,16 @@ Do not open a public issue for a vulnerability. See [SECURITY.md](SECURITY.md).
 
 circle-design is open source today, and the people behind it may later offer it under commercial terms as well, next to the open-source version. So that this stays possible without asking every contributor again, every contribution (code, tests, documentation, design, translations, synthetic samples) is accepted on the terms below. There is no separate form to sign: submitting a contribution means you accept them.
 
-You confirm that you have the right to submit the contribution under the licenses of this repository. If it includes work by others, say so in the pull request and name the license it comes under.
+### License to the project
 
-### License
+You keep the copyright in your contribution. By submitting it you grant qingshanfeihu, the Circle project and any person or organization that later takes over the maintenance of circle-design (together, the project owner) a perpetual, worldwide, non-exclusive, royalty-free, irrevocable copyright license, with the right to sublicense through several tiers, to reproduce, prepare derivative works of, publicly display, publicly perform, distribute and otherwise use your contribution and derivative works of it, under the Apache License 2.0, under CC BY 4.0, or under any other terms the project owner chooses, including commercial, proprietary and dual-license terms.
+
+You also grant the project owner and every recipient of circle-design a patent license on the terms of section 3 of the Apache License 2.0 for the patent claims you can license that your contribution infringes by itself or combined with circle-design.
+
+You confirm that you may grant these rights: if your employer or anyone else holds rights in your work, you have their permission or they have waived those rights. If the contribution includes work by others, say so in the pull request and name the license it comes under. These terms do not transfer your copyright, and they do not oblige the project owner to use your contribution.
+
+If you cannot agree to these terms, do not submit the contribution.
+
+## License
 
 circle-design's code is released under the [Apache License 2.0](LICENSE). The written design specifications (the rules, wording and explanations in the pages, CONVENTIONS.md and the components' meta.json) derive from circle-hub's original design specification under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), as [NOTICE](NOTICE) says. A contribution is released under the license of the part it changes, in addition to the terms above. The Circle and circle-hub names and logos are trademarks that no license here covers. The icons are Lucide's, under the ISC License (`vendor/lucide/LICENSE`).
