@@ -24,25 +24,32 @@
 /* Stopped: the words stay; lines under them say so. */
 .ch-stream-note { margin: 0; font: var(--t-small); color: var(--text-tertiary); }
 
-/* Failed: one line with the cause in the failure colour; opened, what the endpoint said and what to do next. */
+/* Failed: the cause in the failure colour, read whole: it wraps and is never cut. Under it what to check and what can be
+   done; the arrow after the cause is there only when the endpoint said more, and opens those words. */
 .ch-stream[data-state="error"] { flex-direction: row; align-items: flex-start; gap: 4px; }
 .ch-stream-fail { flex: 1; min-width: 0; }
 .ch-stream-fail > :is(summary, .ch-stream-fail-head) { display: flex; align-items: center; gap: 7px; width: fit-content; max-width: 100%; min-height: 28px; padding: 0 6px; margin-left: -6px; border-radius: var(--radius-sm); list-style: none; cursor: pointer; transition: background-color var(--dur-fast) var(--ease-standard); }
 .ch-stream-fail > summary::-webkit-details-marker { display: none; }
-/* The head can be a button when the product opens the failure itself: the same line, its arrow turned by aria-expanded. */
+/* The earlier form, whose whole head opens the line, as a summary or a button: for products that have not moved to
+   ch-stream-fail-line. */
 .ch-stream-fail-head { border: 0; background: transparent; font: inherit; text-align: start; color: inherit; }
 .ch-stream-fail > :is(summary, .ch-stream-fail-head):hover { background: var(--surface-hover); }
 .ch-stream-fail > :is(summary, .ch-stream-fail-head):focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 1px; }
-.ch-stream-cause { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--status-fail-text); font: var(--t-small); }
+.ch-stream-cause { min-width: 0; max-height: 180px; margin: 0; overflow: auto; overflow-wrap: anywhere; white-space: pre-wrap; color: var(--status-fail-text); font: var(--t-small); }
+/* The line's text is not a button, so that it can be selected and its addresses opened; the arrow is a button of its own. */
+.ch-stream-fail-line { display: flex; align-items: flex-start; gap: 4px; min-width: 0; }
+.ch-stream-fail-line > .ch-stream-cause { padding: 4px 0; }
+:is(.ch-stream-cause, .ch-stream-detail) a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 .ch-stream-chev { flex: none; width: 13px; height: 13px; color: var(--text-tertiary); transition: rotate var(--dur-base) var(--ease-standard); }
-.ch-stream-fail:is([open], :has(> .ch-stream-fail-head[aria-expanded="true"])) .ch-stream-chev { rotate: 90deg; }
+.ch-stream-fail:is([open], :has(> .ch-stream-fail-head[aria-expanded="true"])) .ch-stream-chev,
+.ch-stream-fail-line > [aria-expanded="true"] .ch-stream-chev { rotate: 90deg; }
 .ch-stream-fail::details-content { interpolate-size: allow-keywords; overflow: clip; transition: block-size var(--dur-slow) var(--ease-standard), content-visibility var(--dur-slow); transition-behavior: allow-discrete; }
 /* Opening shows the content at once (a transition would keep it hidden until the next frame); only closing keeps it
    visible while the height runs out. */
 .ch-stream-fail[open]::details-content { transition-property: block-size; }
 .ch-stream-fail:not([open])::details-content { block-size: 0; }
 .ch-stream-fail-body { display: flex; flex-direction: column; gap: 8px; padding: 6px 0 4px; }
-.ch-stream-detail { margin: 0; padding: 8px 10px; border-radius: var(--radius-sm); background: var(--surface-sunken); color: var(--text-secondary); font: var(--t-code-small); white-space: pre-wrap; overflow-wrap: anywhere; }
+.ch-stream-detail { max-height: 180px; margin: 0; overflow: auto; padding: 8px 10px; border-radius: var(--radius-sm); background: var(--surface-sunken); color: var(--text-secondary); font: var(--t-code-small); white-space: pre-wrap; overflow-wrap: anywhere; }
 .ch-stream-hint { margin: 0; font: var(--t-small); color: var(--text-secondary); }
 .ch-stream-acts { display: flex; flex-wrap: wrap; gap: 8px; }
 .ch-stream-copy { flex: none; }

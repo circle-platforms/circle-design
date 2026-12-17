@@ -47,6 +47,12 @@ CH.stream = (el) => {
 
 CH.init('.ch-stream', (el) => {
   el.addEventListener('click', (e) => {
+    const more = e.target.closest('.ch-stream-fail-line > [aria-controls]');
+    const said = more && document.getElementById(more.getAttribute('aria-controls'));
+    if (said) {
+      said.hidden = !said.hidden;
+      more.setAttribute('aria-expanded', String(!said.hidden));
+    }
     if (e.target.closest('[data-ch-stream-stop]')) el.dispatchEvent(new CustomEvent('ch-stop', { bubbles: true }));
   });
 });

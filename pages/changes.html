@@ -328,6 +328,7 @@
   <div class="g-change"><span class="g-change-was">侧栏底部的账户只是一行字</span><span class="g-change-now">navigation() 的 me 可以带 href 和 title（0.21.0）：账户有自己的页面时，名字和角色是一个链接；不给时不变</span></div>
   <div class="g-change"><span class="g-change-was">令牌框没有标记函数，控制台的样式里也没有它和复制按钮</span><span class="g-change-now">补上 secretField() 和 secretOnce()（0.21.1）：在服务端写好，默认遮住；显示、遮回和复制由产品的脚本做，不开脚本时给出调用方写的内容；控制台的清单加上令牌框和复制按钮</span></div>
   <div class="g-change"><span class="g-change-was">服务端写出的单系列曲线线尾不写数</span><span class="g-change-now">curve() 只有一个系列时在线尾写最新值（0.21.1），绘图区右边按字宽让出位置；最后一段没有读数时写在最后一个读数旁边；几个系列的不变</span></div>
+  <div class="g-change"><span class="g-change-was">失败行的原因只占一行，放不下时截断，展开也不补全；展开后总是“返回输入框”和“检查连接配置”两个按钮</span><span class="g-change-now">原因完整写出，自动换行，网址可以点开（0.21.2）；箭头单独是一个按钮，只在端点还说了别的内容时才有；要检查什么和能做什么不折叠，按钮按原因给，限额、余额和网络问题给“继续对话”。新类名 STREAM_PARTS.failLine；原来整行可点的写法（failHead、details）留着，只是原因不再截断</span></div>
   <div class="g-change"><span class="g-change-was">字体用系统自带的：SF Pro 与苹方、Segoe UI 与微软雅黑，中文由 Circle CJK 缩到 92%，不带字体文件，各平台长得不一样</span><span class="g-change-now">字体是 IBM Plex Sans、IBM Plex Sans SC 和 IBM Plex Mono（所有者 2026-12-09 定，0.9.0）：文件随包发布，按字符范围分片，页面用到哪片才下载哪片；中文同样缩到 92%；系统字体留作下载完之前的后备</span></div>
   <div class="g-change"><span class="g-change-was">文字规则在旧规范的“文字”一节</span><span class="g-change-now">搬成基础里的“用语”一页，规范只在这里改</span></div>
 </div>
