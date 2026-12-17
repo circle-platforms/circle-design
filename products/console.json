@@ -61,6 +61,6 @@
     "session-row",
     "client-mark",
     "requirement-row",
-    "timeline"
+    "timeline", "copy-button", "secret-field"
   ]
 }

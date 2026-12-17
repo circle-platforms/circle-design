@@ -716,13 +716,6 @@
           "brief": "Circle 用“更新计划”给自己列的几步：做完的、正在做的、还没开始的，在工作台右侧概览的“进行中”里显示。计划模式下，Circle 先把计划写成文档，再问接下来怎么做。"
         },
         {
-          "id": "todo-list",
-          "name": "任务清单",
-          "en": "Task list",
-          "products": "w",
-          "brief": "固定在回复下方的清单，3 / 6，完成时描线"
-        },
-        {
           "id": "permission-request",
           "name": "权限请求",
           "en": "Permission request",

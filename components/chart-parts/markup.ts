@@ -233,9 +233,11 @@ export interface Curve extends FigureText {
   unknown: string;
   empty: Child;
 }
-const CW = 360, CH = 148, CL = 44, CR = 12, CT = 16, CB = 22;
+const CW = 360, CH = 148, CL = 44, CR0 = 12, CT = 16, CB = 22;
 /** The narrowest stretch with no reading that still has room for the word. */
 const GAP_WORD_WIDTH = 32;
+/** About how wide a label is drawn: Chinese at the full 12 px, the rest at 6.9. */
+const labelWidth = (text: string): number => [...text].reduce((width, char) => width + (/[\u2e80-\uffef]/.test(char) ? 12 : 6.9), 0);
 
 function gaps(series: readonly CurveSeries[], count: number): [number, number][] {
   const out: [number, number][] = [];
@@ -248,7 +250,7 @@ function gaps(series: readonly CurveSeries[], count: number): [number, number][]
   return out;
 }
 
-/** A line that may break, with readouts and a table like chart()'s. */
+/** A line that may break, with readouts and a table like chart()'s. A single series writes its latest value at the line's end. */
 export function curve(input: Curve): El {
   const lineLegend = input.series.length < 2 ? null : legend(input.series.map((s) => ({ name: s.name, s: s.s })), true);
   const fallback = input.table ? tableView(input.tableLabel, input.title, input.table.head, input.table.rows, input.table.numeric, input.legible, input.switched) : null;
@@ -257,6 +259,11 @@ export function curve(input: Curve): El {
     return h('figure', { class: figureClass(input) }, head(input, lineLegend), input.empty,
       moments.length ? h('ul', null, moments.map((mark) => h('li', null, `${mark.label} · ${input.labels[mark.index]}`))) : null, fallback);
   }
+  const only = input.series.length === 1 ? input.series[0].values : null, latest = only?.findLastIndex((value) => value !== null) ?? -1;
+  const end = latest === -1 ? null : input.value(only![latest]!);
+  // The plot gives up the room the value takes after the line, when the line reaches the plot's end.
+  const atEdge = end !== null && latest === input.labels.length - 1;
+  const CR = atEdge ? Math.ceil(labelWidth(end)) + 12 : CR0;
   const pw = CW - CL - CR, ph = CH - CT - CB, count = input.labels.length, every = input.hoverEvery ?? 1;
   const X = (i: number) => CL + (count <= 1 ? 0 : i / (count - 1) * pw), Y = (v: number) => CT + ph - Math.min(v, input.max) / input.max * ph;
   const f = (value: number) => value.toFixed(1);
@@ -279,6 +286,8 @@ export function curve(input: Curve): El {
   });
   const pins = (input.points ?? []).map((point) => [h('circle', { class: 'ch-lines-pin', cx: f(X(point.index)), cy: f(Y(point.value)), r: 4 }), h('text', { class: 'ch-lines-mark-label', x: f(X(point.index)), y: CT - 6, 'text-anchor': 'end' }, point.label)]);
   const axis = input.xLabels.map(([index, text], i, all) => h('text', { class: 'ch-figure-tick', x: f(X(index)), y: CH - 6, 'text-anchor': i === 0 ? 'start' : i === all.length - 1 ? 'end' : 'middle' }, text));
+  // A line that stops before the plot's end writes its value before the dot, clear of the band that follows.
+  const last = end === null ? null : h('text', { class: 'ch-figure-label', x: f(X(latest) + (atEdge ? 8 : -8)), y: f(Y(only![latest]!) + (atEdge ? 4 : -8)), 'text-anchor': atEdge ? 'start' : 'end' }, end);
   const hits: El[] = [], tips: Readout[] = [];
   for (let start = 0, slot = 0; start < count; start += every, slot++) {
     const stop = Math.min(count, start + every), mid = Math.min(count - 1, start + Math.floor(every / 2));
@@ -293,7 +302,7 @@ export function curve(input: Curve): El {
   }
   return h('figure', { class: figureClass(input), 'data-chart': '' },
     head(input, lineLegend),
-    h('div', { class: 'ch-figure-body' }, h('div', { class: 'ch-figure-plot' }, h('svg', svgAttrs(CW, CH, input.title, 'group'), grid, bands, h('g', { class: 'ch-lines' }, lines), marks, pins, axis, hits), readouts(tips, true))),
+    h('div', { class: 'ch-figure-body' }, h('div', { class: 'ch-figure-plot' }, h('svg', svgAttrs(CW, CH, input.title, 'group'), grid, bands, h('g', { class: 'ch-lines' }, lines), last, marks, pins, axis, hits), readouts(tips, true))),
     fallback);
 }
 
