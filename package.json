@@ -26,6 +26,10 @@
       "types": "./dist/lib/base.d.ts",
       "default": "./dist/lib/base.js"
     },
+    "./audit": {
+      "types": "./dist/lib/audit.d.ts",
+      "default": "./dist/lib/audit.js"
+    },
     "./components/*": {
       "types": "./dist/components/*/markup.d.ts",
       "default": "./dist/components/*/markup.js"
@@ -41,6 +45,7 @@
       "default": "./dist/icons.js"
     },
     "./tokens.json": "./tokens.json",
+    "./conformance.json": "./dist/conformance.json",
     "./fonts.css": "./dist/fonts.css",
     "./fonts-index": {
       "types": "./dist/fonts-index.d.ts",
@@ -54,6 +59,7 @@
     "lint": "node lint.mjs",
     "check": "node check.mjs",
     "test": "node --test \"test/*.test.ts\"",
+    "test:browser": "node --test \"test/browser/*.test.ts\"",
     "typecheck": "tsc -p tsconfig.json",
     "package": "node pack.mjs"
   },

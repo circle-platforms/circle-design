@@ -3,6 +3,7 @@
 .ch-agents-head { display: flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 6px 0 10px; color: var(--text-primary); font-weight: 500; }
 .ch-agents-head > .ch-i { flex: none; width: 14px; height: 14px; color: var(--text-tertiary); }
 .ch-agents-title { display: flex; align-items: baseline; gap: 8px; min-width: 0; overflow: hidden; white-space: nowrap; }
+.ch-agents-title > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .ch-agents-title > small { min-width: 0; overflow: hidden; text-overflow: ellipsis; font: var(--t-caption); font-weight: 400; color: var(--text-tertiary); }
 .ch-agents-acts { display: inline-flex; gap: 2px; flex: none; margin-left: auto; }
 .ch-agents-list { display: flex; flex-direction: column; padding: 2px 6px 6px; }

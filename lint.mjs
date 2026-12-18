@@ -1,6 +1,7 @@
 // Checks every component against the library's rules. node lint.mjs [id ...]
 import { catalog, builtIds, loadComponent, demos, scriptIcons, syntaxError, loadCases, hasCase } from './lib/render.mjs';
 import { hasIcon } from './lib/icons.mjs';
+import { SHARED, THIRD_PARTY } from './lib/conformance.mjs';
 import { readFileSync, existsSync } from 'node:fs';
 
 // The components each product takes (products/*.json): rules that hold only where a product loads the styles.
@@ -12,21 +13,8 @@ await loadCases();
 const known = new Map(cat.items.map((i) => [i.id, i]));
 const only = process.argv.slice(2);
 const ids = only.length ? only : builtIds();
-const SHARED = new Set(['ch-gradtext', 'ch-m-rise', 'ch-m-pop', 'ch-m-swap', 'ch-m-emph', 'ch-m-grow-y', 'ch-m-grow-x', 'ch-m-drawline', 'ch-m-fade', 'ch-m-flash', 'ch-m-stagger', 'ch-m-sheen', 'ch-m-pulse', 'ch-m-blip', 'ch-m-draw', 'ch-i', 'ch-meta', 'ch-mono', 'ch-num', 'ch-time', 'ch-visually-hidden', 'ch-dot', 'ch-dot--pass', 'ch-dot--fail', 'ch-dot--warn', 'ch-dot--info', 'ch-dot--pending', 'ch-float', 'ch-logo', 'ch-hubmark', 'ch-spinning', 'ch-replaying', 'area-knowledge', 'area-workflow', 'area-task', 'area-alert']);
 const MOTION = new Set(['rise', 'pop', 'swap', 'fade', 'out', 'glide', 'slide', 'expand', 'reorder', 'page', 'press', 'count', 'grow', 'line', 'flash', 'blip', 'draw', 'pulse', 'sheen', 'caret', 'progress', 'sweep', 'beam', 'ring', 'orbit', 'drape', 'floor']);
 const BANNED = [['共享给我的', '与我共享'], ['出处', '来源'], ['依据', '来源'], ['可见范围', '分享'], ['授权', '分享'], ['提交共享', '分享到团队'], ['添加条目', '新建'], ['已核验', '已验证'], ['未核验', '待验证'], ['修订引文', '更新了来源'], ['目录', '文件夹'], ['种类', '类型'], ['继承自上级', '同文件夹设置'], ['暂无数据', '说清楚这里会出现什么'], ['等待你', '等待处理'], ['你的', '我的 / 不写主语'], ['请稍候', '等待××中 / 正在××'], ['加载中...', '正在××']];
-
-// A component's skin (skin.css) is how it draws a third-party widget a product puts inside it, whose own rules are
-// unlayered: the workbench's sheet ends with the skins, outside its layers, so they can win. Each selector starts from
-// one of the component's own classes; the only other classes a skin may name are the widgets' own, listed here one by
-// one with what they are. A name not listed is an error, and style.css never takes these.
-const THIRD_PARTY = new Map([
-  ['shadow-root-host', "Monaco: the element whose shadow root holds the editor's context menu"],
-  ['suggest-widget', "Monaco: the editor's suggest list"],
-  ['xterm', 'xterm: the terminal'],
-  ['xterm-helper-textarea', 'xterm: the textarea that takes the keyboard'],
-  ['xterm-viewport', 'xterm: the scrolling viewport behind the rows'],
-]);
 
 const owner = new Map();
 const report = [];
@@ -135,7 +123,7 @@ for (const id of ids) {
   for (const sel of new Set(skin.replace(/\{[^{}]*\}/g, ',').split(',').map((x) => x.trim()).filter(Boolean))) {
     const first = sel.split(/\s*[\s>+~]\s*/)[0];
     if (![...first.matchAll(/\.(-?[a-z][a-z0-9_-]*)/g)].some((x) => ownerOf(x[1]) === id)) add('error', `skin.css 的选择器要从本组件的类开始：${sel}`);
-    for (const [, cls] of sel.matchAll(/\.(-?[a-z][a-z0-9_-]*)/g)) if (ownerOf(cls) !== id && !THIRD_PARTY.has(cls)) add('error', `skin.css 用了 .${cls}：只能是本组件的类，或 lint.mjs 的第三方名单里的类`);
+    for (const [, cls] of sel.matchAll(/\.(-?[a-z][a-z0-9_-]*)/g)) if (ownerOf(cls) !== id && !THIRD_PARTY.has(cls)) add('error', `skin.css 用了 .${cls}：只能是本组件的类，或 lib/conformance.mjs 的第三方名单里的类`);
   }
 
   for (const [f, code] of [['script.js', c.js], ['demo.js', c.demoJs]]) { const e = code && syntaxError(code); if (e) add('error', `${f} 语法错误：${e}`); }
