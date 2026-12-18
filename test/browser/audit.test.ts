@@ -51,6 +51,14 @@ test('text-overflow: a label running past its button', async () => {
   assert.deepEqual(rules(result), ['text-overflow button.ch-btn']);
 });
 
+test('text-overflow: a space a kept-space line wraps at hangs past its box and is not text past it; a word that runs past still is', async () => {
+  // pre-wrap keeps the space at a soft wrap at the end of the line, past the box: it draws nothing
+  const hanging = await audit('<div class="ch-card" style="width:21ch;font:12px monospace;white-space:pre-wrap;overflow-wrap:anywhere">export async function refresh(token: string) {</div>');
+  assert.deepEqual(rules(hanging), []);
+  const word = await audit('<div class="ch-card" style="width:60px;font:12px monospace;white-space:pre-wrap">a_word_too_long_for_its_box and more</div>');
+  assert.deepEqual(rules(word), ['text-overflow div.ch-card']);
+});
+
 test('cut-off: text a box hides without an ellipsis, but not one it ends with an ellipsis or lets scroll', async () => {
   const cut = await audit('<div class="ch-card" style="width:80px;overflow:hidden;white-space:nowrap">text that the box cuts off</div>');
   assert.deepEqual(rules(cut), ['cut-off div.ch-card']);

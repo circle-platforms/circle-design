@@ -233,15 +233,24 @@ export function auditPage(options: AuditOptions): AuditResult {
     if (!node.textContent?.trim()) continue;
     const parent = node.parentElement;
     if (!parent || !shownSet.has(parent)) continue;
-    range.selectNodeContents(node);
+    // Where white-space keeps the spaces, one at a soft wrap hangs past the line's end (pre-wrap) and draws nothing:
+    // there only what is not a space is measured, so a code line wrapped at a space is not text past its box
+    const content = node.textContent;
+    const pieces = /^(pre|pre-wrap|break-spaces)$/.test(getComputedStyle(parent).whiteSpace)
+      ? Array.from(content.matchAll(/\S+/g), (m) => [m.index ?? 0, (m.index ?? 0) + m[0].length])
+      : [[0, content.length]];
     // A loop, not Math.min(...lines): a long text node has more lines than a call takes arguments
     const text = { left: Infinity, right: -Infinity, top: Infinity, bottom: -Infinity };
-    for (const line of range.getClientRects()) {
-      if (line.width <= 0 || line.height <= 0) continue;
-      text.left = Math.min(text.left, line.left);
-      text.right = Math.max(text.right, line.right);
-      text.top = Math.min(text.top, line.top);
-      text.bottom = Math.max(text.bottom, line.bottom);
+    for (const [start, end] of pieces) {
+      range.setStart(node, start);
+      range.setEnd(node, end);
+      for (const line of range.getClientRects()) {
+        if (line.width <= 0 || line.height <= 0) continue;
+        text.left = Math.min(text.left, line.left);
+        text.right = Math.max(text.right, line.right);
+        text.top = Math.min(text.top, line.top);
+        text.bottom = Math.max(text.bottom, line.bottom);
+      }
     }
     if (text.left === Infinity) continue;
     // Glyph boxes reach past a tight line by up to about a third of the font: that hides nothing.
