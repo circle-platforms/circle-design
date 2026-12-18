@@ -67,7 +67,7 @@
     "@ibm/plex-mono": "2.5.0",
     "@ibm/plex-sans": "2.0.0",
     "@ibm/plex-sans-sc": "1.1.0",
-    "playwright": "1.64.0",
+    "playwright": "1.66.0",
     "typescript": "5.9.3"
   }
 }
