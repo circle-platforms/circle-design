@@ -59,11 +59,12 @@
   87.5% { box-shadow: -3.5px -3.5px 22px -7px var(--glow-a), 3.5px 3.5px 22px -7px var(--glow-b); }
 }
 
-/* One line when empty; the text grows with its content up to 180 px, then scrolls inside the well. */
+/* One line when empty; the text grows with its content up to 180 px, then scrolls inside the well. A frame may start it
+   taller (--composer-input-min: the new session page's 92 px). */
 .ch-composer-input {
   display: block;
   width: 100%;
-  min-height: 22px;
+  min-height: var(--composer-input-min, 22px);
   max-height: 158px;
   margin: 0;
   padding: 0;

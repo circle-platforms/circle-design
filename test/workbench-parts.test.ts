@@ -172,3 +172,52 @@ test('a row of panes outside a split\'s grid, and the side pane laid out in it: 
   assert.match(demo, /class="ch-split-side is-over g-split-side"/);
   assert.doesNotMatch(demo + read('components/split-pane/demo.css'), /g-split-row|g-split-doc/);
 });
+
+test('the workbench\'s frame is the library\'s: its root\'s states, a 52 px top bar with one rule under it, the right-hand column\'s row', async () => {
+  const wb = await import('../components/workbench-shell/markup.ts');
+  assert.equal(wb.wbClass(), 'ch-wb');
+  assert.equal(wb.wbClass({ navFolded: true, drawerFolded: true }), 'ch-wb is-nav-folded is-drawer-folded');
+  assert.equal(wb.wbClass({ navOpen: true, drawerOpen: true, full: true, windowButtons: true }), 'ch-wb ch-wb--window-buttons is-nav-open is-drawer-open is-full');
+  assert.equal(wb.wbComposeClass({ home: true }), 'ch-wb-compose ch-wb-compose--home');
+  assert.equal(wb.wbPageClass({ embedded: true }), 'ch-wb-page ch-wb-page--embedded');
+  const parts = wb.WB_PARTS as Record<string, string>;
+  for (const [key, name] of Object.entries({ overview: 'ch-wb-overview', mode: 'ch-wb-mode', modes: 'ch-wb-modes', headStart: 'ch-wb-head-start', sideChrome: 'ch-wb-side-chrome', welcome: 'ch-wb-welcome', welcomeFiles: 'ch-wb-welcome-files', wherePath: 'ch-wb-where-path', home: 'ch-wb-home', page: 'ch-wb-page', catalogs: 'ch-wb-catalogs', brandButton: 'ch-wb-brand-button' })) assert.equal(parts[key], name, key);
+  // The note that left the grid to the product is gone
+  assert.doesNotMatch(read('components/workbench-shell/markup.ts'), /grid stays the product's/);
+  const css = cssFor(['workbench-shell', 'composer']);
+  // Its height is its parent's, not the viewport's; the head row 52 px, one hairline under the head
+  assert.match(rule(css, '.ch-wb')!, /--wb-h: 100%; --wb-head-h: 52px;/);
+  assert.match(rule(css, '.ch-wb-layout')!, /grid-template-rows: var\(--wb-head-h\) minmax\(0, 1fr\); height: 100%;/);
+  assert.match(css, /\n\.ch-wb-head \{ container: ch-wb-head \/ inline-size; [^}]*height: var\(--wb-head-h\);[^}]*box-shadow: inset 0 -1px 0 var\(--line-hairline\); \}/);
+  assert.doesNotMatch(read('components/workbench-shell/style.css'), /height: 48px|top: 48px|48px minmax/);
+  assert.equal(rule(css, '.ch-wb:has(.ch-split-handle.is-dragging) .ch-wb-layout'), 'transition: none;');
+  // The head's start keeps its room; the drawer buttons narrow and never wrap
+  assert.equal(rule(css, '.ch-wb-head-start'), 'display: flex; flex: 1 1 100px; align-items: center; gap: 8px; min-width: 100px;');
+  assert.match(rule(css, '.ch-wb-modes')!, /flex: 1 1 auto;[^}]*overflow-x: auto; overflow-y: hidden; scrollbar-width: none;/);
+  assert.match(css, /@container ch-wb-head \(width < 1120px\) \{ \.ch-wb-modes > \.ch-icon-btn \{ max-width: 29px; \} \}/);
+  assert.match(css, /\.ch-wb-modes > \.ch-icon-btn \{ max-width: 23px; \}/);
+  // The window's buttons: the side column's first row as tall as the head, the two move the window, the head starts after them
+  assert.equal(rule(css, '.ch-wb-side-chrome'), 'flex: none; height: 12px;');
+  assert.equal(rule(css, '.ch-wb--window-buttons .ch-wb-side-chrome'), 'height: var(--wb-head-h);');
+  assert.match(css, /\.ch-wb--window-buttons :is\(\.ch-wb-side-chrome, \.ch-wb-head\) \{ -webkit-app-region: drag; app-region: drag; \}/);
+  assert.equal(rule(css, '.ch-wb--window-buttons.is-nav-folded .ch-wb-head'), 'padding-left: var(--wb-buttons-w);');
+  // The right-hand column: the overview's 380 px, the mode the rest; the full view
+  assert.equal(rule(css, '.ch-wb-overview'), 'flex: none; width: var(--inspector-width); min-width: 0; min-height: 0;');
+  assert.equal(rule(css, '.ch-wb-overview.is-over'), 'flex: 1 1 auto; width: 100%;');
+  assert.equal(rule(css, '.ch-wb-mode'), 'display: flex; flex: 1 1 0; flex-direction: column; min-width: 0; min-height: 0;');
+  assert.match(css, /\.ch-wb\.is-full \.ch-wb-main \{ grid-column: 2 \/ -1; grid-row: 3; \}/);
+  // Pages: the welcome, the new session page and its tall box, a page and its embedded form, a catalog's grid
+  assert.match(rule(css, '.ch-wb-welcome')!, /gap: 19px; min-width: 0; padding: 75px 10px 65px;/);
+  assert.match(rule(css, '.ch-wb-where-path')!, /direction: rtl;/);
+  assert.equal(rule(css, '.ch-wb-compose--home'), '--composer-input-min: 92px; width: min(680px, 100%); margin: 0 auto; padding: 8px 28px 48px;');
+  assert.match(css, /min-height: var\(--composer-input-min, 22px\);/);
+  assert.equal(rule(css, '.ch-wb-page'), 'flex: 1; min-width: 0; min-height: 0; padding: 32px 36px 60px; overflow: auto;');
+  assert.equal(rule(css, '.ch-wb-page.ch-wb-page--embedded'), 'flex: none; padding: 0; overflow: visible;');
+  assert.equal(rule(css, '.ch-wb-catalogs'), 'display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 27px; min-height: 420px;');
+  assert.match(rule(css, '.ch-wb-brand-button')!, /display: flex; flex: 1; align-items: center; gap: 8px;/);
+  // The gallery draws them with the parts, not with its own classes
+  const demo = read('components/workbench-shell/demo.html') + read('components/workbench-shell/card.html');
+  for (const name of ['ch-wb-overview', 'ch-wb-mode', 'ch-wb-modes', 'ch-wb-head-start', 'ch-wb-side-chrome', 'ch-wb-welcome', 'ch-wb-welcome-files', 'ch-wb-where-path', 'ch-wb-home', 'ch-wb-compose--home', 'ch-wb-page', 'ch-wb-page--embedded', 'ch-wb-catalogs', 'ch-wb-brand-button', 'ch-wb--window-buttons']) assert.match(demo, new RegExp(`class="(?:[^"]* )?${name}(?: [^"]*)?"`), name);
+  assert.doesNotMatch(demo + read('components/workbench-shell/demo.css'), /[\s".]g-wbs-(modes|welcome|files|path|folder|catalog-list|catalog(?![\w-]))/);
+  for (const page of ['show-circle', 'show-agents']) assert.match(read(`showcase/${page}.html`), /<nav class="ch-wb-modes" aria-label="工作抽屉">/);
+});

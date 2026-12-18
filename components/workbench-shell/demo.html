@@ -1,4 +1,4 @@
-<demo title="三种宽度" note="切换宽度：1000 时概览和抽屉不再并排，点右上角“概览”让它从右侧滑入，盖在会话上；700 时侧栏也不常驻，左上角按钮把它打开。宽的时候“概览”按钮开关这一栏，左上角或侧栏底部的按钮收起侧栏。Esc 或点遮罩关闭" layout="fill" grid="none">
+<demo title="三种宽度" note="工作台的窗口框架是组件库的（wbClass() 写状态）：顶栏 52 像素，下面一条细线横过会话和右侧；侧栏第一行留给窗口自己的按钮。切换宽度：1000 时概览和抽屉不再并排，点右上角“概览”让它从右侧滑入，盖在会话上；700 时侧栏也不常驻，左上角按钮把它打开。宽的时候“概览”按钮开关这一栏，左上角或侧栏底部的按钮收起侧栏。Esc 或点遮罩关闭" layout="fill" grid="none">
   <div class="g-wbs" data-g-wbs data-h="760">
     <div class="g-wbs-tools">
       <div class="ch-seg ch-seg--sm" role="radiogroup" aria-label="框架宽度" data-g-wbs-width>
@@ -12,6 +12,7 @@
       <div class="ch-wb-layout">
         <div class="ch-wb-nav" id="wbs-nav">
           <nav class="ch-wb-side" aria-label="导航">
+            <div class="ch-wb-side-chrome" aria-hidden="true"></div>
             <div class="ch-wb-side-top">
               <button type="button" class="ch-wb-sitem">{{i plus}}新会话</button>
               <a class="ch-wb-sitem" href="#">{{i messages-square}}我的机器人</a>
@@ -40,10 +41,10 @@
           </nav>
         </div>
         <header class="ch-wb-head">
-            <button type="button" class="ch-icon-btn ch-icon-btn--sm ch-wb-navbtn" data-ch-wb-open="nav" aria-controls="wbs-nav" aria-label="显示或隐藏侧边栏">{{i panel-left 16}}</button>
+            <div class="ch-wb-head-start"><button type="button" class="ch-icon-btn ch-icon-btn--sm ch-wb-navbtn" data-ch-wb-open="nav" aria-controls="wbs-nav" aria-label="显示或隐藏侧边栏">{{i panel-left 16}}</button>
             <button type="button" class="ch-wb-title" aria-haspopup="menu"><span class="ch-wb-title-text">补上刷新令牌过期的处理</span>{{i chevron-down 14}}</button>
-            <button type="button" class="ch-wb-where" aria-label="位置：circle-auth，分支 feature/login">{{i folder 13}}circle-auth{{i git-branch 13}}feature/login{{i chevron-down 12}}</button>
-            <span class="ch-wb-head-end"><nav class="g-wbs-modes" data-g-wbs-modes aria-label="工作抽屉"><button type="button" class="ch-icon-btn ch-toggle" aria-pressed="true" aria-label="概览 面板" data-value="overview" data-toggle="manual" data-ch-wb-open="drawer" aria-controls="wbs-drawer" interestfor="wbs-tb0">{{i layout-dashboard}}</button><div popover="hint" id="wbs-tb0" class="ch-tooltip ch-tooltip--below">概览</div><span class="ch-overview-sep" role="separator" aria-orientation="vertical"></span><button type="button" class="ch-icon-btn ch-toggle" aria-pressed="false" aria-label="文件 面板" data-value="files" interestfor="wbs-tb1">{{i folder}}</button><div popover="hint" id="wbs-tb1" class="ch-tooltip ch-tooltip--below">文件</div><button type="button" class="ch-icon-btn ch-toggle" aria-pressed="false" aria-label="改动 面板" data-value="changes" interestfor="wbs-tb2">{{i file-diff}}</button><div popover="hint" id="wbs-tb2" class="ch-tooltip ch-tooltip--below">改动</div><button type="button" class="ch-icon-btn ch-toggle" aria-pressed="false" aria-label="浏览器 面板" data-value="browser" interestfor="wbs-tb3">{{i globe}}</button><div popover="hint" id="wbs-tb3" class="ch-tooltip ch-tooltip--below">浏览器</div><button type="button" class="ch-icon-btn ch-toggle" aria-pressed="false" aria-label="子代理 面板" data-value="agents" interestfor="wbs-tb4">{{i bot}}</button><div popover="hint" id="wbs-tb4" class="ch-tooltip ch-tooltip--below">子代理</div><button type="button" class="ch-icon-btn ch-toggle" aria-pressed="false" aria-label="后台任务 面板，1 个任务运行中" data-value="jobs" interestfor="wbs-tb5">{{i activity}}<span class="ch-count" aria-hidden="true">1</span></button><div popover="hint" id="wbs-tb5" class="ch-tooltip ch-tooltip--below">后台任务</div><button type="button" class="ch-icon-btn ch-toggle" aria-pressed="false" aria-label="终端 面板" data-value="terminal" interestfor="wbs-tb6">{{i square-terminal}}</button><div popover="hint" id="wbs-tb6" class="ch-tooltip ch-tooltip--below">终端</div></nav></span>
+            <button type="button" class="ch-wb-where" aria-label="位置：circle-auth，分支 feature/login">{{i folder 13}}circle-auth{{i git-branch 13}}feature/login{{i chevron-down 12}}</button></div>
+            <span class="ch-wb-head-end"><nav class="ch-wb-modes" data-g-wbs-modes aria-label="工作抽屉"><button type="button" class="ch-icon-btn ch-toggle" aria-pressed="true" aria-label="概览 面板" data-value="overview" data-toggle="manual" data-ch-wb-open="drawer" aria-controls="wbs-drawer" interestfor="wbs-tb0">{{i layout-dashboard}}</button><div popover="hint" id="wbs-tb0" class="ch-tooltip ch-tooltip--below">概览</div><span class="ch-overview-sep" role="separator" aria-orientation="vertical"></span><button type="button" class="ch-icon-btn ch-toggle" aria-pressed="false" aria-label="文件 面板" data-value="files" interestfor="wbs-tb1">{{i folder}}</button><div popover="hint" id="wbs-tb1" class="ch-tooltip ch-tooltip--below">文件</div><button type="button" class="ch-icon-btn ch-toggle" aria-pressed="false" aria-label="改动 面板" data-value="changes" interestfor="wbs-tb2">{{i file-diff}}</button><div popover="hint" id="wbs-tb2" class="ch-tooltip ch-tooltip--below">改动</div><button type="button" class="ch-icon-btn ch-toggle" aria-pressed="false" aria-label="浏览器 面板" data-value="browser" interestfor="wbs-tb3">{{i globe}}</button><div popover="hint" id="wbs-tb3" class="ch-tooltip ch-tooltip--below">浏览器</div><button type="button" class="ch-icon-btn ch-toggle" aria-pressed="false" aria-label="子代理 面板" data-value="agents" interestfor="wbs-tb4">{{i bot}}</button><div popover="hint" id="wbs-tb4" class="ch-tooltip ch-tooltip--below">子代理</div><button type="button" class="ch-icon-btn ch-toggle" aria-pressed="false" aria-label="后台任务 面板，1 个任务运行中" data-value="jobs" interestfor="wbs-tb5">{{i activity}}<span class="ch-count" aria-hidden="true">1</span></button><div popover="hint" id="wbs-tb5" class="ch-tooltip ch-tooltip--below">后台任务</div><button type="button" class="ch-icon-btn ch-toggle" aria-pressed="false" aria-label="终端 面板" data-value="terminal" interestfor="wbs-tb6">{{i square-terminal}}</button><div popover="hint" id="wbs-tb6" class="ch-tooltip ch-tooltip--below">终端</div></nav></span>
           </header>
         <main class="ch-wb-main" aria-label="当前会话">
           <div class="ch-wb-convo">
@@ -62,7 +63,7 @@
         </main>
         <aside class="ch-wb-drawer" id="wbs-drawer" aria-label="概览">
           <button type="button" class="ch-icon-btn ch-icon-btn--sm ch-wb-close" data-ch-wb-close aria-label="关闭概览">{{i x 14}}</button>
-          <div class="ch-overview"><div class="ch-overview-list">
+          <div class="ch-split-row"><div class="ch-wb-overview"><div class="ch-overview"><div class="ch-overview-list">
               <details class="ch-overview-card" open>
                 <summary class="ch-overview-head">环境{{i chevron-down 14 ch-overview-chev}}</summary>
                 <div class="ch-overview-body">
@@ -99,7 +100,7 @@
                   <div class="ch-overview-row ch-changes-pr">{{i git-pull-request}}<span class="ch-overview-two"><button type="button" class="ch-overview-name ch-changes-title">Show the refresh error in the sign-in page</button><span class="ch-overview-sub">circle-auth #41 · 已合并</span></span><span class="ch-overview-end"><button type="button" class="ch-icon-btn ch-icon-btn--sm" aria-label="PR #41 的操作">{{i ellipsis-vertical 14}}</button></span></div>
                 </div>
               </details>
-            </div></div>
+            </div></div></div></div>
         </aside>
         <div class="ch-wb-scrim" aria-hidden="true"></div>
       </div>
@@ -108,7 +109,66 @@
   </div>
 </demo>
 
-<demo title="侧栏的几处" note="项目标题的按钮悬停时出现，它打开的菜单开着时一直显示（docs-site 的 ⋯ 菜单开着：按下的底色）；新会话页选了项目时，这个项目的标题行是按下的底色（is-target），直到第一条消息建立会话；扩展有状态时，会话列表和底部之间一条细线，下面每个扩展一行状态（ch-wb-side-status）；窄窗口把侧栏放进“导航”对话框时，侧栏右边不画线（ch-wb-nav--dialog）" layout="row" surface="1">
+<demo title="概览和打开的模式" note="右侧一栏（ch-wb-drawer）是一行（ch-split-row）：概览一栏（ch-wb-overview，380 像素），分隔线，打开的模式（ch-wb-mode）占其余的宽度；这一栏的宽度由产品写（--wb-drawer-w：概览显示时的 380 像素，加上分隔线调出的模式宽度）。切到“完整视图”（is-full）：模式占了会话的位置，会话只留输入框在下面。侧栏收起、窗口的按钮在窗口里时（macOS），顶栏从按钮后面开始" layout="fill" grid="none">
+  <div class="g-wbs" data-g-wbs data-h="560">
+    <div class="g-wbs-tools">
+      <div class="ch-seg ch-seg--sm" role="radiogroup" aria-label="视图" data-g-wbs-full>
+        <button type="button" role="radio" aria-checked="true" data-value="side">并排</button>
+        <button type="button" role="radio" aria-checked="false" data-value="full">完整视图</button>
+      </div>
+    </div>
+    <div class="g-wbs-view">
+      <div class="ch-wb ch-wb--window-buttons is-nav-folded g-wbs-app" data-vars="--wb-drawer-w:761px">
+      <div class="ch-wb-layout">
+        <div class="ch-wb-nav" id="wbm-nav">
+          <nav class="ch-wb-side" aria-label="导航">
+            <div class="ch-wb-side-chrome" aria-hidden="true"></div>
+            <div class="ch-wb-side-top"><button type="button" class="ch-wb-sitem">{{i plus}}新会话</button></div>
+            <div class="ch-wb-side-scroll"><a class="ch-wb-session" href="#" aria-current="page"><span class="ch-wb-session-name">补上刷新令牌过期的处理</span></a></div>
+          </nav>
+        </div>
+        <header class="ch-wb-head">
+          <div class="ch-wb-head-start"><button type="button" class="ch-icon-btn ch-icon-btn--sm ch-wb-navbtn" data-ch-wb-open="nav" aria-controls="wbm-nav" aria-label="显示或隐藏侧边栏">{{i panel-left 16}}</button><button type="button" class="ch-wb-title" aria-haspopup="menu"><span class="ch-wb-title-text">补上刷新令牌过期的处理</span>{{i chevron-down 14}}</button><button type="button" class="ch-wb-where" aria-label="位置：circle-auth，分支 feature/login">{{i folder 13}}circle-auth{{i git-branch 13}}feature/login{{i chevron-down 12}}</button></div>
+          <span class="ch-wb-head-end"><nav class="ch-wb-modes" aria-label="工作抽屉"><button type="button" class="ch-icon-btn ch-toggle" data-toggle="manual" aria-pressed="true" aria-label="概览 面板">{{i layout-dashboard}}</button><span class="ch-overview-sep" role="separator" aria-orientation="vertical"></span><button type="button" class="ch-icon-btn ch-toggle" data-toggle="manual" aria-pressed="false" aria-label="文件 面板">{{i folder}}</button><button type="button" class="ch-icon-btn ch-toggle" data-toggle="manual" aria-pressed="false" aria-label="改动 面板">{{i file-diff}}</button><button type="button" class="ch-icon-btn ch-toggle" data-toggle="manual" aria-pressed="false" aria-label="浏览器 面板">{{i globe}}</button><button type="button" class="ch-icon-btn ch-toggle" data-toggle="manual" aria-pressed="false" aria-label="子代理 面板">{{i bot}}</button><button type="button" class="ch-icon-btn ch-toggle" data-toggle="manual" aria-pressed="true" aria-label="后台任务 面板，1 个任务运行中">{{i activity}}<span class="ch-count" aria-hidden="true">1</span></button><button type="button" class="ch-icon-btn ch-toggle" data-toggle="manual" aria-pressed="false" aria-label="终端 面板">{{i square-terminal}}</button></nav></span>
+        </header>
+        <main class="ch-wb-main" aria-label="当前会话">
+          <div class="ch-wb-convo"><div class="ch-wb-thread"><article class="ch-msg" aria-label="我的消息 · 10:24"><div class="ch-msg-bubble"><p class="ch-msg-text">先把开发服务器跑起来，再改登录页。</p></div></article><article class="ch-reply" aria-label="Circle 的回复 · 10:25"><div class="ch-reply-body"><p>开发服务器在后台运行，地址是 localhost:5173。</p></div></article></div></div>
+          <div class="ch-wb-compose"><div class="ch-composer"><textarea class="ch-composer-input" rows="1" aria-label="消息" placeholder="问任何问题，或描述一个改动…"></textarea><div class="ch-composer-keys"><button type="button" class="ch-composer-send" aria-label="发送消息" aria-disabled="true">{{i arrow-up 16}}</button></div></div></div>
+        </main>
+        <aside class="ch-wb-drawer" aria-label="概览和后台任务">
+          <div class="ch-split-row">
+            <div class="ch-wb-overview">
+              <div class="ch-overview"><div class="ch-overview-list">
+                <details class="ch-overview-card" open>
+                  <summary class="ch-overview-head">环境{{i chevron-down 14 ch-overview-chev}}</summary>
+                  <div class="ch-overview-body">
+                    <div class="ch-overview-row">{{i laptop}}<span class="ch-overview-name">本机</span></div>
+                    <div class="ch-overview-row">{{i folder}}<span class="ch-overview-name">circle-auth</span><span class="ch-overview-path">~/code/circle-auth</span></div>
+                  </div>
+                </details>
+              </div></div>
+            </div>
+            <div class="ch-split-handle ch-split-handle--free" role="separator" aria-orientation="vertical" aria-label="调整抽屉宽度" aria-valuenow="380" aria-valuemin="290" aria-valuemax="760" tabindex="0"></div>
+            <div class="ch-wb-mode">
+              <section class="ch-drawer-mode" aria-label="后台任务">
+                <div class="ch-drawer-bar"><span class="ch-drawer-bar-title">后台任务</span><span class="ch-drawer-bar-end"><button type="button" class="ch-icon-btn ch-icon-btn--sm" aria-label="完整视图">{{i maximize-2 14}}</button></span></div>
+                <div class="ch-jobs-list" aria-label="后台任务">
+                    <section class="ch-jobs-group"><h3 class="ch-jobs-group-head">运行中 1</h3>
+                      <article class="ch-jobs-card"><div class="ch-jobs-head"><button type="button" class="ch-jobs-toggle" aria-expanded="false" title="npm run dev">{{i chevron-right 13 ch-jobs-chev}}<span class="ch-dot ch-dot--info"></span><span class="ch-jobs-name">npm run dev</span><span class="ch-jobs-time">12m 4s</span></button><span class="ch-jobs-actions"><button type="button" class="ch-icon-btn ch-icon-btn--sm" aria-label="停止后台任务">{{i square 11}}</button></span></div></article>
+                    </section>
+                  </div>
+              </section>
+            </div>
+          </div>
+        </aside>
+        <div class="ch-wb-scrim" aria-hidden="true"></div>
+      </div>
+      </div>
+    </div>
+  </div>
+</demo>
+
+<demo title="侧栏的几处" note="项目标题的按钮悬停时出现，它打开的菜单开着时一直显示（docs-site 的 ⋯ 菜单开着：按下的底色）；新会话页选了项目时，这个项目的标题行是按下的底色（is-target），直到第一条消息建立会话；扩展有状态时，会话列表和底部之间一条细线，下面每个扩展一行状态（ch-wb-side-status）；窄窗口把侧栏放进“导航”对话框时，侧栏右边不画线（ch-wb-nav--dialog）；浏览器预览里底部没有那几个按钮，Circle 的标志和字标是一个安静的按钮（ch-wb-brand-button）。侧栏第一行（ch-wb-side-chrome）留给窗口自己的按钮：系统把按钮画在窗口里时（macOS，ch-wb--window-buttons）和顶栏一样高，它和顶栏可以拖动窗口，别处 12 像素" layout="row" surface="1">
   <div class="g-wbs-sides">
     <div class="ch-wb-nav g-wbs-side">
       <nav class="ch-wb-side" aria-label="导航">
@@ -125,6 +185,16 @@
         </div>
         <div class="ch-wb-side-foot">
           <div class="ch-wb-brand">{{logo circle 20}}<span class="ch-wb-word">circle</span><button type="button" class="ch-icon-btn ch-icon-btn--sm" aria-label="搜索">{{i search 15}}</button><button type="button" class="ch-icon-btn ch-icon-btn--sm" aria-label="设置">{{i settings-2 15}}</button></div>
+        </div>
+      </nav>
+    </div>
+    <div class="ch-wb-nav g-wbs-side">
+      <nav class="ch-wb-side" aria-label="导航（浏览器预览）">
+        <div class="ch-wb-side-chrome" aria-hidden="true"></div>
+        <div class="ch-wb-side-top"><button type="button" class="ch-wb-sitem">{{i plus}}新会话</button></div>
+        <div class="ch-wb-side-scroll"></div>
+        <div class="ch-wb-side-foot">
+          <div class="ch-wb-brand"><button type="button" class="ch-wb-brand-button" aria-label="关于 Circle">{{logo circle 20}}<span class="ch-wb-word">circle</span></button></div>
         </div>
       </nav>
     </div>
@@ -148,16 +218,14 @@
   </div>
 </demo>
 
-<demo title="顶栏" note="会话页的顶栏：会话标题（点开是会话菜单）和所在的文件夹、分支；页面和新会话的顶栏只写页面的名字（ch-wb-page-title），和会话标题同样的字，不是菜单，放不下时省略" layout="stack" surface="1">
+<demo title="顶栏" note="顶栏 52 像素，下面一条细线。左边一组（ch-wb-head-start）：侧栏按钮、会话标题（点开是会话菜单）和所在的文件夹、分支，至少留 100 像素（顶栏 360 像素以内时 72）；右端一排抽屉按钮（ch-wb-modes）不换行，顶栏窄时按钮先变窄（29、27、23 像素），再横着滚动。页面和新会话的顶栏只写页面的名字（ch-wb-page-title），和会话标题同样的字，不是菜单，放不下时省略" layout="stack" surface="1">
   <div class="g-wbs-heads">
     <header class="ch-wb-head">
-      <button type="button" class="ch-icon-btn ch-icon-btn--sm" aria-label="显示或隐藏侧边栏">{{i panel-left 16}}</button>
-      <button type="button" class="ch-wb-title" aria-haspopup="menu"><span class="ch-wb-title-text">补上刷新令牌过期的处理</span>{{i chevron-down 14}}</button>
-      <button type="button" class="ch-wb-where" aria-label="位置：circle-auth，分支 feature/login">{{i folder 13}}circle-auth{{i git-branch 13}}feature/login{{i chevron-down 12}}</button>
+      <div class="ch-wb-head-start"><button type="button" class="ch-icon-btn ch-icon-btn--sm" aria-label="显示或隐藏侧边栏">{{i panel-left 16}}</button><button type="button" class="ch-wb-title" aria-haspopup="menu"><span class="ch-wb-title-text">补上刷新令牌过期的处理</span>{{i chevron-down 14}}</button><button type="button" class="ch-wb-where" aria-label="位置：circle-auth，分支 feature/login">{{i folder 13}}circle-auth{{i git-branch 13}}feature/login{{i chevron-down 12}}</button></div>
+      <span class="ch-wb-head-end"><nav class="ch-wb-modes" aria-label="工作抽屉"><button type="button" class="ch-icon-btn ch-toggle" aria-pressed="true" aria-label="概览 面板">{{i layout-dashboard}}</button><span class="ch-overview-sep" role="separator" aria-orientation="vertical"></span><button type="button" class="ch-icon-btn ch-toggle" aria-pressed="false" aria-label="文件 面板">{{i folder}}</button><button type="button" class="ch-icon-btn ch-toggle" aria-pressed="false" aria-label="改动 面板">{{i file-diff}}</button><button type="button" class="ch-icon-btn ch-toggle" aria-pressed="false" aria-label="浏览器 面板">{{i globe}}</button><button type="button" class="ch-icon-btn ch-toggle" aria-pressed="false" aria-label="子代理 面板">{{i bot}}</button><button type="button" class="ch-icon-btn ch-toggle" aria-pressed="false" aria-label="后台任务 面板">{{i activity}}</button><button type="button" class="ch-icon-btn ch-toggle" aria-pressed="false" aria-label="终端 面板">{{i square-terminal}}</button></nav></span>
     </header>
     <header class="ch-wb-head">
-      <button type="button" class="ch-icon-btn ch-icon-btn--sm" aria-label="显示或隐藏侧边栏">{{i panel-left 16}}</button>
-      <span class="ch-wb-page-title">知识库</span>
+      <div class="ch-wb-head-start"><button type="button" class="ch-icon-btn ch-icon-btn--sm" aria-label="显示或隐藏侧边栏">{{i panel-left 16}}</button><span class="ch-wb-page-title">知识库</span></div>
     </header>
   </div>
 </demo>
@@ -182,25 +250,56 @@
   </div>
 </demo>
 
-<demo title="列表和选中的一项" note="技能、命令这样一边是列表、一边是选中的一项的页面：列表右边一条细线（ch-wb-catalog），选中的那个在右边；窄于 760 像素时选中的那个排到列表下面，上面一条细线（ch-wb-catalog-detail）" layout="fill" pad="none">
-  <div class="g-wbs-catalog">
-    <div class="ch-wb-catalog g-wbs-catalog-list">
-      <ul class="g-wbs-page-rows">
-        <li class="is-current">review</li>
-        <li>release-notes</li>
-        <li>tests</li>
-      </ul>
+<demo title="列表和选中的一项" note="技能、命令这样的页面（ch-wb-page：自己滚动，四周留 32 / 36 像素，窗口窄时更近）里一边是列表、一边是选中的一项（ch-wb-catalogs）：列表 220 像素，右边一条细线（ch-wb-catalog），选中的那个在右边；窄于 760 像素时选中的那个排到列表下面，上面一条细线（ch-wb-catalog-detail）。设置对话框里的页面（wbPageClass({ embedded: true })）不留边、不自己滚动，列表 190 像素" layout="fill" pad="none">
+  <div class="g-wbs-catalogs">
+    <div class="ch-wb-page g-wbs-pageframe">
+      <div class="ch-wb-catalogs">
+        <div class="ch-wb-catalog">
+          <ul class="g-wbs-page-rows">
+            <li class="is-current">review</li>
+            <li>release-notes</li>
+            <li>tests</li>
+          </ul>
+        </div>
+        <div class="ch-wb-catalog-detail g-wbs-catalog-detail"><h2 class="ch-section-title">review</h2><p class="ch-section-text">审阅当前分支的改动，按严重程度列出问题。</p></div>
+      </div>
     </div>
-    <div class="ch-wb-catalog-detail g-wbs-page-detail"><h2 class="ch-section-title">review</h2><p class="ch-section-text">审阅当前分支的改动，按严重程度列出问题。</p></div>
+    <div class="g-wbs-embedded"><div class="ch-wb-page ch-wb-page--embedded">
+      <div class="ch-wb-catalogs">
+        <div class="ch-wb-catalog">
+          <ul class="g-wbs-page-rows">
+            <li class="is-current">review</li>
+            <li>release-notes</li>
+            <li>tests</li>
+          </ul>
+        </div>
+        <div class="ch-wb-catalog-detail g-wbs-catalog-detail"><h2 class="ch-section-title">review</h2><p class="ch-section-text">审阅当前分支的改动，按严重程度列出问题。</p></div>
+      </div>
+    </div></div>
   </div>
 </demo>
 
-<demo title="新会话的欢迎" note="会话还没有消息时：大号色环、欢迎语（在项目里写项目名，名字下面一条线）；下面是会话所在文件夹的小标签（信任状态、文件夹名、从开头省略的路径），点开是信任设置；连着 Hub 时多一个“我的机器人”；最下一行小字是 Circle 在这个文件夹里读的说明文件，点名字打开" layout="center" surface="1">
-  <div class="g-wbs-welcome">
+<demo title="新会话的欢迎" note="会话还没有消息时（ch-wb-welcome）：大号色环、欢迎语（在项目里写项目名，名字下面一条线）；下面是会话所在文件夹的小标签（信任状态、文件夹名、从开头省略的路径 ch-wb-where-path），点开是信任设置；连着 Hub 时多一个“我的机器人”；最下一行小字是 Circle 在这个文件夹里读的说明文件（ch-wb-welcome-files），点名字打开" layout="center" surface="1">
+  <div class="ch-wb-welcome">
     <span class="ch-logo" data-size="40" aria-hidden="true"></span>
     <h2 class="ch-wb-greet">准备在 <span class="ch-wb-greet-name">circle-auth</span> 中做什么？</h2>
     <a class="ch-wb-where" href="#">我的机器人</a>
-    <button type="button" class="ch-wb-where g-wbs-folder" title="/Users/zhangsan/code/circle-auth"><span class="ch-status ch-status--pass"><span class="ch-dot" aria-hidden="true"></span>已信任</span><span>circle-auth</span><span class="ch-meta g-wbs-path"><bdi dir="ltr">/Users/zhangsan/code/circle-auth</bdi></span></button>
-    <div class="ch-meta g-wbs-files"><button type="button" class="ch-link ch-link--quiet ch-link--sm" title="/Users/zhangsan/code/circle-auth/AGENTS.md">{{i file-text 12}}AGENTS.md</button><button type="button" class="ch-link ch-link--quiet ch-link--sm" title="/Users/zhangsan/code/circle-auth/CLAUDE.md">{{i file-text 12}}CLAUDE.md</button></div>
+    <button type="button" class="ch-wb-where" title="/Users/zhangsan/code/circle-auth"><span class="ch-status ch-status--pass"><span class="ch-dot" aria-hidden="true"></span>已信任</span><span>circle-auth</span><span class="ch-meta ch-wb-where-path"><bdi dir="ltr">/Users/zhangsan/code/circle-auth</bdi></span></button>
+    <div class="ch-meta ch-wb-welcome-files"><button type="button" class="ch-link ch-link--quiet ch-link--sm" title="/Users/zhangsan/code/circle-auth/AGENTS.md">{{i file-text 12}}AGENTS.md</button><button type="button" class="ch-link ch-link--quiet ch-link--sm" title="/Users/zhangsan/code/circle-auth/CLAUDE.md">{{i file-text 12}}CLAUDE.md</button></div>
+  </div>
+</demo>
+
+<demo title="新会话页" note="新会话页（ch-wb-home）：欢迎和输入框一起在主区中间，窗口矮时一起滚动；欢迎离输入框更近，输入框（wbComposeClass({ home: true })）最宽 680 像素，一开始就高一些（文本区 92 像素）" layout="fill" pad="none" grid="none">
+  <div class="g-wbs-homeframe">
+    <div class="ch-wb-home">
+      <div class="ch-wb-welcome">
+        <span class="ch-logo" data-size="40" aria-hidden="true"></span>
+        <h2 class="ch-wb-greet">准备在 <span class="ch-wb-greet-name">circle-auth</span> 中做什么？</h2>
+        <a class="ch-wb-where" href="#">我的机器人</a>
+        <button type="button" class="ch-wb-where" title="/Users/zhangsan/code/circle-auth"><span class="ch-status ch-status--pass"><span class="ch-dot" aria-hidden="true"></span>已信任</span><span>circle-auth</span><span class="ch-meta ch-wb-where-path"><bdi dir="ltr">/Users/zhangsan/code/circle-auth</bdi></span></button>
+        <div class="ch-meta ch-wb-welcome-files"><button type="button" class="ch-link ch-link--quiet ch-link--sm" title="/Users/zhangsan/code/circle-auth/AGENTS.md">{{i file-text 12}}AGENTS.md</button><button type="button" class="ch-link ch-link--quiet ch-link--sm" title="/Users/zhangsan/code/circle-auth/CLAUDE.md">{{i file-text 12}}CLAUDE.md</button></div>
+      </div>
+      <div class="ch-wb-compose ch-wb-compose--home"><div class="ch-composer"><textarea class="ch-composer-input" rows="1" aria-label="消息" placeholder="问任何问题，或描述一个改动…"></textarea><div class="ch-composer-keys"><button type="button" class="ch-composer-send" aria-label="发送消息" aria-disabled="true">{{i arrow-up 16}}</button></div></div><div class="ch-composer-bar"><div><button type="button" class="ch-icon-btn ch-icon-btn--sm" aria-label="附加文件…">{{i plus 16}}</button><button type="button" class="ch-composer-chip ch-composer-mode" aria-label="审批模式" title="每次修改和执行命令前都询问">{{i hand 13}}<span>手动</span>{{i chevron-down 11}}</button></div><div><button type="button" class="ch-model" aria-label="模型"><i class="ch-model-dot" data-state="ready" aria-hidden="true"></i><span class="ch-model-name" title="gpt-6.1-terra">gpt-6.1-terra</span>{{i chevron-down 12 ch-menu-chev}}</button></div></div></div>
+    </div>
   </div>
 </demo>

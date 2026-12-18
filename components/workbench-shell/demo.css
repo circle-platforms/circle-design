@@ -1,17 +1,12 @@
 .g-wbs { display: flex; flex-direction: column; gap: 14px; }
-/* The drawer buttons at the head's end: a row of toggle icon buttons, as the workbench lays them out. */
-.g-wbs-modes { display: flex; align-items: center; gap: 3px; min-width: 0; }
 .g-wbs-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
 .g-wbs-view { position: relative; overflow: hidden; border-radius: 12px; box-shadow: 0 0 0 1px var(--line-hairline); }
 .g-wbs-app { position: absolute; top: 0; left: 0; transform-origin: 0 0; }
 .g-wbs-thumb-view { position: relative; width: 238px; height: 126px; overflow: hidden; border-radius: 8px; box-shadow: 0 0 0 1px var(--line-hairline); }
 .g-wbs-thumb { --wb-h: 760px; position: absolute; top: 0; left: 0; width: 1440px; height: 760px; transform: scale(.1653); transform-origin: 0 0; }
-.g-wbs-welcome { display: flex; flex-direction: column; align-items: center; gap: 19px; width: 100%; min-width: 0; padding: 40px 10px; text-align: center; }
-.g-wbs-folder { max-width: min(360px, 100%); }
-.g-wbs-path { min-width: 0; overflow: hidden; text-overflow: ellipsis; direction: rtl; text-align: left; }
-.g-wbs-files { display: flex; gap: 10px; }
+.g-wbs-homeframe { display: flex; flex-direction: column; height: 560px; background: var(--surface-1); }
 .g-wbs-heads { display: flex; flex-direction: column; gap: 10px; width: 100%; }
-.g-wbs-heads > .ch-wb-head { border-radius: 10px; box-shadow: inset 0 0 0 1px var(--line-hairline); }
+.g-wbs-heads > .ch-wb-head { border-radius: 10px; outline: 1px solid var(--line-hairline); outline-offset: -1px; }
 .g-wbs-sides { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 24px; }
 .g-wbs-side { --nav-width: 240px; width: 240px; border-radius: 10px; }
 .g-wbs-side .ch-wb-side-scroll { padding-top: 6px; }
@@ -23,11 +18,12 @@
 .g-wbs-page-rows > li { padding: 8px 12px; border-radius: var(--radius-md); font: var(--t-small); color: var(--text-primary); }
 .g-wbs-page-rows > li.is-current { background: var(--surface-pressed); }
 .g-wbs-page-detail { display: flex; flex-direction: column; gap: 8px; padding: 18px 20px; }
-.g-wbs-catalog { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 20px; min-height: 220px; padding: 16px 20px; background: var(--surface-1); }
-.g-wbs-catalog-list { padding-right: 16px; }
+.g-wbs-catalogs { display: flex; flex-direction: column; gap: 1px; background: var(--line-hairline); }
+.g-wbs-pageframe, .g-wbs-embedded { background: var(--surface-1); }
+.g-wbs-catalogs .ch-wb-catalogs { min-height: 200px; }
+.g-wbs-embedded { padding: 24px 32px; }
+.g-wbs-catalog-detail { display: flex; flex-direction: column; gap: 8px; }
 @media (max-width: 760px) {
   .g-wbs-page { grid-template-columns: minmax(0, 1fr); }
   .g-wbs-page > .ch-wb-detail { display: none; }
-  .g-wbs-catalog { display: block; }
-  .g-wbs-catalog-list { padding: 0 0 12px; }
 }

@@ -4,4 +4,3 @@
 .g-swork-app .ch-wb-convo::-webkit-scrollbar, .g-swork-app .ch-overview-list::-webkit-scrollbar { display: none; }
 .g-swork-app .ch-wb-thread { padding-bottom: 8px; }
 /* The drawer buttons in the head: a row of toggle icon buttons, as the workbench lays them out. */
-.g-swork-modes { display: flex; align-items: center; gap: 3px; min-width: 0; }
