@@ -46,5 +46,7 @@ export function controlClass({ size, block, code }: { size?: 'sm'; block?: boole
   return cx('ch-control', size === 'sm' && 'ch-control--sm', block && 'ch-control--block', code && 'ch-control--code');
 }
 
-/** The classes of a field's parts: a label above, the control, then a hint, an error or a count. */
-export const FIELD_PARTS = { field: 'ch-field', label: 'ch-field-label', foot: 'ch-field-foot', hint: 'ch-field-hint', error: 'ch-field-error', count: 'ch-field-count', control: 'ch-field-control' } as const;
+/** The classes of a field's parts: a label above, the control, then a hint, an error or a count. row: fields side by
+ *  side on one line (an address and its port, the narrow last one; a control and the button that sends it), each going
+ *  under the one before when the line runs out. */
+export const FIELD_PARTS = { field: 'ch-field', label: 'ch-field-label', foot: 'ch-field-foot', hint: 'ch-field-hint', error: 'ch-field-error', count: 'ch-field-count', control: 'ch-field-control', row: 'ch-field-row' } as const;

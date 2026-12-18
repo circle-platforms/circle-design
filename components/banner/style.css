@@ -48,7 +48,7 @@
    when one is needed, and last the actions row (ch-actions) of small buttons, one under another. */
 div.ch-banner-body { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
 .ch-banner-title { font-weight: 600; color: var(--text-primary); margin-right: 6px; }
-.ch-banner-text { color: var(--text-secondary); }
+.ch-banner-text { color: var(--text-secondary); overflow-wrap: anywhere; }
 .ch-banner-actions { grid-area: actions; display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
 .ch-banner-close { grid-area: close; }
 

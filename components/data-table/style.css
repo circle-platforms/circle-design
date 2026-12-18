@@ -26,6 +26,8 @@
 .ch-table-scroll:focus-visible { outline: none; }
 .ch-table-wrap:has(> .ch-table-scroll:focus-visible) { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 .ch-table-wrap--fixed .ch-table-scroll { max-height: var(--table-max, 320px); }
+/* The buttons that act on a table, under its frame at its end (actions): new, edit, delete for the workbench's variables. */
+.ch-table-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-top: 10px; }
 
 .ch-table { width: 100%; border-collapse: separate; border-spacing: 0; font: var(--t-small); color: var(--text-primary); }
 /* Columns as wide as their text (ch-table-wrap--content): the table is at least as wide as its region and scrolls inside

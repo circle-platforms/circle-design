@@ -2,3 +2,4 @@
 .g-text-field-sm { width: 200px; }
 .g-text-field-card { width: 230px; gap: 6px; }
 .g-control-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px 24px; align-items: start; }
+.g-text-field-rows { display: flex; flex-direction: column; gap: 20px; width: 100%; max-width: 420px; }

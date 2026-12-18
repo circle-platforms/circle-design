@@ -90,6 +90,19 @@
   </div>
 </demo>
 
+<demo title="一行几个字段" note="地址和端口、一个输入框和提交它的按钮放在一行（ch-field-row）：放不下时排到前一个下面；端口这样的最后一个字段窄，按钮保持自己的宽度，输入框按底边对齐" layout="stack">
+  <div class="g-text-field-rows">
+    <div class="ch-field-row">
+      <label class="ch-field"><span class="ch-field-label">地址</span><input class="ch-control ch-control--block" value="192.0.2.10" spellcheck="false"></label>
+      <label class="ch-field"><span class="ch-field-label">端口</span><input class="ch-control ch-control--block" value="22" inputmode="numeric"></label>
+    </div>
+    <div class="ch-field-row">
+      <label class="ch-field"><span class="ch-field-label">Hub 地址</span><input class="ch-control ch-control--block" value="https://hub.example.com/mcp" spellcheck="false"></label>
+      <button type="button" class="ch-btn ch-btn--primary">连接</button>
+    </div>
+  </div>
+</demo>
+
 <demo title="控制台现在的写法" note="由 markup.ts 生成，控制台的 field() 输出的就是这些：整个字段是一个 label；多行文本框不用另加类，rows 写 2 是短的，4 及以上是长的；出错的字段描一圈失败色" layout="stack">
   {{case text-field/console}}
 </demo>

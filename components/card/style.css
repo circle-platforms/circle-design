@@ -11,7 +11,7 @@
 .ch-card-body[data-flush] { padding: 8px 0 4px; }
 .ch-card-foot { padding: 12px 20px; box-shadow: inset 0 1px 0 var(--line-hairline); font: var(--t-small); }
 .ch-card-foot a:not([class]) { color: var(--text-link); }
-.ch-card-note { margin: 0; font: var(--t-small); color: var(--text-tertiary); }
+.ch-card-note { margin: 0; font: var(--t-small); color: var(--text-tertiary); overflow-wrap: anywhere; }
 
 /* The workbench's connection cards (an extension, GitHub, the Hub): the head begins with the thing's mark in a tile, then
    its name with its state or its scope and version under it, and ends with its switch; the body stacks the words, a code
@@ -68,7 +68,8 @@ a.ch-card-row:focus-visible { outline: 2px solid var(--focus-ring); outline-offs
 .ch-tiles--filter > a.ch-tile[aria-current] { border-color: var(--text-primary); box-shadow: inset 0 0 0 1px var(--text-primary); background: var(--surface-1); }
 .ch-tiles--filter .ch-tile-value { margin-top: 6px; }
 
-/* A main column beside a narrower one, and a stack of cards. */
+/* A main column beside a narrower one, and a stack of cards (boardSide: the board's narrower column, or on its own a
+   column of cards outside a board, as the workbench's extension list and connection pages stack theirs). */
 .ch-board { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 16px; align-items: start; }
 .ch-board-side { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
 

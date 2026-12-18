@@ -89,3 +89,40 @@ test('a dialog\'s indexed body: the index beside the page it chose, each scrolli
   for (const name of Object.values({ indexed: DIALOG_PARTS.indexed, list: DIALOG_PARTS.indexList, group: DIALOG_PARTS.indexGroup, page: DIALOG_PARTS.page })) assert.match(demo, new RegExp(`class="${name}"`), name);
   assert.doesNotMatch(demo + read('components/dialog/demo.css'), /g-dialog-indexed-/);
 });
+
+test('the small parts the workbench\'s pages write: a stack of cards, a field row, an item\'s and a table\'s buttons, a menu\'s list and groups', async () => {
+  const { CARD_PARTS } = await import('../components/card/markup.ts');
+  assert.equal(CARD_PARTS.boardSide, 'ch-board-side');
+  const { FIELD_PARTS } = await import('../components/text-field/markup.ts');
+  assert.equal(FIELD_PARTS.row, 'ch-field-row');
+  const { SECTION_PARTS } = await import('../components/section/markup.ts');
+  assert.equal(SECTION_PARTS.itemActions, 'ch-section-item-actions');
+  const { TABLE_PARTS } = await import('../components/data-table/markup.ts');
+  assert.equal(TABLE_PARTS.actions, 'ch-table-actions');
+  const { MENU_PARTS } = await import('../components/dropdown-menu/markup.ts');
+  assert.equal(MENU_PARTS.list, 'ch-menu-list');
+  assert.equal(MENU_PARTS.group, 'ch-menu-group');
+  const css = cssFor(['card', 'banner', 'text-field', 'section', 'data-table', 'dropdown-menu']);
+  assert.equal(rule(css, '.ch-board-side'), 'display: flex; flex-direction: column; gap: 16px; min-width: 0;');
+  // A field row: each from 180 px, a narrow last field, a button its own width, wrapping when the line runs out
+  assert.match(rule(css, '.ch-field-row')!, /--field-row-min: 180px; --field-row-end: 96px; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px;/);
+  assert.equal(rule(css, '.ch-field-row > .ch-field:last-child:not(:first-child)'), 'flex: 0 1 var(--field-row-end);');
+  assert.equal(rule(css, '.ch-field-row > :is(button, a)'), 'flex: none;');
+  assert.equal(rule(css, '.ch-section-item-actions'), 'display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px;');
+  assert.equal(rule(css, '.ch-table-actions'), 'display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-top: 10px;');
+  // A long word (an address, an error's own words) breaks in a card's note and a banner's words
+  assert.match(rule(css, '.ch-card-note')!, /overflow-wrap: anywhere;/);
+  assert.match(rule(css, '.ch-banner-text')!, /overflow-wrap: anywhere;/);
+  // The workbench takes the form, whose row its own Hub re-login banner writes
+  const products = JSON.parse(read('products/workbench.json')).components as string[];
+  assert.ok(products.includes('form'));
+  assert.match(read('components/banner/demo.html'), /class="ch-form-row"/);
+  const { conformance } = await import('../lib/conformance.mjs');
+  assert.ok(conformance().products.workbench.classes.includes('ch-form-row'));
+  // The demos use the parts, no gallery class for them
+  assert.match(read('components/section/demo.html'), /class="ch-section-item-actions"/);
+  assert.doesNotMatch(read('components/section/demo.html') + read('components/section/demo.css'), /g-section-actions/);
+  assert.match(read('components/text-field/demo.html'), /class="ch-field-row"/);
+  assert.match(read('components/data-table/demo.html'), /class="ch-table-actions /);
+  assert.match(read('components/card/demo.html'), /<div class="ch-board-side">\n  <section class="ch-card"><div class="ch-card-head"><span class="ch-card-mark">/);
+});
