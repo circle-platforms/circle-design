@@ -3,7 +3,7 @@
 import assert from 'node:assert/strict';
 import { after, before, test } from 'node:test';
 import { chromium, type Browser, type Page } from 'playwright';
-import { auditPage, type AuditOptions, type AuditResult } from '../../lib/audit.ts';
+import { auditPage, finishAnimations, type AuditOptions, type AuditResult } from '../../lib/audit.ts';
 import { conformance } from '../../lib/conformance.mjs';
 import { loadTokens, tokensCss } from '../../lib/tokens.mjs';
 import { readFileSync } from 'node:fs';
@@ -57,6 +57,25 @@ test('text-overflow: a space a kept-space line wraps at hangs past its box and i
   assert.deepEqual(rules(hanging), []);
   const word = await audit('<div class="ch-card" style="width:60px;font:12px monospace;white-space:pre-wrap">a_word_too_long_for_its_box and more</div>');
   assert.deepEqual(rules(word), ['text-overflow div.ch-card']);
+});
+
+test('a details still opening is judged opened: auditPage and finishAnimations end the transition Chromium does not list', async () => {
+  // Chromium does not list a transition on ::details-content among the page's animations: it is ended all the same
+  const fold = '<style>details::details-content { interpolate-size: allow-keywords; overflow: clip; transition: block-size 10s, content-visibility 10s; transition-behavior: allow-discrete; } details:not([open])::details-content { block-size: 0; }</style><div class="ch-card" style="width:300px;overflow:hidden"><details><summary>arguments</summary><pre style="margin:0">{\n  "runId": 314\n}</pre></details></div>';
+  await page.setContent(`<!doctype html><html style="color-scheme: dark"><body style="margin:0;font:14px sans-serif">${fold}</body></html>`);
+  await page.click('summary');
+  const opening = await page.evaluate(() => document.querySelector('details')!.getBoundingClientRect().height);
+  const result = await page.evaluate(auditPage, { conformance: data, product: 'workbench' });
+  assert.deepEqual(result.violations.filter((v) => v.rule === 'cut-off').map((v) => v.key), []);
+  const opened = await page.evaluate(() => document.querySelector('details')!.getBoundingClientRect().height);
+  assert.ok(opened > opening + 20, `opened ${opened}px, ${opening}px while opening`);
+
+  await page.setContent(`<!doctype html><html><body style="margin:0;font:14px sans-serif">${fold}</body></html>`);
+  await page.click('summary');
+  const before = await page.evaluate(() => document.querySelector('details')!.getBoundingClientRect().height);
+  await page.evaluate(finishAnimations);
+  const after = await page.evaluate(() => document.querySelector('details')!.getBoundingClientRect().height);
+  assert.ok(after > before + 20, `after ${after}px, before ${before}px`);
 });
 
 test('cut-off: text a box hides without an ellipsis, but not one it ends with an ellipsis or lets scroll', async () => {
