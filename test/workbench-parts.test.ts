@@ -215,6 +215,13 @@ test('the workbench\'s frame is the library\'s: its root\'s states, a 52 px top 
   assert.equal(rule(css, '.ch-wb-page.ch-wb-page--embedded'), 'flex: none; padding: 0; overflow: visible;');
   assert.equal(rule(css, '.ch-wb-catalogs'), 'display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 27px; min-height: 420px;');
   assert.match(rule(css, '.ch-wb-brand-button')!, /display: flex; flex: 1; align-items: center; gap: 8px;/);
+  // The steps fall where the workbench's do (max-width 1100 / 1200 / 760 px, so at those widths too), so taking the frame
+  // changes nothing at a window of exactly that width
+  assert.match(css, /@container ch-wb \(width <= 1100px\) \{\n  \.ch-wb-modes > \.ch-icon-btn \{ max-width: 27px; \}[^@]*\.ch-wb-head \.ch-wb-where \{ display: none; \}/);
+  assert.match(css, /@container ch-wb \(width <= 1200px\) \{ \.ch-wb-page \{ padding: 28px 24px; \} \}\n@container ch-wb \(width <= 760px\) \{ \.ch-wb-page \{ padding: 23px 17px; \} \}/);
+  assert.match(css, /@container ch-wb \(width <= 1200px\) \{ \.ch-wb-catalogs \{ grid-template-columns: 180px minmax\(0, 1fr\); gap: 20px; \} \}/);
+  assert.match(css, /@media \(width < 761px\) \{\n  \.ch-wb-catalogs, \.ch-wb-page--embedded \.ch-wb-catalogs \{ grid-template-columns: minmax\(0, 1fr\); gap: 25px; \}[^}]*\}\n  \.ch-wb-catalogs > \.ch-wb-catalog-detail \{ padding-top: 20px; \}/);
+  assert.doesNotMatch(css, /@container ch-wb \(width < 1(100|200)px\)/);
   // The gallery draws them with the parts, not with its own classes
   const demo = read('components/workbench-shell/demo.html') + read('components/workbench-shell/card.html');
   for (const name of ['ch-wb-overview', 'ch-wb-mode', 'ch-wb-modes', 'ch-wb-head-start', 'ch-wb-side-chrome', 'ch-wb-welcome', 'ch-wb-welcome-files', 'ch-wb-where-path', 'ch-wb-home', 'ch-wb-compose--home', 'ch-wb-page', 'ch-wb-page--embedded', 'ch-wb-catalogs', 'ch-wb-brand-button', 'ch-wb--window-buttons']) assert.match(demo, new RegExp(`class="(?:[^"]* )?${name}(?: [^"]*)?"`), name);

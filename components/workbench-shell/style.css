@@ -105,12 +105,12 @@
 .ch-wb-head-end { display: flex; flex: 0 1 auto; align-items: center; justify-content: flex-end; gap: 2px; min-width: 0; max-width: calc(100% - 120px); margin-left: auto; }
 /* The drawer buttons at the head's end (modes): the overview's, a separator, then the modes', toggle icon buttons in one
    row that never wraps. A head too narrow for them scrolls them sideways, unseen, after they narrow: 29 px in a head under
-   1120 px, 27 px in a frame under 1100 px, 23 px with a pixel between them in a head 360 px wide or less. */
+   1120 px, 27 px in a frame 1100 px wide or less, 23 px with a pixel between them in a head 360 px wide or less. */
 .ch-wb-modes { display: flex; flex: 1 1 auto; align-items: center; justify-content: flex-end; gap: 3px; min-width: 0; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; }
 .ch-wb-modes::-webkit-scrollbar { display: none; }
 .ch-wb-modes > * { flex: none; }
 @container ch-wb-head (width < 1120px) { .ch-wb-modes > .ch-icon-btn { max-width: 29px; } }
-@container ch-wb (width < 1100px) {
+@container ch-wb (width <= 1100px) {
   .ch-wb-modes > .ch-icon-btn { max-width: 27px; }
   /* Where it runs gives its room to the title; the title's menu offers the move. */
   .ch-wb-head .ch-wb-where { display: none; }
@@ -147,12 +147,13 @@
 .ch-wb-compose--home { --composer-input-min: 92px; width: min(680px, 100%); margin: 0 auto; padding: 8px 28px 48px; }
 
 /* A page in the main area (page: the knowledge, memory and workflow pages, a catalog, settings in the window): it
-   scrolls, 32 px from the top and 36 px from the sides, closer in a narrower frame. Shown inside another frame
+   scrolls, 32 px from the top and 36 px from the sides, closer in a frame 1200 px wide or less (28 / 24) and closer still
+   at 760 px or less (23 / 17). Shown inside another frame
    (embedded: the settings dialog's page) it keeps its shape without the room or the scroll of its own. */
 .ch-wb-page { flex: 1; min-width: 0; min-height: 0; padding: 32px 36px 60px; overflow: auto; }
 .ch-wb-page.ch-wb-page--embedded { flex: none; padding: 0; overflow: visible; }
-@container ch-wb (width < 1200px) { .ch-wb-page { padding: 28px 24px; } }
-@container ch-wb (width < 760px) { .ch-wb-page { padding: 23px 17px; } }
+@container ch-wb (width <= 1200px) { .ch-wb-page { padding: 28px 24px; } }
+@container ch-wb (width <= 760px) { .ch-wb-page { padding: 23px 17px; } }
 
 /* A page in the main area that lists what it holds (the knowledge, memory and workflows pages, my bot): its top (the page
    head, scopes, search and filters) over what scrolls under it, a hairline under the top; on a narrow window a foot under
@@ -165,17 +166,20 @@
 .ch-wb-detail { display: flex; flex-direction: column; min-width: 0; min-height: 0; background: var(--surface-2); box-shadow: inset 1px 0 0 var(--line-hairline); }
 .ch-wb-detail-bar { display: flex; flex: none; align-items: center; justify-content: space-between; gap: 8px; min-height: 46px; padding: 8px 16px; box-shadow: inset 0 -1px 0 var(--line-hairline); }
 @media (width < 1180px) { .ch-wb-detail { box-shadow: none; } }
-/* A list beside the one chosen from it (catalogs: the skills and commands pages): the list 220 px wide at the start, a
-   hairline at its end (catalog), the chosen one beside it (catalog-detail); in an embedded page 190 px and closer. Under
-   761 px the chosen one goes under the list, a hairline above it. */
+/* A list beside the one chosen from it (catalogs: the skills and commands pages): the list 220 px wide at the start (180 px
+   and closer in a frame 1200 px wide or less), a hairline at its end (catalog), the chosen one beside it (catalog-detail);
+   in an embedded page 190 px and closer. Under 761 px the chosen one goes under the list, 25 px down, a hairline above it
+   and its words 20 px under that. */
 .ch-wb-catalogs { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 27px; min-height: 420px; }
 .ch-wb-page--embedded .ch-wb-catalogs { grid-template-columns: 190px minmax(0, 1fr); gap: 22px; min-height: 360px; }
 .ch-wb-catalogs > .ch-wb-catalog { padding-right: 20px; }
 .ch-wb-catalogs > .ch-wb-catalog-detail { min-width: 0; padding-top: 5px; }
 .ch-wb-catalog { box-shadow: inset -1px 0 0 var(--line-hairline); }
+@container ch-wb (width <= 1200px) { .ch-wb-catalogs { grid-template-columns: 180px minmax(0, 1fr); gap: 20px; } }
 @media (width < 761px) {
-  .ch-wb-catalogs, .ch-wb-page--embedded .ch-wb-catalogs { grid-template-columns: minmax(0, 1fr); }
+  .ch-wb-catalogs, .ch-wb-page--embedded .ch-wb-catalogs { grid-template-columns: minmax(0, 1fr); gap: 25px; }
   .ch-wb-catalogs > .ch-wb-catalog { padding-right: 0; }
+  .ch-wb-catalogs > .ch-wb-catalog-detail { padding-top: 20px; }
   .ch-wb-catalog { box-shadow: none; }
   .ch-wb-catalog-detail { box-shadow: inset 0 1px 0 var(--line-hairline); }
 }
