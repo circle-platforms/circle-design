@@ -71,7 +71,7 @@ npm install https://github.com/circle-platforms/circle-design/releases/download/
 | `circle-design/fonts.css`、`circle-design/fonts/*` | IBM Plex Sans、IBM Plex Sans SC、IBM Plex Mono 的字体文件（IBM 按字符范围分好的 .woff2，400、500、600 三个字重）和引用它们的 @font-face，地址相对于 fonts.css |
 | `circle-design/fonts-index` | 每个字体文件的字体、字重、字符范围、大小和 SHA-256，以及写 @font-face 的函数：产品把文件放在自己的地址下时用 |
 | `circle-design/tokens.json` | 设定 |
-| `circle-design/conformance.json` | 页面要用什么画：每个产品能用的组件类名、各组件都能用的类名（含底座的）、第三方部件（Monaco、xterm）的类名和前缀、设定里的颜色、圆角和字体 |
+| `circle-design/conformance.json` | 页面要用什么画：每个产品能用的组件类名（取自各组件的样式、标记函数和脚本，逐个列出）、各组件都能用的类名（含底座的）、第三方部件（Monaco、xterm）的类名和前缀、组件有意的裁剪（如折叠的代码块）、设定里的颜色（浅色和深色成对）、圆角和字体 |
 | `circle-design/audit` | `auditPage(options)`：在页面里按 `conformance.json` 检查溢出、文字超出自己的框、截断没有省略号、控件互相压住、浮层离开打开它的按钮或跑出窗口、类名不是组件库的、裸的原生控件，返回违规和只报告的设定差异；`finishAnimations()`：先走完会自己结束的动画。两个函数都只用自己函数体里的东西，可以直接交给 Playwright 的 `page.evaluate` |
 
 ## 发布

@@ -13,23 +13,24 @@ const { chromium } = await import(process.env.CH_PLAYWRIGHT || 'playwright').cat
 const BASE = process.env.CH_BASE || 'http://127.0.0.1:8791';
 const cat = catalog();
 const rules = conformance();
-// What lib/audit.ts finds on the library's own pages that is known, and why. A known finding fails nothing; one that no
-// longer appears fails the run, so the list only shrinks. The showcase scenes are composed pictures, not layouts.
+// What lib/audit.ts finds on the library's own pages that is known, and why: at which widths (and themes, when only
+// some), on the element whose path is `at` or ends in it. A known finding fails nothing; one that no longer appears at
+// one of its widths and themes fails the run, so the list only shrinks. The showcase scenes are composed pictures, not
+// layouts.
 const KNOWN = [
-  { page: 'code-block', rule: 'cut-off', at: 'figure.ch-code > pre.ch-code-body', why: 'is-clipped shows the first lines on purpose, above the button that shows the rest' },
-  { page: 'context-menu', rule: 'text-overflow', at: 'button.g-context-menu-tab-main', why: "the example's tab row is narrower than its tabs at 375px" },
-  { page: 'split-pane', rule: 'cut-off', at: 'div.g-split-row.g-split-frame', why: "the example's fixed frame is wider than a 375px window" },
-  { page: 'show-hub', rule: 'overlap', at: 'a.ch-card-row', why: "the scene's note sits over the card's last row" },
-  { page: 'show-hub', rule: 'cut-off', at: 'main.ch-app-pane', why: 'the scene crops the window it shows at 960px' },
-  { page: 'show-cmdk', rule: 'overlap', at: 'a.ch-card-row', why: "the scene's note sits over the card's last row" },
-  { page: 'show-cmdk', rule: 'cut-off', at: 'main.ch-app-pane', why: 'the scene crops the window it shows at 960px' },
-  { page: 'show-sessions', rule: 'overlap', at: 'a.ch-session.ch-session--hub', why: "the scene's player bar sits over the list's last row" },
+  { page: 'context-menu', rule: 'text-overflow', at: 'button.g-context-menu-tab-main', widths: [375], why: "the example's tab row is narrower than its tabs at 375px" },
+  { page: 'split-pane', rule: 'cut-off', at: 'div.g-split-row.g-split-frame', widths: [375], why: "the example's fixed frame is wider than a 375px window" },
+  { page: 'show-hub', rule: 'cut-off', at: 'main.ch-app-pane', widths: [960], why: 'the scene crops the window it shows at 960px' },
+  { page: 'show-cmdk', rule: 'cut-off', at: 'main.ch-app-pane', widths: [960], why: 'the scene crops the window it shows at 960px' },
 ];
-const knownSeen = new Set();
 const only = process.argv.slice(2);
 const built = new Set(builtIds());
 const pages = only.length ? only : ['index', ...(cat.showcase || []).map((f) => f.id), ...cat.foundations.map((f) => f.id), ...cat.items.map((i) => i.id).filter((id) => built.has(id))];
 const combos = [[1280, 'dark'], [1280, 'light'], [960, 'dark'], [375, 'dark']];
+const appliesAt = (k, width, theme) => k.widths.includes(width) && (!k.themes || k.themes.includes(theme));
+const knownAs = (id, width, theme, v) => KNOWN.findIndex((k) => k.page === id && k.rule === v.rule && appliesAt(k, width, theme) && (v.selector === k.at || v.selector.endsWith(' > ' + k.at)));
+// Each known finding at each width and theme it was seen at: `${index} ${width} ${theme}`
+const knownSeen = new Set();
 
 const browser = await chromium.launch(process.env.CH_CHROMIUM ? { executablePath: process.env.CH_CHROMIUM } : {});
 const problems = [];
@@ -75,9 +76,9 @@ async function run([id, width, theme]) {
     if (r.missing) problems.push([tag, `缺图标 ${r.missing} 个`]);
     for (const s of [...new Set(r.stages)].slice(0, 4)) problems.push([tag, `溢出 ${s}`]);
     const fresh = audit.violations.filter((v) => {
-      const known = KNOWN.find((k) => k.page === id && k.rule === v.rule && v.selector.includes(k.at));
-      if (known) knownSeen.add(known);
-      return !known;
+      const known = knownAs(id, width, theme, v);
+      if (known >= 0) knownSeen.add(`${known} ${width} ${theme}`);
+      return known < 0;
     });
     for (const v of fresh.slice(0, 6)) problems.push([tag, `${v.rule} ${v.selector}：${v.detail}${v.count > 1 ? ` ×${v.count}` : ''}`]);
     if (fresh.length > 6) problems.push([tag, `另有 ${fresh.length - 6} 处`]);
@@ -93,8 +94,12 @@ const workers = Array.from({ length: 6 }, async () => { while (queue.length) awa
 await Promise.all(workers);
 await browser.close();
 
-if (!only.length) for (const k of KNOWN) if (!knownSeen.has(k)) problems.push([k.page, `已知的 ${k.rule} ${k.at} 不再出现：从 check.mjs 的 KNOWN 里删掉`]);
+for (const k of KNOWN) if (!combos.some(([width, theme]) => appliesAt(k, width, theme))) problems.push([k.page, `KNOWN 里的 ${k.rule} ${k.at} 不在任何一种组合里：改它的 widths、themes`]);
+if (!only.length)
+  for (const [i, k] of KNOWN.entries())
+    for (const [width, theme] of combos)
+      if (appliesAt(k, width, theme) && !knownSeen.has(`${i} ${width} ${theme}`)) problems.push([`${k.page} @${width} ${theme}`, `已知的 ${k.rule} ${k.at} 在这里不再出现：从 check.mjs 的 KNOWN 里删掉这一条，或去掉这个宽度、主题`]);
 problems.sort((a, b) => a[0].localeCompare(b[0]));
 for (const [where, what] of problems) console.log(`${where.padEnd(34)} ${what}`);
-console.log(`\n${pages.length} 页 × ${combos.length} 种组合 · ${problems.length} 处问题 · 已知 ${knownSeen.size} 处（KNOWN）`);
+console.log(`\n${pages.length} 页 × ${combos.length} 种组合 · ${problems.length} 处问题 · 已知 ${knownSeen.size} 处（KNOWN 的 ${KNOWN.length} 条）`);
 process.exitCode = problems.length ? 1 : 0;
