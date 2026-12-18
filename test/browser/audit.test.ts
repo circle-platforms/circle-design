@@ -209,6 +209,15 @@ test('token: the library\'s own colour expressions are its colours, resolved whe
   // the colour its probe inherits, the element's own, which is not taken for the library's
   const bare = await audit('<div class="ch-card" style="color:#010203">text in a colour of its own</div>', {}, { head: tokenSheet });
   assert.ok(keys(bare).includes('color: rgb(1, 2, 3)'), keys(bare).join(' | '));
+  // Nor where a property the sheet mixes is defined but holds no colour: the mix is no colour there, not the element's own
+  for (const held of ['--area: 5px', '--radio-accent: none', '--table-bg: 0']) {
+    const odd = await audit(`<div class="ch-card" style="color:#010203; ${held}">text in a colour of its own</div>`, {}, { head: tokenSheet });
+    assert.ok(keys(odd).includes('color: rgb(1, 2, 3)'), `${held}: ${keys(odd).join(' | ')}`);
+  }
+  // Nor where a rule for the element's children would give a probe another colour to mix from: the sheet's mix of
+  // currentColor is the element's own colour mixed, not that one
+  const child = await audit('<style>.ch-card > * { color: #010203 }</style><div class="ch-card" style="color: var(--text-primary); background: color-mix(in srgb, #010203 16%, transparent)">a literal mix</div>', {}, { head: tokenSheet });
+  assert.ok(keys(child).some((key) => key.startsWith('background-color')), keys(child).join(' | '));
 });
 
 test('token: transparent text is no colour, as a transparent ground is; a plain colour beside it is still reported', async () => {

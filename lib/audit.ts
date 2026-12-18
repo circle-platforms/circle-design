@@ -462,9 +462,10 @@ export function auditPage(options: AuditOptions): AuditResult {
   probe.remove();
   // The library's own colours: its sheet's color-mix() of tokens. Each is resolved where the element is, so the custom
   // properties it mixes (a radio card's accent, an area's colour) and the colour scheme are that element's; one that
-  // names a custom property its context leaves undefined is left out, or it would answer the colour it inherits. The
-  // tokens are resolved there too, for a part of the page drawn in the other scheme. One context's colours serve every
-  // element whose context reads the same.
+  // names a custom property its context leaves undefined is left out. Each is resolved as a ground, which is not
+  // inherited: one that is no colour there (a property it mixes holds something else) comes to no ground at all, whereas
+  // a colour it would answer the colour it inherits, the element's own. The tokens are resolved there too, for a part of
+  // the page drawn in the other scheme. One context's colours serve every element whose context reads the same.
   const expressions = (options.product ? data.products[options.product]?.colorExpressions : data.colorExpressions) ?? [];
   const varsOf = (expression: string) => [...expression.matchAll(/var\(\s*(--[\w-]+)/g)].map((match) => match[1]!);
   const contextVars = [...new Set(expressions.flatMap(varsOf))];
@@ -478,15 +479,19 @@ export function auditPage(options: AuditOptions): AuditResult {
     let colours = contexts.get(key);
     if (colours) return colours;
     const defined = new Set(contextVars.filter((_, i) => values[i] !== ''));
+    // The probes read the context the key names, whatever a rule for the host's children would set on them
     const box = document.createElement('i');
     box.style.display = 'none';
+    box.style.color = 'inherit';
+    box.style.colorScheme = 'inherit';
+    for (const name of contextVars) box.style.setProperty(name, 'inherit');
     for (const value of [...pairs, ...expressions.filter((expression) => varsOf(expression).every((name) => defined.has(name)))]) {
       const one = document.createElement('i');
-      one.style.color = value;
-      if (one.style.color !== '') box.append(one);
+      one.style.backgroundColor = value;
+      if (one.style.backgroundColor !== '') box.append(one);
     }
     host.append(box);
-    colours = new Set([...box.children].map((one) => getComputedStyle(one).color));
+    colours = new Set([...box.children].map((one) => getComputedStyle(one).backgroundColor));
     box.remove();
     contexts.set(key, colours);
     return colours;
