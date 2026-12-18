@@ -70,3 +70,22 @@ test('a tree: the quiet folder after a changed file\'s name, cut from its start,
   assert.match(demo, /<span class="ch-tree-name">refresh\.ts<\/span><span class="ch-tree-dir">src\/auth\/tokens<\/span>/);
   assert.match(demo, /class="ch-tree-space g-tree-virtual" role="none"/);
 });
+
+test('a dialog\'s indexed body: the index beside the page it chose, each scrolling alone; a strip over the page under 721 px', async () => {
+  const { DIALOG_PARTS } = await import('../components/dialog/markup.ts');
+  assert.deepEqual([DIALOG_PARTS.indexed, DIALOG_PARTS.index, DIALOG_PARTS.indexList, DIALOG_PARTS.indexGroup, DIALOG_PARTS.page], ['ch-dialog-indexed', 'ch-dialog-index', 'ch-dialog-index-list', 'ch-dialog-index-group', 'ch-dialog-page']);
+  const css = cssFor(['dialog']);
+  assert.equal(rule(css, '.ch-dialog-body:has(> .ch-dialog-indexed)'), 'padding: 0; overflow: hidden;');
+  assert.equal(rule(css, '.ch-dialog-indexed'), '--dialog-index-w: 216px; display: grid; flex: 1; grid-template-columns: var(--dialog-index-w) minmax(0, 1fr); min-height: 0;');
+  assert.match(rule(css, '.ch-dialog-index-list')!, /flex: 1; flex-direction: column; gap: 14px; min-height: 0; padding-bottom: 6px; overflow-y: auto;/);
+  assert.match(rule(css, '.ch-dialog-index-group')!, /flex-direction: column; gap: 2px;/);
+  assert.equal(rule(css, '.ch-dialog-page'), 'min-width: 0; min-height: 0; padding: 24px 32px 32px; overflow-y: auto;');
+  const narrow = css.slice(css.indexOf('@media (max-width: 720px) {\n  .ch-dialog-indexed'));
+  assert.match(narrow, /\.ch-dialog-indexed \{ grid-template-columns: minmax\(0, 1fr\); grid-template-rows: auto minmax\(0, 1fr\); \}/);
+  assert.match(narrow, /\.ch-dialog-index-list \{ flex: none; flex-direction: row; gap: 2px; padding-bottom: 0; overflow-x: auto; overflow-y: hidden; \}/);
+  assert.match(narrow, /\.ch-dialog-page \{ padding: 16px; \}/);
+  // The demo draws it with the parts, no gallery classes for the layout
+  const demo = read('components/dialog/demo.html');
+  for (const name of Object.values({ indexed: DIALOG_PARTS.indexed, list: DIALOG_PARTS.indexList, group: DIALOG_PARTS.indexGroup, page: DIALOG_PARTS.page })) assert.match(demo, new RegExp(`class="${name}"`), name);
+  assert.doesNotMatch(demo + read('components/dialog/demo.css'), /g-dialog-indexed-/);
+});

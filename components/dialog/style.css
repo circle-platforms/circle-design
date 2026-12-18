@@ -43,10 +43,32 @@ dialog.ch-dialog[open]::backdrop { opacity: 1; backdrop-filter: blur(var(--swap-
 .ch-dialog-body > p { margin: 0; }
 .ch-dialog--long .ch-dialog-head { padding-bottom: 12px; box-shadow: inset 0 -1px 0 var(--line-hairline); }
 .ch-dialog--long .ch-dialog-body { padding-top: 14px; }
+/* A body that holds an index beside its page (indexed: settings) fills the body, which then keeps no room and no scroll
+   of its own: the index (--dialog-index-w, 216 px) and the page beside it each scroll alone. Under 721 px the index
+   stands over the page. */
+.ch-dialog-body:has(> .ch-dialog-indexed) { padding: 0; overflow: hidden; }
+.ch-dialog-indexed { --dialog-index-w: 216px; display: grid; flex: 1; grid-template-columns: var(--dialog-index-w) minmax(0, 1fr); min-height: 0; }
 /* A dialog's own index at the start of its body (settings: a search over its groups and sections, the one shown pressed),
    beside the page it shows: a hairline at the index's end; under 721 px it stands over the page, a hairline under it. */
 .ch-dialog-index { display: flex; flex-direction: column; gap: 10px; min-width: 0; min-height: 0; padding: 14px 10px 10px; box-shadow: inset -1px 0 0 var(--line-hairline); }
-@media (max-width: 720px) { .ch-dialog-index { box-shadow: inset 0 -1px 0 var(--line-hairline); } }
+/* The index's list under its search, which alone scrolls: its groups 14 px apart, a note when nothing matches. A group
+   (role="group", named by its label) stands its items 2 px apart. */
+.ch-dialog-index-list { display: flex; flex: 1; flex-direction: column; gap: 14px; min-height: 0; padding-bottom: 6px; overflow-y: auto; }
+.ch-dialog-index-list > p { margin: 0; padding: 8px 10px; }
+.ch-dialog-index-group { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+/* The page the index chose, beside it: it scrolls alone, 24 px from the top and 32 px from its sides. */
+.ch-dialog-page { min-width: 0; min-height: 0; padding: 24px 32px 32px; overflow-y: auto; }
+@media (max-width: 720px) {
+  .ch-dialog-indexed { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+  .ch-dialog-index { box-shadow: inset 0 -1px 0 var(--line-hairline); }
+  /* One strip that scrolls sideways: the groups' items in a row, none wrapping or shrinking, the groups' labels left out
+     (each group keeps its name for a screen reader). */
+  .ch-dialog-index-list { flex: none; flex-direction: row; gap: 2px; padding-bottom: 0; overflow-x: auto; overflow-y: hidden; }
+  .ch-dialog-index-group { flex: none; flex-direction: row; }
+  .ch-dialog-index-group:has(> .ch-wb-sitem) > :not(.ch-wb-sitem) { display: none; }
+  .ch-dialog-index-list .ch-wb-sitem { flex: none; max-width: max-content; }
+  .ch-dialog-page { padding: 16px; }
+}
 .ch-dialog-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; flex: none; padding: 14px 22px; box-shadow: inset 0 1px 0 var(--line-hairline); }
 .ch-dialog-note { margin-right: auto; font: var(--t-caption); color: var(--text-tertiary); }
 /* A picture shown large (a screenshot): whole, centred, within the window's height. */

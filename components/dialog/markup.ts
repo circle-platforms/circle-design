@@ -74,6 +74,8 @@ export function dialogClass({ size, long }: { size?: 'sm' | 'lg'; long?: boolean
 
 /** A dialog's parts: the head with its titles (the title and a line under it) and its close button; the body, which alone
  *  scrolls; the foot with the actions and, at its left, a note; a picture shown large in the body. A form may wrap the body and the foot.
- *  index: the dialog's own index at the start of its body, beside the page it shows (settings).
+ *  A body with an index (settings) holds indexed, which fills it: the dialog's own index at its start (index: its search
+ *  over indexList, the list that alone scrolls, of indexGroup groups, each named by its label) beside page, the page it
+ *  chose, which scrolls alone; under 721 px the index is a strip over the page.
  *  scrim: the element a product puts under its dialog in place of the native backdrop. */
-export const DIALOG_PARTS = { head: 'ch-dialog-head', titles: 'ch-dialog-titles', title: 'ch-dialog-title', sub: 'ch-dialog-sub', body: 'ch-dialog-body', foot: 'ch-dialog-foot', note: 'ch-dialog-note', image: 'ch-dialog-image', index: 'ch-dialog-index', scrim: 'ch-dialog-scrim' } as const;
+export const DIALOG_PARTS = { head: 'ch-dialog-head', titles: 'ch-dialog-titles', title: 'ch-dialog-title', sub: 'ch-dialog-sub', body: 'ch-dialog-body', foot: 'ch-dialog-foot', note: 'ch-dialog-note', image: 'ch-dialog-image', indexed: 'ch-dialog-indexed', index: 'ch-dialog-index', indexList: 'ch-dialog-index-list', indexGroup: 'ch-dialog-index-group', page: 'ch-dialog-page', scrim: 'ch-dialog-scrim' } as const;
