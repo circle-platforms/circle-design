@@ -108,12 +108,12 @@
   </div>
 </demo>
 
-<demo title="侧栏的几处" note="新会话页选了项目时，这个项目的标题行是按下的底色（is-target），直到第一条消息建立会话；扩展有状态时，会话列表和底部之间一条细线，下面每个扩展一行状态（ch-wb-side-status）；窄窗口把侧栏放进“导航”对话框时，侧栏右边不画线（ch-wb-nav--dialog）" layout="row" surface="1">
+<demo title="侧栏的几处" note="项目标题的按钮悬停时出现，它打开的菜单开着时一直显示（docs-site 的 ⋯ 菜单开着：按下的底色）；新会话页选了项目时，这个项目的标题行是按下的底色（is-target），直到第一条消息建立会话；扩展有状态时，会话列表和底部之间一条细线，下面每个扩展一行状态（ch-wb-side-status）；窄窗口把侧栏放进“导航”对话框时，侧栏右边不画线（ch-wb-nav--dialog）" layout="row" surface="1">
   <div class="g-wbs-sides">
     <div class="ch-wb-nav g-wbs-side">
       <nav class="ch-wb-side" aria-label="导航">
         <div class="ch-wb-side-scroll">
-          <div class="ch-wb-group"><button type="button" class="ch-wb-group-name" aria-expanded="true">{{i folder-open 13}}<span>docs-site</span></button></div>
+          <div class="ch-wb-group"><button type="button" class="ch-wb-group-name" aria-expanded="true">{{i folder-open 13}}<span>docs-site</span></button><span class="ch-wb-group-actions"><button type="button" class="ch-icon-btn ch-icon-btn--sm" aria-label="在 docs-site 中新建会话">{{i plus 13}}</button><button type="button" class="ch-icon-btn ch-icon-btn--sm" aria-label="docs-site 的工作区操作" aria-haspopup="menu" aria-expanded="true">{{i ellipsis 13}}</button></span></div>
           <a class="ch-wb-session" href="#"><span class="ch-wb-session-name">整理接口规范的章节</span></a>
           <div class="ch-wb-group is-target"><button type="button" class="ch-wb-group-name" aria-expanded="true">{{i folder-open 13}}<span>circle-auth</span></button><span class="ch-wb-group-actions"><button type="button" class="ch-icon-btn ch-icon-btn--sm" aria-label="在 circle-auth 中新建会话">{{i plus 13}}</button></span></div>
           <a class="ch-wb-session" href="#"><span class="ch-wb-session-name">补上刷新令牌过期的处理</span></a>

@@ -20,6 +20,10 @@ CH.init('[data-g-session-menus]', (box) => {
     if (rename && row.hasAttribute('data-g-f2')) rename.setAttribute('data-ch-session-rename', '');
     more.setAttribute('commandfor', menu.id);
     more.setAttribute('command', 'toggle-popover');
+    /* The ⋯ says whether its menu is open, as a product's trigger does: it stays shown and pressed while it is. */
+    more.setAttribute('aria-haspopup', 'menu');
+    more.setAttribute('aria-expanded', 'false');
+    menu.addEventListener('toggle', (e) => more.setAttribute('aria-expanded', String(e.newState === 'open')));
     more.after(menu);
   }
   /* Icon buttons on the page say what they do on hover, as the workbench's do. */

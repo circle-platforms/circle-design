@@ -28,6 +28,8 @@
 .ch-wb-group-name:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -2px; }
 .ch-wb-group-actions { display: inline-flex; gap: 2px; opacity: 0; transition: opacity var(--dur-fast) var(--ease-standard); }
 .ch-wb-group:is(:hover, :focus-within) > .ch-wb-group-actions { opacity: 1; }
+/* They stay while a menu one of them opened is open, wherever the product draws it (aria-expanded, Radix's data-state). */
+.ch-wb-group-actions:has(:is([aria-expanded="true"], [data-state="open"])) { opacity: 1; }
 /* The project a new session is being started in, until its first message makes the session: its head wears the pressed
    ground, as the current session does. */
 .ch-wb-group.is-target { border-radius: var(--radius-md); background: var(--surface-pressed); }
