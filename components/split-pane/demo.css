@@ -1,5 +1,5 @@
 .g-split-frame { height: 340px; border-radius: 14px; overflow: hidden; background: var(--surface-1); }
-.g-split-main { display: grid; grid-template-columns: minmax(0, 1fr) 180px; overflow: hidden; }
+.g-split-main { display: grid; grid-template-columns: minmax(0, 1fr) 180px; overflow: auto; }
 .g-split-convo { display: flex; flex-direction: column; gap: 12px; min-width: 0; padding: 18px 20px; overflow: auto; }
 .g-split-overview { display: flex; flex-direction: column; gap: 8px; min-width: 0; padding: 18px 14px; box-shadow: inset 1px 0 0 var(--line-hairline); overflow: auto; }
 .g-split-tile { display: flex; justify-content: space-between; gap: 8px; padding: 10px 12px; border-radius: var(--radius-md); background: var(--surface-2); font: var(--t-small); color: var(--text-primary); }

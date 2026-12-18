@@ -7,6 +7,7 @@ import { rmSync, mkdirSync, writeFileSync, readFileSync, readdirSync, existsSync
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { ROOT, builtIds, cssFor, workbenchSheet } from './lib/render.mjs';
+import { conformance } from './lib/conformance.mjs';
 import { fontFaces, fontFaceCss, faceRule, fontsInstalled, FONT_LICENSES } from './lib/fonts.mjs';
 
 const dist = join(ROOT, 'dist');
@@ -51,6 +52,9 @@ const exported = new Set();
 const names = Object.keys(icons).sort().filter((name) => !exported.has(pascal(name)) && exported.add(pascal(name)));
 writeFileSync(join(dist, 'icons.js'), names.map((n) => `export const ${pascal(n)} = { name: ${JSON.stringify(n)}, inner: ${JSON.stringify(icons[n])} };`).join('\n') + '\n');
 writeFileSync(join(dist, 'icons.d.ts'), `export interface Icon { readonly name: string; readonly inner: string }\n${names.map((n) => `export declare const ${pascal(n)}: Icon;`).join('\n')}\n`);
+
+// What a product's page must be made of, for lib/audit.ts to check it with (#12).
+writeFileSync(join(dist, 'conformance.json'), JSON.stringify(conformance(), null, 1) + '\n');
 
 writeFileSync(join(dist, 'LUCIDE-LICENSE'), readFileSync(join(ROOT, 'vendor', 'lucide', 'LICENSE'), 'utf8'));
 

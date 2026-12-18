@@ -37,7 +37,7 @@
 .g-drawer-beside { display: flex; width: 100%; max-width: 640px; height: 220px; margin: 0 auto; border: 1px solid var(--line-hairline); border-radius: var(--radius-lg); background: var(--surface-1); overflow: hidden; }
 .g-drawer-index { display: flex; flex: none; flex-direction: column; width: 240px; box-shadow: inset 1px 0 0 var(--line-hairline); }
 .g-drawer-index-files { padding: 8px; }
-.g-drawer-code { flex: 1; margin: 0; padding: 12px var(--pane-padding); display: flex; flex-direction: column; overflow: hidden; background: var(--surface-sunken); color: var(--text-secondary); font: var(--t-code); white-space: pre; }
+.g-drawer-code { flex: 1; margin: 0; padding: 12px var(--pane-padding); display: flex; flex-direction: column; overflow: auto; background: var(--surface-sunken); color: var(--text-secondary); font: var(--t-code); white-space: pre; }
 .g-drawer-editor { background: var(--surface-sunken); }
 .g-drawer-editor .g-drawer-code { padding-left: 6px; }
 .g-drawer-gutter { flex: none; display: flex; flex-direction: column; padding: 12px 0; color: var(--text-tertiary); font: var(--t-code); }

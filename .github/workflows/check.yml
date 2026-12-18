@@ -30,6 +30,7 @@ jobs:
       - run: npm run typecheck
       - run: node lint.mjs
       - run: npx playwright install --with-deps chromium
+      - run: npm run test:browser
       - name: Every page in both themes and three widths
         run: |
           node serve.mjs 8791 &
