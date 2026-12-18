@@ -70,3 +70,35 @@
     <figcaption class="ch-diff-head"><span class="ch-overview-letter" data-letter="D" title="已删除">D</span><span class="ch-diff-path" title="src/auth/legacy-retry.ts">src/auth/legacy-retry.ts</span><span class="ch-diff-stat"><span class="is-del">−3</span></span></figcaption>
   </figure>
 </demo>
+
+<demo title="占满改动模式的高度" note="改动模式里选中文件的差异写 diffClass({ fill: true })：它占满所在空间的高度，短的框在最后一行结束，长的在框内滚动，没有 340 或 220 像素的上限。左边短，右边长" layout="fill" surface="1">
+  <div class="g-diff-rooms">
+    <div class="g-diff-room">
+      <figure class="ch-diff ch-diff--compact ch-diff--copy ch-diff--fill">
+        <figcaption class="ch-diff-head"><span class="ch-overview-letter" data-letter="M" title="已修改">M</span><button type="button" class="ch-diff-path" title="src/auth/refresh.ts">src/auth/refresh.ts</button><span class="ch-diff-stat"><span class="is-add">+1</span><span class="is-del">−1</span></span></figcaption>
+        <pre class="ch-diff-body ch-diff-rows"><span class="ch-diff-hunk">@@ -1,3 +1,3 @@</span>
+<span class="ch-diff-row is-del"><span class="ch-diff-gutter">-</span><span class="ch-diff-code">    throw new Error('refresh failed')</span></span>
+<span class="ch-diff-row is-add"><span class="ch-diff-gutter">+</span><span class="ch-diff-code">    return unauthorized('刷新令牌已过期，请重新登录')</span></span></pre>
+      </figure>
+    </div>
+    <div class="g-diff-room">
+      <figure class="ch-diff ch-diff--compact ch-diff--copy ch-diff--fill">
+        <figcaption class="ch-diff-head"><span class="ch-overview-letter" data-letter="A" title="新增">A</span><button type="button" class="ch-diff-path" title="src/auth/session.ts">src/auth/session.ts</button><span class="ch-diff-stat"><span class="is-add">+4</span></span></figcaption>
+        <pre class="ch-diff-body ch-diff-rows" tabindex="0" aria-label="src/auth/session.ts 的差异"><span class="ch-diff-hunk">@@ -1,9 +1,13 @@</span>
+<span class="ch-diff-row"><span class="ch-diff-gutter"> </span><span class="ch-diff-code">export async function refresh(token: string) {</span></span>
+<span class="ch-diff-row is-add"><span class="ch-diff-gutter">+</span><span class="ch-diff-code">  if (isExpired(token)) return unauthorized('刷新令牌已过期，请重新登录')</span></span>
+<span class="ch-diff-row"><span class="ch-diff-gutter"> </span><span class="ch-diff-code">  const session = await sessions.find(token)</span></span>
+<span class="ch-diff-row"><span class="ch-diff-gutter"> </span><span class="ch-diff-code">  if (!session) return unauthorized('会话已结束，请重新登录')</span></span>
+<span class="ch-diff-row is-add"><span class="ch-diff-gutter">+</span><span class="ch-diff-code">  const next = await issue(session.user)</span></span>
+<span class="ch-diff-row"><span class="ch-diff-gutter"> </span><span class="ch-diff-code">  await sessions.rotate(token, next)</span></span>
+<span class="ch-diff-row"><span class="ch-diff-gutter"> </span><span class="ch-diff-code">  audit.log('refresh', session.user)</span></span>
+<span class="ch-diff-row is-add"><span class="ch-diff-gutter">+</span><span class="ch-diff-code">  return ok({ token: next.token, expires: next.expires })</span></span>
+<span class="ch-diff-row"><span class="ch-diff-gutter"> </span><span class="ch-diff-code">}</span></span>
+<span class="ch-diff-row"><span class="ch-diff-gutter"> </span><span class="ch-diff-code"></span></span>
+<span class="ch-diff-row is-add"><span class="ch-diff-gutter">+</span><span class="ch-diff-code">export function isExpired(token: string) {</span></span>
+<span class="ch-diff-row"><span class="ch-diff-gutter"> </span><span class="ch-diff-code">  return decode(token).exp * 1000 < Date.now()</span></span>
+<span class="ch-diff-row"><span class="ch-diff-gutter"> </span><span class="ch-diff-code">}</span></span></pre>
+      </figure>
+    </div>
+  </div>
+</demo>

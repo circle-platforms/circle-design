@@ -18,3 +18,41 @@ test('a button shown only on hover stays shown while the menu it opened is open,
   // Pressed while it is open: the icon button's own state
   assert.match(read('components/icon-button/style.css'), /\.ch-icon-btn\[aria-expanded="true"\]/);
 });
+
+test('a drawer mode is one column every mode fills, a list beside what it opens from 560 px, and a panel a mode fills flush', async () => {
+  const { DRAWER_PARTS, drawerPanelClass } = await import('../components/drawer/markup.ts');
+  assert.equal(DRAWER_PARTS.mode, 'ch-drawer-mode');
+  assert.equal(DRAWER_PARTS.split, 'ch-drawer-split');
+  assert.equal(DRAWER_PARTS.view, 'ch-drawer-view');
+  assert.equal(drawerPanelClass(), 'ch-drawer-panel');
+  assert.equal(drawerPanelClass({ flush: true }), 'ch-drawer-panel ch-drawer-panel--flush');
+  const css = cssFor(['drawer']);
+  // The mode: a flex column, no ground of its own, the container its list measures
+  const mode = rule(css, '.ch-drawer-mode')!;
+  assert.match(mode, /display: flex; flex: 1; flex-direction: column; min-width: 0; min-height: 0; height: 100%; overflow: hidden; container-type: inline-size;/);
+  assert.doesNotMatch(mode, /background/);
+  assert.equal(rule(css, '.ch-drawer-mode[hidden]'), 'display: none;');
+  // The list keeps its own room and scroll; beside from 560 px, min(240px, 38%) wide
+  assert.match(rule(css, '.ch-drawer-list')!, /max-height: 40%; margin: 0; padding: 4px 8px 10px; overflow-y: auto;/);
+  assert.match(css, /@container \(width >= 560px\) \{\n  \.ch-drawer-split \{ flex-direction: row; \}\n  \.ch-drawer-list \{ width: min\(240px, 38%\); max-height: none; box-shadow: inset -1px 0 0 var\(--line-hairline\); \}/);
+  assert.match(rule(css, '.ch-drawer-view')!, /flex: 1 1 0; flex-direction: column; min-width: 0; min-height: 0; padding: 10px 16px 0; overflow: hidden;/);
+  // Flush: no room or scroll of its own, what it holds fills it; hidden still hides it
+  assert.match(rule(css, '.ch-drawer-panel--flush')!, /padding: 0; overflow: hidden; font: inherit; color: inherit;/);
+  assert.equal(rule(css, '.ch-drawer-panel[hidden]'), 'display: none;');
+  const demo = read('components/drawer/demo.html');
+  for (const name of ['ch-drawer-mode', 'ch-drawer-split', 'ch-drawer-view', 'ch-drawer-panel--flush']) assert.match(demo, new RegExp(`class="[^"]*\\b${name}\\b`), name);
+  assert.doesNotMatch(read('components/drawer/demo.css') + demo, /g-drawer-flush|g-drawer-changes-diff|g-drawer-changes-list/);
+});
+
+test('a difference that fills its room: no cap of its own, its body scrolls when long', async () => {
+  const { diffClass } = await import('../components/diff/markup.ts');
+  assert.equal(diffClass({ compact: true, fill: true }), 'ch-diff ch-diff--compact ch-diff--fill');
+  const css = cssFor(['diff']);
+  assert.equal(rule(css, '.ch-diff--fill'), 'flex: 0 1 auto; min-height: 0; max-height: 100%;');
+  assert.equal(rule(css, '.ch-diff--fill .ch-diff-body'), 'flex: 0 1 auto; min-height: 0; max-height: none; overflow-y: auto;');
+  // After the compact cap, so a compact difference that fills has none
+  assert.ok(css.indexOf('.ch-diff--fill .ch-diff-body') > css.indexOf('.ch-diff--compact .ch-diff-body'));
+  assert.match(read('components/diff/demo.html'), /class="ch-diff ch-diff--compact ch-diff--copy ch-diff--fill"/);
+  // A body held shorter than its rows scrolls them; a wrapped row never shrinks under the next one
+  assert.equal(rule(css, '.ch-diff-rows > *'), 'flex: none;');
+});

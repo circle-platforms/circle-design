@@ -2,9 +2,11 @@
 import { cx } from '../../lib/markup.ts';
 
 /** The class of a change for products that write their own. plain: no line numbers; compact: the small one under a tool
- *  call; copy: rows copied as they were, the sign and number in one gutter and a newline between rows. */
-export function diffClass({ plain, compact, copy }: { plain?: boolean; compact?: boolean; copy?: boolean } = {}): string {
-  return cx('ch-diff', plain && 'ch-diff--plain', compact && 'ch-diff--compact', copy && 'ch-diff--copy');
+ *  call; copy: rows copied as they were, the sign and number in one gutter and a newline between rows; fill: it takes
+ *  the height its room gives it (the changes mode's view), ending with its last line when short and scrolling its body
+ *  when long, with no cap of its own. */
+export function diffClass({ plain, compact, copy, fill }: { plain?: boolean; compact?: boolean; copy?: boolean; fill?: boolean } = {}): string {
+  return cx('ch-diff', plain && 'ch-diff--plain', compact && 'ch-diff--compact', copy && 'ch-diff--copy', fill && 'ch-diff--fill');
 }
 
 /** The classes of a change's parts: the head (path, its folder, the added and removed counts, a tag, tools), the body and

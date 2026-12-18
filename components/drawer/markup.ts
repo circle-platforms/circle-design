@@ -8,8 +8,16 @@ import { cx } from '../../lib/markup.ts';
  *  its name in a strong and its state, over the from line of where it is from; the mode's buttons in barEnd), its tools
  *  (with state, whether it is saved), what it shows (editor for the room the code editor is mounted in, read for a
  *  document read as a page, picture for a picture) and its foot; fileIndex is the index beside it (the files mode's
- *  tree), whose toolbar is as tall as the file's head. */
-export const DRAWER_PARTS = { dock: 'ch-drawer-dock', inner: 'ch-drawer-dock-inner', icons: 'ch-drawer-icons', close: 'ch-drawer-close', tabs: 'ch-drawer-tabs', tab: 'ch-drawer-tab', tabIcon: 'ch-drawer-tab-icon', tabName: 'ch-drawer-tab-name', tabClose: 'ch-drawer-tab-close', panel: 'ch-drawer-panel', head: 'ch-drawer-head', title: 'ch-drawer-title', body: 'ch-drawer-body', foot: 'ch-drawer-foot', bar: 'ch-drawer-bar', barTitle: 'ch-drawer-bar-title', barEnd: 'ch-drawer-bar-end', list: 'ch-drawer-list', frame: 'ch-drawer-frame', file: 'ch-drawer-file', fileHead: 'ch-drawer-file-head', fileTitles: 'ch-drawer-file-titles', fileName: 'ch-drawer-file-name', fileFrom: 'ch-drawer-file-from', fileTools: 'ch-drawer-file-tools', fileState: 'ch-drawer-file-state', fileRead: 'ch-drawer-file-read', filePicture: 'ch-drawer-file-picture', fileEditor: 'ch-drawer-file-editor', fileFoot: 'ch-drawer-file-foot', fileIndex: 'ch-drawer-file-index' } as const;
+ *  tree), whose toolbar is as tall as the file's head. A mode's root is mode, the column each of the six modes fills
+ *  under the drawer's buttons (its bar first); a mode with a list holds the list and what it opened (view) in a split,
+ *  one over the other and side by side from 560 pixels. */
+export const DRAWER_PARTS = { dock: 'ch-drawer-dock', inner: 'ch-drawer-dock-inner', icons: 'ch-drawer-icons', close: 'ch-drawer-close', tabs: 'ch-drawer-tabs', tab: 'ch-drawer-tab', tabIcon: 'ch-drawer-tab-icon', tabName: 'ch-drawer-tab-name', tabClose: 'ch-drawer-tab-close', panel: 'ch-drawer-panel', head: 'ch-drawer-head', title: 'ch-drawer-title', body: 'ch-drawer-body', foot: 'ch-drawer-foot', bar: 'ch-drawer-bar', barTitle: 'ch-drawer-bar-title', barEnd: 'ch-drawer-bar-end', list: 'ch-drawer-list', split: 'ch-drawer-split', view: 'ch-drawer-view', mode: 'ch-drawer-mode', frame: 'ch-drawer-frame', file: 'ch-drawer-file', fileHead: 'ch-drawer-file-head', fileTitles: 'ch-drawer-file-titles', fileName: 'ch-drawer-file-name', fileFrom: 'ch-drawer-file-from', fileTools: 'ch-drawer-file-tools', fileState: 'ch-drawer-file-state', fileRead: 'ch-drawer-file-read', filePicture: 'ch-drawer-file-picture', fileEditor: 'ch-drawer-file-editor', fileFoot: 'ch-drawer-file-foot', fileIndex: 'ch-drawer-file-index' } as const;
+
+/** The class of the panel a mode is shown in, under the docked drawer's buttons. flush: what it holds reaches its edges
+ *  and fills it (a mode's own column), with no room or scroll of the panel's own. */
+export function drawerPanelClass({ flush }: { flush?: boolean } = {}): string {
+  return cx('ch-drawer-panel', flush && 'ch-drawer-panel--flush');
+}
 
 /** The class of a drawer mode's toolbar, its first row. tight: it starts with tabs or buttons, 8 pixels in, rather than
  *  with a name or a filter. */
