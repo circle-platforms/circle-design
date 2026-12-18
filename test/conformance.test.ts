@@ -39,3 +39,15 @@ test('an intended clip names the library\'s own classes', () => {
   for (const selector of data.intendedClips)
     for (const [, name] of selector.matchAll(/\.([a-z][a-z0-9-]*)/g)) assert.ok(known.has(name) || /^(is|has)-/.test(name), `${selector}: ${name}`);
 });
+
+test('colour expressions: each product sheet\'s color-mix() values, written once, whole', async () => {
+  const { colorExpressions } = await import('../lib/conformance.mjs');
+  assert.deepEqual(colorExpressions('a { color: color-mix(in srgb, var(--a) 5%,\n transparent); } /* color-mix(in srgb, red 1%, blue) */ b { background: color-mix(in srgb, color-mix(in srgb, var(--b) 50%, white) 20%, transparent); } c { color: color-mix(in srgb, var(--a) 5%, transparent); }'),
+    ['color-mix(in srgb, color-mix(in srgb, var(--b) 50%, white) 20%, transparent)', 'color-mix(in srgb, var(--a) 5%, transparent)']);
+  const workbench = data.products.workbench.colorExpressions;
+  assert.ok(workbench.includes('color-mix(in srgb, var(--status-warn-bg) 55%, transparent)'));
+  assert.ok(workbench.includes('color-mix(in srgb, var(--radio-accent) 6%, var(--surface-1))'));
+  // Each product's own: the console's sheet does not carry the workbench's request card
+  assert.ok(!data.products.console.colorExpressions.includes('color-mix(in srgb, var(--status-warn-bg) 55%, transparent)'));
+  assert.ok(data.colorExpressions.length >= workbench.length);
+});

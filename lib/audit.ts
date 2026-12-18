@@ -10,16 +10,20 @@
 //   anchor          a menu, list or tip outside the window, away from what opened it, or open after it went away
 //   ownership       an element whose classes are none of the library's: styled outside the library
 //   native-control  a form control with none of the library's classes on it or its parent
-// Reported, not failing, until the products are clean of them:
-//   token           a colour, corner radius or font that is not one of the tokens
+// Reported, not failing, unless the check asks for them to fail (tokens: 'fail') once its product is clean of them:
+//   token           a colour, corner radius or font that is not one of the tokens, nor a colour the library's own sheet
+//                   mixes from them (a color-mix() resolved where the element is)
 
 /** dist/conformance.json */
 export interface Conformance {
   version: number;
-  /** Every class each product's components own, written out: a name made up from a block is not one of them. */
-  products: Record<string, { classes: string[] }>;
+  /** Every class each product's components own, written out: a name made up from a block is not one of them. Its colour
+   *  expressions: the color-mix() values its style sheet writes. */
+  products: Record<string, { classes: string[]; colorExpressions?: string[] }>;
   /** Every class every component owns. */
   classes: string[];
+  /** The color-mix() values every component's style sheet writes. */
+  colorExpressions?: string[];
   shared: string[];
   thirdParty: string[];
   thirdPartyPrefixes: string[];
@@ -43,6 +47,9 @@ export interface AuditOptions {
   tolerance?: number;
   /** How far a menu or tip may be from what opened it, in pixels. */
   anchorGap?: number;
+  /** What a colour, radius or font that is not the library's is: 'report' (the default) lists it in reports and fails
+   *  nothing; 'fail' makes it a violation, for a product whose pages are clean of them. */
+  tokens?: 'report' | 'fail';
 }
 
 export type AuditRule = 'overflow' | 'text-overflow' | 'cut-off' | 'overlap' | 'anchor' | 'ownership' | 'native-control' | 'token';
@@ -85,6 +92,13 @@ export function finishAnimations(): number {
 }
 
 export function auditPage(options: AuditOptions): AuditResult {
+  // The settled page, in the same task as every read below: a transition that ends by itself, such as a colour still
+  // fading in after the theme changed, is judged at its end. finishAnimations() does the same; this function cannot call
+  // it, as evaluate sends this body alone.
+  for (const animation of document.getAnimations()) {
+    const end = animation.effect?.getComputedTiming().endTime;
+    if (typeof end === 'number' && Number.isFinite(end) && animation.playState !== 'finished') animation.finish();
+  }
   const tolerance = options.tolerance ?? 1;
   const anchorGap = options.anchorGap ?? 32;
   const data = options.conformance;
@@ -432,7 +446,7 @@ export function auditPage(options: AuditOptions): AuditResult {
     add('native-control', element, 'a form control without the library\'s classes', `${element.tagName.toLowerCase()}${type ? `[type=${type}]` : ''}`);
   }
 
-  // token (reported): colours, corner radii and fonts that are none of the tokens
+  // token: colours, corner radii and fonts that are none of the tokens, nor a colour the library's sheet mixes from them
   const reports = new Map<string, AuditFinding>();
   const probe = document.createElement('i');
   document.body.append(probe);
@@ -443,11 +457,48 @@ export function auditPage(options: AuditOptions): AuditResult {
     return probe.style.color === '' ? '' : getComputedStyle(probe).color;
   };
   // Each token in the scheme the page is drawn in: light-dark() picks the value for the probe's own colour scheme
-  const palette = new Set(data.tokens.colors.map(({ light, dark }) => normal(`light-dark(${light}, ${dark})`)).filter(Boolean));
+  const pairs = data.tokens.colors.map(({ light, dark }) => `light-dark(${light}, ${dark})`);
+  const palette = new Set(pairs.map(normal).filter(Boolean));
   probe.remove();
+  // The library's own colours: its sheet's color-mix() of tokens. Each is resolved where the element is, so the custom
+  // properties it mixes (a radio card's accent, an area's colour) and the colour scheme are that element's; one that
+  // names a custom property its context leaves undefined is left out, or it would answer the colour it inherits. The
+  // tokens are resolved there too, for a part of the page drawn in the other scheme. One context's colours serve every
+  // element whose context reads the same.
+  const expressions = (options.product ? data.products[options.product]?.colorExpressions : data.colorExpressions) ?? [];
+  const varsOf = (expression: string) => [...expression.matchAll(/var\(\s*(--[\w-]+)/g)].map((match) => match[1]!);
+  const contextVars = [...new Set(expressions.flatMap(varsOf))];
+  const contexts = new Map<string, Set<string>>();
+  const coloursAt = (element: Element): Set<string> => {
+    // A probe cannot stand inside an element that holds no children
+    const host = element.matches('img, input, textarea, select, br, hr, wbr, area, col, embed, source, track, video, audio, canvas, iframe, object, meter, progress, svg, svg *') ? (element.parentElement ?? element) : element;
+    const style = getComputedStyle(host);
+    const values = contextVars.map((name) => style.getPropertyValue(name).trim());
+    const key = `${style.colorScheme}|${style.color}|${values.join('|')}`;
+    let colours = contexts.get(key);
+    if (colours) return colours;
+    const defined = new Set(contextVars.filter((_, i) => values[i] !== ''));
+    const box = document.createElement('i');
+    box.style.display = 'none';
+    for (const value of [...pairs, ...expressions.filter((expression) => varsOf(expression).every((name) => defined.has(name)))]) {
+      const one = document.createElement('i');
+      one.style.color = value;
+      if (one.style.color !== '') box.append(one);
+    }
+    host.append(box);
+    colours = new Set([...box.children].map((one) => getComputedStyle(one).color));
+    box.remove();
+    contexts.set(key, colours);
+    return colours;
+  };
+  const libraryColour = (element: Element, value: string) => palette.has(value) || coloursAt(element).has(value);
   const radii = new Set(['0px', ...data.tokens.radii, '9999px', '50%']);
   const fonts = new Set(data.tokens.fonts.map((name) => name.toLowerCase()));
-  const report = (element: Element, property: string, value: string) => {
+  // A property still moving to its value (a transition that started after the page settled) is judged once it is there
+  const moving = (element: Element, property: string) =>
+    element.getAnimations().some((animation) => animation instanceof CSSTransition && animation.playState === 'running' && animation.transitionProperty === property);
+  const report = (element: Element, property: string, value: string, longhand = property) => {
+    if (moving(element, longhand)) return;
     const key = `${property}: ${value}`;
     const known = reports.get(key);
     if (known) known.count++;
@@ -456,20 +507,27 @@ export function auditPage(options: AuditOptions): AuditResult {
       reports.set(key, { rule: 'token', key, selector: describe(element), text: '', rect: [Math.round(box.x), Math.round(box.y), Math.round(box.width), Math.round(box.height)], detail: `${property} ${value} is not a token`, count: 1 });
     }
   };
+  // No colour at all: text drawn by something else (a sheen through background-clip, an address drawn over its field),
+  // or no ground, no border
+  const transparent = (value: string) => value === 'transparent' || /^rgba\(.*,\s*0\)$/.test(value) || /\/\s*0\)$/.test(value);
   for (const element of elements) {
     const style = getComputedStyle(element);
-    const transparent = (value: string) => value === 'rgba(0, 0, 0, 0)' || value === 'transparent';
-    if (!palette.has(style.color)) report(element, 'color', style.color);
-    if (!transparent(style.backgroundColor) && !palette.has(style.backgroundColor)) report(element, 'background-color', style.backgroundColor);
-    for (const side of ['Top', 'Right', 'Bottom', 'Left'] as const) {
-      const colour = style.getPropertyValue(`border-${side.toLowerCase()}-color`);
-      if (parseFloat(style.getPropertyValue(`border-${side.toLowerCase()}-width`)) > 0 && !transparent(colour) && colour !== style.color && !palette.has(colour)) report(element, 'border-color', colour);
+    if (!transparent(style.color) && !libraryColour(element, style.color)) report(element, 'color', style.color);
+    if (!transparent(style.backgroundColor) && !libraryColour(element, style.backgroundColor)) report(element, 'background-color', style.backgroundColor);
+    for (const side of ['top', 'right', 'bottom', 'left'] as const) {
+      const colour = style.getPropertyValue(`border-${side}-color`);
+      if (parseFloat(style.getPropertyValue(`border-${side}-width`)) > 0 && !transparent(colour) && colour !== style.color && !libraryColour(element, colour)) report(element, 'border-color', colour, `border-${side}-color`);
     }
-    if (!radii.has(style.borderTopLeftRadius)) report(element, 'border-radius', style.borderTopLeftRadius);
+    if (!radii.has(style.borderTopLeftRadius)) report(element, 'border-radius', style.borderTopLeftRadius, 'border-top-left-radius');
     const family = style.fontFamily.split(',')[0]!.trim().replace(/^['"]|['"]$/g, '').toLowerCase();
     if (!fonts.has(family) && family !== 'monospace') report(element, 'font-family', family);
   }
 
   const order = (a: AuditFinding, b: AuditFinding) => a.rule.localeCompare(b.rule) || a.key.localeCompare(b.key);
-  return { violations: [...findings.values()].sort(order), reports: [...reports.values()].sort(order), checked: elements.length };
+  const failTokens = options.tokens === 'fail';
+  return {
+    violations: [...findings.values(), ...(failTokens ? reports.values() : [])].sort(order),
+    reports: failTokens ? [] : [...reports.values()].sort(order),
+    checked: elements.length,
+  };
 }
