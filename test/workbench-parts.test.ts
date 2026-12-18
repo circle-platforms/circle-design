@@ -126,3 +126,30 @@ test('the small parts the workbench\'s pages write: a stack of cards, a field ro
   assert.match(read('components/data-table/demo.html'), /class="ch-table-actions /);
   assert.match(read('components/card/demo.html'), /<div class="ch-board-side">\n  <section class="ch-card"><div class="ch-card-head"><span class="ch-card-mark">/);
 });
+
+test('the browser mode: the page\'s box in its frame, its still picture, the picture one points at and a page\'s own words', async () => {
+  const { BROWSER_PARTS } = await import('../components/browser/markup.ts');
+  assert.deepEqual([BROWSER_PARTS.page, BROWSER_PARTS.still, BROWSER_PARTS.pickScreen, BROWSER_PARTS.message], ['ch-browser-page', 'ch-browser-still', 'ch-browser-pick-screen', 'ch-browser-message']);
+  const css = cssFor(['browser']);
+  assert.equal(rule(css, '.ch-browser-page'), 'position: relative; display: flex; flex: 1; flex-direction: column; min-width: 0; min-height: 0; overflow: hidden;');
+  // Not dimmed, unlike the page held under its own dialog
+  assert.equal(rule(css, '.ch-browser-still'), 'position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top left; pointer-events: none;');
+  assert.match(rule(css, '.ch-browser-held-screen')!, /opacity: \.45;/);
+  // A point in the picture is the same point in the page
+  assert.match(rule(css, '.ch-browser-pick-screen')!, /object-fit: fill; cursor: crosshair; user-select: none; -webkit-user-drag: none;/);
+  assert.equal(rule(css, '.ch-browser-message'), 'margin: 0; white-space: pre-wrap; overflow-wrap: anywhere;');
+  const demo = read('components/browser/demo.html');
+  assert.match(demo, /<div class="ch-browser ch-drawer-mode g-browser-mode">/);
+  for (const name of ['ch-browser-page', 'ch-browser-still', 'ch-browser-pick-screen', 'ch-browser-message']) assert.match(demo, new RegExp(`class="${name}[ "]`), name);
+});
+
+test('the terminal mode: a screen is its tab\'s panel, hidden when another is chosen, and the emulator\'s inset is the library\'s', async () => {
+  const css = cssFor(['terminal']);
+  assert.equal(rule(css, '.ch-term-screen[hidden]'), 'display: none;');
+  // The fit add-on takes the emulator element's own padding off the screen's size, so the emulator opens in the screen
+  const skin = read('components/terminal/skin.css');
+  assert.match(skin, /\n\.ch-term-screen \.xterm \{ padding: 6px 12px 4px; \}/);
+  const demo = read('components/terminal/demo.html');
+  assert.match(demo, /<div class="ch-term-screen" role="tabpanel" id="g-term-p2" aria-labelledby="g-term-t2" hidden>/);
+  assert.match(demo, /<div class="ch-drawer-mode g-term-mode">/);
+});

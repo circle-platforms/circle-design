@@ -4,3 +4,6 @@
    screen: it takes the page's ground. */
 .ch-term-screen .xterm .xterm-helper-textarea { left: 0; top: 0; width: 1px; height: 1px; opacity: 0; }
 .ch-term-screen .xterm .xterm-viewport { background: var(--surface-1); }
+/* The rows stand 6 px from the screen's top, 12 px from its sides and 4 px from its foot. The inset is the emulator's own
+   padding, which its fit add-on takes off the screen's size, so the emulator opens straight in the screen. */
+.ch-term-screen .xterm { padding: 6px 12px 4px; }
