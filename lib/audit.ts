@@ -77,7 +77,8 @@ export interface AuditResult {
 /**
  * Ends every animation and transition that ends by itself, as a picture or a check of the settled page needs: a
  * number still rolling or a panel still opening is not the page. Ones that repeat for ever (a spinner) keep running.
- * Like auditPage, it uses nothing from outside its body. Answers how many it ended.
+ * A details opening or closing (the folds' ::details-content) is ended too, though Chromium does not list it.
+ * Like auditPage, it uses nothing from outside its body. Answers how many it ended of those it can list.
  */
 export function finishAnimations(): number {
   let ended = 0;
@@ -88,6 +89,13 @@ export function finishAnimations(): number {
       ended++;
     }
   }
+  // A transition on ::details-content is not among document.getAnimations() in Chromium. A sheet that takes it away,
+  // read once and removed, ends it at its end value and starts no other
+  const settle = document.createElement('style');
+  settle.textContent = '::details-content { transition: none !important; }';
+  (document.head ?? document.documentElement).append(settle);
+  void document.documentElement.offsetHeight;
+  settle.remove();
   return ended;
 }
 
@@ -99,6 +107,13 @@ export function auditPage(options: AuditOptions): AuditResult {
     const end = animation.effect?.getComputedTiming().endTime;
     if (typeof end === 'number' && Number.isFinite(end) && animation.playState !== 'finished') animation.finish();
   }
+  // A details still opening (::details-content, which Chromium does not list among the animations) is shorter than what
+  // it holds, and a box that clips around it would seem to cut its text off: it is ended the way finishAnimations() does
+  const settle = document.createElement('style');
+  settle.textContent = '::details-content { transition: none !important; }';
+  (document.head ?? document.documentElement).append(settle);
+  void document.documentElement.offsetHeight;
+  settle.remove();
   const tolerance = options.tolerance ?? 1;
   const anchorGap = options.anchorGap ?? 32;
   const data = options.conformance;
