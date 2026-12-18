@@ -7,7 +7,7 @@
 /* The path opens the file: a link, or a button where the product opens it itself (the workbench's changes mode). */
 button.ch-diff-path { margin: 0; padding: 0; border: 0; background: none; text-align: left; cursor: pointer; }
 :is(a, button).ch-diff-path:hover { text-decoration: underline; text-underline-offset: 2px; }
-:is(a, button).ch-diff-path:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 1px; border-radius: 2px; }
+:is(a, button).ch-diff-path:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 1px; border-radius: var(--radius-2xs); }
 .ch-diff-dir { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; color: var(--text-tertiary); }
 .ch-diff-tag { flex: none; margin-left: auto; padding-left: 8px; font: var(--t-caption); color: var(--text-tertiary); }
 .ch-diff-stat { flex: none; display: inline-flex; gap: 6px; margin-left: auto; padding-left: 8px; font: var(--t-code-small); font-variant-numeric: tabular-nums; }
@@ -34,7 +34,7 @@ button.ch-diff-path { margin: 0; padding: 0; border: 0; background: none; text-a
 .ch-diff-row.is-del .ch-diff-sign, .ch-diff-row.is-del .ch-diff-num { color: var(--status-fail-text); }
 .ch-diff-row.is-del .ch-diff-code { color: var(--text-primary); }
 /* The few characters that really changed: one step deeper. */
-.ch-diff-word { border-radius: 2px; }
+.ch-diff-word { border-radius: var(--radius-2xs); }
 .is-add > .ch-diff-code .ch-diff-word { background: color-mix(in srgb, var(--status-pass) 28%, transparent); }
 .is-del > .ch-diff-code .ch-diff-word { background: color-mix(in srgb, var(--status-fail) 26%, transparent); }
 

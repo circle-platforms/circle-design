@@ -13,7 +13,7 @@
   min-height: 46px;
   padding: calc(12px - var(--bw)) calc(var(--keys) - var(--bw)) calc(12px - var(--bw)) calc(18px - var(--bw));
   border: var(--bw) solid var(--edge);
-  border-radius: 16px;
+  border-radius: var(--radius-2xl);
   background: var(--surface-sunken);
   transition: border-color var(--dur-base) var(--ease-standard);
 }
@@ -145,7 +145,7 @@
   margin-bottom: 9px;
   padding: 7px 10px;
   border: 0;
-  border-radius: 12px;
+  border-radius: var(--radius-panel);
   background: var(--surface-2);
   box-shadow: inset 0 0 0 1px var(--line-hairline);
   color: var(--text-secondary);
@@ -162,13 +162,13 @@
 .ch-composer-pending:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 .ch-composer-pending::before { content: ""; flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--status-warn); }
 
-.ch-composer-queue { margin-bottom: 10px; border-radius: 12px; box-shadow: inset 0 0 0 1px var(--line-hairline); overflow: hidden; }
+.ch-composer-queue { margin-bottom: 10px; border-radius: var(--radius-panel); box-shadow: inset 0 0 0 1px var(--line-hairline); overflow: hidden; }
 .ch-composer-queue > :is(summary, .ch-composer-queue-head) { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 7px 12px; list-style: none; color: var(--text-secondary); font: var(--t-caption); cursor: pointer; }
 .ch-composer-queue > summary::-webkit-details-marker { display: none; }
 /* The head can be a button when the product opens the queue itself: the same line, its arrow turned by aria-expanded. */
 .ch-composer-queue-head { width: 100%; border: 0; background: transparent; font: inherit; text-align: start; }
 .ch-composer-queue > :is(summary, .ch-composer-queue-head):hover { color: var(--text-primary); }
-.ch-composer-queue > :is(summary, .ch-composer-queue-head):focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -2px; border-radius: 12px; }
+.ch-composer-queue > :is(summary, .ch-composer-queue-head):focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -2px; border-radius: var(--radius-panel); }
 .ch-composer-queue > :is(summary, .ch-composer-queue-head) > .ch-i { width: 15px; height: 15px; color: var(--text-tertiary); transition: rotate var(--dur-base) var(--ease-standard); }
 .ch-composer-queue[open] > summary > .ch-i, .ch-composer-queue-head[aria-expanded="true"] > .ch-i { rotate: 180deg; }
 .ch-composer-queue::details-content { interpolate-size: allow-keywords; overflow: clip; transition: block-size var(--dur-slow) var(--ease-standard), content-visibility var(--dur-slow); transition-behavior: allow-discrete; }

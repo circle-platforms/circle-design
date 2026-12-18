@@ -11,7 +11,7 @@
 /* A name whose explanation opens in a bubble beside it (a trigger described by the bubble) is not cut off. */
 .ch-stat-label:has([aria-describedby]) { overflow: visible; }
 /* A name with its explanation behind it: the dotted line says there is more to read. */
-.ch-stat-tip { border-radius: 2px; text-decoration: underline dotted; text-underline-offset: 4px; cursor: help; }
+.ch-stat-tip { border-radius: var(--radius-2xs); text-decoration: underline dotted; text-underline-offset: 4px; cursor: help; }
 .ch-stat-tip:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 .ch-stat-value { display: flex; align-items: baseline; gap: 4px; font: var(--t-stat-value); font-variant-numeric: tabular-nums; color: var(--text-primary); white-space: nowrap; }
 .ch-stat-value small, .ch-stat-unit { font: 500 calc(13px + var(--type-shift))/calc(20px + var(--type-shift)) var(--font-sans); color: var(--text-tertiary); }

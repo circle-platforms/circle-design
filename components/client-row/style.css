@@ -12,7 +12,7 @@ a.ch-clientrow-name:hover { color: var(--text-link); text-decoration: none; }
 .ch-clientrow-none { color: var(--text-tertiary); }
 
 /* A count with its explanation behind it: the dotted line says there is more to read. */
-.ch-clientrow-tip { border-radius: 2px; text-decoration: underline dotted var(--text-tertiary); text-underline-offset: 4px; cursor: help; }
+.ch-clientrow-tip { border-radius: var(--radius-2xs); text-decoration: underline dotted var(--text-tertiary); text-underline-offset: 4px; cursor: help; }
 .ch-clientrow-tip:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 
 /* 设置 › 我的客户端: under the list, one button a client to disconnect it. */

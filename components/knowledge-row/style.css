@@ -24,7 +24,7 @@ button.ch-entry:focus-visible { outline: 2px solid var(--focus-ring); outline-of
 .ch-entry-main { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; }
 .ch-entry-title { color: var(--text-primary); font: 500 calc(14px + var(--type-shift))/calc(22px + var(--type-shift)) var(--font-sans); text-wrap: pretty; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
 .ch-entry-title:hover { text-decoration: none; }
-.ch-entry-title:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; border-radius: 2px; }
+.ch-entry-title:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; border-radius: var(--radius-2xs); }
 .ch-entry:is(.is-selected, [aria-selected="true"]) .ch-entry-title { font-weight: 600; }
 .ch-entry-path { font: var(--t-caption); color: var(--text-tertiary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 

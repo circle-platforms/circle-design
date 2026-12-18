@@ -27,7 +27,7 @@
 .ch-split--rows > .ch-split-handle { flex-direction: column; margin: -4px 0; cursor: row-resize; }
 .ch-split-handle::before { content: ""; width: 1px; background: var(--line-hairline); transition: background-color var(--dur-fast) var(--ease-standard), width var(--dur-fast) var(--ease-standard), height var(--dur-fast) var(--ease-standard); }
 .ch-split--rows > .ch-split-handle::before { width: auto; height: 1px; }
-.ch-split-handle::after { content: ""; position: absolute; top: 50%; left: 50%; width: 4px; height: 28px; border-radius: 2px; background: var(--focus-ring); translate: -50% -50%; opacity: 0; transition: opacity var(--dur-fast) var(--ease-standard); }
+.ch-split-handle::after { content: ""; position: absolute; top: 50%; left: 50%; width: 4px; height: 28px; border-radius: var(--radius-2xs); background: var(--focus-ring); translate: -50% -50%; opacity: 0; transition: opacity var(--dur-fast) var(--ease-standard); }
 .ch-split--rows > .ch-split-handle::after { width: 28px; height: 4px; }
 .ch-split-handle:hover::before, .ch-split-handle:focus-visible::before, .ch-split-handle.is-dragging::before { width: 2px; background: var(--focus-ring); }
 .ch-split--rows > .ch-split-handle:hover::before, .ch-split--rows > .ch-split-handle:focus-visible::before, .ch-split--rows > .ch-split-handle.is-dragging::before { width: auto; height: 2px; }

@@ -46,7 +46,7 @@
 .ch-delivery-nums dt { display: inline-flex; align-items: center; gap: 6px; font: var(--t-caption); color: var(--text-tertiary); white-space: nowrap; }
 .ch-delivery-nums dd { margin: 0; font: var(--t-stat-value); font-variant-numeric: tabular-nums; color: var(--text-primary); }
 .ch-delivery-nums dd.is-fail { color: var(--status-fail-text); }
-.ch-delivery-key { flex: none; width: 8px; height: 8px; border-radius: 2px; background: var(--chart-grid); }
+.ch-delivery-key { flex: none; width: 8px; height: 8px; border-radius: var(--radius-2xs); background: var(--chart-grid); }
 .ch-delivery-key.is-accepted { background: var(--status-pass); }
 .ch-delivery-key.is-rejected { background: var(--status-fail); }
 .ch-delivery-key.is-quarantined { background: var(--status-muted); }

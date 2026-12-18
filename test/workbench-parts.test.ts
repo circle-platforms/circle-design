@@ -221,3 +221,21 @@ test('the workbench\'s frame is the library\'s: its root\'s states, a 52 px top 
   assert.doesNotMatch(demo + read('components/workbench-shell/demo.css'), /[\s".]g-wbs-(modes|welcome|files|path|folder|catalog-list|catalog(?![\w-]))/);
   for (const page of ['show-circle', 'show-agents']) assert.match(read(`showcase/${page}.html`), /<nav class="ch-wb-modes" aria-label="工作抽屉">/);
 });
+
+test('the radii the components wrote as literals are tokens with the same values, and the components use them', async () => {
+  const { conformance } = await import('../lib/conformance.mjs');
+  const tokens = JSON.parse(read('tokens.json')).radius.tokens as { name: string; value: string }[];
+  const value = (name: string) => tokens.find((t) => t.name === name)?.value;
+  assert.deepEqual([value('radius-2xs'), value('radius-panel'), value('radius-2xl')], ['2px', '12px', '16px']);
+  assert.ok(['2px', '12px', '16px'].every((v) => conformance().tokens.radii.includes(v)));
+  const { readdirSync } = await import('node:fs');
+  for (const id of readdirSync(new URL('../components/', import.meta.url))) {
+    for (const sheet of ['style.css', 'skin.css']) {
+      let css = '';
+      try { css = read(`components/${id}/${sheet}`); } catch { continue; }
+      for (const [decl] of css.matchAll(/border-(?:(?:top|bottom)-(?:left|right)-)?radius:[^;}]*/g)) assert.doesNotMatch(decl, /(?<![\w.-])(2|12|16)px\b/, `${id}/${sheet}: ${decl}`);
+    }
+  }
+  assert.match(rule(cssFor(['composer']), '.ch-composer-queue')!, /border-radius: var\(--radius-panel\);/);
+  assert.match(cssFor(['link']), /border-radius: var\(--radius-2xs\);/);
+});

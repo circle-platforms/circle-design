@@ -42,7 +42,7 @@
 .ch-pathpick-twisty.is-leaf { visibility: hidden; }
 .ch-pathpick-icon { color: var(--text-tertiary); }
 .ch-pathpick-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.ch-pathpick-name mark { background: color-mix(in srgb, var(--focus-ring) 22%, transparent); color: var(--text-primary); font-weight: 600; border-radius: 2px; }
+.ch-pathpick-name mark { background: color-mix(in srgb, var(--focus-ring) 22%, transparent); color: var(--text-primary); font-weight: 600; border-radius: var(--radius-2xs); }
 .ch-pathpick-count { font: var(--t-num-small); color: var(--text-tertiary); }
 .ch-pathpick-empty { padding: 12px 8px; font: var(--t-small); color: var(--text-tertiary); text-align: center; }
 .ch-pathpick-empty[hidden] { display: none; }

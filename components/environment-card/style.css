@@ -23,7 +23,7 @@
 }
 
 /* A tooltip on a heading: the dotted line says there is more to read. */
-.ch-env-tip { border-radius: 2px; text-decoration: underline dotted var(--text-tertiary); text-underline-offset: 4px; cursor: help; }
+.ch-env-tip { border-radius: var(--radius-2xs); text-decoration: underline dotted var(--text-tertiary); text-underline-offset: 4px; cursor: help; }
 .ch-env-tip:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 
 /* Inspector parts: a short form and a row of buttons. */

@@ -4,7 +4,7 @@
 .ch-progress-label { display: inline-flex; align-items: center; gap: 6px; min-width: 0; }
 .ch-progress-label > .ch-i { width: 14px; height: 14px; }
 .ch-progress-pct { font: var(--t-num-small); font-size: calc(12px + var(--type-shift)); font-variant-numeric: tabular-nums; color: var(--text-tertiary); white-space: nowrap; }
-.ch-progress-track { position: relative; height: 4px; border-radius: 2px; background: var(--chart-grid); overflow: hidden; }
+.ch-progress-track { position: relative; height: 4px; border-radius: var(--radius-2xs); background: var(--chart-grid); overflow: hidden; }
 .ch-progress--lg .ch-progress-track { height: 6px; border-radius: 3px; }
 .ch-progress-fill { position: absolute; inset: 0 auto 0 0; width: var(--v, 0%); border-radius: inherit; background: var(--status-info); transition: width var(--dur-slow) var(--ease-standard), background-color var(--dur-base) var(--ease-standard); }
 .ch-progress[data-state="running"] .ch-progress-fill { background: linear-gradient(90deg, var(--status-info) 0 38%, color-mix(in srgb, var(--status-info) 55%, var(--text-primary)) 50%, var(--status-info) 62% 100%) 0 0 / 250% 100% no-repeat, var(--status-info); animation: ch-sheen var(--dur-sheen) linear infinite; }
@@ -24,8 +24,8 @@
 .ch-progress-steps { display: grid; grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); gap: 2px; }
 .ch-progress-step { display: flex; flex-direction: column; gap: 6px; min-width: 0; font: var(--t-caption); color: var(--text-tertiary); }
 .ch-progress-step::before { content: ""; height: 4px; border-radius: 1px; background: var(--chart-grid); }
-.ch-progress-step:first-child::before { border-radius: 2px 1px 1px 2px; }
-.ch-progress-step:last-child::before { border-radius: 1px 2px 2px 1px; }
+.ch-progress-step:first-child::before { border-radius: var(--radius-2xs) 1px 1px var(--radius-2xs); }
+.ch-progress-step:last-child::before { border-radius: 1px var(--radius-2xs) var(--radius-2xs) 1px; }
 .ch-progress-step[data-state="done"]::before { background: var(--status-pass); }
 .ch-progress-step[data-state="running"]::before { background: linear-gradient(90deg, var(--status-info) 0 38%, color-mix(in srgb, var(--status-info) 55%, var(--text-primary)) 50%, var(--status-info) 62% 100%) 0 0 / 250% 100% no-repeat, var(--status-info); animation: ch-sheen var(--dur-sheen) linear infinite; }
 .ch-progress-step[data-state="running"] { color: var(--text-primary); font-weight: 500; }
