@@ -75,6 +75,7 @@
     "sync-conflict",
     "terminal",
     "browser",
-    "split-pane"
+    "split-pane",
+    "form"
   ]
 }

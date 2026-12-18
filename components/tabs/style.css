@@ -53,7 +53,7 @@
   bottom: 0;
   width: var(--tab-w, 0);
   height: 2px;
-  border-radius: 2px 2px 0 0;
+  border-radius: var(--radius-2xs) var(--radius-2xs) 0 0;
   background: var(--text-primary);
   translate: var(--tab-x, 0) 0;
   transition: translate var(--dur-slow) var(--ease-glide), width var(--dur-slow) var(--ease-glide);

@@ -19,7 +19,7 @@ const rules = conformance();
 // layouts.
 const KNOWN = [
   { page: 'context-menu', rule: 'text-overflow', at: 'button.g-context-menu-tab-main', widths: [375], why: "the example's tab row is narrower than its tabs at 375px" },
-  { page: 'split-pane', rule: 'cut-off', at: 'div.g-split-row.g-split-frame', widths: [375], why: "the example's fixed frame is wider than a 375px window" },
+  { page: 'split-pane', rule: 'cut-off', at: 'div.ch-split-row.g-split-frame', widths: [375], why: "the example's fixed frame is wider than a 375px window" },
   { page: 'show-hub', rule: 'cut-off', at: 'main.ch-app-pane', widths: [960], why: 'the scene crops the window it shows at 960px' },
   { page: 'show-cmdk', rule: 'cut-off', at: 'main.ch-app-pane', widths: [960], why: 'the scene crops the window it shows at 960px' },
 ];

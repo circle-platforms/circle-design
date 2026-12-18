@@ -1,7 +1,13 @@
-/* The Circle workbench: the side column · the conversation · the overview. Like the console frame it answers to
-   its own width. The conversation and the overview share one ground; only the side column has a line. */
-.ch-wb { container: ch-wb / inline-size; --wb-h: 100vh; --wb-drawer-w: var(--inspector-width); min-width: 0; background: var(--surface-1); color: var(--text-primary); font: var(--t-body); }
-.ch-wb-layout { position: relative; display: grid; grid-template-columns: var(--nav-width) minmax(0, 1fr) var(--wb-drawer-w); grid-template-rows: 48px minmax(0, 1fr); height: var(--wb-h); overflow: hidden; transition: grid-template-columns var(--dur-slow) var(--ease-glide); }
+/* The Circle workbench: the side column · the conversation · the right-hand column (the overview, and the open mode
+   beside it), under a 52 px top bar. It is the window's real frame, and like the console frame it answers to its own
+   width. The product writes its state on the root (wbClass()), its height (--wb-h: 100 % of its parent) and the
+   right-hand column's width (--wb-drawer-w: the overview's 380 px while it shows, plus the open mode's width that its
+   handle sets). The conversation and the overview share one ground; the side column has a line at its end, and one
+   rule runs under the top bar across the conversation and the right-hand column. */
+.ch-wb { container: ch-wb / inline-size; --wb-h: 100%; --wb-head-h: 52px; --wb-buttons-w: 84px; --wb-drawer-w: var(--inspector-width); height: var(--wb-h); min-width: 0; background: var(--surface-1); color: var(--text-primary); font: var(--t-body); }
+.ch-wb-layout { position: relative; display: grid; grid-template-columns: var(--nav-width) minmax(0, 1fr) var(--wb-drawer-w); grid-template-rows: var(--wb-head-h) minmax(0, 1fr); height: 100%; overflow: hidden; transition: grid-template-columns var(--dur-slow) var(--ease-glide); }
+/* The columns follow a handle being dragged at once. */
+.ch-wb:has(.ch-split-handle.is-dragging) .ch-wb-layout { transition: none; }
 .ch-wb.is-nav-folded .ch-wb-layout { grid-template-columns: 0 minmax(0, 1fr) var(--wb-drawer-w); }
 .ch-wb.is-nav-folded .ch-wb-nav { visibility: hidden; transition: visibility var(--dur-slow) step-end; }
 
@@ -11,8 +17,15 @@
 /* The side column in a narrow window's navigation dialog: the dialog is its frame, so it draws no line at its end. */
 .ch-wb-nav--dialog { box-shadow: none; }
 .ch-wb-side { display: flex; flex-direction: column; flex: 1; min-height: 0; width: var(--nav-width); }
+/* The side column's first row, left to the window's own buttons (side-chrome): 12 px, or as tall as the top bar where the
+   system draws its buttons inside the window (ch-wb--window-buttons, macOS). There it and the top bar move the window,
+   and the controls in them do not. */
+.ch-wb-side-chrome { flex: none; height: 12px; }
+.ch-wb--window-buttons .ch-wb-side-chrome { height: var(--wb-head-h); }
+.ch-wb--window-buttons :is(.ch-wb-side-chrome, .ch-wb-head) { -webkit-app-region: drag; app-region: drag; }
+.ch-wb--window-buttons :is(.ch-wb-side-chrome, .ch-wb-head) :is(button, a, input, select, textarea, [role="button"], [tabindex]) { -webkit-app-region: no-drag; app-region: no-drag; }
 .ch-wb-side-top { display: flex; flex-direction: column; gap: 2px; padding: 10px 10px 4px; }
-.ch-wb-side-scroll { display: flex; flex-direction: column; gap: 2px; flex: 1; min-height: 0; padding: 0 10px 10px; overflow-y: auto; scrollbar-width: thin; }
+.ch-wb-side-scroll { display: flex; flex-direction: column; gap: 2px; flex: 1; min-height: 0; padding: 0 10px 10px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
 .ch-wb-sitem { display: flex; align-items: center; gap: 10px; width: 100%; height: 32px; padding: 0 10px; border: 0; border-radius: var(--radius-md); background: none; color: var(--text-primary); font: var(--t-small); text-align: left; text-decoration: none; white-space: nowrap; cursor: pointer; transition: background-color var(--dur-fast); }
 .ch-wb-sitem > .ch-i { flex: none; width: 16px; height: 16px; color: var(--text-secondary); }
 .ch-wb-sitem:hover, .ch-wb-session:hover { background: var(--surface-hover); }
@@ -28,6 +41,8 @@
 .ch-wb-group-name:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -2px; }
 .ch-wb-group-actions { display: inline-flex; gap: 2px; opacity: 0; transition: opacity var(--dur-fast) var(--ease-standard); }
 .ch-wb-group:is(:hover, :focus-within) > .ch-wb-group-actions { opacity: 1; }
+/* They stay while a menu one of them opened is open, wherever the product draws it (aria-expanded, Radix's data-state). */
+.ch-wb-group-actions:has(:is([aria-expanded="true"], [data-state="open"])) { opacity: 1; }
 /* The project a new session is being started in, until its first message makes the session: its head wears the pressed
    ground, as the current session does. */
 .ch-wb-group.is-target { border-radius: var(--radius-md); background: var(--surface-pressed); }
@@ -55,17 +70,26 @@
 .ch-wb-update > .ch-i { width: 14px; height: 14px; color: var(--status-info); }
 .ch-wb-update:hover { background: var(--surface-hover); }
 .ch-wb-brand { display: flex; align-items: center; gap: 8px; height: 32px; padding-left: 4px; }
+/* Where the brand row has no foot actions to stand beside (the browser preview), Circle's mark and word are one quiet
+   button (brand-button) at the row's start, the mark where it stands otherwise. */
+.ch-wb-brand-button { display: flex; flex: 1; align-items: center; gap: 8px; min-width: 0; height: 32px; margin: 0 0 0 -4px; padding: 0 4px; border: 0; border-radius: var(--radius-md); background: none; color: var(--text-primary); font: inherit; text-align: left; cursor: pointer; transition: background-color var(--dur-fast); }
+.ch-wb-brand-button:hover { background: var(--surface-hover); }
+.ch-wb-brand-button:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -2px; }
 .ch-wb-word { flex: 1; font: 600 calc(16px + var(--type-shift))/1 var(--font-sans); letter-spacing: -.01em; }
 
-/* The top bar runs over the conversation and the overview, as the workbench draws it: the sidebar button, the
-   session title and where it runs on the left, the drawer buttons at the right end. Below it, the conversation: the
+/* The top bar runs over the conversation and the right-hand column, one rule under it: the sidebar button, the session
+   title and where it runs at its start (head-start), the drawer buttons at its end. Below it, the conversation: the
    thread, and the composer at the bottom. */
 .ch-wb-nav { grid-column: 1; grid-row: 1 / -1; }
 .ch-wb-head { grid-column: 2 / -1; grid-row: 1; min-width: 0; }
 .ch-wb-main { grid-column: 2; grid-row: 2; }
 .ch-wb-drawer { grid-column: 3; grid-row: 2; }
 .ch-wb-main { display: flex; flex-direction: column; min-width: 0; min-height: 0; background: var(--surface-1); }
-.ch-wb-head { display: flex; align-items: center; gap: 8px; height: 48px; flex: none; padding: 0 12px 0 14px; }
+.ch-wb-head { container: ch-wb-head / inline-size; display: flex; align-items: center; gap: 8px; height: var(--wb-head-h); flex: none; padding: 0 12px 0 14px; box-shadow: inset 0 -1px 0 var(--line-hairline); }
+/* With the side column folded, or not resident in a narrow frame, the top bar starts after the window's buttons. */
+.ch-wb--window-buttons.is-nav-folded .ch-wb-head { padding-left: var(--wb-buttons-w); }
+/* The head's start keeps at least 100 px (72 px in a head 360 px wide or less) while its end narrows. */
+.ch-wb-head-start { display: flex; flex: 1 1 100px; align-items: center; gap: 8px; min-width: 100px; }
 .ch-wb-title { display: inline-flex; align-items: center; gap: 6px; min-width: 0; height: 32px; margin: 0 0 0 2px; padding: 0 6px; border: 0; border-radius: var(--radius-md); background: none; color: var(--text-primary); font: var(--t-section-title); cursor: pointer; }
 .ch-wb-title-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 /* A page's name in the head where a session's title button would be (a page of Circle's, a new session): the title's
@@ -78,10 +102,40 @@
 .ch-wb-where > .ch-i { width: 13px; height: 13px; color: var(--text-tertiary); }
 .ch-wb-where > .ch-i:not(:first-child) { margin-left: 4px; }
 .ch-wb-where:hover { color: var(--text-primary); }
-.ch-wb-head-end { margin-left: auto; }
-/* A new session's welcome: Circle's large mark, then the greeting, a project's name in it underlined; under it the same
-   where chip names the folder the session works in (its trust, its name, its path cut at the start), and a quiet line
-   lists the instruction files Circle reads there, each a quiet link that opens it. */
+.ch-wb-head-end { display: flex; flex: 0 1 auto; align-items: center; justify-content: flex-end; gap: 2px; min-width: 0; max-width: calc(100% - 120px); margin-left: auto; }
+/* The drawer buttons at the head's end (modes): the overview's, a separator, then the modes', toggle icon buttons in one
+   row that never wraps. A head too narrow for them scrolls them sideways, unseen, after they narrow: 29 px in a head under
+   1120 px, 27 px in a frame 1100 px wide or less, 23 px with a pixel between them in a head 360 px wide or less. */
+.ch-wb-modes { display: flex; flex: 1 1 auto; align-items: center; justify-content: flex-end; gap: 3px; min-width: 0; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; }
+.ch-wb-modes::-webkit-scrollbar { display: none; }
+.ch-wb-modes > * { flex: none; }
+@container ch-wb-head (width < 1120px) { .ch-wb-modes > .ch-icon-btn { max-width: 29px; } }
+@container ch-wb (width <= 1100px) {
+  .ch-wb-modes > .ch-icon-btn { max-width: 27px; }
+  /* Where it runs gives its room to the title; the title's menu offers the move. */
+  .ch-wb-head .ch-wb-where { display: none; }
+}
+@container ch-wb-head (width <= 360px) {
+  .ch-wb-head-start { flex-basis: 72px; min-width: 72px; }
+  .ch-wb-head-end { max-width: calc(100% - 78px); }
+  .ch-wb-modes { gap: 1px; }
+  .ch-wb-modes > .ch-icon-btn { max-width: 23px; }
+  .ch-wb-modes > .ch-overview-sep { margin-inline: 2px; }
+}
+/* A new session's welcome (welcome): Circle's large mark, then the greeting, a project's name in it underlined; under it
+   the same where chip names the folder the session works in (its trust, its name, its path cut at the start: where-path),
+   and a quiet line lists the instruction files Circle reads there (welcome-files), each a quiet link that opens it. */
+.ch-wb-welcome { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 19px; min-width: 0; padding: 75px 10px 65px; text-align: center; }
+.ch-wb-welcome > .ch-wb-where { max-width: min(360px, 100%); }
+/* A left-to-right mark first keeps a path that starts with / or ~ whole at its start. */
+.ch-wb-where-path { min-width: 0; overflow: hidden; text-overflow: ellipsis; direction: rtl; text-align: left; }
+.ch-wb-where-path::before { content: "\200E"; }
+.ch-wb-welcome-files { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 10px; }
+/* The new session page (home): the welcome over the message box, the two in the middle of the main area, scrolling
+   when the window is too short for them. The welcome stands closer to the box there, and the box (compose--home) is at
+   most 680 px wide and starts tall, its text area 92 px high. */
+.ch-wb-home { display: flex; flex: 1; flex-direction: column; justify-content: center; min-height: 0; overflow: auto; }
+.ch-wb-home > .ch-wb-welcome { padding: 12px 10px 8px; }
 .ch-wb-greet { margin: 0; color: var(--text-primary); font: 500 calc(24px + var(--type-shift))/1.25 var(--font-sans); letter-spacing: -.03em; text-wrap: balance; }
 .ch-wb-greet-name { text-decoration: underline; text-underline-offset: 4px; }
 /* The side column button says whether the column shows, but it is not a menu: it never looks pressed. */
@@ -90,6 +144,16 @@
 .ch-wb-thread { display: flex; flex-direction: column; gap: 16px; max-width: 1280px; margin: 0 auto; }
 .ch-wb-compose { flex: none; padding: 0 28px 10px; }
 .ch-wb-compose > * { max-width: 1280px; margin-inline: auto; }
+.ch-wb-compose--home { --composer-input-min: 92px; width: min(680px, 100%); margin: 0 auto; padding: 8px 28px 48px; }
+
+/* A page in the main area (page: the knowledge, memory and workflow pages, a catalog, settings in the window): it
+   scrolls, 32 px from the top and 36 px from the sides, closer in a frame 1200 px wide or less (28 / 24) and closer still
+   at 760 px or less (23 / 17). Shown inside another frame
+   (embedded: the settings dialog's page) it keeps its shape without the room or the scroll of its own. */
+.ch-wb-page { flex: 1; min-width: 0; min-height: 0; padding: 32px 36px 60px; overflow: auto; }
+.ch-wb-page.ch-wb-page--embedded { flex: none; padding: 0; overflow: visible; }
+@container ch-wb (width <= 1200px) { .ch-wb-page { padding: 28px 24px; } }
+@container ch-wb (width <= 760px) { .ch-wb-page { padding: 23px 17px; } }
 
 /* A page in the main area that lists what it holds (the knowledge, memory and workflows pages, my bot): its top (the page
    head, scopes, search and filters) over what scrolls under it, a hairline under the top; on a narrow window a foot under
@@ -102,26 +166,51 @@
 .ch-wb-detail { display: flex; flex-direction: column; min-width: 0; min-height: 0; background: var(--surface-2); box-shadow: inset 1px 0 0 var(--line-hairline); }
 .ch-wb-detail-bar { display: flex; flex: none; align-items: center; justify-content: space-between; gap: 8px; min-height: 46px; padding: 8px 16px; box-shadow: inset 0 -1px 0 var(--line-hairline); }
 @media (width < 1180px) { .ch-wb-detail { box-shadow: none; } }
-/* A list beside the one chosen from it (a catalog of skills or commands): a hairline at the list's end. Under 761 px the
-   chosen one goes under the list, a hairline above it. */
+/* A list beside the one chosen from it (catalogs: the skills and commands pages): the list 220 px wide at the start (180 px
+   and closer in a frame 1200 px wide or less), a hairline at its end (catalog), the chosen one beside it (catalog-detail);
+   in an embedded page 190 px and closer. Under 761 px the chosen one goes under the list, 25 px down, a hairline above it
+   and its words 20 px under that. */
+.ch-wb-catalogs { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 27px; min-height: 420px; }
+.ch-wb-page--embedded .ch-wb-catalogs { grid-template-columns: 190px minmax(0, 1fr); gap: 22px; min-height: 360px; }
+.ch-wb-catalogs > .ch-wb-catalog { padding-right: 20px; }
+.ch-wb-catalogs > .ch-wb-catalog-detail { min-width: 0; padding-top: 5px; }
 .ch-wb-catalog { box-shadow: inset -1px 0 0 var(--line-hairline); }
+@container ch-wb (width <= 1200px) { .ch-wb-catalogs { grid-template-columns: 180px minmax(0, 1fr); gap: 20px; } }
 @media (width < 761px) {
+  .ch-wb-catalogs, .ch-wb-page--embedded .ch-wb-catalogs { grid-template-columns: minmax(0, 1fr); gap: 25px; }
+  .ch-wb-catalogs > .ch-wb-catalog { padding-right: 0; }
+  .ch-wb-catalogs > .ch-wb-catalog-detail { padding-top: 20px; }
   .ch-wb-catalog { box-shadow: none; }
   .ch-wb-catalog-detail { box-shadow: inset 0 1px 0 var(--line-hairline); }
 }
 
-/* The overview column: same ground as the conversation, no line between them. */
+/* The right-hand column: same ground as the conversation, no line between them. It holds a row (ch-split-row) of the
+   overview's column (overview: 380 px, all of the column while it lies over the conversation, is-over), the handle and
+   the room the open mode is mounted in (mode), which takes the rest. */
 .ch-wb-drawer { display: flex; flex-direction: column; min-width: 0; min-height: 0; background: var(--surface-1); }
 .ch-wb-drawer > * { flex: 1; min-height: 0; }
+.ch-wb-overview { flex: none; width: var(--inspector-width); min-width: 0; min-height: 0; }
+.ch-wb-overview.is-over { flex: 1 1 auto; width: 100%; }
+.ch-wb-overview[hidden], .ch-wb-mode[hidden] { display: none; }
+.ch-wb-mode { display: flex; flex: 1 1 0; flex-direction: column; min-width: 0; min-height: 0; }
+.ch-wb-mode > * { flex: 1; min-height: 0; }
 .ch-wb-close { position: absolute; z-index: 1; top: 11px; right: 10px; }
 .ch-wb-close { display: none; }
 .ch-wb-scrim { display: none; }
 
-/* Wide: the “概览” button folds the overview column away and back. */
+/* Wide: the right-hand column folds away and back (is-drawer-folded: no overview and no mode). The full view (is-full)
+   gives the open mode the conversation's room too, and the conversation keeps only its message box under it; the row
+   that holds the mode shows only the mode. */
 @container ch-wb (width >= 1050px) {
   .ch-wb.is-drawer-folded .ch-wb-layout { grid-template-columns: var(--nav-width) minmax(0, 1fr) 0; }
   .ch-wb.is-drawer-folded.is-nav-folded .ch-wb-layout { grid-template-columns: 0 minmax(0, 1fr) 0; }
   .ch-wb.is-drawer-folded .ch-wb-drawer { visibility: hidden; transition: visibility var(--dur-slow) step-end; }
+  .ch-wb.is-full .ch-wb-layout { grid-template-columns: var(--nav-width) 0 minmax(0, 1fr); grid-template-rows: var(--wb-head-h) minmax(0, 1fr) auto; }
+  .ch-wb.is-full.is-nav-folded .ch-wb-layout { grid-template-columns: 0 0 minmax(0, 1fr); }
+  .ch-wb.is-full .ch-wb-drawer { grid-column: 2 / -1; }
+  .ch-wb.is-full .ch-wb-main { grid-column: 2 / -1; grid-row: 3; }
+  .ch-wb.is-full .ch-wb-convo { display: none; }
+  .ch-wb.is-full .ch-split-row:has(> .ch-wb-mode) > :not(.ch-wb-mode) { display: none; }
 }
 /* Under 1050 px the overview no longer sits beside the conversation: the “概览” button lays it over the conversation. */
 @container ch-wb (width < 1050px) {
@@ -130,15 +219,17 @@
   .ch-wb-close { display: inline-grid; }
   .ch-wb-scrim { display: block; position: absolute; inset: 0; z-index: 2; background: var(--scrim); opacity: 0; visibility: hidden; transition: opacity var(--dur-slow) var(--ease-standard), visibility var(--dur-slow) step-end; }
   .ch-wb.is-drawer-open .ch-wb-scrim, .ch-wb.is-nav-open .ch-wb-scrim { opacity: 1; visibility: visible; transition: opacity var(--dur-slow) var(--ease-standard), visibility var(--dur-slow) step-start; }
-  .ch-wb-drawer { grid-area: auto; position: absolute; z-index: 3; top: 48px; right: 0; bottom: 0; width: min(var(--wb-drawer-w), 88%); box-shadow: var(--shadow-dialog); translate: 100% 0; visibility: hidden; transition: translate calc(var(--dur-slow) * .67) var(--ease-exit), visibility calc(var(--dur-slow) * .67) step-end; }
+  .ch-wb-drawer { grid-area: auto; position: absolute; z-index: 3; top: var(--wb-head-h); right: 0; bottom: 0; width: min(var(--wb-drawer-w), 88%); box-shadow: var(--shadow-dialog); translate: 100% 0; visibility: hidden; transition: translate calc(var(--dur-slow) * .67) var(--ease-exit), visibility calc(var(--dur-slow) * .67) step-end; }
+  /* Lying over the conversation, the overview gives way rather than run past the column. */
+  .ch-wb-overview { flex-shrink: 1; }
   .ch-wb.is-drawer-open .ch-wb-drawer { translate: 0 0; visibility: visible; transition: translate var(--dur-slow) var(--ease-glide), visibility var(--dur-slow) step-start; }
 }
 /* Under 760 px the side column folds into the same head button and slides in from the left. */
 @container ch-wb (width < 760px) {
   .ch-wb-layout, .ch-wb.is-nav-folded .ch-wb-layout { grid-template-columns: minmax(0, 1fr); }
   .ch-wb-head { grid-column: 1 / -1; padding-left: 8px; }
+  .ch-wb--window-buttons .ch-wb-head { padding-left: var(--wb-buttons-w); }
   .ch-wb-main { grid-column: 1 / -1; }
-  .ch-wb-where { display: none; }
   .ch-wb-nav { grid-area: auto; position: absolute; z-index: 3; top: 0; left: 0; bottom: 0; width: min(var(--nav-width), 88%); box-shadow: var(--shadow-dialog); translate: -100% 0; visibility: hidden; transition: translate calc(var(--dur-slow) * .67) var(--ease-exit), visibility calc(var(--dur-slow) * .67) step-end; }
   .ch-wb.is-nav-open .ch-wb-nav { translate: 0 0; visibility: visible; transition: translate var(--dur-slow) var(--ease-glide), visibility var(--dur-slow) step-start; }
   .ch-wb-convo { padding: 12px 16px 16px; }

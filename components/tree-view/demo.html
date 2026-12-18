@@ -46,6 +46,26 @@
   </div>
 </demo>
 
+<demo title="改动的文件与很长的树" note="只列改动的文件时（工作台“改动”模式）每行是一个按钮：字母、文件名，后面是安静的文件夹（ch-tree-dir），放不下时从开头省略，文件名保持自己的宽度、最多六成。大仓库全部展开时只画看得见的行：平铺的行放在一块和全部行一样高的空间里（ch-tree-space），各自按位置摆放，空间的高度和每行的位置由产品写" layout="stack" surface="2">
+  <div class="g-grid g-tree-flat">
+    <ul class="ch-tree g-tree-changes" aria-label="改过的文件"><li><button type="button" class="ch-tree-row ch-tree-item" data-change="M" aria-current="true"><span class="ch-tree-change">M</span><span class="ch-tree-name">refresh.ts</span><span class="ch-tree-dir">src/auth/tokens</span></button></li><li><button type="button" class="ch-tree-row ch-tree-item" data-change="A"><span class="ch-tree-change">A</span><span class="ch-tree-name">refresh.test.ts</span><span class="ch-tree-dir">tests/auth/integration/tokens</span></button></li><li><button type="button" class="ch-tree-row ch-tree-item" data-change="M"><span class="ch-tree-change">M</span><span class="ch-tree-name">LoginForm.tsx</span><span class="ch-tree-dir">src/components/auth/forms/login</span></button></li><li><button type="button" class="ch-tree-row ch-tree-item" data-change="D"><span class="ch-tree-change">D</span><span class="ch-tree-name">legacy-retry.ts</span><span class="ch-tree-dir">src/auth</span></button></li></ul>
+    <div class="ch-tree g-tree-scroller" role="tree" aria-label="文件" tabindex="0">
+      <div class="ch-tree-space g-tree-virtual" role="none" data-vars="--g-tree-h:300px">
+        <div class="ch-tree-item ch-tree-row" role="treeitem" aria-level="1" aria-expanded="true" data-path="src" data-vars="--g-tree-top:0px">{{i chevron-right 13 ch-tree-chev}}<span class="ch-tree-name">src</span></div>
+        <div class="ch-tree-item ch-tree-row" role="treeitem" aria-level="2" aria-expanded="true" data-path="src/auth" data-vars="--g-tree-top:30px">{{i chevron-right 13 ch-tree-chev}}<span class="ch-tree-name">auth</span></div>
+        <div class="ch-tree-item ch-tree-row" role="treeitem" aria-level="3" aria-selected="false" data-path="src/auth/login.ts" data-vars="--g-tree-top:60px">{{i file-code 14 ch-tree-icon}}<span class="ch-tree-name">login.ts</span></div>
+        <div class="ch-tree-item ch-tree-row" role="treeitem" aria-level="3" aria-selected="false" data-path="src/auth/refresh.ts" data-vars="--g-tree-top:90px">{{i file-code 14 ch-tree-icon}}<span class="ch-tree-name">refresh.ts</span></div>
+        <div class="ch-tree-item ch-tree-row" role="treeitem" aria-level="3" aria-selected="false" data-path="src/auth/session.ts" data-vars="--g-tree-top:120px">{{i file-code 14 ch-tree-icon}}<span class="ch-tree-name">session.ts</span></div>
+        <div class="ch-tree-item ch-tree-row" role="treeitem" aria-level="2" aria-expanded="false" data-path="src/components" data-vars="--g-tree-top:150px">{{i chevron-right 13 ch-tree-chev}}<span class="ch-tree-name">components</span></div>
+        <div class="ch-tree-item ch-tree-row" role="treeitem" aria-level="2" aria-selected="false" data-path="src/index.ts" data-vars="--g-tree-top:180px">{{i file-code 14 ch-tree-icon}}<span class="ch-tree-name">index.ts</span></div>
+        <div class="ch-tree-item ch-tree-row" role="treeitem" aria-level="1" aria-expanded="false" data-path="tests" data-vars="--g-tree-top:210px">{{i chevron-right 13 ch-tree-chev}}<span class="ch-tree-name">tests</span></div>
+        <div class="ch-tree-item ch-tree-row" role="treeitem" aria-level="1" aria-selected="false" data-path="package.json" data-vars="--g-tree-top:240px">{{i file-code 14 ch-tree-icon}}<span class="ch-tree-name">package.json</span></div>
+        <div class="ch-tree-item ch-tree-row" role="treeitem" aria-level="1" aria-selected="false" data-path="README.md" data-vars="--g-tree-top:270px">{{i file-code 14 ch-tree-icon}}<span class="ch-tree-name">README.md</span></div>
+      </div>
+    </div>
+  </div>
+</demo>
+
 <demo title="知识库左栏" note="控制台：范围各带数量；选中的范围下面是文件夹链接，最多 3 层、全部展开，没有收起；点一个文件夹看当前标记" layout="stack" surface="0">
   <nav class="ch-tree ch-tree--links area-knowledge g-tree-links" aria-label="空间" data-g-tree-links>
     <section><a href="#">全部 <span class="ch-count">1,284</span></a></section>

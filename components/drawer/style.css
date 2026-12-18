@@ -82,11 +82,26 @@ dialog.ch-drawer[open]::backdrop { opacity: 1; backdrop-filter: blur(var(--rise-
 .ch-drawer-bar-end { display: flex; flex: none; align-items: center; gap: 2px; margin-left: auto; }
 .ch-drawer-bar--tight > .ch-drawer-bar-end { padding-left: 6px; }
 
-/* A mode's list over what it opens (the changes mode's files over the difference): a hairline under it. Where the mode is
-   560 pixels wide or more, the list stands at its start and the hairline at the list's end. The mode is the container
-   the width is measured on. */
-.ch-drawer-list { box-shadow: inset 0 -1px 0 var(--line-hairline); }
-@container (width >= 560px) { .ch-drawer-list { box-shadow: inset -1px 0 0 var(--line-hairline); } }
+/* A mode of the workbench's drawer: the one column each of its modes fills (the browser, the terminal, the files, the
+   changes, the background jobs, the subagents), on the root of the mode. Its first row is the mode's bar; what the mode
+   shows takes the rest. It has no ground of its own, the drawer's, and clips what runs past it. It is the container the
+   width of what it holds is measured on (a list beside what it opens). */
+.ch-drawer-mode { display: flex; flex: 1; flex-direction: column; min-width: 0; min-height: 0; height: 100%; overflow: hidden; container-type: inline-size; }
+.ch-drawer-mode[hidden] { display: none; }
+
+/* A mode's list over what it opens (the changes mode's files over the difference), the two in a split under the bar: the
+   list keeps to its own room and scrolls in it, at most 40 % of the height, a hairline under it. Where the mode is 560
+   pixels wide or more, the list stands at the split's start, min(240 px, 38 %) wide and as tall as the split, the
+   hairline at its end; what it opened (view) takes the rest beside it. */
+.ch-drawer-split { display: flex; flex: 1 1 0; flex-direction: column; min-width: 0; min-height: 0; }
+.ch-drawer-list { flex: none; max-height: 40%; margin: 0; padding: 4px 8px 10px; overflow-y: auto; list-style: none; box-shadow: inset 0 -1px 0 var(--line-hairline); }
+/* What a mode's list opened (the chosen file's difference): it takes the room left, 16 pixels in and 10 down, and what it
+   holds fills it (a difference that fills, diffClass({ fill: true })). */
+.ch-drawer-view { display: flex; flex: 1 1 0; flex-direction: column; min-width: 0; min-height: 0; padding: 10px 16px 0; overflow: hidden; }
+@container (width >= 560px) {
+  .ch-drawer-split { flex-direction: row; }
+  .ch-drawer-list { width: min(240px, 38%); max-height: none; box-shadow: inset -1px 0 0 var(--line-hairline); }
+}
 
 /* A frame round what Circle can work in, a terminal or a page: ringed in the working blue while Circle works in it, in
    the task orange while it waits for the person (data-state run, wait). The ring's room is kept when there is none, so
@@ -119,7 +134,7 @@ dialog.ch-drawer[open]::backdrop { opacity: 1; backdrop-filter: blur(var(--rise-
 .ch-drawer-file-from > :not(.ch-tag) { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ch-drawer-file-from > :not(.ch-tag) + :not(.ch-tag)::before { content: "·"; margin-right: 6px; }
 .ch-drawer-file-from > .ch-tag { flex: none; }
-.ch-drawer-file-from > [tabindex]:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; border-radius: 2px; }
+.ch-drawer-file-from > [tabindex]:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; border-radius: var(--radius-2xs); }
 .ch-drawer-file-tools { display: flex; flex: none; align-items: center; gap: 10px; padding: 8px var(--pane-padding); box-shadow: inset 0 -1px 0 var(--line-hairline); }
 .ch-drawer-file-tools > :not(.ch-drawer-file-state) { flex: none; }
 /* Whether it is saved takes the row's room: quiet words once saved, a status with its dot while changes are unsaved. */
@@ -151,3 +166,7 @@ dialog.ch-drawer[open]::backdrop { opacity: 1; backdrop-filter: blur(var(--rise-
 .ch-drawer-panel { flex: 1; min-height: 0; overflow-y: auto; padding: 12px; font: var(--t-small); color: var(--text-secondary); }
 .ch-drawer-panel[hidden] { display: none; }
 .ch-drawer-panel.is-entering { animation: ch-swap-in var(--dur-base) var(--ease-enter) both; }
+/* A panel a mode fills to its edges (flush): no room of its own, no scroll of its own (the mode scrolls what it has to),
+   the type and colour of what it holds; what it holds fills it. It keeps the panel's hidden and its swap. */
+.ch-drawer-panel--flush { display: flex; flex-direction: column; padding: 0; overflow: hidden; font: inherit; color: inherit; }
+.ch-drawer-panel--flush > * { flex: 1 1 0; min-width: 0; min-height: 0; }

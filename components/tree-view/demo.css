@@ -2,3 +2,9 @@
 .g-tree-panel { display: flex; flex-direction: column; gap: 6px; width: 100%; max-width: 320px; margin-inline: auto; }
 .g-tree-states { --g-min: 150px; }
 .g-tree-links { width: 100%; max-width: 232px; margin-inline: auto; }
+.g-tree-flat { --g-min: 240px; }
+.g-tree-changes { margin: 0; padding: 0; list-style: none; }
+.g-tree-changes .ch-tree-row { width: 100%; border: 0; background: none; font: inherit; text-align: left; cursor: pointer; }
+.g-tree-scroller { height: 180px; overflow: auto; border-radius: var(--radius-md); box-shadow: inset 0 0 0 1px var(--line-hairline); }
+.g-tree-virtual { height: var(--g-tree-h); }
+.g-tree-virtual > .ch-tree-item { top: var(--g-tree-top); }

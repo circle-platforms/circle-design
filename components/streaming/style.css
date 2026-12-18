@@ -10,7 +10,7 @@
 .ch-stream-word { animation: ch-swap-in var(--dur-slow) var(--ease-enter) both; animation-delay: calc(var(--i, 0) * var(--stagger) * .5); }
 
 /* The caret: a soft block after the last piece of text. */
-.ch-stream-caret { display: inline-block; width: .5em; height: 1.05em; margin-left: 2px; vertical-align: -.16em; border-radius: 2px; background: var(--text-secondary); animation: ch-caret var(--dur-caret) steps(1, end) infinite; }
+.ch-stream-caret { display: inline-block; width: .5em; height: 1.05em; margin-left: 2px; vertical-align: -.16em; border-radius: var(--radius-2xs); background: var(--text-secondary); animation: ch-caret var(--dur-caret) steps(1, end) infinite; }
 .ch-stream:not([data-state="streaming"]) .ch-stream-caret { display: none; }
 
 /* Under the reply while the turn runs: Circle's ring turning, and the turn's time and tokens. */

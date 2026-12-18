@@ -1,1 +1,3 @@
 .g-diff-card { width: 100%; max-width: 250px; }
+.g-diff-rooms { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; width: 100%; }
+.g-diff-room { display: flex; flex-direction: column; height: 200px; padding: 10px 16px 0; border-radius: var(--radius-md); box-shadow: inset 0 0 0 1px var(--line-hairline); }

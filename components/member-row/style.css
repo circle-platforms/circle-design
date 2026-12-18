@@ -7,7 +7,7 @@
 .ch-member-none { color: var(--text-tertiary); }
 
 /* A count with the names behind it: the dotted line says there is more to read. */
-.ch-member-tip { border-radius: 2px; text-decoration: underline dotted var(--text-tertiary); text-underline-offset: 4px; font-variant-numeric: tabular-nums; cursor: help; }
+.ch-member-tip { border-radius: var(--radius-2xs); text-decoration: underline dotted var(--text-tertiary); text-underline-offset: 4px; font-variant-numeric: tabular-nums; cursor: help; }
 .ch-member-tip:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 
 /* Inspector: the two links under 权限, the workflow assignments, the administrator's operations. */

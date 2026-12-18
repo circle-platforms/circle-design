@@ -16,6 +16,13 @@
 .ch-field--inline { flex-direction: row; align-items: flex-start; gap: 16px; }
 .ch-field--inline > .ch-field-label { flex: none; width: var(--field-label-w, 120px); min-height: var(--control-height); }
 .ch-field-control { flex: 1; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+/* Fields side by side on one line (row): an address and its port, a control and the button that sends it. Each takes its
+   share from 180 px (--field-row-min) and goes under the one before when the line runs out; a last field after another
+   keeps to a narrow width (--field-row-end, 96 px), a button its own. The controls line up at their foot. */
+.ch-field-row { --field-row-min: 180px; --field-row-end: 96px; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px; min-width: 0; }
+.ch-field-row > * { flex: 1 1 var(--field-row-min); min-width: 0; }
+.ch-field-row > .ch-field:last-child:not(:first-child) { flex: 0 1 var(--field-row-end); }
+.ch-field-row > :is(button, a) { flex: none; }
 
 /* The input box: a sunken well with a control line. Inputs, textareas and selects sit inside it. */
 .ch-input {

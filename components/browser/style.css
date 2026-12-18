@@ -1,6 +1,19 @@
-/* The workbench's built-in browser, a mode of its drawer. Its tabs are the drawer's tabs, its first row the drawer's bar
-   (back, forward, reload or stop, the address, take over, the menu), the page stands in the drawer's page frame and find
-   is the search field's find bar. These are its own parts. */
+/* The workbench's built-in browser, a mode of its drawer: its root is the browser's block on the drawer's mode column
+   (ch-browser ch-drawer-mode). Its tabs are the drawer's tabs, its first row the drawer's bar (back, forward, reload or
+   stop, the address, take over, the menu), the page stands in the drawer's page frame and find is the search field's
+   find bar. These are its own parts. */
+
+/* The page's box in the page frame (page): where the product places the browser engine's view, filling the frame. What
+   stands in for the view sits in it at its edges: the page's picture while the workbench draws over it (still), the
+   picture one points at (pick), a page held under its own dialog (held), a page that could not be reached. */
+.ch-browser-page { position: relative; display: flex; flex: 1; flex-direction: column; min-width: 0; min-height: 0; overflow: hidden; }
+.ch-browser-page > .ch-error { position: absolute; inset: 0; }
+/* The page's picture while the workbench draws over it (a menu, a dialog of its own): the page as it was, not dimmed,
+   from its top left, letting the pointer through to what is drawn over it. */
+.ch-browser-still { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top left; pointer-events: none; }
+/* A page's own words in its dialog (an alert's, a confirmation's or a prompt's text, a sign-in realm), as the page wrote
+   them: its line breaks kept, a long address broken anywhere. In a dialog's body or a permission request. */
+.ch-browser-message { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
 
 /* The address: inside the small input box, the field and, while the field shows the page's own address, that address
    drawn over it as Chrome writes it: the host in the text colour, the rest quieter. */
@@ -32,6 +45,9 @@
 /* Pointing at an element: the page as a picture, what is under the pointer ringed in the information colour (placed by
    the product in the picture's own percentages), and a floating hint at the bottom saying what it is, with a way out. */
 .ch-browser-pick { position: absolute; inset: 0; overflow: hidden; background: var(--surface-1); outline: none; }
+/* The picture one points at (pick-screen): the page's whole view stretched to the box, so a point in the picture is the
+   same point in the page; a crosshair, and nothing selects or drags. */
+.ch-browser-pick-screen { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; cursor: crosshair; user-select: none; -webkit-user-drag: none; }
 .ch-browser-pick-box { position: absolute; box-sizing: border-box; border: 1px solid var(--status-info); background: color-mix(in srgb, var(--status-info) 16%, transparent); pointer-events: none; }
 .ch-browser-pick-hint { position: absolute; bottom: 10px; left: 50%; translate: -50% 0; display: flex; align-items: center; gap: 6px; max-width: calc(100% - 24px); padding: 3px 4px 3px 8px; border-radius: var(--radius-md); background: var(--surface-3); box-shadow: var(--shadow-popover); color: var(--text-secondary); font: var(--t-caption); animation: ch-fade var(--dur-base) var(--ease-standard); }
 .ch-browser-pick-hint > svg { flex: none; color: var(--status-info); }

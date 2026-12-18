@@ -6,7 +6,7 @@
 .ch-heat-cell[data-l="4"], .ch-heat-key[data-l="4"] { --heat: color-mix(in oklab, var(--area-chart) 80%, var(--chart-ground, var(--surface-1))); }
 .ch-heat-cell[data-l="5"], .ch-heat-key[data-l="5"] { --heat: var(--area-chart); }
 .ch-heat-cell { fill: var(--heat); }
-.ch-heat-key { width: 10px; height: 10px; border-radius: 2px; background: var(--heat); list-style: none; }
+.ch-heat-key { width: 10px; height: 10px; border-radius: var(--radius-2xs); background: var(--heat); list-style: none; }
 .ch-heat-hot { fill: none; stroke: var(--text-primary); stroke-width: 1.5; pointer-events: none; }
 
 @media (forced-colors: active) {

@@ -55,7 +55,7 @@
 .ch-menu-item:is(:hover, :focus, .is-active) .ch-menu-desc { color: var(--text-secondary); }
 .ch-menu-kbd { margin-left: auto; padding-left: 16px; font: var(--t-num-small); color: var(--text-tertiary); white-space: nowrap; }
 .ch-menu-meta { margin-left: auto; padding-left: 12px; font: var(--t-caption); color: var(--text-tertiary); white-space: nowrap; font-variant-numeric: tabular-nums; }
-.ch-menu-item mark, .ch-menu-match { background: color-mix(in srgb, var(--focus-ring) 22%, transparent); color: var(--text-primary); font-weight: 600; border-radius: 2px; }
+.ch-menu-item mark, .ch-menu-match { background: color-mix(in srgb, var(--focus-ring) 22%, transparent); color: var(--text-primary); font-weight: 600; border-radius: var(--radius-2xs); }
 .ch-menu-item--tall { align-items: flex-start; padding-block: 7px; }
 .ch-menu-item--tall > .ch-i { margin-top: 3px; }
 

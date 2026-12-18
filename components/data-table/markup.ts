@@ -96,5 +96,6 @@ export function tableClass(): string {
 
 /** The classes of a table's parts and cells: the scroll region, a header's sort button, a number column (is-num), a cell
  *  that keeps to one line, a quiet one, a row's title and the line under it, a code, the selected row, the selection
- *  column and its checkbox, the row's main cell (is-primary) and the least widths of a long text column (is-min-*). */
-export const TABLE_PARTS = { scroll: 'ch-table-scroll', sort: 'ch-table-sort', num: 'is-num', nowrap: 'is-nowrap', muted: 'is-muted', title: 'ch-table-title', sub: 'ch-table-sub', code: 'ch-table-code', aside: 'ch-table-aside', empty: 'ch-table-empty', inline: 'ch-table-inline', selected: 'is-selected', check: 'ch-table-check', checkbox: 'ch-table-checkbox', primary: 'is-primary', minSm: 'is-min-sm', minMd: 'is-min-md', minLg: 'is-min-lg' } as const;
+ *  column and its checkbox, the row's main cell (is-primary) and the least widths of a long text column (is-min-*); the
+ *  buttons that act on the table, under its frame at its end (actions). */
+export const TABLE_PARTS = { scroll: 'ch-table-scroll', sort: 'ch-table-sort', num: 'is-num', nowrap: 'is-nowrap', muted: 'is-muted', title: 'ch-table-title', sub: 'ch-table-sub', code: 'ch-table-code', aside: 'ch-table-aside', empty: 'ch-table-empty', inline: 'ch-table-inline', selected: 'is-selected', check: 'ch-table-check', checkbox: 'ch-table-checkbox', primary: 'is-primary', minSm: 'is-min-sm', minMd: 'is-min-md', minLg: 'is-min-lg', actions: 'ch-table-actions' } as const;

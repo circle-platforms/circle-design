@@ -18,7 +18,7 @@
 .ch-system-note { margin: 0; font: var(--t-caption); color: var(--text-tertiary); white-space: nowrap; }
 
 /* A header with a tooltip: the dotted line says there is more to read. */
-.ch-system-tip { border-radius: 2px; text-decoration: underline dotted; text-underline-offset: 4px; cursor: help; }
+.ch-system-tip { border-radius: var(--radius-2xs); text-decoration: underline dotted; text-underline-offset: 4px; cursor: help; }
 .ch-system-tip:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 
 /* A row folded into a card on a narrow table: the lines keep together on the right. */

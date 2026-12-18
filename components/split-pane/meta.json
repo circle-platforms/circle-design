@@ -13,7 +13,7 @@
     "文件与文件索引：默认 240、最窄 180、最宽 420，并给文件留出至少 240；每次 16 像素，按住 Shift 48 像素，Home / End 到最窄最宽。宽度存在本机。文件区不到 620 像素宽时只显示文件。",
     "拖动时线紧跟指针，整页不能选中文字，指针保持左右箭头；键盘调整是滑过去。",
     "代码里没有双击复原、没有 Enter 收起，也没有上下分栏（ch-split--rows 的样式留着备用）。",
-    "工作台不用分栏的网格时，分隔线照样是这一条（splitHandleClass）：概览与抽屉之间那条站在一行里，只占 1 像素（ch-split-handle--free）；文件索引的那条贴在索引左边，画出它的边（ch-split-handle--edge）。文件索引在文件旁边时是抬起的底色（ch-split-side），它的工具栏和文件头一样高（ch-drawer-file-index，见“抽屉”）；只有索引时没有底色、没有线；放不下两块时索引盖在文件上，带对话框的阴影（is-over）。拖动时加 is-dragging。"
+    "工作台不用分栏的网格时，几块排在一行里（ch-split-row：占满给它的空间，里面的块横排），分隔线照样是这一条（splitHandleClass）：概览与抽屉之间那条站在一行里，只占 1 像素（ch-split-handle--free）；文件索引的那条贴在索引左边，画出它的边（ch-split-handle--edge）。文件索引在文件旁边时是一栏抬起的底色（ch-split-side，宽度由产品写），它的工具栏和文件头一样高（ch-drawer-file-index，见“抽屉”）；只有索引时它占满这一行，没有底色、没有线和分隔线（splitSideClass({ alone: true })）；放不下两块时索引贴着这一行的右端盖在文件上，带对话框的阴影（is-over）。拖动时加 is-dragging。"
   ],
   "a11y": [
     "分隔线 role=\"separator\"、aria-orientation=\"vertical\"、tabindex=\"0\"；aria-valuenow / min / max 是被调那块的像素宽。",

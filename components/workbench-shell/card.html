@@ -3,6 +3,7 @@
       <div class="ch-wb-layout">
         <div class="ch-wb-nav" id="wbc-nav">
           <nav class="ch-wb-side" aria-label="导航">
+            <div class="ch-wb-side-chrome" aria-hidden="true"></div>
             <div class="ch-wb-side-top">
               <button type="button" class="ch-wb-sitem">{{i plus}}新会话</button>
               <a class="ch-wb-sitem" href="#">{{i messages-square}}我的机器人</a>
@@ -31,10 +32,10 @@
           </nav>
         </div>
         <header class="ch-wb-head">
-            <button type="button" class="ch-icon-btn ch-icon-btn--sm ch-wb-navbtn" data-ch-wb-open="nav" aria-controls="wbc-nav" aria-label="显示或隐藏侧边栏">{{i panel-left 16}}</button>
+            <div class="ch-wb-head-start"><button type="button" class="ch-icon-btn ch-icon-btn--sm ch-wb-navbtn" data-ch-wb-open="nav" aria-controls="wbc-nav" aria-label="显示或隐藏侧边栏">{{i panel-left 16}}</button>
             <button type="button" class="ch-wb-title" aria-haspopup="menu"><span class="ch-wb-title-text">补上刷新令牌过期的处理</span>{{i chevron-down 14}}</button>
-            <button type="button" class="ch-wb-where" aria-label="位置：circle-auth，分支 feature/login">{{i folder 13}}circle-auth{{i git-branch 13}}feature/login{{i chevron-down 12}}</button>
-            <span class="ch-wb-head-end"><nav class="g-wbs-modes" aria-label="工作抽屉"><button type="button" class="ch-icon-btn ch-toggle" aria-pressed="true" aria-label="概览 面板" data-value="overview" data-toggle="manual" data-ch-wb-open="drawer" aria-controls="wbc-drawer">{{i layout-dashboard}}</button><span class="ch-overview-sep" role="separator" aria-orientation="vertical"></span><button type="button" class="ch-icon-btn ch-toggle" aria-pressed="false" aria-label="文件 面板" data-value="files">{{i folder}}</button><button type="button" class="ch-icon-btn ch-toggle" aria-pressed="false" aria-label="改动 面板" data-value="changes">{{i file-diff}}</button><button type="button" class="ch-icon-btn ch-toggle" aria-pressed="false" aria-label="浏览器 面板" data-value="browser">{{i globe}}</button><button type="button" class="ch-icon-btn ch-toggle" aria-pressed="false" aria-label="子代理 面板" data-value="agents">{{i bot}}</button><button type="button" class="ch-icon-btn ch-toggle" aria-pressed="false" aria-label="后台任务 面板，1 个任务运行中" data-value="jobs">{{i activity}}<span class="ch-count" aria-hidden="true">1</span></button><button type="button" class="ch-icon-btn ch-toggle" aria-pressed="false" aria-label="终端 面板" data-value="terminal">{{i square-terminal}}</button></nav></span>
+            <button type="button" class="ch-wb-where" aria-label="位置：circle-auth，分支 feature/login">{{i folder 13}}circle-auth{{i git-branch 13}}feature/login{{i chevron-down 12}}</button></div>
+            <span class="ch-wb-head-end"><nav class="ch-wb-modes" aria-label="工作抽屉"><button type="button" class="ch-icon-btn ch-toggle" aria-pressed="true" aria-label="概览 面板" data-value="overview" data-toggle="manual" data-ch-wb-open="drawer" aria-controls="wbc-drawer">{{i layout-dashboard}}</button><span class="ch-overview-sep" role="separator" aria-orientation="vertical"></span><button type="button" class="ch-icon-btn ch-toggle" aria-pressed="false" aria-label="文件 面板" data-value="files">{{i folder}}</button><button type="button" class="ch-icon-btn ch-toggle" aria-pressed="false" aria-label="改动 面板" data-value="changes">{{i file-diff}}</button><button type="button" class="ch-icon-btn ch-toggle" aria-pressed="false" aria-label="浏览器 面板" data-value="browser">{{i globe}}</button><button type="button" class="ch-icon-btn ch-toggle" aria-pressed="false" aria-label="子代理 面板" data-value="agents">{{i bot}}</button><button type="button" class="ch-icon-btn ch-toggle" aria-pressed="false" aria-label="后台任务 面板，1 个任务运行中" data-value="jobs">{{i activity}}<span class="ch-count" aria-hidden="true">1</span></button><button type="button" class="ch-icon-btn ch-toggle" aria-pressed="false" aria-label="终端 面板" data-value="terminal">{{i square-terminal}}</button></nav></span>
           </header>
         <main class="ch-wb-main" aria-label="当前会话">
           <div class="ch-wb-convo">
@@ -53,7 +54,7 @@
         </main>
         <aside class="ch-wb-drawer" id="wbc-drawer" aria-label="概览">
           <button type="button" class="ch-icon-btn ch-icon-btn--sm ch-wb-close" data-ch-wb-close aria-label="关闭概览">{{i x 14}}</button>
-          <div class="ch-overview"><div class="ch-overview-list">
+          <div class="ch-split-row"><div class="ch-wb-overview"><div class="ch-overview"><div class="ch-overview-list">
               <details class="ch-overview-card" open>
                 <summary class="ch-overview-head">环境{{i chevron-down 14 ch-overview-chev}}</summary>
                 <div class="ch-overview-body">
@@ -90,7 +91,7 @@
                   <div class="ch-overview-row ch-changes-pr">{{i git-pull-request}}<span class="ch-overview-two"><button type="button" class="ch-overview-name ch-changes-title">Show the refresh error in the sign-in page</button><span class="ch-overview-sub">circle-auth #41 · 已合并</span></span><span class="ch-overview-end"><button type="button" class="ch-icon-btn ch-icon-btn--sm" aria-label="PR #41 的操作">{{i ellipsis-vertical 14}}</button></span></div>
                 </div>
               </details>
-            </div></div>
+            </div></div></div></div>
         </aside>
         <div class="ch-wb-scrim" aria-hidden="true"></div>
       </div>

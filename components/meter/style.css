@@ -15,8 +15,8 @@
 .ch-meter[data-state="over"] .ch-meter-fill { --s: var(--status-fail); }
 .ch-meter[data-state="over"] .ch-meter-note { color: var(--status-fail-text); }
 .ch-meter[data-state="over"] .ch-meter-value b { color: var(--status-fail-text); }
-.ch-meter--thin .ch-meter-track { height: 4px; border-radius: 2px; }
-.ch-meter--thin .ch-meter-fill { border-radius: 2px; }
+.ch-meter--thin .ch-meter-track { height: 4px; border-radius: var(--radius-2xs); }
+.ch-meter--thin .ch-meter-fill { border-radius: var(--radius-2xs); }
 /* Drawn by markup alone (meter()), for pages whose content security policy refuses style attributes: an SVG fills the
    track and its rectangles carry the amount and the reminder line as their own width and x. The state colours it the
    same way; the reminder line is a gap in the ground colour. */

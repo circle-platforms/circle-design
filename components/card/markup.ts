@@ -11,8 +11,9 @@ export function cardClass({ split }: { split?: boolean } = {}): string {
 /** A card's parts: the head with the mark (a connection card's tile), the titles block (the name with a line under it),
  *  the title, the meta line and the tail at the head's end; the body, stacked for a connection card; the foot and a note;
  *  checks, the list of what a connection lets Circle do, a check before each line; owed, the list of what is still
- *  owed (a split card's second half), each line led by its count (owedCount). */
-export const CARD_PARTS = { head: 'ch-card-head', mark: 'ch-card-mark', titles: 'ch-card-titles', title: 'ch-card-title', meta: 'ch-card-meta', tail: 'ch-card-tail', body: 'ch-card-body', stack: 'ch-card-body--stack', foot: 'ch-card-foot', note: 'ch-card-note', checks: 'ch-card-checks', owed: 'ch-card-owed', owedCount: 'ch-card-owed-count' } as const;
+ *  owed (a split card's second half), each line led by its count (owedCount). boardSide is a column of cards 16 px apart:
+ *  a board's narrower column, or on its own a stack of cards outside a board. */
+export const CARD_PARTS = { head: 'ch-card-head', mark: 'ch-card-mark', titles: 'ch-card-titles', title: 'ch-card-title', meta: 'ch-card-meta', tail: 'ch-card-tail', body: 'ch-card-body', stack: 'ch-card-body--stack', foot: 'ch-card-foot', note: 'ch-card-note', checks: 'ch-card-checks', owed: 'ch-card-owed', owedCount: 'ch-card-owed-count', boardSide: 'ch-board-side' } as const;
 
 /** The class of a page's summary row: its tiles (tile()) four to a row, two in a narrow frame. */
 export function tilesClass(): string {

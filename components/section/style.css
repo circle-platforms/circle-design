@@ -20,6 +20,8 @@
 .ch-section-item-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2px 8px; min-width: 0; }
 .ch-section-item-title { min-width: 0; color: var(--text-primary); font: 500 calc(13px + var(--type-shift))/calc(20px + var(--type-shift)) var(--font-sans); overflow-wrap: anywhere; }
 .ch-section-item-meta { color: var(--text-tertiary); font: var(--t-caption); overflow-wrap: anywhere; }
+/* The buttons an item offers, in a row under its head (itemActions). */
+.ch-section-item-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
 
 /* A block: the content sits on its own ground. Used when it must stand apart; never nested. */
 .ch-section--block { gap: 12px; padding: 14px 16px 16px; border-radius: var(--radius-lg); background: var(--surface-2); }

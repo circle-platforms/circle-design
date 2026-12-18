@@ -46,6 +46,10 @@
 
 /* A long tree drawn as a virtual list: flat rows the product places itself, each row the item (it carries the level as
    --lvl or aria-level, the state and the change). */
+/* The space a virtual list's flat rows are placed in (space): as tall as all its rows would be, each row laid at its own
+   place in it across its whole width. The product writes the space's height and each row's top. */
+.ch-tree-space { position: relative; min-width: 0; }
+.ch-tree-space > .ch-tree-item { position: absolute; inset-inline: 0; box-sizing: border-box; }
 /* A flat row may also be a button in a list of its own (the changed files), current by aria-current. */
 .ch-tree-row.ch-tree-item:is([aria-selected="true"], [aria-current]:not([aria-current="false"])) { background: var(--surface-pressed); color: var(--text-primary); }
 .ch-tree:focus-visible .ch-tree-row.ch-tree-item.is-active { outline: 2px solid var(--focus-ring); outline-offset: -2px; }
@@ -54,6 +58,12 @@
 .ch-tree-row.ch-tree-item[data-change="A"] > :is(.ch-tree-name, .ch-tree-change) { color: var(--status-pass-text); }
 /* A deleted file is only in a list of changes: its letter in the failure colour. */
 .ch-tree-row.ch-tree-item[data-change="D"] > .ch-tree-change { color: var(--status-fail-text); }
+/* A changed file's folder after its name, in a flat list of changes (dir): quiet, cut off from its start, so the end of
+   the path that tells files apart stays. Beside it the name keeps its own width, up to 60 % of the row. A left-to-right
+   mark first keeps a path that starts with / or ~ whole at its start. */
+.ch-tree-dir { flex: 1 1 0; min-width: 0; overflow: hidden; color: var(--text-tertiary); text-overflow: ellipsis; direction: rtl; text-align: left; }
+.ch-tree-dir::before { content: "\200E"; }
+.ch-tree-row:has(> .ch-tree-dir) > .ch-tree-name { flex: 0 1 auto; max-width: 60%; }
 
 /* Children: a grid row that closes to nothing; hidden from readers once closed. */
 .ch-tree-group {

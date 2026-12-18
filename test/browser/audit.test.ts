@@ -5,6 +5,9 @@ import { after, before, test } from 'node:test';
 import { chromium, type Browser, type Page } from 'playwright';
 import { auditPage, type AuditOptions, type AuditResult } from '../../lib/audit.ts';
 import { conformance } from '../../lib/conformance.mjs';
+import { loadTokens, tokensCss } from '../../lib/tokens.mjs';
+import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 
 const data = conformance();
 let browser: Browser;
@@ -15,10 +18,13 @@ before(async () => {
 });
 after(() => browser?.close());
 
-async function audit(body: string, options: Partial<AuditOptions> = {}, { scheme = 'dark', bodyStyle = '' } = {}): Promise<AuditResult> {
-  await page.setContent(`<!doctype html><html style="color-scheme: ${scheme}"><body style="margin:0;font:14px sans-serif;${bodyStyle}">${body}</body></html>`);
+async function audit(body: string, options: Partial<AuditOptions> = {}, { scheme = 'dark', bodyStyle = '', head = '' } = {}): Promise<AuditResult> {
+  await page.setContent(`<!doctype html><html style="color-scheme: ${scheme}"><head>${head}</head><body style="margin:0;font:14px sans-serif;${bodyStyle}">${body}</body></html>`);
   return page.evaluate(auditPage, { conformance: data, product: 'workbench', ...options });
 }
+// The tokens as custom properties on :root, as the library's sheets define them
+const tokenSheet = `<style>${tokensCss(loadTokens(fileURLToPath(new URL('../../tokens.json', import.meta.url))))}${readFileSync(new URL('../../foundation/vars.css', import.meta.url), 'utf8')}</style>`;
+const keys = (result: AuditResult) => result.reports.map((r) => r.key);
 const rules = (result: AuditResult) => result.violations.map((v) => `${v.rule} ${v.key}`);
 
 test('a page drawn with the library keeps every rule', async () => {
@@ -43,6 +49,14 @@ test('overflow: a page wider than the window', async () => {
 test('text-overflow: a label running past its button', async () => {
   const result = await audit('<button class="ch-btn" style="width:60px;white-space:nowrap;overflow:visible">a label far too long for the button</button>');
   assert.deepEqual(rules(result), ['text-overflow button.ch-btn']);
+});
+
+test('text-overflow: a space a kept-space line wraps at hangs past its box and is not text past it; a word that runs past still is', async () => {
+  // pre-wrap keeps the space at a soft wrap at the end of the line, past the box: it draws nothing
+  const hanging = await audit('<div class="ch-card" style="width:21ch;font:12px monospace;white-space:pre-wrap;overflow-wrap:anywhere">export async function refresh(token: string) {</div>');
+  assert.deepEqual(rules(hanging), []);
+  const word = await audit('<div class="ch-card" style="width:60px;font:12px monospace;white-space:pre-wrap">a_word_too_long_for_its_box and more</div>');
+  assert.deepEqual(rules(word), ['text-overflow div.ch-card']);
 });
 
 test('cut-off: text a box hides without an ellipsis, but not one it ends with an ellipsis or lets scroll', async () => {
@@ -178,4 +192,88 @@ test('token: the palette is the one of the scheme the page is drawn in, light or
 test('an ignored area and hidden elements are not checked', async () => {
   assert.deepEqual(rules(await audit('<div class="scaffold"><div class="mine">x</div></div>', { ignore: ['.scaffold'] })), []);
   assert.deepEqual(rules(await audit('<div class="mine" style="display:none">x</div><div class="mine" style="opacity:0">y</div>')), []);
+});
+
+test('token: the library\'s own colour expressions are its colours, resolved where the element is; a near miss is still reported', async () => {
+  const expressions = data.products.workbench.colorExpressions!;
+  for (const expression of ['color-mix(in srgb, var(--status-warn-bg) 55%, transparent)', 'color-mix(in srgb, var(--radio-accent) 6%, var(--surface-1))', 'color-mix(in srgb, var(--inverse-surface) 88%, var(--surface-1))', 'color-mix(in srgb, var(--area) 9%, transparent)', 'color-mix(in srgb, var(--status-info) 16%, transparent)']) assert.ok(expressions.includes(expression), expression);
+  for (const scheme of ['dark', 'light']) {
+    const result = await audit(`
+      <section class="ch-request" style="background: color-mix(in srgb, var(--status-warn-bg) 55%, transparent)">a request</section>
+      <div class="ch-radio-cards" style="--radio-accent: var(--text-primary)"><label class="ch-radio ch-radio--card" style="display:block;background: color-mix(in srgb, var(--radio-accent) 6%, var(--surface-1))">a checked card</label></div>
+      <button class="ch-btn ch-btn--primary" style="background: color-mix(in srgb, var(--inverse-surface) 88%, var(--surface-1)); color: #fe01fe">hovered, its text a literal</button>
+      <div class="area-knowledge"><div class="ch-row is-selected" style="background: color-mix(in srgb, var(--area) 9%, transparent)">a selected row in an area</div></div>
+      <div class="ch-row is-selected" style="background: color-mix(in srgb, var(--area) 9%, transparent)">a selected row</div>
+      <div class="ch-card" style="background: color-mix(in srgb, var(--status-warn-bg) 50%, transparent)">a weight the sheet does not write</div>
+      <div class="ch-card" style="background: color-mix(in srgb, var(--status-pass) 16%, transparent)">a token the sheet does not mix</div>
+      <div class="ch-card" style="background: #ff00ff">a literal</div>`, {}, { scheme, head: tokenSheet });
+    const found = keys(result).filter((key) => key.startsWith('background-color'));
+    assert.equal(found.length, 3, `${scheme}: ${found.join(' | ')}`);
+    assert.ok(found.includes('background-color: rgb(255, 0, 255)'), scheme);
+    // The ground the sheet mixes does not excuse a literal on the same element
+    assert.ok(keys(result).includes('color: rgb(254, 1, 254)'), `${scheme}: ${keys(result).join(' | ')}`);
+  }
+  // Only where its custom property is defined: the radio's accent is not defined here, and an expression of it would answer
+  // the colour its probe inherits, the element's own, which is not taken for the library's
+  const bare = await audit('<div class="ch-card" style="color:#010203">text in a colour of its own</div>', {}, { head: tokenSheet });
+  assert.ok(keys(bare).includes('color: rgb(1, 2, 3)'), keys(bare).join(' | '));
+  // Nor where a property the sheet mixes is defined but holds no colour: the mix is no colour there, not the element's own
+  for (const held of ['--area: 5px', '--radio-accent: none', '--table-bg: 0']) {
+    const odd = await audit(`<div class="ch-card" style="color:#010203; ${held}">text in a colour of its own</div>`, {}, { head: tokenSheet });
+    assert.ok(keys(odd).includes('color: rgb(1, 2, 3)'), `${held}: ${keys(odd).join(' | ')}`);
+  }
+  // Nor where a rule for the element's children would give a probe another colour to mix from: the sheet's mix of
+  // currentColor is the element's own colour mixed, not that one
+  const child = await audit('<style>.ch-card > * { color: #010203 }</style><div class="ch-card" style="color: var(--text-primary); background: color-mix(in srgb, #010203 16%, transparent)">a literal mix</div>', {}, { head: tokenSheet });
+  assert.ok(keys(child).some((key) => key.startsWith('background-color')), keys(child).join(' | '));
+});
+
+test('token: transparent text is no colour, as a transparent ground is; a plain colour beside it is still reported', async () => {
+  const result = await audit(`
+    <span class="ch-toolcall-verb" style="color: transparent; background: linear-gradient(90deg, var(--text-primary), var(--text-tertiary)); -webkit-background-clip: text; background-clip: text">execute</span>
+    <span class="ch-card" style="color: rgba(10, 20, 30, 0)">clear</span>
+    <span class="ch-card" style="color: #123456">plain</span>`, {}, { head: tokenSheet });
+  const found = keys(result).filter((key) => key.startsWith('color'));
+  assert.deepEqual(found, ['color: rgb(18, 52, 86)']);
+});
+
+test('token: a colour still moving to its value is judged at its end, in the same task as the check', async () => {
+  // A theme change starts a colour transition; the check runs while it is under way
+  await page.setContent(`<!doctype html><html style="color-scheme: dark"><head>${tokenSheet}</head><body style="margin:0;font:14px sans-serif"><div class="ch-card" id="t" style="color: var(--text-primary); transition: color 60s linear, background-color 60s linear">fading</div></body></html>`);
+  const result = await page.evaluate(async (options) => {
+    const element = document.getElementById('t')!;
+    getComputedStyle(element).color;
+    element.style.color = 'var(--text-tertiary)';
+    element.style.backgroundColor = '#ff00ff';
+    getComputedStyle(element).color;
+    await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+    const midway = getComputedStyle(element).color;
+    // auditPage is passed in as text and rebuilt here, as page.evaluate would send it
+    const audit = new Function(`return (${options.source})`)() as typeof auditPage;
+    return { midway, result: audit(options.audit) };
+  }, { source: auditPage.toString(), audit: { conformance: data, product: 'workbench' } });
+  // --text-tertiary's dark value, #8f96a0, is where the colour ends
+  assert.notEqual(result.midway, 'rgb(143, 150, 160)', 'the colour was moving when the check began');
+  const found = keys(result.result);
+  assert.ok(!found.some((key) => key.startsWith('color:')), found.join(' | '));
+  // Its end is judged like any value: a ground that ends outside the tokens is still reported
+  assert.ok(found.includes('background-color: rgb(255, 0, 255)'), found.join(' | '));
+});
+
+test('token: radii are the tokens, 12 px among them now; one off by a pixel is still reported', async () => {
+  const result = await audit('<div class="ch-card" style="border-radius:12px">panel</div><div class="ch-card" style="border-radius:16px">composer</div><div class="ch-card" style="border-radius:2px">link</div><div class="ch-card" style="border-radius:15px">near</div>', {}, { head: tokenSheet });
+  assert.deepEqual(keys(result).filter((key) => key.startsWith('border-radius')), ['border-radius: 15px']);
+});
+
+test('token: fail makes what is not the library\'s a violation; report, the default, fails nothing', async () => {
+  const body = '<div class="ch-card" style="color:#ff00ff">magenta</div>';
+  const reported = await audit(body);
+  assert.deepEqual(rules(reported), []);
+  assert.ok(keys(reported).includes('color: rgb(255, 0, 255)'));
+  assert.deepEqual(rules(await audit(body, { tokens: 'report' })), []);
+  const failed = await audit(body, { tokens: 'fail' });
+  assert.ok(rules(failed).includes('token color: rgb(255, 0, 255)'), rules(failed).join(' | '));
+  assert.deepEqual(failed.reports, []);
+  // A page drawn with the library's colours keeps every rule, failing tokens or not
+  assert.deepEqual(rules(await audit('<div class="ch-card" style="color: var(--text-primary); background: var(--surface-1)">fine</div>', { tokens: 'fail' }, { head: tokenSheet })).filter((rule) => rule.startsWith('token') && !rule.includes('font-family')), []);
 });

@@ -9,7 +9,7 @@
 .ch-cred-masked > [aria-hidden] { letter-spacing: .12em; color: var(--text-secondary); }
 
 /* A heading with a tooltip: the dotted line says there is more to read. */
-.ch-cred-tip { border-radius: 2px; text-decoration: underline dotted; text-underline-offset: 4px; cursor: help; }
+.ch-cred-tip { border-radius: var(--radius-2xs); text-decoration: underline dotted; text-underline-offset: 4px; cursor: help; }
 .ch-cred-tip:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 
 /* The list could not be read: said in words, not shown as empty. */
