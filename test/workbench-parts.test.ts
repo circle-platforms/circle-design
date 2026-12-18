@@ -153,3 +153,22 @@ test('the terminal mode: a screen is its tab\'s panel, hidden when another is ch
   assert.match(demo, /<div class="ch-term-screen" role="tabpanel" id="g-term-p2" aria-labelledby="g-term-t2" hidden>/);
   assert.match(demo, /<div class="ch-drawer-mode g-term-mode">/);
 });
+
+test('a row of panes outside a split\'s grid, and the side pane laid out in it: over the other at the row\'s end, or alone', async () => {
+  const { SPLIT_PARTS, splitSideClass } = await import('../components/split-pane/markup.ts');
+  assert.equal(SPLIT_PARTS.row, 'ch-split-row');
+  assert.equal(splitSideClass(), 'ch-split-side');
+  assert.equal(splitSideClass({ alone: true }), 'ch-split-side ch-split-side--alone');
+  const css = cssFor(['split-pane']);
+  assert.equal(rule(css, '.ch-split-row'), 'position: relative; display: flex; flex: 1 1 0; min-width: 0; min-height: 0;');
+  assert.equal(rule(css, '.ch-split-side'), 'position: relative; display: flex; flex: none; flex-direction: column; min-width: 0; min-height: 0; background: var(--surface-2);');
+  assert.equal(rule(css, '.ch-split-side[hidden]'), 'display: none;');
+  assert.equal(rule(css, '.ch-split-side.is-over'), 'position: absolute; z-index: 2; top: 0; right: 0; bottom: 0; box-shadow: var(--shadow-dialog);');
+  // Alone it grows past the width the product wrote on it, with no ground and no handle
+  assert.equal(rule(css, '.ch-split-side--alone'), 'flex: 1 1 auto; width: auto; background: none;');
+  assert.equal(rule(css, '.ch-split-side--alone > .ch-split-handle'), 'display: none;');
+  const demo = read('components/split-pane/demo.html');
+  assert.match(demo, /class="ch-split-side ch-split-side--alone g-split-side"/);
+  assert.match(demo, /class="ch-split-side is-over g-split-side"/);
+  assert.doesNotMatch(demo + read('components/split-pane/demo.css'), /g-split-row|g-split-doc/);
+});

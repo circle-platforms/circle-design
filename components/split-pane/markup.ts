@@ -8,6 +8,13 @@ export function splitHandleClass({ free, edge }: { free?: boolean; edge?: boolea
   return cx('ch-split-handle', free && 'ch-split-handle--free', edge && 'ch-split-handle--edge');
 }
 
-/** A split's parts: its panes, its handle, and the pane a handle sizes beside the one that gives way (side: the raised
- *  ground; is-over while it lies over the other pane). */
-export const SPLIT_PARTS = { pane: 'ch-split-pane', handle: 'ch-split-handle', side: 'ch-split-side' } as const;
+/** The class of the pane a handle sizes beside the one that gives way, in a row (the file index beside the file): a
+ *  column on the raised ground, is-over while it lies over the other pane at the row's end. alone: with nothing beside it
+ *  (the index with no file open), it takes the whole row, with no ground and no handle. */
+export function splitSideClass({ alone }: { alone?: boolean } = {}): string {
+  return cx('ch-split-side', alone && 'ch-split-side--alone');
+}
+
+/** A split's parts: its panes, its handle, a row of panes outside a split's grid where a free or edge handle stands
+ *  (row), and the pane a handle sizes beside the one that gives way (side, see splitSideClass()). */
+export const SPLIT_PARTS = { pane: 'ch-split-pane', handle: 'ch-split-handle', row: 'ch-split-row', side: 'ch-split-side' } as const;

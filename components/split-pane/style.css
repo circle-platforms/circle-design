@@ -33,15 +33,23 @@
 .ch-split--rows > .ch-split-handle:hover::before, .ch-split--rows > .ch-split-handle:focus-visible::before, .ch-split--rows > .ch-split-handle.is-dragging::before { width: auto; height: 2px; }
 .ch-split-handle:hover::after, .ch-split-handle:focus-visible::after, .ch-split-handle.is-dragging::after { opacity: 1; }
 
+/* A row of panes outside a split's grid (row), where a free or edge handle stands: the workbench's overview, the handle
+   and the open mode; an open file and the index beside it. It fills the room it is given, and its panes lay out in it. */
+.ch-split-row { position: relative; display: flex; flex: 1 1 0; min-width: 0; min-height: 0; }
 /* A handle outside a split's grid. Standing in a row of its own (free), it takes one pixel of the row as the grid's
    track does, its grip reaching past it on both sides: the workbench's handle between the overview and the drawer.
    Laid on the start edge of the pane it sizes (edge), it is placed over that edge and draws it: the file index's. */
 .ch-split-handle--free { flex: none; align-self: stretch; width: 9px; }
 .ch-split-handle--edge { position: absolute; top: 0; bottom: 0; left: -4px; width: 9px; margin: 0; }
-/* The pane a handle sizes beside the one that gives way (the file index beside the file) stands on the raised ground.
-   Where there is no room for both it lies over the other (is-over) and lifts off it with the dialog's shadow. */
-.ch-split-side { background: var(--surface-2); }
-.ch-split-side.is-over { box-shadow: var(--shadow-dialog); }
+/* The pane a handle sizes beside the one that gives way (side: the file index beside the file), in a row: a column as
+   wide as the product sets it, on the raised ground, its edge handle at its start. Where there is no room for both it
+   lies over the other at the row's end (is-over) and lifts off it with the dialog's shadow. Alone in its row (alone: the
+   index with no file open) it takes the whole row, with no ground and no handle. */
+.ch-split-side { position: relative; display: flex; flex: none; flex-direction: column; min-width: 0; min-height: 0; background: var(--surface-2); }
+.ch-split-side[hidden] { display: none; }
+.ch-split-side.is-over { position: absolute; z-index: 2; top: 0; right: 0; bottom: 0; box-shadow: var(--shadow-dialog); }
+.ch-split-side--alone { flex: 1 1 auto; width: auto; background: none; }
+.ch-split-side--alone > .ch-split-handle { display: none; }
 
 /* Keyboard steps glide to the new size; a drag follows the pointer. */
 .ch-split.is-snapping { transition: grid-template-columns var(--dur-slow) var(--ease-glide), grid-template-rows var(--dur-slow) var(--ease-glide); }
