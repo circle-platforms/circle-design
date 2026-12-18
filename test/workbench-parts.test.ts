@@ -56,3 +56,17 @@ test('a difference that fills its room: no cap of its own, its body scrolls when
   // A body held shorter than its rows scrolls them; a wrapped row never shrinks under the next one
   assert.equal(rule(css, '.ch-diff-rows > *'), 'flex: none;');
 });
+
+test('a tree: the quiet folder after a changed file\'s name, cut from its start, and the space a virtual list\'s rows are placed in', async () => {
+  const { TREE_PARTS } = await import('../components/tree-view/markup.ts');
+  assert.equal(TREE_PARTS.dir, 'ch-tree-dir');
+  assert.equal(TREE_PARTS.space, 'ch-tree-space');
+  const css = cssFor(['tree-view']);
+  assert.match(rule(css, '.ch-tree-dir')!, /flex: 1 1 0; min-width: 0; overflow: hidden; color: var\(--text-tertiary\); text-overflow: ellipsis; direction: rtl;/);
+  assert.equal(rule(css, '.ch-tree-row:has(> .ch-tree-dir) > .ch-tree-name'), 'flex: 0 1 auto; max-width: 60%;');
+  assert.equal(rule(css, '.ch-tree-space'), 'position: relative; min-width: 0;');
+  assert.equal(rule(css, '.ch-tree-space > .ch-tree-item'), 'position: absolute; inset-inline: 0; box-sizing: border-box;');
+  const demo = read('components/tree-view/demo.html');
+  assert.match(demo, /<span class="ch-tree-name">refresh\.ts<\/span><span class="ch-tree-dir">src\/auth\/tokens<\/span>/);
+  assert.match(demo, /class="ch-tree-space g-tree-virtual" role="none"/);
+});
