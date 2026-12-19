@@ -79,13 +79,16 @@ npm install https://github.com/circle-platforms/circle-design/releases/download/
 **版本号。** 1.0.0 之前，凡是使用方要跟着改的变化都升小版本（0.2.0、0.3.0……）：标记函数的输出、类名、样式要求的 DOM 结构、导出，删掉使用方的标记还在用的规则，产品会设置或读取的自定义属性的含义或取值。补丁号只给不需要使用方改动的修复和增补。
 
 1. 本机：`npm test`、`npm run typecheck`、`node lint.mjs`、`node check.mjs` 都通过。
-2. 本机产品检查。两个产品用组件库的代码现在在各自还没推送的 `design-unify` 分支上，GitHub 上看不到，所以在本机对这两个分支跑：
+2. 本机产品检查。circle 的 `main` 已经用组件库（工作台），对它检查 `origin/main`；hub 用组件库的代码还在没推送的 `design-unify` 分支上，GitHub 上看不到，对它检查那个分支。所以分两次跑，机器要空闲（hub 有一组对时间敏感的用例，负载高时会失败）：
 
    ```bash
-   node downstream.mjs --hub <circle-hub 检出> --circle <circle 检出> --ref design-unify --full
+   node downstream.mjs --hub <circle-hub 检出> --ref design-unify --full
+   node downstream.mjs --circle <circle 检出> --ref origin/main --full
    ```
 
-   它打出这次要发布的包，装进两个产品在该分支上的临时工作目录，跑类型检查、单元测试、控制台测试、文档检查和工作台构建；`--full` 再跑 hub 的全部单元测试和工作台的界面测试。产品的清单和锁文件不动，什么都不提交。某个产品在该分支上没有依赖组件库，就记为“跳过”，不算通过。最后一行“产品检查：……”原样放进发布说明。
+   先改好第 3 步的版本号再跑，最后一行里的版本才对。
+
+   它打出这次要发布的包，装进两个产品在该分支上的临时工作目录，跑类型检查、单元测试、控制台测试、文档检查和工作台构建；`--full` 再跑 hub 的全部单元测试和工作台的界面测试。产品的清单和锁文件不动，什么都不提交。某个产品在该分支上没有依赖组件库，就记为“跳过”，不算通过。两次的最后一行“产品检查：……”合成一行放进发布说明。
 3. 改 `package.json` 的版本号，提交，推送 `main`。
 4. 打附注标签，标签说明就是发布说明：每条改动分“控制台”“工作台”写清使用方要做什么，最后放第 2 步的“产品检查：……”一行。然后推送标签：
 
@@ -96,7 +99,7 @@ npm install https://github.com/circle-platforms/circle-design/releases/download/
 
 5. `.github/workflows/release.yml` 在这个提交上把全部检查再跑一遍，都通过后才打包、建 GitHub 发布、挂上发布包，并在说明末尾写上发布包的 SHA-256。标签和版本号对不上、不是附注标签、说明里没有“产品检查：”一行或这一行写着失败，都不发布。不在本机建发布。
 
-每次推送和拉取请求也跑同样的检查（`.github/workflows/check.yml`）。其中产品检查取两个产品的 `main`，而它们的 `main` 还没用组件库，所以现在显示“跳过”；等 `design-unify` 合进 `main`，这一步才真正检查到产品。
+每次推送和拉取请求也跑同样的检查（`.github/workflows/check.yml`）。其中产品检查取两个产品的 `main`：circle 的真正检查到；hub 的 `main` 还没用组件库，显示“跳过”，等 `design-unify` 合进 `main` 才检查到。
 
 **没有发布的两个标签。** `v0.10.0` 和 `v0.18.0` 打了标签、推送了，但发布流程没有通过，GitHub 上没有这两个发布：`v0.10.0` 的说明里“产品检查：”一行写到了“失败”（说的是第一次跑时的情况）；`v0.18.0` 的展示站检查在 375 像素宽的深色下查出 3 处溢出。改好后分别以 0.10.1、0.18.1 发布。已推送的标签不改、不删，要修正就发新的补丁号。
 
