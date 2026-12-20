@@ -60,6 +60,16 @@ button.ch-versions-body:focus-visible { outline: none; }
 .ch-versions-field > :last-child { min-width: 0; }
 @container (width < 420px) { .ch-versions-form { margin-left: 0; } }
 
+/* Comparing by ticking two versions without script (versionPicks()): the history is the form; a ticked row gets the
+   picked background from CSS alone; under the list the button that compares and the hint beside it. The server says
+   when the count is not two, in the hint's place. */
+.ch-versions--picks .ch-versions-item:has(.ch-versions-pick input:checked) { background: color-mix(in srgb, var(--area-knowledge) 8%, transparent); }
+.ch-versions-submit { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; min-width: 0; margin-left: 44px; padding-top: 4px; }
+.ch-versions-hint { display: inline-flex; align-items: flex-start; gap: 6px; min-width: 0; font: var(--t-note); color: var(--text-tertiary); text-wrap: pretty; }
+.ch-versions-hint.is-problem { color: var(--status-fail-text); }
+.ch-versions-hint > .ch-i { flex: none; width: 13px; height: 13px; margin-top: 2.5px; }
+@container (width < 420px) { .ch-versions-submit { margin-left: 0; } }
+
 /* Comparing two knowledge versions: which entries and paths changed between them. */
 .ch-versions-compare { display: flex; flex-direction: column; gap: 10px; padding: 12px; border-radius: var(--radius-lg); background: var(--surface-2); }
 .ch-versions-compare[hidden] { display: none; }
