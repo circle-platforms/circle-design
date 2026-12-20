@@ -295,7 +295,7 @@ test('version history: two ticked versions compared without script, and the serv
   assert.match(form, /<li class="ch-versions-item"><label class="ch-versions-pick"><input type="checkbox" name="v" value="v&lt;1&gt;" aria-label="选择 V1"><\/label>.*<span class="ch-versions-what">V1<\/span>/);
   // Under the list: the earlier ones, then the button and the hint beside it.
   assert.match(form, /<\/ol><a class="ch-versions-older" href="\/o">更早的版本<\/a><div class="ch-versions-submit"><button type="submit" class="ch-btn ch-btn--secondary ch-btn--sm"><svg class="ch-i" width="14" height="14"[^>]*>.*<\/svg>比较知识版本<\/button><span class="ch-versions-hint">勾选两个版本再比较<\/span><\/div><\/form>$/);
-  // The server's answer takes the hint's place, read out when the page opens; no style or script anywhere.
+  // The server's answer takes the hint's place as an alert line; no style or script anywhere.
   const problem = toHtml(versionPicks({ action: '/diff', label: 'L', name: 'v', items, submit: 'S', hint: 'H', problem: '只勾选了 1 个版本' }));
   assert.match(problem, /<span class="ch-versions-hint is-problem" role="alert"><svg class="ch-i" width="13" height="13"[^>]*>.*<\/svg>只勾选了 1 个版本<\/span><\/div><\/form>$/);
   assert.doesNotMatch(problem, />H</);
