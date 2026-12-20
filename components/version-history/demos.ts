@@ -26,7 +26,7 @@ export const cases = {
   }),
   'picks-problem': () => versionPicks({
     action: '#', label: '知识版本记录', name: 'v', hidden: { space: 'me' }, submit: '比较知识版本', hint: '勾选两个版本再比较',
-    problem: '勾选了 3 个版本：只能比较两个，取消一个再比较',
+    problem: '勾选了 3 个版本：只能比较两个',
     items: pickItems(['v4', 'v3', 'v1']),
   }),
 };
