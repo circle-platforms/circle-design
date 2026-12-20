@@ -40,8 +40,8 @@ jobs:
 
   products:
     # The package this commit would publish, installed into Circle and circle-hub at their main branches. A product
-    # whose main does not depend on circle-design yet (circle-hub) is reported as skipped, not passed: its code that
-    # uses the library is still on an unpushed branch, which the release steps in README check on a local machine.
+    # whose main does not depend on circle-design is reported as skipped, not passed: none of its code uses the
+    # library there, so nothing was checked.
     runs-on: ubuntu-24.04
     needs: library
     steps:
