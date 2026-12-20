@@ -285,6 +285,23 @@ test('version history: the versions from the newest down, the earlier ones, a co
   assert.match(form, /<button type="submit" class="ch-btn ch-btn--secondary ch-btn--sm"><svg class="ch-i" width="14" height="14"[^>]*>.*<\/svg>比较知识版本<\/button><\/form>$/);
 });
 
+test('version history: two ticked versions compared without script, and the server\'s answer when the count is not two', async () => {
+  const { versionPicks } = await import('../components/version-history/markup.ts');
+  const items = [{ value: 'v2', what: 'V2', href: '/v/2', who: '张三', pickLabel: '选择 V2', current: true, picked: true }, { value: 'v<1>', what: 'V1', who: '李四', pickLabel: '选择 V1' }];
+  const form = toHtml(versionPicks({ action: '/diff', label: '知识版本记录', name: 'v', hidden: { space: 'me' }, items, older: { href: '/o', label: '更早的版本' }, submit: '比较知识版本', hint: '勾选两个版本再比较' }));
+  // The history is the GET form; the list keeps its name, each version a pick box sending its value under one name.
+  assert.match(form, /^<form class="ch-versions ch-versions--picks" method="get" action="\/diff"><input type="hidden" name="space" value="me"><ol class="ch-versions-list" aria-label="知识版本记录">/);
+  assert.match(form, /<li class="ch-versions-item is-current"><label class="ch-versions-pick"><input type="checkbox" name="v" value="v2" aria-label="选择 V2" checked><\/label><span class="ch-versions-rail" aria-hidden="true"><span class="ch-versions-dot"><\/span><\/span><div class="ch-versions-body"><div class="ch-versions-head"><a class="ch-versions-what" href="\/v\/2">V2<\/a><\/div><span class="ch-versions-who">张三<\/span><\/div><\/li>/);
+  assert.match(form, /<li class="ch-versions-item"><label class="ch-versions-pick"><input type="checkbox" name="v" value="v&lt;1&gt;" aria-label="选择 V1"><\/label>.*<span class="ch-versions-what">V1<\/span>/);
+  // Under the list: the earlier ones, then the button and the hint beside it.
+  assert.match(form, /<\/ol><a class="ch-versions-older" href="\/o">更早的版本<\/a><div class="ch-versions-submit"><button type="submit" class="ch-btn ch-btn--secondary ch-btn--sm"><svg class="ch-i" width="14" height="14"[^>]*>.*<\/svg>比较知识版本<\/button><span class="ch-versions-hint">勾选两个版本再比较<\/span><\/div><\/form>$/);
+  // The server's answer takes the hint's place as an alert line; no style or script anywhere.
+  const problem = toHtml(versionPicks({ action: '/diff', label: 'L', name: 'v', items, submit: 'S', hint: 'H', problem: '只勾选了 1 个版本' }));
+  assert.match(problem, /<span class="ch-versions-hint is-problem" role="alert"><svg class="ch-i" width="13" height="13"[^>]*>.*<\/svg>只勾选了 1 个版本<\/span><\/div><\/form>$/);
+  assert.doesNotMatch(problem, />H</);
+  assert.doesNotMatch(form + problem, /style=|<script|\son[a-z]+=/);
+});
+
 test('form without sections: fields two to a row, one across it, a part folded away that opens without script', async () => {
   const { formGrid, formWide, formFold } = await import('../components/form/markup.ts');
   assert.equal(toHtml(formGrid({ attrs: { 'data-fields': true }, children: [raw('<label class="ch-field">a</label>'), formWide(raw('<label class="ch-field">b</label>'))] })),

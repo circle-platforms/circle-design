@@ -1,6 +1,6 @@
 {
   "name": "circle-design",
-  "version": "0.23.0",
+  "version": "0.23.1",
   "private": true,
   "type": "module",
   "description": "Circle 工作台与 circle-hub 控制台共用的设计规范、组件库和精选画面",
@@ -67,7 +67,7 @@
     "@ibm/plex-mono": "2.5.0",
     "@ibm/plex-sans": "2.0.0",
     "@ibm/plex-sans-sc": "1.1.0",
-    "playwright": "1.64.0",
-    "typescript": "5.9.3"
+    "playwright": "1.66.0",
+    "typescript": "7.0.2"
   }
 }
