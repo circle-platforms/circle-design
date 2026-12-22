@@ -1,6 +1,6 @@
 # Instructions for coding agents
 
-circle-design is the design system shared by the Circle workbench and the circle-hub console: `tokens.json`, the foundation (`foundation/`), 146 components (`components/<id>/`), the showcase screens and the gallery that shows them. Node.js 24 runs everything directly, TypeScript included. Read [CONTRIBUTING.md](CONTRIBUTING.md) for the human version and [CONVENTIONS.md](CONVENTIONS.md) before you touch a component.
+circle-design is the design system shared by the Circle workbench and the circle-hub console: `tokens.json`, the foundation (`foundation/`), the components (`components/<id>/`), the showcase screens and the gallery that shows them. Node.js 24 runs everything directly, TypeScript included. Read [CONTRIBUTING.md](CONTRIBUTING.md) for the human version and [CONVENTIONS.md](CONVENTIONS.md) before you touch a component.
 
 ## Commands
 
@@ -10,7 +10,7 @@ node serve.mjs 8791               # the gallery; reload to see a change, restart
 npm test                          # the markup functions
 npm run typecheck
 node lint.mjs [id ...]            # every component against CONVENTIONS.md
-node check.mjs [id ...]           # with serve.mjs running: every page, both themes, three widths
+node check.mjs [id ...]           # with serve.mjs running: every page, dark and light at 1280 px, dark only at 960 and 375
 npm run package                   # the release package (needs the IBM Plex font packages)
 ```
 
