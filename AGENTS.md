@@ -25,5 +25,7 @@ npm run package                   # the release package (needs the IBM Plex font
 ## Rules for git
 
 - Do not commit or push unless the user asked you to.
+- Pushing your own task branch to the owner's private `nas` remote is already allowed. Pushing to GitHub still needs the user's request.
+- Everything pushed to GitHub is public, and a merged branch keeps its earlier commits. Replace the names of companies and customers before that, in files, commit messages, pull requests and issues. If earlier commits contain such a name, squash the work onto a new branch from `origin/main`. Such names may stay in a branch that goes only to `nas`.
 - Stage explicit paths. Never `git add -A` or `git add .`, and never `git commit -a`.
 - Do not reset, checkout over, stash or delete files you did not create. Look at `git status` and `git diff` before you touch a file that is already modified.
