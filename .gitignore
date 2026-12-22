@@ -5,3 +5,7 @@ dist/
 dist-pack/
 # Local analysis notes: they name local paths and are not part of the library.
 research/
+# Environment files hold credentials and stay out of this public repository.
+.env
+.env.*
+!.env.example
