@@ -1,0 +1,52 @@
+/* The conversation's goal and its loops, in one of two places. In the overview they are the body of a card (ch-goal),
+   whose frame, head and rows are the overview's. While the overview cannot be seen they are one line directly over the
+   message box (ch-goal--above). In either place a form takes the goal's place while it is edited; its fields, its error
+   and its buttons are the text field's and the button's. */
+.ch-goal, .ch-goal-about, .ch-goal-form, .ch-goal-fields { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.ch-goal--above { flex: none; gap: 0; }
+/* The loops alone, a row of the overview's for each. */
+.ch-goal-list { display: flex; flex-direction: column; min-width: 0; }
+
+/* The goal's text, and the quiet words about it (why it is paused, what became of it while it was edited): a few lines at
+   first, all of them once "show more" is pressed (is-whole). */
+.ch-goal-text, .ch-goal-note { display: -webkit-box; margin: 0; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 4; color: var(--text-secondary); font: var(--t-small); white-space: pre-wrap; overflow-wrap: anywhere; }
+.ch-goal-note { -webkit-line-clamp: 3; color: var(--text-tertiary); }
+:is(.ch-goal-text, .ch-goal-note).is-whole { display: block; -webkit-line-clamp: none; }
+.ch-goal-about > .ch-overview-more { margin-top: -6px; }
+
+/* The line over the message box, and the frame a form stands in there: the same frame and the same room under it as the
+   queued messages above them. */
+.ch-goal-line, .ch-goal-panel { margin-bottom: 10px; border-radius: var(--radius-panel); box-shadow: inset 0 0 0 1px var(--line-hairline); }
+.ch-goal-line { position: relative; display: flex; flex: none; align-items: center; gap: 8px; min-width: 0; min-height: 32px; padding: 3px 5px 3px 12px; color: var(--text-secondary); font: var(--t-caption); white-space: nowrap; }
+.ch-goal-line > * { flex: none; }
+.ch-goal-line > .ch-i { color: var(--text-tertiary); }
+/* The mark: a target, quiet while the goal is paused, in the information colour while it is active. It is the icon of a
+   dot in a ring, its dot as large as it reads at this size. */
+.ch-goal-mark { transition: color var(--dur-base) var(--ease-standard); }
+.ch-goal-line[data-state="active"] > .ch-goal-mark { color: var(--status-info); }
+.ch-goal-mark > circle[r="1"] { r: 4px; fill: currentColor; stroke: none; }
+.ch-goal-state { color: var(--text-primary); font-weight: 500; }
+.ch-goal-time, .ch-goal-loops { color: var(--text-tertiary); font-variant-numeric: tabular-nums; }
+/* With little room the loops go first, then the reason is cut, then the title; the mark, the state, the time and the
+   buttons never give way. The title and the reason each take the gap before them along, so nothing is left of one that is
+   gone. */
+.ch-goal-title, .ch-goal-why { flex: 0 1 auto; min-width: 0; margin-left: -8px; overflow: hidden; text-indent: 8px; text-overflow: ellipsis; }
+.ch-goal-title { max-width: 30em; }
+.ch-goal-why { flex-shrink: 1000000; }
+/* All of the loops' words or none: without room for them they wrap under a first line that holds nothing, out of sight. */
+.ch-goal-loops { display: flex; flex: 0 1000000000000 auto; flex-wrap: wrap; justify-content: flex-end; min-width: 0; height: 1lh; margin-left: auto; overflow: hidden; }
+.ch-goal-loops::before { content: ""; width: 0; height: 1lh; }
+.ch-goal-loops > span { display: flex; align-items: center; gap: 4px; }
+/* Pause and resume are filled, as the message box's own are. */
+.ch-goal-glyph { fill: currentColor; stroke: none; }
+
+/* The form over the message box. The compose area lets everything else in it give way first (the frame's). Where that is
+   not enough the form gives way in its text, down to two lines; then what is filled in, with the note over it, scrolls
+   (fields) in a height of two lines at least, while the error and the buttons under it stay in sight. The fields keep
+   4 px round them for a focus ring. */
+.ch-goal-form > *, .ch-goal-fields > * { flex: none; }
+.ch-goal-panel { display: flex; flex: 0 1 auto; flex-direction: column; min-height: 0; padding: 10px 12px; overflow-y: auto; }
+.ch-goal-panel > .ch-goal-form { flex: 0 1 auto; min-height: 0; }
+.ch-goal-panel .ch-goal-fields { flex: 0 1 auto; min-height: 62px; margin: -4px; padding: 4px; overflow-y: auto; }
+.ch-goal-panel .ch-goal-fields > .ch-control { flex: 0 1 auto; }
+.ch-goal--above:has(> .ch-goal-panel) { flex: 0 1 auto; min-height: 0; }

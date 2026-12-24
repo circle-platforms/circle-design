@@ -142,8 +142,17 @@
 .ch-wb .ch-wb-navbtn[aria-expanded="true"]:not(:hover) { background: transparent; color: var(--text-tertiary); }
 .ch-wb-convo { flex: 1; min-height: 0; overflow-y: auto; padding: 12px 28px 24px; }
 .ch-wb-thread { display: flex; flex-direction: column; gap: 16px; max-width: 1280px; margin: 0 auto; }
+/* The message box's area: what stands over the box (the composer says what and in what order), the box, the bar under it.
+   It takes at most 58 % of the conversation's height (60 % in a frame under 760 px), its parts giving way inside that, so
+   the transcript keeps its share. A goal's form over the box may take some of that share too (76 %), and gives way last:
+   the queued messages and a long draft scroll before it does. The new session page has no transcript: there it is as tall
+   as what is in it. */
 .ch-wb-compose { flex: none; padding: 0 28px 10px; }
 .ch-wb-compose > * { max-width: 1280px; margin-inline: auto; }
+.ch-wb-compose:not(.ch-wb-compose--home) { display: flex; flex-direction: column; max-height: 58%; }
+.ch-wb-compose:not(.ch-wb-compose--home) > :not([popover]) { width: 100%; }
+.ch-wb-compose:has(> .ch-goal--above > .ch-goal-panel) { max-height: 76%; }
+.ch-wb-compose:has(> .ch-goal--above > .ch-goal-panel) > :not(.ch-goal--above) { flex-shrink: 1000000; }
 .ch-wb-compose--home { --composer-input-min: 92px; width: min(680px, 100%); margin: 0 auto; padding: 8px 28px 48px; }
 
 /* A page in the main area (page: the knowledge, memory and workflow pages, a catalog, settings in the window): it
@@ -210,6 +219,10 @@
   .ch-wb.is-full .ch-wb-drawer { grid-column: 2 / -1; }
   .ch-wb.is-full .ch-wb-main { grid-column: 2 / -1; grid-row: 3; }
   .ch-wb.is-full .ch-wb-convo { display: none; }
+  /* The row it stands in there is as tall as the area itself: its share is the window's. With the goal's form open it is
+     what the form has beside the overview, 76 % of what is under the top bar. */
+  .ch-wb.is-full .ch-wb-compose { max-height: 58vh; }
+  .ch-wb.is-full .ch-wb-compose:has(> .ch-goal--above > .ch-goal-panel) { max-height: calc((100vh - var(--wb-head-h)) * .76); }
   .ch-wb.is-full .ch-split-row:has(> .ch-wb-mode) > :not(.ch-wb-mode) { display: none; }
 }
 /* Under 1050 px the overview no longer sits beside the conversation: the “概览” button lays it over the conversation. */
@@ -234,4 +247,5 @@
   .ch-wb.is-nav-open .ch-wb-nav { translate: 0 0; visibility: visible; transition: translate var(--dur-slow) var(--ease-glide), visibility var(--dur-slow) step-start; }
   .ch-wb-convo { padding: 12px 16px 16px; }
   .ch-wb-compose { padding: 0 12px 8px; }
+  .ch-wb-compose:not(.ch-wb-compose--home) { max-height: 60%; }
 }

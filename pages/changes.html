@@ -41,7 +41,7 @@
 
 <h2>元素</h2>
 <div class="g-change-list">
-  <div class="g-change"><span class="g-change-was">20 个组件</span><span class="g-change-now">145 个组件、13 类，另有 7 个精选画面；Hub 的运行与验证、知识与团队、会话都有了专门的组件</span></div>
+  <div class="g-change"><span class="g-change-was">20 个组件</span><span class="g-change-now">146 个组件、13 类，另有 7 个精选画面；Hub 的运行与验证、知识与团队、会话都有了专门的组件</span></div>
   <div class="g-change"><span class="g-change-new">新增</span><span class="g-change-now">不用“呆”的元素：视图切换、展开收起、次要入口都是设计过的控件（例如图表标题行右侧的“图表 / 表格”切换），不用孤零零的蓝色文字链接</span></div>
   <div class="g-change"><span class="g-change-was">时间写“今天 10:24 / 昨天 / 10-30”</span><span class="g-change-now">不变；“昨天”不带时间</span></div>
 </div>
@@ -353,6 +353,10 @@
   <div class="g-change"><span class="g-change-was">勾选两条再比较版本要脚本：控制台不用脚本，只能用“从 / 到”两个下拉选择（“领先于代码”里这一行，所有者 2026-12-16 定为以后再说，理由是勾选要脚本）</span><span class="g-change-now">版本记录补上 versionPicks()（0.23.1）：整个版本记录是一个 GET 表单，每个版本前一个勾选框，勾上的行只靠 CSS 就有区域色淡底，列表下面是“比较知识版本”和提示“勾选两个版本再比较”；服务器收到的不是两个版本时把同一页写回来，刚才勾的仍然勾着，提示的位置换成失败色、role="alert" 的一句话（problem）。不用脚本；versionCompare() 照旧可用，控制台改不改用由所有者定</span></div>
   <div class="g-change"><span class="g-change-was">字体用系统自带的：SF Pro 与苹方、Segoe UI 与微软雅黑，中文由 Circle CJK 缩到 92%，不带字体文件，各平台长得不一样</span><span class="g-change-now">字体是 IBM Plex Sans、IBM Plex Sans SC 和 IBM Plex Mono（所有者 2026-12-09 定，0.9.0）：文件随包发布，按字符范围分片，页面用到哪片才下载哪片；中文同样缩到 92%；系统字体留作下载完之前的后备</span></div>
   <div class="g-change"><span class="g-change-was">文字规则在旧规范的“文字”一节</span><span class="g-change-now">搬成基础里的“用语”一页，规范只在这里改</span></div>
+  <div class="g-change"><span class="g-change-was">会话的目标没有组件，也没有规则和用语：工作台自己画（goal.css 里约 170 行，data-goal-part、goal-panel、goal-form），借排队消息的框画一行不是排队的东西；目标只能在会话里输入 /goal pause 暂停</span><span class="g-change-now">补上“目标”（0.23.3，goalClass()、GOAL_PARTS，所有者 2026-12-24 看过几种画法后定）：概览看得见时是“环境”和“上下文”之间的一张卡片，看不见时是输入框正上方的一行（goalClass({ above: true })），两处总是只有一处。组件管它在两处的全部样子：那一行的框（GOAL_PARTS.line）、标记、状态、用时、短标题、原因、循环和按钮，放不下时循环先整段让位，然后是原因、标题；卡片的正文（about、text、note、list），框和标题行仍是概览的；表单（form，在输入框上面时外面是 panel）用文本框和按钮拼出来：填写的部分放在一起（fields），放不下时只有它滚动，出错的一句和按钮一直看得见。状态只有执行中和已暂停，不写 token 用量，循环没有按钮。工作台：Goal.tsx 从这里取类名，goal.css 去掉；没有看完的长文字用 is-whole 切换，几行由组件定</span></div>
+  <div class="g-change"><span class="g-change-was">输入框上面放什么、按什么次序没有写全；排队的消息放不下时被框裁掉，工作台自己写规则（app.css 的 .queue）让列表滚动、标题行和“全部清除”不动。输入区这一块最多占会话的 58%（窄时 60%）、里面各自让位，也是工作台自己的规则（composer-area）</span><span class="g-change-now">输入区写明次序（0.23.3）：没发出的消息、等待处理的请求、编辑到一半而原消息已经发出去的内容、排队的消息、目标那一行，紧挨着框；排队的消息放不下时只有列表（ch-composer-queue-list）滚动，标题行和“全部清除”不动，再矮也留着标题行，details 和按钮开合的两种都一样。框架的 ch-wb-compose 自己排成一栏、最多占会话高度的 58%，框架窄于 760 像素时 60%，目标的表单开在框上面时 76%，这时排队的消息和长的草稿先让位，表单最后让（窗口不矮于 660 像素时至少留一条排队的消息和“全部清除”）；完整视图里会话只剩这一块，按窗口高度的 58% 算（按会话高度算时，这一块会被自己的高度压扁），表单开着时是顶栏以下高度的 76%；新会话页的不限高。工作台：去掉 .queue 的几条，和 composer-area 里 display、flex-direction、max-height、子元素 width: 100% 这几条（它们不在层里，留着就盖住组件库的）</span></div>
+  <div class="g-change"><span class="g-change-was">没有框的多行文本（ch-control）只能按 rows 定高、手动拖高；一个短的值只能放在标签下面，或用设置页的横排（标签一栏固定 120 像素）。字段的类名函数也没有。强制颜色模式（系统的高对比度主题）下，没有框的输入框没有边，也看不出焦点</span><span class="g-change-now">文本框补上（0.23.3）：controlClass({ grow: true })（ch-control--grow）占满一行、随内容长高，2 到 10 行，再多在里面滚动，不能拖；fieldClass({ short: true })（ch-field--short）标签和一个短的值同在一行，标签只占自己的字宽，输入框 160 像素（--field-short-w）；fieldClass({ inline: true }) 是原来的横排。标签一律在上的规则为它写明例外：跟在多行文本下面的一个短的值。强制颜色模式下 ch-control 和有框的一样画 1 像素的边，聚焦时画 Highlight 外框</span></div>
+  <div class="g-change"><span class="g-change-was">概览的卡片次序里没有目标，规则没有写卡片只是用来看的；会话里的循环写成“定时任务”</span><span class="g-change-now">概览写明（0.23.3，所有者 2026-12-24 定）：次序是环境、目标、上下文、进行中、后台任务、产出、改动；概览是用来看的，点一行到能处理它的地方去，自己带按钮的只有“等待核对中”、“改动”（PR 按钮和每个 PR 的操作菜单）和目标。示例里有了这张卡片。“用语”加上“目标的说法”一表；会话里的循环在哪里都写“循环”，不写“定时任务”（所有者 2026-12-24 定）</span></div>
 </div>
 
 <h2>字体：IBM Plex（所有者 2026-12-09 定）</h2>

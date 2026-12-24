@@ -41,9 +41,16 @@ export function inputClass({ size }: { size?: 'sm' } = {}): string {
 }
 
 /** The class of a bare input or textarea drawn as the input box itself, for products that write the control with no box
- *  around it. sm: the small height; block: the whole width. */
-export function controlClass({ size, block, code }: { size?: 'sm'; block?: boolean; code?: boolean } = {}): string {
-  return cx('ch-control', size === 'sm' && 'ch-control--sm', block && 'ch-control--block', code && 'ch-control--code');
+ *  around it. sm: the small height; block: the whole width; code: the monospace face; grow: a textarea of the whole width
+ *  that grows with what is typed in it, from two lines to ten. */
+export function controlClass({ size, block, code, grow }: { size?: 'sm'; block?: boolean; code?: boolean; grow?: boolean } = {}): string {
+  return cx('ch-control', size === 'sm' && 'ch-control--sm', block && 'ch-control--block', code && 'ch-control--code', grow && 'ch-control--grow');
+}
+
+/** The class of a field, for products that write their own. inline: its label at the left in a column of its own (settings
+ *  pages); short: one short value with its name beside it, as wide as its words, and a control of 160 px. */
+export function fieldClass({ inline, short }: { inline?: boolean; short?: boolean } = {}): string {
+  return cx('ch-field', inline && 'ch-field--inline', short && 'ch-field--short');
 }
 
 /** The classes of a field's parts: a label above, the control, then a hint, an error or a count. row: fields side by
