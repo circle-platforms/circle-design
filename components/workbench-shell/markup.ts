@@ -30,8 +30,9 @@ export function wbClass({ navFolded, navOpen, drawerFolded, drawerOpen, full, wi
  *  its list (catalog) and the one chosen (catalogDetail). */
 export const WB_PARTS = { brand: 'ch-wb-brand', brandButton: 'ch-wb-brand-button', catalog: 'ch-wb-catalog', catalogDetail: 'ch-wb-catalog-detail', catalogs: 'ch-wb-catalogs', close: 'ch-wb-close', compose: 'ch-wb-compose', convo: 'ch-wb-convo', detail: 'ch-wb-detail', detailBar: 'ch-wb-detail-bar', drawer: 'ch-wb-drawer', greet: 'ch-wb-greet', greetName: 'ch-wb-greet-name', group: 'ch-wb-group', groupActions: 'ch-wb-group-actions', groupName: 'ch-wb-group-name', head: 'ch-wb-head', headEnd: 'ch-wb-head-end', headStart: 'ch-wb-head-start', home: 'ch-wb-home', layout: 'ch-wb-layout', main: 'ch-wb-main', mode: 'ch-wb-mode', modes: 'ch-wb-modes', more: 'ch-wb-more', nav: 'ch-wb-nav', navbtn: 'ch-wb-navbtn', overview: 'ch-wb-overview', page: 'ch-wb-page', pageFoot: 'ch-wb-page-foot', pageTitle: 'ch-wb-page-title', pageTop: 'ch-wb-page-top', scrim: 'ch-wb-scrim', session: 'ch-wb-session', sessionName: 'ch-wb-session-name', sessionState: 'ch-wb-session-state', side: 'ch-wb-side', sideChrome: 'ch-wb-side-chrome', sideFoot: 'ch-wb-side-foot', sideLabel: 'ch-wb-side-label', sideScroll: 'ch-wb-side-scroll', sideStatus: 'ch-wb-side-status', sideTop: 'ch-wb-side-top', sitem: 'ch-wb-sitem', sync: 'ch-wb-sync', thread: 'ch-wb-thread', title: 'ch-wb-title', titleText: 'ch-wb-title-text', update: 'ch-wb-update', welcome: 'ch-wb-welcome', welcomeFiles: 'ch-wb-welcome-files', where: 'ch-wb-where', wherePath: 'ch-wb-where-path', word: 'ch-wb-word' } as const;
 
-/** The class of the conversation's message box at the foot of the main area. home: the new session page's, at most
- *  680 px wide, its text area starting 92 px tall. */
+/** The class of the message box's area at the foot of the conversation: a column of what stands over the box, the box and
+ *  the bar under it, which takes at most its share of the conversation's height, its parts giving way inside that. home:
+ *  the new session page's, at most 680 px wide, its text area starting 92 px tall, as tall as what is in it. */
 export function wbComposeClass({ home }: { home?: boolean } = {}): string {
   return cx('ch-wb-compose', home && 'ch-wb-compose--home');
 }

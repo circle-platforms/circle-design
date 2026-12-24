@@ -16,6 +16,11 @@
 .ch-field--inline { flex-direction: row; align-items: flex-start; gap: 16px; }
 .ch-field--inline > .ch-field-label { flex: none; width: var(--field-label-w, 120px); min-height: var(--control-height); }
 .ch-field-control { flex: 1; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+/* One short value (a goal's budget under its text): its name beside it on the same line, as wide as its words, and a
+   control of 160 px (--field-short-w) that gives way where the line is narrower. */
+.ch-field--short { flex-direction: row; align-items: center; gap: 10px; }
+.ch-field--short > .ch-field-label { flex: none; }
+.ch-field--short > :is(.ch-input, .ch-control) { flex: 0 1 var(--field-short-w, 160px); }
 /* Fields side by side on one line (row): an address and its port, a control and the button that sends it. Each takes its
    share from 180 px (--field-row-min) and goes under the one before when the line runs out; a last field after another
    keeps to a narrow width (--field-row-end, 96 px), a button its own. The controls line up at their foot. */
@@ -133,6 +138,10 @@
 .ch-control:hover { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--line-control) 55%, var(--text-secondary)); }
 .ch-control:focus { box-shadow: inset 0 0 0 1px var(--focus-ring), 0 0 0 3px color-mix(in srgb, var(--focus-ring) 22%, transparent); }
 textarea.ch-control { padding: 7px 10px; line-height: 20px; resize: vertical; overflow-wrap: anywhere; }
+/* A textarea that grows with what is typed in it (grow: a goal's text), as one in the box does: two lines at first, ten at
+   most, then it scrolls inside; it is not dragged to size. It is as wide as its room, or its width would follow the words
+   too. */
+textarea.ch-control--grow { --ta-min: 2; --ta-max: 10; width: 100%; min-height: calc(var(--ta-min) * 20px + 14px); max-height: calc(var(--ta-max) * 20px + 14px); resize: none; field-sizing: content; }
 /* Code, or a long draft typed as it is (the workbench's draft editor): the monospace face, its lines and spaces kept. */
 .ch-control--code { font: var(--t-code); }
 textarea.ch-control--code { padding: 10px 12px; line-height: calc(20px + var(--type-shift)); white-space: pre-wrap; overflow-wrap: anywhere; tab-size: 2; }
@@ -158,6 +167,6 @@ textarea.ch-control--sm { padding: 5px 8px; }
 @keyframes ch-input-shake { 15% { translate: -5px 0; } 35% { translate: 4px 0; } 55% { translate: -3px 0; } 75% { translate: 1.5px 0; } }
 
 @media (forced-colors: active) {
-  .ch-input { border: 1px solid ButtonText; }
-  .ch-input:focus-within { outline: 2px solid Highlight; outline-offset: 1px; }
+  .ch-input, .ch-control { border: 1px solid ButtonText; }
+  .ch-input:focus-within, .ch-control:focus { outline: 2px solid Highlight; outline-offset: 1px; }
 }

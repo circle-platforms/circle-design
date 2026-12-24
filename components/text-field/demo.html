@@ -103,6 +103,13 @@
   </div>
 </demo>
 
+<demo title="长高的文本框和一个短的值" note="目标的表单：文本框随内容长高，2 到 10 行，再多在里面滚动（ch-control--grow）；下面一个短的值，标签和它同在一行（ch-field--short）" layout="stack">
+  <div class="g-text-field-rows">
+    <textarea class="ch-control ch-control--block ch-control--grow" rows="3" aria-label="目标">刷新令牌过期时接口返回 401 和错误码 token_expired</textarea>
+    <label class="ch-field ch-field--short"><span class="ch-field-label">token 预算</span><input type="number" min="1" step="1" class="ch-control" value="50000"></label>
+  </div>
+</demo>
+
 <demo title="控制台现在的写法" note="由 markup.ts 生成，控制台的 field() 输出的就是这些：整个字段是一个 label；多行文本框不用另加类，rows 写 2 是短的，4 及以上是长的；出错的字段描一圈失败色" layout="stack">
   {{case text-field/console}}
 </demo>

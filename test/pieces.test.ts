@@ -85,7 +85,9 @@ test('accessibility in the components: values break anywhere, the scroll region 
   const css = cssFor(['description-list', 'data-table', 'text-field', 'segmented', 'sidebar']);
   assert.match(css, /\.ch-kv dd \{[^}]*overflow-wrap: anywhere; \}/);
   assert.match(css, /\.ch-table-scroll \{ position: relative; overflow: auto;/);
-  assert.match(css, /\.ch-input:focus-within \{ outline: 2px solid Highlight; outline-offset: 1px; \}/);
+  // The field in a box and the bare one alike
+  assert.match(css, /\.ch-input, \.ch-control \{ border: 1px solid ButtonText; \}/);
+  assert.match(css, /\.ch-input:focus-within, \.ch-control:focus \{ outline: 2px solid Highlight; outline-offset: 1px; \}/);
   assert.match(css, /\.ch-seg > button:is\(\[aria-checked="true"\], \[aria-pressed="true"\]\) \{ color: HighlightText; outline: 1px solid Highlight; outline-offset: -1px; \}/);
   assert.match(css, /\.ch-nav-item\[aria-current\] \{ outline: 1px solid Highlight; outline-offset: -1px; \}/);
 });

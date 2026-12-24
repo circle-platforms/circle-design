@@ -62,7 +62,7 @@
 | card | ch-card、ch-tiles | | | | |
 | section | ch-section | user-message | ch-msg | response | ch-reply |
 | streaming | ch-stream | thinking | ch-think | tool-call | ch-toolcall、ch-toolcalls |
-| tool-group | ch-toolgroup | plan | ch-plan | | |
+| tool-group | ch-toolgroup | plan | ch-plan | goal | ch-goal |
 | permission-request | ch-request | question-card | ch-ask | composer | ch-composer |
 | overview-panel | ch-overview | background-tasks | ch-jobs | context-meter | ch-ctx |
 | model-picker | ch-model | slash-menu | ch-slash | mention-picker | ch-mention |

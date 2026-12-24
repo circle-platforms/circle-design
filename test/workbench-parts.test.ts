@@ -246,3 +246,59 @@ test('the radii the components wrote as literals are tokens with the same values
   assert.match(rule(cssFor(['composer']), '.ch-composer-queue')!, /border-radius: var\(--radius-panel\);/);
   assert.match(cssFor(['link']), /border-radius: var\(--radius-2xs\);/);
 });
+
+test('the goal has two places, never both: the overview\'s card, whose frame is the overview\'s, and a line in a frame of its own over the message box', async () => {
+  const { goalClass, GOAL_PARTS } = await import('../components/goal/markup.ts');
+  assert.equal(goalClass(), 'ch-goal');
+  assert.equal(goalClass({ above: true }), 'ch-goal ch-goal--above');
+  const products = JSON.parse(read('products/workbench.json')).components as string[];
+  assert.ok(products.includes('goal'));
+  const css = read('components/goal/style.css');
+  // The line's own frame has the measure of the queue's above it, and is not drawn with the queue's class
+  const queue = rule(read('components/composer/style.css'), '.ch-composer-queue')!;
+  for (const declaration of rule(css, '.ch-goal-line, .ch-goal-panel')!.split(';').map((d) => d.trim()).filter(Boolean)) assert.ok(queue.includes(declaration), declaration);
+  assert.doesNotMatch(css, /ch-composer|ch-overview-card/);
+  // The mark is quiet, and in the information colour only while the goal is active
+  assert.equal(rule(css, '.ch-goal-line > .ch-i'), 'color: var(--text-tertiary);');
+  assert.equal(rule(css, '.ch-goal-line[data-state="active"] > .ch-goal-mark'), 'color: var(--status-info);');
+  assert.equal(rule(css, '.ch-goal-mark > circle[r="1"]'), 'r: 4px; fill: currentColor; stroke: none;');
+  // The demo draws every part, in both places, and only the two states
+  const demo = read('components/goal/demo.html');
+  for (const name of Object.values(GOAL_PARTS)) assert.match(demo, new RegExp(`class="(?:[^"]* )?${name}(?: [^"]*)?"|\\{\\{i [^}]*${name}\\}\\}`), name);
+  assert.deepEqual([...new Set([...demo.matchAll(/class="ch-goal-line"[^>]*data-state="([^"]*)"/g)].map((m) => m[1]))].sort(), ['active', 'paused']);
+  // The text of an active goal cannot be changed, so nothing there offers to; loops alone have no mark and no button
+  for (const [, card] of demo.matchAll(/<section class="ch-overview-card"[^>]*>([\s\S]*?)<\/section>/g)) if (card.includes('执行中 ·')) assert.doesNotMatch(card, />修改</);
+  for (const [, line] of demo.matchAll(/<section class="ch-goal-line" aria-label="循环"[^>]*>([\s\S]*?)<\/section>/g)) assert.doesNotMatch(line, /<button|ch-goal-mark/);
+  // Its card stands between the environment and the context
+  const heads = [...read('components/overview-panel/demo.html').split('</demo>')[0].matchAll(/ch-overview-head">([^{<]+)/g)].map((m) => m[1]);
+  assert.deepEqual(heads, ['环境', '目标', '上下文', '进行中', '后台任务', '产出', '改动']);
+});
+
+test('the compose area keeps the transcript its share, and in it the queued messages scroll under their heading', () => {
+  const css = cssFor(['workbench-shell', 'composer', 'goal']);
+  assert.equal(rule(css, '.ch-wb-compose:not(.ch-wb-compose--home)'), 'display: flex; flex-direction: column; max-height: 58%;');
+  assert.equal(rule(css, '.ch-wb-compose:not(.ch-wb-compose--home) > :not([popover])'), 'width: 100%;');
+  // A goal's form over the box: a larger share, and the rest of the area gives way before it
+  assert.equal(rule(css, '.ch-wb-compose:has(> .ch-goal--above > .ch-goal-panel)'), 'max-height: 76%;');
+  assert.equal(rule(css, '.ch-wb-compose:has(> .ch-goal--above > .ch-goal-panel) > :not(.ch-goal--above)'), 'flex-shrink: 1000000;');
+  // In full view the area is all there is in its row: a share of its own height would squeeze it
+  assert.match(css, /\n  \.ch-wb\.is-full \.ch-wb-compose \{ max-height: 58vh; \}/);
+  assert.match(css, /\n  \.ch-wb\.is-full \.ch-wb-compose:has\(> \.ch-goal--above > \.ch-goal-panel\) \{ max-height: calc\(\(100vh - var\(--wb-head-h\)\) \* \.76\); \}/);
+  assert.match(rule(css, '.ch-composer-queue')!, /^display: flex; flex-direction: column; min-height: calc\(32px \+ var\(--type-shift\)\);/);
+  assert.equal(rule(css, '.ch-composer-queue > :is(summary, .ch-composer-queue-head), .ch-composer-queue-foot'), 'flex: none;');
+  assert.match(rule(css, '.ch-composer-queue-list')!, /^flex: 0 1 auto; min-height: 0; [^}]*overflow-y: auto;/);
+});
+
+test('a field for one short value beside its name, and a bare textarea that grows with what is typed', async () => {
+  const { fieldClass, controlClass } = await import('../components/text-field/markup.ts');
+  assert.equal(fieldClass(), 'ch-field');
+  assert.equal(fieldClass({ inline: true }), 'ch-field ch-field--inline');
+  assert.equal(fieldClass({ short: true }), 'ch-field ch-field--short');
+  assert.equal(controlClass({ block: true, grow: true }), 'ch-control ch-control--block ch-control--grow');
+  const css = read('components/text-field/style.css');
+  assert.equal(rule(css, '.ch-field--short > :is(.ch-input, .ch-control)'), 'flex: 0 1 var(--field-short-w, 160px);');
+  // Its height follows the words, not its width
+  assert.match(rule(css, 'textarea.ch-control--grow')!, /width: 100%; [^}]*resize: none; field-sizing: content;$/);
+  // After the plain textarea's rule, which lets it be dragged
+  assert.ok(css.indexOf('textarea.ch-control--grow {') > css.indexOf('textarea.ch-control {'));
+});
