@@ -271,7 +271,32 @@ test('the goal has two places, never both: the overview\'s card, whose frame is 
   for (const [, line] of demo.matchAll(/<section class="ch-goal-line" aria-label="循环"[^>]*>([\s\S]*?)<\/section>/g)) assert.doesNotMatch(line, /<button|ch-goal-mark/);
   // Its card stands between the environment and the context
   const heads = [...read('components/overview-panel/demo.html').split('</demo>')[0].matchAll(/ch-overview-head">([^{<]+)/g)].map((m) => m[1]);
-  assert.deepEqual(heads, ['环境', '目标', '上下文', '进行中', '后台任务', '产出', '改动']);
+  assert.deepEqual(heads, ['环境', '目标', '上下文', '用量', '进行中', '后台任务', '产出', '改动']);
+});
+
+test('the plan\'s usage is the body of an overview card: a row for each limit, its bar the thin meter, used up in words', async () => {
+  const { usageClass, USAGE_PARTS } = await import('../components/plan-usage/markup.ts');
+  const { meterClass } = await import('../components/meter/markup.ts');
+  assert.equal(usageClass(), 'ch-usage');
+  const products = JSON.parse(read('products/workbench.json')).components as string[];
+  assert.ok(products.includes('plan-usage'));
+  // The card and the bar belong to the overview and the meter; only their place among the words is this component's
+  const css = read('components/plan-usage/style.css');
+  assert.doesNotMatch(css, /ch-overview|ch-meter/);
+  const demo = read('components/plan-usage/demo.html');
+  for (const name of Object.values(USAGE_PARTS)) assert.match(demo, new RegExp(`class="(?:[^"]* )?${name}(?: [^"]*)?"`), name);
+  const rows = [...demo.matchAll(/<li class="ch-usage-row"([^>]*)>([\s\S]*?)<\/li>/g)];
+  assert.ok(rows.length >= 12);
+  for (const [, attributes, row] of rows) {
+    const used = Number(row.match(/aria-valuenow="(\d+)"/)![1]);
+    const state = used >= 100 ? ' data-state="over"' : used >= 80 ? ' data-state="near"' : '';
+    assert.equal(attributes, state, row);
+    assert.ok(row.includes(`<span class="${meterClass({ thin: true })}"${state}>`), row);
+    // The number as the service gives it, and the words where nothing is left; the meter says both, and when it starts again
+    assert.ok(row.includes(`<span class="ch-usage-pct">${used >= 100 ? '已用完' : `${used}%`}</span>`), row);
+    const reset = row.match(/<span class="ch-usage-reset"[^>]*>([^<]*)<\/span>/)![1];
+    assert.ok(row.includes(`aria-valuetext="${used >= 100 ? '已用完' : `已用 ${used}%`}，${reset}"`), row);
+  }
 });
 
 test('the compose area keeps the transcript its share, and in it the queued messages scroll under their heading', () => {

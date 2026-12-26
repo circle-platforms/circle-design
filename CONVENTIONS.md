@@ -65,6 +65,7 @@
 | tool-group | ch-toolgroup | plan | ch-plan | goal | ch-goal |
 | permission-request | ch-request | question-card | ch-ask | composer | ch-composer |
 | overview-panel | ch-overview | background-tasks | ch-jobs | context-meter | ch-ctx |
+| plan-usage | ch-usage | | | | |
 | model-picker | ch-model | slash-menu | ch-slash | mention-picker | ch-mention |
 | agent-tree | ch-agents | session-row | ch-session | linked-session | ch-linked |
 | terminal | ch-term | file-changes | ch-changes | session-timeline | ch-swim |

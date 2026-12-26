@@ -1,0 +1,13 @@
+/* The limits of the plan a connection is on, the body of the overview's card: a row for each limit. The rows share their
+   columns, so the bars begin and end together and the numbers stand under each other; the bar takes what the words leave.
+   The bar is a thin meter, coloured by the meter's own states. */
+.ch-usage { display: grid; grid-template-columns: max-content minmax(32px, 1fr) max-content minmax(0, max-content); column-gap: 10px; margin: 0; padding: 0; list-style: none; font: var(--t-small); }
+.ch-usage-row { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: center; min-height: 28px; }
+.ch-usage-name { color: var(--text-primary); }
+.ch-usage-pct { color: var(--text-primary); font-variant-numeric: tabular-nums; text-align: end; }
+.ch-usage-row[data-state="near"] > .ch-usage-pct { color: var(--status-warn-text); }
+.ch-usage-row[data-state="over"] > .ch-usage-pct { color: var(--status-fail-text); }
+.ch-usage-reset { min-width: 0; overflow: hidden; color: var(--text-tertiary); font: var(--t-caption); font-variant-numeric: tabular-nums; text-align: end; text-overflow: ellipsis; white-space: nowrap; }
+.ch-usage-note { margin: 4px 0 0; color: var(--text-tertiary); font: var(--t-caption); }
+/* The bar in the head of the folded card, as wide as the context card's. */
+.ch-usage-top { flex: none; width: 44px; }
