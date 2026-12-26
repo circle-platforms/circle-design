@@ -41,7 +41,7 @@
 
 <h2>元素</h2>
 <div class="g-change-list">
-  <div class="g-change"><span class="g-change-was">20 个组件</span><span class="g-change-now">146 个组件、13 类，另有 7 个精选画面；Hub 的运行与验证、知识与团队、会话都有了专门的组件</span></div>
+  <div class="g-change"><span class="g-change-was">20 个组件</span><span class="g-change-now">147 个组件、13 类，另有 7 个精选画面；Hub 的运行与验证、知识与团队、会话都有了专门的组件</span></div>
   <div class="g-change"><span class="g-change-new">新增</span><span class="g-change-now">不用“呆”的元素：视图切换、展开收起、次要入口都是设计过的控件（例如图表标题行右侧的“图表 / 表格”切换），不用孤零零的蓝色文字链接</span></div>
   <div class="g-change"><span class="g-change-was">时间写“今天 10:24 / 昨天 / 10-30”</span><span class="g-change-now">不变；“昨天”不带时间</span></div>
 </div>
@@ -357,6 +357,7 @@
   <div class="g-change"><span class="g-change-was">输入框上面放什么、按什么次序没有写全；排队的消息放不下时被框裁掉，工作台自己写规则（app.css 的 .queue）让列表滚动、标题行和“全部清除”不动。输入区这一块最多占会话的 58%（窄时 60%）、里面各自让位，也是工作台自己的规则（composer-area）</span><span class="g-change-now">输入区写明次序（0.23.3）：没发出的消息、等待处理的请求、编辑到一半而原消息已经发出去的内容、排队的消息、目标那一行，紧挨着框；排队的消息放不下时只有列表（ch-composer-queue-list）滚动，标题行和“全部清除”不动，再矮也留着标题行，details 和按钮开合的两种都一样。框架的 ch-wb-compose 自己排成一栏、最多占会话高度的 58%，框架窄于 760 像素时 60%，目标的表单开在框上面时 76%，这时排队的消息和长的草稿先让位，表单最后让（窗口不矮于 660 像素时至少留一条排队的消息和“全部清除”）；完整视图里会话只剩这一块，按窗口高度的 58% 算（按会话高度算时，这一块会被自己的高度压扁），表单开着时是顶栏以下高度的 76%；新会话页的不限高。工作台：去掉 .queue 的几条，和 composer-area 里 display、flex-direction、max-height、子元素 width: 100% 这几条（它们不在层里，留着就盖住组件库的）</span></div>
   <div class="g-change"><span class="g-change-was">没有框的多行文本（ch-control）只能按 rows 定高、手动拖高；一个短的值只能放在标签下面，或用设置页的横排（标签一栏固定 120 像素）。字段的类名函数也没有。强制颜色模式（系统的高对比度主题）下，没有框的输入框没有边，也看不出焦点</span><span class="g-change-now">文本框补上（0.23.3）：controlClass({ grow: true })（ch-control--grow）占满一行、随内容长高，2 到 10 行，再多在里面滚动，不能拖；fieldClass({ short: true })（ch-field--short）标签和一个短的值同在一行，标签只占自己的字宽，输入框 160 像素（--field-short-w）；fieldClass({ inline: true }) 是原来的横排。标签一律在上的规则为它写明例外：跟在多行文本下面的一个短的值。强制颜色模式下 ch-control 和有框的一样画 1 像素的边，聚焦时画 Highlight 外框</span></div>
   <div class="g-change"><span class="g-change-was">概览的卡片次序里没有目标，规则没有写卡片只是用来看的；会话里的循环写成“定时任务”</span><span class="g-change-now">概览写明（0.23.3，所有者 2026-12-24 定）：次序是环境、目标、上下文、进行中、后台任务、产出、改动；概览是用来看的，点一行到能处理它的地方去，自己带按钮的只有“等待核对中”、“改动”（PR 按钮和每个 PR 的操作菜单）和目标。示例里有了这张卡片。“用语”加上“目标的说法”一表；会话里的循环在哪里都写“循环”，不写“定时任务”（所有者 2026-12-24 定）</span></div>
+  <div class="g-change"><span class="g-change-was">连接的套餐用了多少，只能到服务商的网页上看；概览的“上下文”只有这次会话的 token 数和费用</span><span class="g-change-now">补上“套餐用量”（0.23.4，usageClass()、USAGE_PARTS，所有者 2026-12-26 要求在概览里显示）：概览“上下文”后面的一张卡片，每个限额一行，写用了多少、什么时候重置；80% 起注意色，用完写“已用完”；收起时标题行写最接近用完的那个限额。框和标题行仍是概览的，细条是用量条的（meterClass({ thin: true })）。服务没有给出套餐用量的连接没有这张卡。概览的次序和示例、“用语”里的说法一起补上</span></div>
 </div>
 
 <h2>字体：IBM Plex（所有者 2026-12-09 定）</h2>

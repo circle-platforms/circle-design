@@ -64,6 +64,19 @@
     <tr><td>循环</td><td>卡片和那一行：2 个循环 · 下次 15:52，都到了时间、还没有下一次时写 2 个循环 · 已到执行时间；会话里的话也写循环：已启动循环 {编号} · {提示}、已停止循环 {编号}、此会话没有循环。在会话外面按时间运行的任务是另一个功能，不叫循环</td><td>定时任务</td></tr>
   </tbody></table></div></div>
 
+<h2>套餐用量的说法</h2>
+
+<p class="g-note">工作台概览里的“用量”卡和 Circle 终端的 <code>/usage</code> 共用（2026-12-26；画法见“套餐用量”）</p>
+
+<div class="ch-table-wrap"><div class="ch-table-scroll" tabindex="0" role="region" aria-label="套餐用量的说法"><table class="ch-table">
+  <thead><tr><th scope="col">概念</th><th scope="col">工作台</th><th scope="col">终端</th><th scope="col">不用</th></tr></thead>
+  <tbody>
+    <tr><td>名字</td><td>用量；限额写 5 小时 / 每周 / 每月</td><td><code>usage</code>；<code>5 hours</code> / <code>week</code> / <code>month</code></td><td>额度、配额</td></tr>
+    <tr><td>用了多少</td><td>11%；用完写“已用完”，单独说一个限额时写“5 小时已用完”</td><td><code>11%</code> / <code>used up</code></td><td>剩余多少次、多少钱</td></tr>
+    <tr><td>什么时候重新算</td><td>23:25 重置；不是今天写 12月28日 09:00 重置</td><td><code>resets 23:25</code> / <code>resets Dec 28 09:00</code></td><td>刷新、恢复</td></tr>
+    <tr><td>没有读到</td><td>暂不可用；有上一次的数时写“19:02 读取，之后没有读到新的”</td><td><code>unavailable</code> / <code>as of 19:02</code></td><td>未知、0%</td></tr>
+  </tbody></table></div></div>
+
 <ul class="g-wording-list">
   <li>Circle 里不出现 Hub 字样；控制台是 Hub 自己的界面，可以写 circle-hub。</li>
   <li>连上来的程序照实写它报的名字，没报名字的写“客户端”，不默认写成 Circle。名字来自 MCP 握手 <code>initialize</code> 的 <code>clientInfo</code>、OAuth 动态注册的 <code>client_name</code> 或管理员签发令牌时写的标签；三者都是声明，界面上不加标注，来源写在技术详情里。</li>

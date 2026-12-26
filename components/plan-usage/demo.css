@@ -1,0 +1,5 @@
+.g-usage-demo { display: flex; flex-direction: column; gap: 14px; width: 100%; max-width: 356px; margin: 0 auto; }
+.g-usage-cards { --g-min: 300px; align-items: start; }
+.g-usage-cards .g-ex > :first-child { width: 100%; max-width: 356px; }
+.g-usage-side { width: 100%; max-width: 380px; }
+.g-usage-mini { width: 100%; max-width: 290px; }
