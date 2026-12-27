@@ -76,3 +76,84 @@
     </div>
   </div>
 </demo>
+
+<demo title="抽屉里的一次工作流运行" note="点阶段里的一行，它的对话在列表旁边打开：抽屉从 380 变成 760 像素，行不换位置。点别的行换成那个，× 关上，键盘回到它那一行；在打开着的那行按 Enter，到它顶上的按钮。方形按钮只停止这一个。窄于 620 像素时只有对话，点名字下面的运行和阶段回到列表" layout="stack" surface="1">
+  <div class="g-jobs-run" data-g-jobs-mode data-g-jobs-run>
+    <section class="ch-agents ch-agents--detail ch-drawer-mode g-jobs-drawer" aria-label="后台任务 面板">
+      <div class="g-jobs-agent">
+        <header class="ch-drawer-bar">{{i bot 14}}<span class="ch-agents-title"><span class="ch-drawer-bar-title" title="src/routes/files.ts" data-g-jobs-name>src/routes/files.ts</span><small><span title="audit-routes › 审计" data-g-jobs-place>audit-routes › 审计</span><button type="button" class="ch-link ch-link--quiet" title="audit-routes › 审计 · 查看这次运行" data-g-jobs-place data-g-jobs-close>audit-routes › 审计</button></small></span><span class="ch-drawer-bar-end"><button type="button" class="ch-icon-btn ch-icon-btn--sm" aria-label="停止子代理" command="show-modal" commandfor="bt-stop" interestfor="bt-t1" data-g-jobs-stop>{{i square 13}}</button><div popover="hint" id="bt-t1" class="ch-tooltip">停止子代理</div><button type="button" class="ch-icon-btn ch-icon-btn--sm ch-toggle" aria-pressed="false" aria-label="完整视图" interestfor="bt-t2">{{i maximize-2 14}}</button><div popover="hint" id="bt-t2" class="ch-tooltip">完整视图</div><button type="button" class="ch-icon-btn ch-icon-btn--sm" aria-label="关闭子代理" interestfor="bt-t3" data-g-jobs-close>{{i x 14}}</button><div popover="hint" id="bt-t3" class="ch-tooltip">关闭子代理</div></span></header>
+        <div class="ch-agents-transcript">
+          <article class="ch-msg" aria-label="派给它的任务"><div class="ch-msg-bubble"><p class="ch-msg-text">检查 src/routes/files.ts 里的每个处理函数有没有检查登录状态，缺少的直接补上。</p></div></article>
+          <details class="ch-toolgroup" data-state="done"><summary><span class="ch-toolgroup-sum">读取了 1 个文件</span>{{i chevron-right 14 ch-toolgroup-chev}}</summary><div class="ch-toolgroup-list"><div class="ch-toolcalls ch-toolcalls--stack"><div class="ch-toolcall" data-state="done"><div class="ch-toolcall-row">{{i file-text 14 ch-toolcall-icon}}<span class="ch-toolcall-verb">read_file</span><span class="ch-toolcall-obj">src/routes/files.ts</span><span class="ch-toolcall-end"><span class="ch-toolcall-time">0.4 秒</span>{{i check 13 ch-toolcall-done}}</span></div></div></div></div></details>
+          <article class="ch-reply" aria-label="子代理的回复"><div class="ch-reply-body"><p>upload 没有检查登录状态，我先补上，再复查其余的处理函数。</p></div></article>
+          <p class="ch-agents-asking">等待批准中 · edit_file src/routes/files.ts</p>
+        </div>
+      </div>
+      <div class="ch-agents-list g-jobs-side">
+        <header class="ch-drawer-bar"><span class="ch-drawer-bar-title">后台任务</span></header>
+        <div class="ch-jobs-list" aria-label="后台任务">
+          <section class="ch-jobs-group">
+            <h3 class="ch-jobs-group-head">运行中 1</h3>
+            <article class="ch-jobs-card">
+              <div class="ch-jobs-head">
+                <button type="button" class="ch-jobs-toggle" aria-expanded="true" title="workflow audit-routes">{{i chevron-right 13 ch-jobs-chev}}<span class="ch-dot ch-dot--info"></span><span class="ch-jobs-name">workflow audit-routes</span><span class="ch-jobs-time">9/29 · 4 分 10 秒</span></button>
+                <span class="ch-jobs-actions"><button type="button" class="ch-icon-btn ch-icon-btn--sm" aria-label="停止后台任务">{{i square 11}}</button></span>
+              </div>
+              <div class="ch-jobs-detail">
+                <div class="ch-progress" data-state="running" role="progressbar" aria-label="已完成的子代理" aria-valuemin="0" aria-valuemax="29" aria-valuenow="9"><span class="ch-progress-track"><span class="ch-progress-fill" data-vars="--v:31%"></span></span></div>
+                <div class="ch-agents">
+                  <section class="ch-agents-group" data-g-jobs-phase="查找"><h3 class="ch-agents-label"><button type="button" class="ch-jobs-group-toggle" aria-expanded="false">{{i chevron-right 13 ch-jobs-chev}}<span title="查找">查找</span> <span>2/2</span></button></h3>
+                  <div class="g-jobs-ended" hidden>
+                  <button type="button" class="ch-agents-row" data-g-jobs-agent="routes" data-g-jobs-task="列出 src/routes 下的所有路由文件。"><span class="ch-agents-dot" data-state="done"></span><span class="ch-agents-text"><span class="ch-agents-name">列出路由文件</span><small class="ch-agents-detail">共 15 个路由文件</small></span><small class="ch-agents-time">12 秒</small></button>
+                  <button type="button" class="ch-agents-row" data-g-jobs-agent="owners" data-g-jobs-task="从文件头的注释里找出每个路由的负责人。"><span class="ch-agents-dot" data-state="done"></span><span class="ch-agents-text"><span class="ch-agents-name">查找负责人</span><small class="ch-agents-detail">15 个文件都写了负责人</small></span><small class="ch-agents-time">20 秒</small></button>
+                  </div></section>
+                  <section class="ch-agents-group" data-g-jobs-phase="审计"><h3 class="ch-agents-label"><button type="button" class="ch-jobs-group-toggle" aria-expanded="true">{{i chevron-right 13 ch-jobs-chev}}<span title="审计">审计</span> <span>7/18 · 1 个失败 · <span data-g-jobs-stopped>1</span> 个已停止</span></button></h3>
+                  <div class="g-jobs-ended">
+                  <button type="button" class="ch-agents-row" data-g-jobs-agent="users"><span class="ch-agents-dot" data-state="run"></span><span class="ch-agents-text"><span class="ch-agents-name">src/routes/users.ts</span><small class="ch-agents-detail">正在读取 1 个文件</small></span><small class="ch-agents-time">1 分 5 秒</small></button>
+                  <button type="button" class="ch-agents-row" data-g-jobs-agent="files" aria-current="true" title="edit_file"><span class="ch-agents-dot" data-state="wait"></span><span class="ch-agents-text"><span class="ch-agents-name">src/routes/files.ts</span><small class="ch-agents-detail">等待批准中</small></span><small class="ch-agents-time">48 秒</small></button>
+                  <button type="button" class="ch-agents-row" data-g-jobs-agent="jobs-before" data-g-jobs-before><span class="ch-agents-dot" data-state="idle"></span><span class="ch-agents-text"><span class="ch-agents-name">src/routes/jobs.ts</span><small class="ch-agents-detail">没有完成，已重新开始</small></span></button>
+                  <button type="button" class="ch-agents-row" data-g-jobs-agent="jobs"><span class="ch-agents-dot" data-state="run"></span><span class="ch-agents-text"><span class="ch-agents-name">src/routes/jobs.ts（重试 1）</span><small class="ch-agents-detail">正在读取 1 个文件</small></span><small class="ch-agents-time">21 秒</small></button>
+                  <button type="button" class="ch-agents-row" data-g-jobs-agent="payments-1"><span class="ch-agents-dot" data-state="fail"></span><span class="ch-agents-text"><span class="ch-agents-name">src/routes/payments.ts #1</span><small class="ch-agents-detail">模型服务繁忙，请稍后重试</small></span><small class="ch-agents-time">9 秒</small></button>
+                  <button type="button" class="ch-agents-row" disabled><span class="ch-agents-dot" data-state="idle"></span><span class="ch-agents-text"><span class="ch-agents-name">src/routes/exports.ts</span><small class="ch-agents-detail">等待中</small></span></button>
+                  <button type="button" class="ch-agents-row" data-g-jobs-agent="search" data-g-jobs-ended><span class="ch-agents-dot" data-state="idle"></span><span class="ch-agents-text"><span class="ch-agents-name">src/routes/search.ts</span><small class="ch-agents-detail">已停止</small></span><small class="ch-agents-time">22 秒</small></button>
+                  <button type="button" class="ch-agents-row" data-g-jobs-agent="payments-2"><span class="ch-agents-dot" data-state="done"></span><span class="ch-agents-text"><span class="ch-agents-name">src/routes/payments.ts #2</span><small class="ch-agents-detail">退款没有检查订单属于谁</small></span><small class="ch-agents-time">31 秒</small></button>
+                  <button type="button" class="ch-agents-row" data-g-jobs-agent="orders"><span class="ch-agents-dot" data-state="done"></span><span class="ch-agents-text"><span class="ch-agents-name">src/routes/orders.ts</span><small class="ch-agents-detail">没有发现问题</small></span><small class="ch-agents-time">26 秒</small></button>
+                  <button type="button" class="ch-agents-row" data-g-jobs-agent="reports"><span class="ch-agents-dot" data-state="done"></span><span class="ch-agents-text"><span class="ch-agents-name">src/routes/reports.ts</span><small class="ch-agents-detail">导出报表没有检查登录状态</small></span><small class="ch-agents-time">35 秒</small></button>
+                  <button type="button" class="ch-agents-row" data-g-jobs-agent="invoices"><span class="ch-agents-dot" data-state="done"></span><span class="ch-agents-text"><span class="ch-agents-name">src/routes/invoices.ts</span><small class="ch-agents-detail">没有发现问题</small></span><small class="ch-agents-time">19 秒</small></button>
+                  <button type="button" class="ch-agents-row" data-g-jobs-agent="webhooks"><span class="ch-agents-dot" data-state="done"></span><span class="ch-agents-text"><span class="ch-agents-name">src/routes/webhooks.ts</span><small class="ch-agents-detail">没有发现问题</small></span><small class="ch-agents-time">24 秒</small></button>
+                  <button type="button" class="ch-agents-row" data-g-jobs-agent="sessions"><span class="ch-agents-dot" data-state="done"></span><span class="ch-agents-text"><span class="ch-agents-name">src/routes/sessions.ts</span><small class="ch-agents-detail">没有发现问题</small></span><small class="ch-agents-time">28 秒</small></button>
+                  <button type="button" class="ch-agents-row" data-g-jobs-agent="teams"><span class="ch-agents-dot" data-state="done"></span><span class="ch-agents-text"><span class="ch-agents-name">src/routes/teams.ts</span><small class="ch-agents-detail">没有发现问题</small></span><small class="ch-agents-time">17 秒</small></button>
+                  </div></section>
+                  <section class="ch-agents-group"><h3 class="ch-agents-label"><button type="button" class="ch-jobs-group-toggle" aria-expanded="false" disabled>{{i chevron-right 13 ch-jobs-chev}}<span title="对照接口规范逐条复核，发现问题的退回重新审计">对照接口规范逐条复核，发现问题的退回重新审计</span> <span>0/8</span></button></h3></section>
+                  <section class="ch-agents-group"><h3 class="ch-agents-label"><button type="button" class="ch-jobs-group-toggle" aria-expanded="false" disabled>{{i chevron-right 13 ch-jobs-chev}}<span title="汇总">汇总</span> <span>0/1</span></button></h3></section>
+                </div>
+              </div>
+            </article>
+          </section>
+        </div>
+      </div>
+    </section>
+    <template data-g-jobs-said>
+      <article class="ch-msg" aria-label="派给它的任务"><div class="ch-msg-bubble"><p class="ch-msg-text"></p></div></article>
+      <details class="ch-toolgroup" data-state="done"><summary><span class="ch-toolgroup-sum">读取了 1 个文件</span>{{i chevron-right 14 ch-toolgroup-chev}}</summary><div class="ch-toolgroup-list"><div class="ch-toolcalls ch-toolcalls--stack"><div class="ch-toolcall" data-state="done"><div class="ch-toolcall-row">{{i file-text 14 ch-toolcall-icon}}<span class="ch-toolcall-verb">read_file</span><span class="ch-toolcall-obj"></span><span class="ch-toolcall-end"><span class="ch-toolcall-time">0.4 秒</span>{{i check 13 ch-toolcall-done}}</span></div></div></div></div></details>
+      <article class="ch-reply" aria-label="子代理的回复"><div class="ch-reply-body"><p></p></div></article>
+    </template>
+    <dialog id="bt-stop" class="ch-dialog ch-dialog--sm" aria-labelledby="bt-stop-t" aria-describedby="bt-stop-d" closedby="any">
+      <form method="dialog">
+        <div class="ch-confirm-main">
+          <span class="ch-confirm-icon" aria-hidden="true">{{i circle-stop 18}}</span>
+          <div class="ch-confirm-text">
+            <h1 class="ch-dialog-title" id="bt-stop-t">停止子代理</h1>
+            <div class="ch-confirm-desc" id="bt-stop-d">
+              <p>注意：终止当前子代理可能会导致 workflow 出错，是否继续？</p>
+            </div>
+          </div>
+        </div>
+        <div class="ch-dialog-foot">
+          <button type="submit" class="ch-btn ch-btn--secondary ch-btn--sm" value="keep" autofocus>否</button>
+          <button type="submit" class="ch-btn ch-btn--secondary ch-btn--sm" value="stop">是</button>
+        </div>
+      </form>
+    </dialog>
+  </div>
+</demo>

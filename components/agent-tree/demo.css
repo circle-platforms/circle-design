@@ -1,5 +1,9 @@
 .g-agent-tree-card { width: 100%; max-width: 250px; }
 .g-agent-tree-live { display: flex; flex-direction: column; gap: 12px; }
+/* The drawer's demos: the one opened and the list beside it, placed as the workbench places them. */
 .g-agent-tree-open { flex-direction: row; min-height: 220px; }
 .g-agent-tree-open-detail { flex: 1; min-width: 0; }
-.g-agent-tree-open-list { flex: none; width: 220px; }
+.g-agent-tree-open-detail > .ch-drawer-bar > .ch-i { flex: none; }
+.g-agent-tree-open-detail .ch-agents-title { flex: 1; flex-direction: column; gap: 0; align-items: stretch; }
+.g-agent-tree-open-list { flex: none; width: 300px; }
+@container (max-width: 619px) { .g-agent-tree-open-list { display: none; } }
