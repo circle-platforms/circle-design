@@ -1,4 +1,4 @@
-<p>界面上所有文字都用同一种无衬线字体：IBM Plex Sans，中文是同一家族的 IBM Plex Sans SC（所有者 2026-12-09 定），三个平台上长得一样。字体文件随组件库发布，按字符范围分片，页面用到哪片才下载哪片；下载完之前先用系统字体（macOS 上是 SF Pro 与苹方，Windows 上是 Segoe UI 与微软雅黑）。数字一律用等宽数字（tabular），计数、时间、表格的列上下对齐，不再为数字换成等宽字体。等宽字体 IBM Plex Mono 只用于代码：代码块、终端输出和差异。从不合成粗体；字重只用 400、500、600。</p>
+<p>界面上所有文字都用同一种无衬线字体：IBM Plex Sans，中文是同一家族的 IBM Plex Sans SC（所有者 2026-12-09 定），三个平台上长得一样。字体文件随组件库发布，按字符范围分片，页面用到哪片才下载哪片；下载完之前先用系统字体（macOS 上是 SF Pro 与苹方，Windows 上是 Segoe UI 与微软雅黑）。数字一律用等宽数字（tabular），计数、时间、表格的列上下对齐，不再为数字换成等宽字体。等宽字体 IBM Plex Mono 只用于代码：代码块、终端输出和差异；工作台的设置里可以把它换成系统的等宽字体、JetBrains Mono、Geist Mono 或 Source Code Pro（见“字体”一页）。从不合成粗体；字重只用 400、500、600。</p>
 <demo title="字号阶梯" layout="fill" grid="none">{{gen typeScale}}</demo>
 <demo title="辅助文字的两种大小" note="说明行、列表行的事实、路径、统计数字的名称和说明、图表的说明和图例、字段的提示和出错、悬停提示用 --t-note，表头和分区标签用 --t-head：默认是 caption（12 像素）和标签样式（12 像素）。产品的根元素写上 data-notes 属性、值为 small 时，是 small（13 像素）和 13 像素的标签样式，控制台这样写；控件里的字（标签、页签、计数、时间）不变" layout="fill">
   <div class="g-notes">

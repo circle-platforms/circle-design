@@ -228,6 +228,8 @@
 .g-ff-geist { --ff: 'Geist', var(--g-cjk), sans-serif; --fm: 'Geist Mono', var(--g-cjk), monospace; }
 .g-ff-plex { --ff: 'IBM Plex Sans', var(--g-cjk), sans-serif; --fm: 'IBM Plex Mono', var(--g-cjk), monospace; }
 .g-ff-source { --ff: 'Source Sans 3', var(--g-cjk), sans-serif; --fm: 'Source Code Pro', var(--g-cjk), monospace; }
+.g-fcode { --fm: var(--font-mono); }
+.g-fcode .g-fspec-code { white-space: pre; }
 .g-fcjk { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 12px; width: 100%; }
 .g-fcjk-system { --ff: var(--g-latin, -apple-system), 'Circle CJK', 'PingFang SC', 'Microsoft YaHei', sans-serif; }
 .g-fcjk-noto { --ff: var(--g-latin, -apple-system), 'Noto Sans SC', sans-serif; }

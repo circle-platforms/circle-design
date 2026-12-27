@@ -3,10 +3,10 @@ import { createServer } from 'node:http';
 import { readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { ROOT, indexPage, componentPage, foundationPage, showcasePage, circleCss, circleJs, demosCss, demosJs, iconsJs, catalog, loadCases } from './lib/render.mjs';
-import { fontFaces, fontsInstalled } from './lib/fonts.mjs';
+import { codeFontFaces, fontFaces, fontsInstalled, mathFontFiles } from './lib/fonts.mjs';
 
-// The font files the gallery's style sheet names, by file name: only these, from the installed IBM Plex packages.
-const fonts = fontsInstalled() ? new Map(fontFaces().map((face) => [face.file, face.path])) : new Map();
+// The font files the gallery's style sheet names, by file name: only these, from the installed font packages.
+const fonts = fontsInstalled() ? new Map([...fontFaces(), ...codeFontFaces(), ...mathFontFiles()].map((face) => [face.file, face.path])) : new Map();
 
 await loadCases();
 

@@ -1,5 +1,5 @@
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;family=Source+Sans+3:wght@400;500;600&amp;family=Source+Code+Pro:wght@400;500&amp;family=Noto+Sans+SC:wght@400;500;600&amp;display=swap">
-<p>组件库的字体是 IBM Plex（所有者 2026-12-09 定）：西文 IBM Plex Sans，中文 IBM Plex Sans SC，代码 IBM Plex Mono，都是 SIL OFL 1.1，三个平台上长得一样。下面保留选型时并排比较的几套：都是免费开源的无衬线字体，每种配一款同家族或同风格的等宽字体给代码用；同一段文字、同一组数字和代码并排看。点“整站用这个”，整个组件库换成那套字体，页头右上角的两个选择框也能换（西文与等宽、中文），只记在这个浏览器里，不改设定。JetBrains 自己界面用的 JetBrains Sans 没有找到开源许可，没有放进来；它开源的是等宽的 JetBrains Mono，和 Inter 配在一组。</p>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Geist:wght@400;500;600&amp;family=Source+Sans+3:wght@400;500;600&amp;family=Noto+Sans+SC:wght@400;500;600&amp;display=swap">
+<p>组件库的字体是 IBM Plex（所有者 2026-12-09 定）：西文 IBM Plex Sans，中文 IBM Plex Sans SC，代码 IBM Plex Mono，都是 SIL OFL 1.1，三个平台上长得一样。代码字体在工作台里可以换（所有者 2026-12-27 定），见“代码字体”一节；界面文字不换。下面保留选型时并排比较的几套：都是免费开源的无衬线字体，每种配一款同家族或同风格的等宽字体给代码用；同一段文字、同一组数字和代码并排看。点“整站用这个”，整个组件库换成那套字体，页头右上角的两个选择框也能换（西文与等宽、中文），只记在这个浏览器里，不改设定。JetBrains 自己界面用的 JetBrains Sans 没有找到开源许可，没有放进来；它开源的是等宽的 JetBrains Mono，和 Inter 配在一组。</p>
 <demo title="西文与等宽" note="字重只用 400、500、600；数字用等宽数字对齐。中文跟随页头的“中文字体”选择" layout="fill" grid="none">
   <div class="g-fspecs">
     <article class="g-fspec g-ff-system">
@@ -54,10 +54,55 @@
       <p class="g-fspec-title">知识库 › 公共空间 › 认证</p><p class="g-fspec-body">近 30 天被引用 1,284 次。已逐字核对来源引文与路径，不代表陈述已获事实确认。</p><p class="g-fspec-weights"><span class="is-400">常规</span><span class="is-500">中等</span><span class="is-600">半粗</span></p></section>
   </div>
 </demo>
+<demo title="代码字体" note="工作台“设置 › 外观 › 代码字体”的五个选项，默认 IBM Plex Mono；用在代码块、终端、差异和编辑器里。没有的字取 IBM Plex Mono 和 IBM Plex Sans SC。不用连字：!= 和 => 照写的样子显示" layout="fill" grid="none">
+  <div class="g-fspecs">
+    <article class="g-fspec g-fcode" data-code-font="plex">
+      <header class="g-fspec-head"><div class="g-fspec-name"><strong>IBM Plex Mono（默认）</strong><span>IBM · SIL OFL 1.1</span></div></header>
+      <pre class="g-fspec-code">const token = await refresh(session);
+if (token.status !== 401) return; // 401 → 重新登录
+0O 1lI  {} [] () =&gt; === |&gt;
+┌─ auth ───┬ 1,284 ┐
+└─ refresh ┴    37 ┘</pre>
+    </article>
+    <article class="g-fspec g-fcode" data-code-font="system">
+      <header class="g-fspec-head"><div class="g-fspec-name"><strong>系统</strong><span>Menlo / Consolas · 随系统</span></div></header>
+      <pre class="g-fspec-code">const token = await refresh(session);
+if (token.status !== 401) return; // 401 → 重新登录
+0O 1lI  {} [] () =&gt; === |&gt;
+┌─ auth ───┬ 1,284 ┐
+└─ refresh ┴    37 ┘</pre>
+    </article>
+    <article class="g-fspec g-fcode" data-code-font="jetbrains">
+      <header class="g-fspec-head"><div class="g-fspec-name"><strong>JetBrains Mono</strong><span>JetBrains · SIL OFL 1.1</span></div></header>
+      <pre class="g-fspec-code">const token = await refresh(session);
+if (token.status !== 401) return; // 401 → 重新登录
+0O 1lI  {} [] () =&gt; === |&gt;
+┌─ auth ───┬ 1,284 ┐
+└─ refresh ┴    37 ┘</pre>
+    </article>
+    <article class="g-fspec g-fcode" data-code-font="geist">
+      <header class="g-fspec-head"><div class="g-fspec-name"><strong>Geist Mono</strong><span>Vercel · SIL OFL 1.1</span></div></header>
+      <pre class="g-fspec-code">const token = await refresh(session);
+if (token.status !== 401) return; // 401 → 重新登录
+0O 1lI  {} [] () =&gt; === |&gt;
+┌─ auth ───┬ 1,284 ┐
+└─ refresh ┴    37 ┘</pre>
+    </article>
+    <article class="g-fspec g-fcode" data-code-font="source">
+      <header class="g-fspec-head"><div class="g-fspec-name"><strong>Source Code Pro</strong><span>Adobe · SIL OFL 1.1</span></div></header>
+      <pre class="g-fspec-code">const token = await refresh(session);
+if (token.status !== 401) return; // 401 → 重新登录
+0O 1lI  {} [] () =&gt; === |&gt;
+┌─ auth ───┬ 1,284 ┐
+└─ refresh ┴    37 ┘</pre>
+    </article>
+  </div>
+</demo>
 <h2>定下来以后</h2>
 <ul>
   <li>字体文件随组件库的包发布，在 <code>dist/fonts/</code> 里：IBM 自己按 unicode-range 分好的 .woff2，Plex Sans 每个字重 6 片，Plex Sans SC 每个字重 216 片，Plex Mono 每个字重 5 片；400、500、600 三个字重共 681 个文件，17.7 MB。页面用到哪片字才下载哪片。</li>
   <li><code>circle-design/fonts.css</code> 是引用这些文件的 @font-face，工作台把它和文件一起打进自己的包；<code>circle-design/fonts-index</code> 列出每个文件的字体、字重、范围、大小和 SHA-256，控制台按它把每个文件放在以摘要命名的地址下，读入时核对摘要，内容安全策略只允许本站的字体。两个产品都不连外网取字体。</li>
   <li>tokens.json 的 type.families：sans 先是 IBM Plex Sans、IBM Plex Sans SC，mono 先是 IBM Plex Mono、IBM Plex Sans SC；后面照旧是系统字体，字体文件还没下载完（font-display: swap）或没带上字体的地方用它们。</li>
-  <li>这一页其余几套和页头的选择框只为比较，从 Google Fonts 加载。</li>
+  <li>可选的代码字体另有一份 <code>circle-design/code-fonts.css</code>：JetBrains Mono、Geist Mono、Source Code Pro 的 @font-face（400、500、600 三个字重，按字符范围分片），和 <code>data-code-font="plex | system | jetbrains | geist | source"</code> 对应的 <code>--font-mono</code>。产品把它写在根元素上就换；清单在 tokens.json 的 type.codeFonts。只有工作台引用它，控制台不带这几种字体。</li>
+  <li>这一页其余几套的界面字体和页头的选择框只为比较，从 Google Fonts 加载。</li>
 </ul>
