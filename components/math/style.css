@@ -1,0 +1,6 @@
+/* A formula. The browser lays it out from its MathML in IBM Plex Math (math.css); here only its place in the text. */
+.ch-math { color: inherit; }
+/* On a line of its own, in the middle; one wider than its room scrolls inside it and never widens the reply. */
+.ch-math--block { display: block; max-width: 100%; padding: 2px 0; overflow: auto hidden; }/* One that cannot be read stays as it was written, as code. */
+.ch-math--source { padding: 1px 5px; border-radius: var(--radius-xs); background: var(--surface-2); font: 400 calc(12.5px + var(--type-shift))/calc(20px + var(--type-shift)) var(--font-mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+.ch-math--block.ch-math--source { padding: 8px 12px; border-radius: var(--radius-md); }

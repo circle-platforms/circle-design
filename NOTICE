@@ -36,6 +36,43 @@ IBM Corp. The package ships the font files it uses, split by Unicode range as
 IBM publishes them, in dist/fonts/, with the license text as dist/fonts/OFL.txt.
 "IBM Plex" is a Reserved Font Name of IBM Corp.
 
+Code fonts a person can choose instead: JetBrains Mono
+(https://github.com/JetBrains/JetBrainsMono), Copyright 2020 The JetBrains Mono
+Project Authors; Geist Mono (https://github.com/vercel/geist-font), Copyright
+2024 The Geist Project Authors; Source Code Pro
+(https://github.com/adobe-fonts/source-code-pro), Copyright 2010, 2012 Adobe
+Systems Incorporated, with Reserved Font Name "Source". SIL Open Font License,
+Version 1.1, taken from the @fontsource packages and shipped in dist/fonts/ with
+the same OFL.txt.
+
+Formulas: IBM Plex Math (https://github.com/IBM/plex), under the copyright and the
+license given for the other IBM Plex fonts above, in dist/fonts/; and Temml
+(https://github.com/ronkok/Temml), MIT License, Copyright (c) 2020 Ron Kok,
+which reads TeX, in dist/lib/temml.mjs with its style rules in dist/math.css and
+its script letters in dist/fonts/Temml.woff2:
+
+    The MIT License (MIT)
+
+    Copyright (c) 2020 Ron Kok
+
+    Permission is hereby granted, free of charge, to any person obtaining a copy
+    of this software and associated documentation files (the "Software"), to deal
+    in the Software without restriction, including without limitation the rights
+    to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+    copies of the Software, and to permit persons to whom the Software is
+    furnished to do so, subject to the following conditions:
+
+    The above copyright notice and this permission notice shall be included in all
+    copies or substantial portions of the Software.
+
+    THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+    IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+    FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+    AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+    LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+    OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+    SOFTWARE.
+
 Trademarks
 ----------
 

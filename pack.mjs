@@ -8,7 +8,8 @@ import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { ROOT, builtIds, cssFor, workbenchSheet } from './lib/render.mjs';
 import { conformance } from './lib/conformance.mjs';
-import { fontFaces, fontFaceCss, faceRule, fontsInstalled, FONT_LICENSES } from './lib/fonts.mjs';
+import { fontFaces, fontFaceCss, faceRule, fontsInstalled, codeFontFaces, codeFontCss, mathCss, mathFontFiles, FONT_LICENSES, CODE_FONT_LICENSES, MATH_LICENSE, TEMML_FILES } from './lib/fonts.mjs';
+import { loadTokens } from './lib/tokens.mjs';
 
 const dist = join(ROOT, 'dist');
 const tsc = process.env.CH_TSC || join(ROOT, 'node_modules', 'typescript', 'bin', 'tsc');
@@ -61,12 +62,22 @@ writeFileSync(join(dist, 'LUCIDE-LICENSE'), readFileSync(join(ROOT, 'vendor', 'l
 // Fonts: IBM Plex Sans, Sans SC and Mono (SIL OFL 1.1), split by Unicode range. dist/fonts/ holds the files; fonts.css
 // names them relative to itself (the workbench bundles it); fonts-index.js lists every face with its range and its
 // bytes' SHA-256, so the console serves each file at a path made from that hash and checks the bytes it reads.
-if (!fontsInstalled()) { console.error('The IBM Plex font packages are missing: npm ci.'); process.exit(2); }
+if (!fontsInstalled()) { console.error('The font packages are missing: npm ci.'); process.exit(2); }
 const faces = fontFaces();
 mkdirSync(join(dist, 'fonts'), { recursive: true });
-for (const face of faces) copyFileSync(join(ROOT, face.path), join(dist, 'fonts', face.file));
-writeFileSync(join(dist, 'fonts', 'OFL.txt'), FONT_LICENSES.map((p) => readFileSync(join(ROOT, p), 'utf8')).join('\n\n'));
+const codeFaces = codeFontFaces();
+for (const face of [...faces, ...codeFaces, ...mathFontFiles()]) copyFileSync(join(ROOT, face.path), join(dist, 'fonts', face.file));
+writeFileSync(join(dist, 'fonts', 'OFL.txt'), [...FONT_LICENSES, ...CODE_FONT_LICENSES, MATH_LICENSE].map((p) => readFileSync(join(ROOT, p), 'utf8')).join('\n\n'));
 writeFileSync(join(dist, 'fonts.css'), `/* IBM Plex Sans, IBM Plex Sans SC, IBM Plex Mono. SIL Open Font License 1.1 (fonts/OFL.txt). */\n${fontFaceCss(faces, (face) => `fonts/${face.file}`)}`);
+// The code fonts a person can choose from, for a product that offers the choice (the workbench).
+writeFileSync(join(dist, 'code-fonts.css'), `/* JetBrains Mono, Geist Mono, Source Code Pro. SIL Open Font License 1.1 (fonts/OFL.txt). */\n${codeFontCss(loadTokens(join(ROOT, 'tokens.json')).type.codeFonts, (face) => `fonts/${face.file}`)}`);
+// Formulas: their sheet, and Temml beside lib/tex.js, which reads the TeX, so that a product installs nothing more.
+writeFileSync(join(dist, 'math.css'), `/* IBM Plex Math (SIL Open Font License 1.1, fonts/OFL.txt) and the rules of Temml (MIT, TEMML-LICENSE). */\n${mathCss((face) => `fonts/${face.file}`)}`);
+copyFileSync(join(ROOT, TEMML_FILES.module), join(dist, 'lib', 'temml.mjs'));
+copyFileSync(join(ROOT, TEMML_FILES.license), join(dist, 'TEMML-LICENSE'));
+const texModule = readFileSync(join(dist, 'lib', 'tex.js'), 'utf8');
+if (!texModule.includes("from 'temml'")) { console.error('dist/lib/tex.js no longer imports temml.'); process.exit(1); }
+writeFileSync(join(dist, 'lib', 'tex.js'), texModule.replace("from 'temml'", "from './temml.mjs'"));
 const index = faces.map(({ path, ...face }) => face);
 writeFileSync(join(dist, 'fonts-index.js'), `export const faces = ${JSON.stringify(index)};\nexport ${faceRule}\nexport function fontFaceCss(url) {\n  return faces.map((face) => faceRule(face, url(face))).join('\\n');\n}\n`);
 writeFileSync(join(dist, 'fonts-index.d.ts'), `/** One font file: its family and weight, the size adjustment its characters take (if any), the Unicode range it covers, its name under fonts/, its size and its bytes' SHA-256 (base64). */
@@ -90,5 +101,5 @@ rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });
 const tgz = execFileSync('npm', ['pack', '--pack-destination', out, '--silent'], { cwd: ROOT, encoding: 'utf8' }).trim().split('\n').pop();
 const kb = (s) => `${Math.round(Buffer.byteLength(s) / 1024)} KB`;
-console.log(`console.css ${kb(consoleCss)} (${consoleIds.length} components) · workbench.css ${kb(workbenchCss)} (${workbenchIds.length} components) · icons ${names.length} · fonts ${faces.length} files, ${(faces.reduce((s, f) => s + f.bytes, 0) / 1e6).toFixed(1)} MB`);
+console.log(`console.css ${kb(consoleCss)} (${consoleIds.length} components) · workbench.css ${kb(workbenchCss)} (${workbenchIds.length} components) · icons ${names.length} · fonts ${faces.length} files, ${(faces.reduce((s, f) => s + f.bytes, 0) / 1e6).toFixed(1)} MB · code fonts ${codeFaces.length} files, ${(codeFaces.reduce((s, f) => s + f.bytes, 0) / 1e6).toFixed(1)} MB`);
 console.log(join(out, tgz));

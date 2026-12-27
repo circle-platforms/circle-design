@@ -18,4 +18,8 @@ export function replyActionsClass({ quiet }: { quiet?: boolean } = {}): string {
   return cx('ch-reply-actions', quiet && 'is-quiet');
 }
 
+/** Parts of the prose. task: a list item that is a task, its first child the library's checkbox box (CHECK_PARTS.box) with a
+ *  disabled input; notes: the footnotes under the text, notesTitle their heading. */
+export const PROSE_PARTS = { task: 'ch-prose-task', notes: 'ch-prose-notes', notesTitle: 'ch-prose-notes-title' } as const;
+
 export const REPLY_PARTS = { body: 'ch-reply-body', foot: 'ch-reply-foot', stopped: 'ch-reply-stopped', table: 'ch-reply-table', usage: 'ch-reply-usage' } as const;

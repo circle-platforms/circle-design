@@ -3,21 +3,42 @@
 
 /* The same prose outside a reply (ch-prose): a plan, a knowledge entry, a file read as text, the thinking body. */
 :is(.ch-reply-body, .ch-prose) { min-width: 0; font: var(--t-body); overflow-wrap: break-word; }
-:is(.ch-reply-body, .ch-prose) > * + * { margin-top: 12px; }
-:is(.ch-reply-body, .ch-prose) h2 { margin-top: 20px; font: var(--t-section-title); }
-:is(.ch-reply-body, .ch-prose) h3 { margin-top: 16px; font: var(--t-body-strong); }
-:is(.ch-reply-body, .ch-prose) h2 + *, :is(.ch-reply-body, .ch-prose) h3 + * { margin-top: 6px; }
-:is(.ch-reply-body, .ch-prose) p { margin: 0; text-wrap: pretty; }
-:is(.ch-reply-body, .ch-prose) > p + p { margin-top: 12px; }
+/* Nothing in the prose keeps a margin of its own. This rule is only as strong as the gaps under it and stands before
+   them, so a gap holds whatever follows: 12 px between two pieces, a heading further from what it ends than from what it
+   heads, nothing above the first. */
+:is(.ch-reply-body, .ch-prose) :where(h1, h2, h3, h4, h5, h6, p, ul, ol, blockquote) { margin: 0; }
+:is(.ch-reply-body, .ch-prose) > * + *, :is(.ch-reply-body, .ch-prose) blockquote > * + *, :is(.ch-reply-body, .ch-prose) li > * + * { margin-top: 12px; }
+:is(.ch-reply-body, .ch-prose) > * + :is(h1, h2) { margin-top: 20px; }
+:is(.ch-reply-body, .ch-prose) > * + :is(h3, h4, h5, h6) { margin-top: 16px; }
+:is(.ch-reply-body, .ch-prose) > :is(h1, h2, h3, h4, h5, h6) + * { margin-top: 6px; }
+/* All six levels: a reply or a file may start at any of them, and one without a rule here is drawn by the browser, the
+   first at twice the text and the last at two thirds of it. */
+:is(.ch-reply-body, .ch-prose) h1 { font: var(--t-panel-title); }
+:is(.ch-reply-body, .ch-prose) h2 { font: var(--t-section-title); }
+:is(.ch-reply-body, .ch-prose) :is(h3, h4, h5, h6) { font: var(--t-body-strong); }
+:is(.ch-reply-body, .ch-prose) :is(h4, h5, h6) { color: var(--text-secondary); }
+:is(.ch-reply-body, .ch-prose) p { text-wrap: pretty; }
 :is(.ch-reply-body, .ch-prose) strong { font-weight: 600; }
 :is(.ch-reply-body, .ch-prose) a { color: var(--text-link); }
-:is(.ch-reply-body, .ch-prose) ul, :is(.ch-reply-body, .ch-prose) ol { margin: 0; padding-left: 1.35em; display: flex; flex-direction: column; gap: 4px; }
+:is(.ch-reply-body, .ch-prose) ul, :is(.ch-reply-body, .ch-prose) ol { padding-left: 1.35em; display: flex; flex-direction: column; gap: 4px; }
 :is(.ch-reply-body, .ch-prose) li { padding-left: 2px; }
 :is(.ch-reply-body, .ch-prose) li::marker { color: var(--text-tertiary); font-variant-numeric: tabular-nums; }
 :is(.ch-reply-body, .ch-prose) li > ul, :is(.ch-reply-body, .ch-prose) li > ol { margin-top: 4px; }
+/* Code, a quote or a table in a list item stands off the item's words, which in a tight list are no element of their own. */
+:is(.ch-reply-body, .ch-prose) li > :is(figure, blockquote, div) { margin-top: 8px; }
 :is(.ch-reply-body, .ch-prose) :not(pre) > code { padding: 1px 5px; border-radius: var(--radius-xs); background: var(--surface-2); color: var(--text-primary); font: 400 calc(12.5px + var(--type-shift))/1 var(--font-sans); white-space: nowrap; }
-:is(.ch-reply-body, .ch-prose) blockquote { margin: 0; padding: 2px 0 2px 12px; box-shadow: inset 2px 0 0 var(--line-control); color: var(--text-secondary); }
+/* In a heading, code is as large beside the heading's words as it is beside the text's. */
+:is(.ch-reply-body, .ch-prose) :is(h1, h2, h3, h4, h5, h6) > code { font-size: .9em; }
+:is(.ch-reply-body, .ch-prose) blockquote { padding: 2px 0 2px 12px; box-shadow: inset 2px 0 0 var(--line-control); color: var(--text-secondary); }
 :is(.ch-reply-body, .ch-prose) hr { height: 1px; margin: 20px 0; border: 0; background: var(--line-hairline); }
+/* A task: its box stands where the bullet would. */
+:is(.ch-reply-body, .ch-prose) .ch-prose-task { position: relative; list-style: none; }
+.ch-prose-task .ch-check-box { position: absolute; top: 3px; left: -1.35em; margin: 0; }
+/* Raised and lowered text keeps the line as high as it was. */
+:is(.ch-reply-body, .ch-prose) :is(sub, sup) { font-size: .75em; line-height: 0; }
+/* The footnotes, under a hairline at the end: a size smaller, as what is read last. */
+:is(.ch-reply-body, .ch-prose) > .ch-prose-notes { margin-top: 20px; padding-top: 12px; box-shadow: inset 0 1px 0 var(--line-hairline); font: var(--t-small); color: var(--text-secondary); }
+:is(.ch-reply-body, .ch-prose) > .ch-prose-notes > .ch-prose-notes-title { margin: 0 0 6px; font: var(--t-label); letter-spacing: var(--t-label-ls); color: var(--text-tertiary); }
 
 /* Tables inside a reply or other prose: thin rules, label-style heads, numbers aligned. */
 .ch-reply-table { max-width: 100%; overflow-x: auto; border-radius: var(--radius-lg); box-shadow: inset 0 0 0 1px var(--line-hairline); }
