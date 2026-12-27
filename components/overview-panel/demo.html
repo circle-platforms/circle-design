@@ -84,16 +84,17 @@
   </div>
 </demo>
 
-<demo title="几种行" note="计划的三种标记；子代理等待批准、工作中、失败；任务；已停止的后台任务" layout="stack" surface="1">
+<demo title="几种行" note="计划的三种标记；子代理工作中、失败；工作流的子代理写两行，下面一行是运行和阶段；任务；已停止的后台任务" layout="stack" surface="1">
   <div class="g-ov-rows">
     <details class="ch-overview-card" open>
-      <summary class="ch-overview-head">进行中{{i chevron-down 14 ch-overview-chev}}<span class="ch-overview-summary">计划 1/3 · 2 个子代理 · 1 个任务</span></summary>
+      <summary class="ch-overview-head">进行中{{i chevron-down 14 ch-overview-chev}}<span class="ch-overview-summary">计划 1/3 · 3 个子代理 · 1 个任务</span></summary>
       <div class="ch-overview-body">
         <div class="ch-overview-row is-done"><span class="ch-overview-mark">{{i check 12}}<span class="ch-overview-dot"></span></span><span class="ch-overview-name">读出现有的错误码</span><span class="ch-overview-end"><span>计划</span></span></div>
         <div class="ch-overview-row"><span class="ch-overview-mark">{{i check 12}}<span class="ch-overview-dot" data-state="run"></span></span><span class="ch-overview-name">补上过期分支</span></div>
         <div class="ch-overview-row"><span class="ch-overview-mark">{{i check 12}}<span class="ch-overview-dot"></span></span><span class="ch-overview-name">跑一遍测试</span></div>
         <button type="button" class="ch-overview-row">{{i bot}}<span class="ch-overview-name">代码审查</span><span class="ch-overview-detail">检查改动里的问题</span><span class="ch-overview-end"><span class="ch-overview-dot" data-state="run"></span><span>工作中</span></span></button>
         <button type="button" class="ch-overview-row">{{i bot}}<span class="ch-overview-name">资料查找</span><span class="ch-overview-detail">查接口规范 › 认证</span><span class="ch-overview-end is-fail"><span class="ch-overview-dot" data-state="fail"></span><span>失败</span></span></button>
+        <button type="button" class="ch-overview-row">{{i bot}}<span class="ch-overview-two"><span class="ch-overview-name" title="src/routes/files.ts">src/routes/files.ts</span><small class="ch-overview-sub" title="audit-routes › 审计">audit-routes › 审计</small></span><span class="ch-overview-end is-wait"><span class="ch-overview-dot" data-state="wait"></span><span>等待批准中</span></span></button>
         <button type="button" class="ch-overview-row">{{i users}}<span class="ch-overview-name">整理错误码对照表</span><span class="ch-overview-end is-wait"><span class="ch-overview-dot" data-state="wait"></span><span>等待回应中</span></span></button>
       </div>
     </details>

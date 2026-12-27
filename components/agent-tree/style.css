@@ -5,14 +5,22 @@
 .ch-agents-title { display: flex; align-items: baseline; gap: 8px; min-width: 0; overflow: hidden; white-space: nowrap; }
 .ch-agents-title > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .ch-agents-title > small { flex-shrink: 1000; min-width: 0; overflow: hidden; text-overflow: ellipsis; font: var(--t-caption); font-weight: 400; color: var(--text-tertiary); }
+/* The run and phase under a workflow's subagent are words, and a link where the drawer has no room for the run's list
+   beside it: cut short as words are, its focus ring inside the line, which hides what is past it. */
+.ch-agents-title > small > button { display: block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ch-agents-title > small > button:focus-visible { outline-offset: -2px; }
 .ch-agents-acts { display: inline-flex; gap: 2px; flex: none; margin-left: auto; }
 .ch-agents-list { display: flex; flex-direction: column; padding: 2px 6px 6px; }
+/* A list that starts with a drawer bar reaches its edges, as the bar's line does; what is under the bar has its own room
+   (the background jobs, beside a subagent of a workflow's run). */
+.ch-agents-list:has(> .ch-drawer-bar) { padding: 0; }
 .ch-agents-group { display: flex; flex-direction: column; }
 .ch-agents-group[hidden] { display: none; }
 .ch-agents-label { margin: 0; padding: 10px 8px 4px; font: var(--t-caption); font-weight: 400; color: var(--text-tertiary); }
 
-/* One subagent: its dot, its type with what it was sent to do under it, its time. */
-.ch-agents-row { display: flex; align-items: flex-start; gap: 8px; width: 100%; min-width: 0; padding: 6px 8px; border: 0; border-radius: var(--radius-sm); background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer; transition: background-color var(--dur-fast) var(--ease-standard); }
+/* One subagent: its dot, its type with what it was sent to do under it, its time. The type size is the row's own, so a
+   row put anywhere else, such as a workflow's run among the background jobs, is as large as it is here. */
+.ch-agents-row { display: flex; align-items: flex-start; gap: 8px; width: 100%; min-width: 0; padding: 6px 8px; border: 0; border-radius: var(--radius-sm); background: transparent; color: inherit; font: var(--t-small); text-align: left; cursor: pointer; transition: background-color var(--dur-fast) var(--ease-standard); }
 .ch-agents-row:hover { background: var(--surface-hover); }
 .ch-agents-row:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -2px; }
 .ch-agents-row[aria-current] { background: var(--surface-pressed); }
@@ -31,7 +39,7 @@
 .ch-agents-dot[data-state="wait"] { background: var(--status-warn); }
 .ch-agents-dot[data-state="fail"] { background: var(--status-fail); }
 .ch-agents-dot[data-state="done"] { background: transparent; box-shadow: inset 0 0 0 1px var(--text-tertiary); }
-.ch-agents-dot.is-new { animation: ch-blip var(--dur-slow) var(--ease-pop) both; }
+.ch-agents-dot.is-new::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: inherit; box-shadow: inherit; animation: ch-blip calc(var(--dur-slow) * 2.5) var(--ease-exit) both; }
 
 /* One subagent opened: its own conversation, written as the main one is. */
 .ch-agents--detail .ch-agents-head { box-shadow: inset 0 -1px 0 var(--line-hairline); }

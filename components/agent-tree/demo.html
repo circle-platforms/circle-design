@@ -21,25 +21,49 @@
       <details class="ch-toolgroup" data-state="done"><summary><span class="ch-toolgroup-sum">读取了 2 个文件，搜索了 1 次</span>{{i chevron-right 14 ch-toolgroup-chev}}</summary><div class="ch-toolgroup-list"></div></details>
       <article class="ch-reply" aria-label="子代理的回复"><div class="ch-reply-body"><p>现有测试只覆盖登录，刷新令牌过期没有测试。我先新建 <a href="#">tests/auth/refresh.test.ts</a>，再推送分支让 CI 跑一遍。</p></div></article>
       <details class="ch-toolgroup" data-state="waiting"><summary><span class="ch-toolgroup-wait" role="img" aria-label="等待回应中"></span><span class="ch-toolgroup-sum">等待运行中 · 1 条命令，编辑了 refresh.test.ts</span>{{i chevron-right 14 ch-toolgroup-chev}}</summary><div class="ch-toolgroup-list"></div></details>
-      <p class="ch-agents-asking">git push origin feature/login</p>
+      <p class="ch-agents-asking">等待批准中 · git push origin feature/login</p>
     </div>
   </section>
 </demo>
 
 <demo title="抽屉里：打开的子代理和列表" note="工作台抽屉里打开一个子代理：它的对话在左，子代理列表在右，列表左边一条细线；抽屉窄于 620 像素时只显示打开的那个" layout="fill" pad="none">
-  <section class="ch-agents ch-agents--detail g-agent-tree-open" aria-label="子代理">
+  <section class="ch-agents ch-agents--detail ch-drawer-mode g-agent-tree-open" aria-label="子代理">
     <div class="g-agent-tree-open-detail">
-      <header class="ch-agents-head">{{i bot 14}}<span class="ch-agents-title"><span>general-purpose</span><small>补上刷新令牌过期的测试</small></span></header>
+      <header class="ch-drawer-bar">{{i bot 14}}<span class="ch-agents-title"><span class="ch-drawer-bar-title" title="general-purpose">general-purpose</span><small title="补上刷新令牌过期的测试">补上刷新令牌过期的测试</small></span><span class="ch-drawer-bar-end"><button type="button" class="ch-icon-btn ch-icon-btn--sm" aria-label="停止子代理" interestfor="ag-t7">{{i square 13}}</button><div popover="hint" id="ag-t7" class="ch-tooltip">停止子代理</div><button type="button" class="ch-icon-btn ch-icon-btn--sm ch-toggle" aria-pressed="false" aria-label="完整视图" interestfor="ag-t3">{{i maximize-2 14}}</button><div popover="hint" id="ag-t3" class="ch-tooltip">完整视图</div><button type="button" class="ch-icon-btn ch-icon-btn--sm" aria-label="关闭子代理" interestfor="ag-t4">{{i x 14}}</button><div popover="hint" id="ag-t4" class="ch-tooltip">关闭子代理</div></span></header>
       <div class="ch-agents-transcript">
         <article class="ch-reply" aria-label="子代理的回复"><div class="ch-reply-body"><p>现有测试只覆盖登录，刷新令牌过期没有测试，我先补上一条。</p></div></article>
       </div>
     </div>
     <div class="ch-agents-list g-agent-tree-open-list" role="list" aria-label="子代理">
       <section class="ch-agents-group"><h3 class="ch-agents-label">运行中</h3>
-        <button type="button" class="ch-agents-row is-selected" role="listitem"><span class="ch-agents-dot" data-state="run"></span><span class="ch-agents-name">general-purpose</span><span class="ch-agents-time">9 秒</span></button>
+        <button type="button" class="ch-agents-row" aria-current="true"><span class="ch-agents-dot" data-state="run"></span><span class="ch-agents-text"><span class="ch-agents-name">general-purpose</span><small class="ch-agents-detail">补上刷新令牌过期的测试</small></span><small class="ch-agents-time">9 秒</small></button>
       </section>
       <section class="ch-agents-group"><h3 class="ch-agents-label">已完成</h3>
-        <button type="button" class="ch-agents-row" role="listitem"><span class="ch-agents-dot" data-state="done"></span><span class="ch-agents-name">explore</span></button>
+        <button type="button" class="ch-agents-row"><span class="ch-agents-dot" data-state="done"></span><span class="ch-agents-text"><span class="ch-agents-name">explore</span><small class="ch-agents-detail">查找登录接口的调用方</small></span><small class="ch-agents-time">48 秒</small></button>
+      </section>
+    </div>
+  </section>
+</demo>
+
+<demo title="运行不在后台任务里时的工作流子代理" note="平时它们列在后台任务里那次运行下面；Circle 重新启动以后运行不在了，才列在这里，按运行和阶段分组，排在其余的后面。打开的那个在名字下面写运行和阶段" layout="fill" pad="none">
+  <section class="ch-agents ch-agents--detail ch-drawer-mode g-agent-tree-open" aria-label="子代理">
+    <div class="g-agent-tree-open-detail">
+      <header class="ch-drawer-bar">{{i bot 14}}<span class="ch-agents-title"><span class="ch-drawer-bar-title" title="刷新令牌过期">刷新令牌过期</span><small title="compile › 编写">compile › 编写</small></span><span class="ch-drawer-bar-end"><button type="button" class="ch-icon-btn ch-icon-btn--sm ch-toggle" aria-pressed="false" aria-label="完整视图" interestfor="ag-t5">{{i maximize-2 14}}</button><div popover="hint" id="ag-t5" class="ch-tooltip">完整视图</div><button type="button" class="ch-icon-btn ch-icon-btn--sm" aria-label="关闭子代理" interestfor="ag-t6">{{i x 14}}</button><div popover="hint" id="ag-t6" class="ch-tooltip">关闭子代理</div></span></header>
+      <div class="ch-agents-transcript">
+        <article class="ch-msg" aria-label="派给它的任务"><div class="ch-msg-bubble"><p class="ch-msg-text">把“刷新令牌过期”写成自动化测试。</p></div></article>
+        <article class="ch-reply" aria-label="子代理的回复"><div class="ch-reply-body"><p>写好了，共 6 步，在 <a href="#">tests/auth/refresh.test.ts</a>。</p></div></article>
+      </div>
+    </div>
+    <div class="ch-agents-list g-agent-tree-open-list" role="list" aria-label="子代理">
+      <section class="ch-agents-group"><h3 class="ch-agents-label">已完成</h3>
+        <button type="button" class="ch-agents-row"><span class="ch-agents-dot" data-state="done"></span><span class="ch-agents-text"><span class="ch-agents-name">explore</span><small class="ch-agents-detail">查找登录接口的调用方</small></span><small class="ch-agents-time">48 秒</small></button>
+      </section>
+      <section class="ch-agents-group"><h3 class="ch-agents-label">已完成 · compile › 查找</h3>
+        <button type="button" class="ch-agents-row"><span class="ch-agents-dot" data-state="done"></span><span class="ch-agents-text"><span class="ch-agents-name">读取用例清单</span><small class="ch-agents-detail">读取用例清单，列出还没有测试的</small></span></button>
+      </section>
+      <section class="ch-agents-group"><h3 class="ch-agents-label">已完成 · compile › 编写</h3>
+        <button type="button" class="ch-agents-row"><span class="ch-agents-dot" data-state="done"></span><span class="ch-agents-text"><span class="ch-agents-name">登录失败五次后锁定</span><small class="ch-agents-detail">把“登录失败五次后锁定”写成自动化测试</small></span></button>
+        <button type="button" class="ch-agents-row" aria-current="true"><span class="ch-agents-dot" data-state="done"></span><span class="ch-agents-text"><span class="ch-agents-name">刷新令牌过期</span><small class="ch-agents-detail">把“刷新令牌过期”写成自动化测试</small></span></button>
       </section>
     </div>
   </section>
@@ -56,6 +80,6 @@
       </div>
     </section>
     <div class="g-row"><button type="button" class="ch-btn ch-btn--secondary ch-btn--sm" data-g-agent-tree-next>下一步</button></div>
-    <section class="ch-agents" aria-label="子代理"><div class="ch-agents-empty">{{i bot 20}}<strong>子代理</strong><p>控制和查看当前运行的所有子代理</p></div></section>
+    <section class="ch-agents" aria-label="子代理"><div class="ch-agents-empty">{{i bot 20}}<strong>子代理</strong><p>控制和查看当前运行的子代理</p></div></section>
   </div>
 </demo>

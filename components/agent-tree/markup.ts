@@ -1,7 +1,8 @@
 // 智能体树. Words come from the caller; this file holds no wording.
 import { cx } from '../../lib/markup.ts';
 
-/** The class of the subagents' list; detail when one subagent's transcript is open beside or under it. */
+/** The class of the subagents' list; detail when one subagent's transcript is open beside or under it. The background
+ *  jobs' mode takes it with detail while a subagent of a workflow's run is open beside their list. */
 export function agentsClass({ detail }: { detail?: boolean } = {}): string {
   return cx('ch-agents', detail && 'ch-agents--detail');
 }
