@@ -7,6 +7,7 @@ import { banner } from '../components/banner/markup.ts';
 import { toast } from '../components/toast/markup.ts';
 import { codeBlock } from '../components/code-block/markup.ts';
 import { client, clientMark } from '../components/client-mark/markup.ts';
+import { mark } from '../components/logo/markup.ts';
 import { requirements } from '../components/requirement-row/markup.ts';
 import { timeline } from '../components/timeline/markup.ts';
 import { navigation } from '../components/sidebar/markup.ts';
@@ -399,7 +400,7 @@ test('a page\'s script that makes a tip of an element already there takes the tr
   assert.equal(toHtml(tip({ label: 'L', text: 'T', id: 'i', start: true, className: 'x' })), '<span class="ch-tip ch-tip--start x" tabindex="0" aria-describedby="i">L<span class="ch-tip-bubble" id="i" role="tooltip" aria-hidden="true">T</span></span>');
 });
 
-test('a client\'s mark: the one the page script draws from the same name, whatever its case; Circle its ring, no name a plug', async () => {
+test('a client\'s mark: the one the page script draws from the same name, whatever its case; Circle its own mark, no name a plug', async () => {
   const { readFile } = await import('node:fs/promises');
   const CH: Record<string, unknown> = { icon: () => 'plug', init: () => {} };
   new Function('CH', await readFile(new URL('../components/client-mark/script.js', import.meta.url), 'utf8'))(CH);
@@ -409,7 +410,7 @@ test('a client\'s mark: the one the page script draws from the same name, whatev
     assert.deepEqual(cells(toHtml(clientMark({ name }))), cells(drawn(name)), name);
     assert.equal(toHtml(clientMark({ name })), toHtml(clientMark({ name: name.toUpperCase() })), name);
   }
-  assert.equal(toHtml(clientMark({ name: 'Circle on demo-host', size: 24 })), '<span class="ch-client-mark ch-client-mark--24" aria-hidden="true"><span class="ch-logo"></span></span>');
+  assert.equal(toHtml(clientMark({ name: 'Circle on demo-host', size: 24 })), `<span class="ch-client-mark ch-client-mark--24" aria-hidden="true">${toHtml(mark('circle', 24))}</span>`);
   assert.match(toHtml(clientMark({ name: null })), /<svg class="ch-i"/);
   assert.match(toHtml(client({ name: 'cursor', version: '1.0' })), /<span class="ch-client-name">cursor<\/span><span class="ch-client-ver">1\.0<\/span><\/span>$/);
 });

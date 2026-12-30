@@ -180,7 +180,7 @@
 .g-m-bar + .g-note { margin-bottom: 10px; }
 .g-m-ring { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px; border: 2px solid transparent; border-radius: var(--radius-lg); background: linear-gradient(var(--surface-sunken), var(--surface-sunken)) padding-box, conic-gradient(from var(--ring-angle), var(--brand-blue), var(--brand-violet), var(--brand-red), var(--brand-orange), var(--brand-blue)) border-box; animation: ch-ring var(--dur-ring) linear infinite; }
 .g-m-ring-text { font: var(--t-body); color: var(--text-secondary); }
-.g-m-orbit { gap: 14px; }
+.g-m-face { gap: 14px; }
 
 /* Logos */
 .g-logos { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; width: 100%; }

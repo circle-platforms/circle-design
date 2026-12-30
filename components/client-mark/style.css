@@ -13,7 +13,8 @@
 .ch-client-mark.is-pending rect { opacity: 0; }
 .ch-client-mark.is-reveal rect { animation: ch-client-light var(--dur-slow) var(--ease-pop) both; animation-delay: calc(var(--i, 0) * var(--stagger) * .55); }
 @keyframes ch-client-light { from { opacity: 0; transform: scale(.2); } 60% { opacity: 1; } }
-.ch-client-mark > .ch-logo { --s: calc(var(--cm) * .72); }
+/* Circle's own mark fills the place of the tile. */
+.ch-client-mark:has(> .ch-mark) { border-radius: 0; background: none; box-shadow: none; overflow: visible; }
 .ch-client-mark > .ch-i { width: calc(var(--cm) * .62); height: calc(var(--cm) * .62); color: var(--text-tertiary); }
 .ch-client-mark--16 { --cm: 16px; }
 .ch-client-mark--24 { --cm: 24px; }

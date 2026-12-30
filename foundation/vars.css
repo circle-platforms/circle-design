@@ -61,7 +61,7 @@
   --dur-caret: 1060ms;   /* the streaming caret */
   --dur-spin: 800ms;     /* spinners */
   --dur-progress: 1400ms;/* indeterminate progress */
-  --dur-orbit: 2400ms;   /* the Hub mark's satellites while the Hub works */
+  --dur-mark: 4000ms;    /* a mark's face: once round for idle and working, part of it for the other states */
   --dur-beam: 3200ms;    /* the pace of the light on something live: the glide of 流光, a lap of a frame light */
   --dur-ring: 3600ms;    /* the Circle composer's ring while Circle works */
   --dur-drape: 22s;      /* slow ambient light: the horizon's drift, the ink's drift in gradient text */
@@ -112,13 +112,13 @@
 @media (prefers-reduced-motion: reduce) {
   :root:not([data-motion="full"]) {
     --dur-fast: 0ms; --dur-base: 0ms; --dur-slow: 0ms; --dur-emph: 0ms; --dur-count: 0ms; --dur-grow: 0ms; --dur-sheen: 0ms;
-    --dur-pulse: 0ms; --dur-caret: 0ms; --dur-spin: 0ms; --dur-progress: 0ms; --dur-orbit: 0ms;
+    --dur-pulse: 0ms; --dur-caret: 0ms; --dur-spin: 0ms; --dur-progress: 0ms; --dur-mark: 0ms;
     --dur-beam: 0ms; --dur-ring: 0ms; --dur-drape: 0ms; --stagger: 0ms;
   }
 }
 :root[data-motion="reduce"] {
   --dur-fast: 0ms; --dur-base: 0ms; --dur-slow: 0ms; --dur-emph: 0ms; --dur-count: 0ms; --dur-grow: 0ms; --dur-sheen: 0ms;
-  --dur-pulse: 0ms; --dur-caret: 0ms; --dur-spin: 0ms; --dur-progress: 0ms; --dur-orbit: 0ms;
+  --dur-pulse: 0ms; --dur-caret: 0ms; --dur-spin: 0ms; --dur-progress: 0ms; --dur-mark: 0ms;
   --dur-beam: 0ms; --dur-ring: 0ms; --dur-drape: 0ms; --stagger: 0ms;
 }
 

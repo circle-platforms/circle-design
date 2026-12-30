@@ -1,14 +1,18 @@
-<p>两个标志，同一组颜色。Circle 的标志是色环：蓝 → 紫 → 红 → 橙，再回到蓝。circle-hub 的标志是“轨道”：中心一点代表 Hub，外圈轨道上四颗卫星代表它服务的各个 Circle。字标一律小写。最小 16 像素，四周至少留出标志宽度四分之一的空白；不改颜色、不加描边或阴影、不拉伸、不旋转。</p>
+<p>产品的标志是一个系列：三笔毛笔线条围着一张脸，脸都一样，外形说明是哪个产品。Circle 是圆环，circle-hub 是六边形，circle-packs 是方盒，circle-doc 是拱门；放在一起时 circle-hub 在中间，别的产品的开口朝向它。字标一律小写。最小 16 像素，四周至少留出标志宽度四分之一的空白；不改颜色、不加描边或阴影、不拉伸、不旋转、不去掉脸。产品在做什么由表情说明，见组件“<a href="logo.html">标志</a>”。</p>
 <demo title="浅色与深色" layout="fill" grid="none">
   <div class="g-logos">
     <div class="g-logo-panel" data-theme="light">
       <div class="g-logo-row">{{logo circle 64}}{{logo circle 40}}{{logo circle 28}}{{logo circle 20}}{{logo circle 16}}</div>
       <div class="g-logo-row">{{logo hub 64}}{{logo hub 40}}{{logo hub 28}}{{logo hub 20}}{{logo hub 16}}</div>
+      <div class="g-logo-row">{{logo packs 64}}{{logo packs 40}}{{logo packs 28}}{{logo packs 20}}{{logo packs 16}}</div>
+      <div class="g-logo-row">{{logo doc 64}}{{logo doc 40}}{{logo doc 28}}{{logo doc 20}}{{logo doc 16}}</div>
       <div class="g-logo-row"><span class="g-wordmark">{{logo circle 22}}circle<small>工作台</small></span><span class="g-wordmark">{{logo hub 22}}circle-hub</span></div>
     </div>
     <div class="g-logo-panel" data-theme="dark">
       <div class="g-logo-row">{{logo circle 64}}{{logo circle 40}}{{logo circle 28}}{{logo circle 20}}{{logo circle 16}}</div>
       <div class="g-logo-row">{{logo hub 64}}{{logo hub 40}}{{logo hub 28}}{{logo hub 20}}{{logo hub 16}}</div>
+      <div class="g-logo-row">{{logo packs 64}}{{logo packs 40}}{{logo packs 28}}{{logo packs 20}}{{logo packs 16}}</div>
+      <div class="g-logo-row">{{logo doc 64}}{{logo doc 40}}{{logo doc 28}}{{logo doc 20}}{{logo doc 16}}</div>
       <div class="g-logo-row"><span class="g-wordmark">{{logo circle 22}}circle<small>工作台</small></span><span class="g-wordmark">{{logo hub 22}}circle-hub</span></div>
     </div>
   </div>
