@@ -563,7 +563,7 @@ test("an overview card folds in place, by details or by a head button that says 
 
 test('background jobs: a long phase name is cut on its one line while its counts stay whole', async () => {
   const counts = '1120/1400 · 120 个失败 · 100 个已停止';
-  const page = await draw(['background-tasks', 'agent-tree'], `<div class="ch-agents ch-jobs-list" style="width:260px"><section class="ch-agents-group"><h3 class="ch-agents-label"><button type="button" class="ch-jobs-group-toggle"><svg class="ch-i ch-jobs-chev" width="13" height="13"></svg><span>Adversarial review of every finding, once more</span> <span>${counts}</span></button></h3></section></div>`);
+  const page = await draw(['background-tasks', 'agent-tree'], `<div class="ch-agents ch-jobs-list" style="width:320px"><section class="ch-agents-group"><h3 class="ch-agents-label"><button type="button" class="ch-jobs-group-toggle"><svg class="ch-i ch-jobs-chev" width="13" height="13"></svg><span>Adversarial review of every finding, once more</span> <span>${counts}</span></button></h3></section></div>`);
   const seen = await page.locator('.ch-jobs-group-toggle').evaluate((n) => {
     const [name, count] = n.querySelectorAll('span');
     return { nameCut: name.scrollWidth > name.clientWidth, countCut: count.scrollWidth > count.clientWidth, lines: n.getClientRects().length, height: n.getBoundingClientRect().height, outside: n.getBoundingClientRect().right - n.closest('.ch-agents')!.getBoundingClientRect().right };
