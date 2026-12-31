@@ -6,8 +6,9 @@ export function kvClass({ wide, dense, stacked }: { wide?: boolean; dense?: bool
   return cx('ch-kv', wide && 'ch-kv--wide', dense && 'ch-kv--dense', stacked && 'ch-kv--stacked');
 }
 
-/** A description list's parts: muted, a quiet note inside a value (a path beside a name). */
-export const KV_PARTS = { muted: 'ch-kv-muted' } as const;
+/** A description list's parts: muted, a quiet note inside a value (a path beside a name); mono, a value in the code
+ *  font (an address, a path, a fingerprint). */
+export const KV_PARTS = { muted: 'ch-kv-muted', mono: 'ch-kv-mono' } as const;
 
 /** Attributes of one thing, one name and value per row; each row is a div, which lines the rows up on one name column. */
 export function descriptionList(p: { pairs: readonly (readonly [Child, Child])[]; wide?: boolean; dense?: boolean; stacked?: boolean }): El {

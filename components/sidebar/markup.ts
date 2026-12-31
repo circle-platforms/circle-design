@@ -2,6 +2,7 @@
 // and its label, so it opens without a script), the search field, the places in named groups, the spaces of the current
 // place with their folders, and who is signed in. Text comes from the caller; this file holds no wording.
 import { cx, h, icon, type Attrs, type Child, type El } from '../../lib/markup.ts';
+import { mark } from '../logo/markup.ts';
 
 /** Lucide menu and search. */
 const MENU = '<path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/>';
@@ -21,13 +22,6 @@ export interface NavPlace {
 }
 export interface NavGroup { label: Child; places: readonly NavPlace[] }
 
-/** The hub's mark: a core, a ring and four satellites. */
-export function hubMark(size = 22): El {
-  return h('svg', { class: 'ch-hubmark', width: size, height: size, viewBox: '0 0 64 64', 'aria-hidden': 'true', focusable: 'false' },
-    h('circle', { class: 'o', cx: 32, cy: 32, r: 20 }), h('circle', { class: 'k', cx: 32, cy: 32, r: 8 }),
-    h('g', { class: 'sats' }, h('circle', { class: 's1', cx: 32, cy: 12, r: 6.5 }), h('circle', { class: 's2', cx: 52, cy: 32, r: 6.5 }), h('circle', { class: 's3', cx: 32, cy: 52, r: 6.5 }), h('circle', { class: 's4', cx: 12, cy: 32, r: 6.5 })));
-}
-
 export function navigation(p: {
   /** The navigation's name (主导航). */
   label: string;
@@ -39,7 +33,7 @@ export function navigation(p: {
   /** Who is signed in: the avatar's letters, the name, the role, and the way out (a form with its button). href: the account's own page, with what it is called. */
   me?: { initials: Child; name: Child; role: Child; nameAttrs?: Attrs; href?: string; title?: string; out: Child };
 }): El {
-  const brand = h(p.brand.href === undefined ? 'span' : 'a', { class: 'ch-nav-brand', href: p.brand.href }, p.brand.mark ?? hubMark(22), h('span', { class: 'ch-nav-word' }, p.brand.word));
+  const brand = h(p.brand.href === undefined ? 'span' : 'a', { class: 'ch-nav-brand', href: p.brand.href }, p.brand.mark ?? mark('hub'), h('span', { class: 'ch-nav-word' }, p.brand.word));
   return h('nav', { class: 'ch-nav', 'aria-label': p.label },
     h('input', { class: 'ch-nav-toggle ch-visually-hidden', type: 'checkbox', id: p.menu.id, 'aria-controls': p.menu.controls, 'aria-label': p.menu.label }),
     h('div', { class: 'ch-nav-head' }, brand,

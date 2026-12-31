@@ -1,6 +1,6 @@
 {
   "name": "circle-design",
-  "version": "0.23.6",
+  "version": "0.24.0",
   "private": true,
   "type": "module",
   "description": "Circle 工作台与 circle-hub 控制台共用的设计规范、组件库和精选画面",
@@ -39,6 +39,11 @@
       "default": "./dist/console-css.js"
     },
     "./console.css": "./dist/console.css",
+    "./page-css": {
+      "types": "./dist/page-css.d.ts",
+      "default": "./dist/page-css.js"
+    },
+    "./page.css": "./dist/page.css",
     "./workbench.css": "./dist/workbench.css",
     "./icons": {
       "types": "./dist/icons.d.ts",
@@ -77,8 +82,8 @@
     "@ibm/plex-mono": "2.5.0",
     "@ibm/plex-sans": "2.0.0",
     "@ibm/plex-sans-sc": "1.1.0",
-    "playwright": "1.66.0",
+    "playwright": "1.66.1",
     "temml": "0.14.1",
-    "typescript": "7.0.2"
+    "typescript": "7.1.2"
   }
 }

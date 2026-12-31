@@ -42,9 +42,10 @@ export function sectionClass({ block }: { block?: boolean } = {}): string {
   return cx('ch-section', block && 'ch-section--block');
 }
 
-/** The class of a column of sections. panel: the closer spacing of a detail pane. */
-export function sectionsClass({ panel }: { panel?: boolean } = {}): string {
-  return cx('ch-sections', panel && 'ch-sections--panel');
+/** The class of a column of sections. panel: the closer spacing of a detail pane; page: the whole page as one centred
+ *  column; columns: sections side by side, three to a row. */
+export function sectionsClass({ panel, page, columns }: { panel?: boolean; page?: boolean; columns?: boolean } = {}): string {
+  return cx('ch-sections', panel && 'ch-sections--panel', page && 'ch-sections--page', columns && 'ch-sections--columns');
 }
 
 /** A section's parts: its head (a title or a label, a count, actions, a link), its text, and a list of items with a

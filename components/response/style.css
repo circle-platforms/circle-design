@@ -26,7 +26,7 @@
 :is(.ch-reply-body, .ch-prose) li > ul, :is(.ch-reply-body, .ch-prose) li > ol { margin-top: 4px; }
 /* Code, a quote or a table in a list item stands off the item's words, which in a tight list are no element of their own. */
 :is(.ch-reply-body, .ch-prose) li > :is(figure, blockquote, div) { margin-top: 8px; }
-:is(.ch-reply-body, .ch-prose) :not(pre) > code { padding: 1px 5px; border-radius: var(--radius-xs); background: var(--surface-2); color: var(--text-primary); font: 400 calc(12.5px + var(--type-shift))/1 var(--font-sans); white-space: nowrap; }
+:is(.ch-reply-body, .ch-prose) :not(pre) > code { padding: 1px 5px; border-radius: var(--radius-xs); background: var(--surface-2); color: var(--text-primary); font: 400 calc(12.5px + var(--type-shift))/1 var(--font-sans); overflow-wrap: anywhere; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 /* In a heading, code is as large beside the heading's words as it is beside the text's. */
 :is(.ch-reply-body, .ch-prose) :is(h1, h2, h3, h4, h5, h6) > code { font-size: .9em; }
 :is(.ch-reply-body, .ch-prose) blockquote { padding: 2px 0 2px 12px; box-shadow: inset 2px 0 0 var(--line-control); color: var(--text-secondary); }

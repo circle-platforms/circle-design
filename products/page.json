@@ -1,0 +1,9 @@
+{
+  "$comment": "单独打开的一页（浏览器的证书警告页、导出的会话、登录回调页）用的组件：打包成 page.css 和同样内容的字符串，产品把它写进页面里。",
+  "components": [
+    "button",
+    "link",
+    "error-state",
+    "description-list"
+  ]
+}

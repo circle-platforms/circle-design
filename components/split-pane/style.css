@@ -42,12 +42,12 @@
 .ch-split-handle--free { flex: none; align-self: stretch; width: 9px; }
 .ch-split-handle--edge { position: absolute; top: 0; bottom: 0; left: -4px; width: 9px; margin: 0; }
 /* The pane a handle sizes beside the one that gives way (side: the file index beside the file), in a row: a column as
-   wide as the product sets it, on the raised ground, its edge handle at its start. Where there is no room for both it
-   lies over the other at the row's end (is-over) and lifts off it with the dialog's shadow. Alone in its row (alone: the
-   index with no file open) it takes the whole row, with no ground and no handle. */
-.ch-split-side { position: relative; display: flex; flex: none; flex-direction: column; min-width: 0; min-height: 0; background: var(--surface-2); }
+   wide as the product sets it, with no ground of its own, its edge handle at its start. Where there is no room for both
+   it lies over the other at the row's end (is-over), on the raised ground, and lifts off it with the dialog's shadow.
+   Alone in its row (alone: the index with no file open) it takes the whole row, with no handle. */
+.ch-split-side { position: relative; display: flex; flex: none; flex-direction: column; min-width: 0; min-height: 0; background: none; }
 .ch-split-side[hidden] { display: none; }
-.ch-split-side.is-over { position: absolute; z-index: 2; top: 0; right: 0; bottom: 0; box-shadow: var(--shadow-dialog); }
+.ch-split-side.is-over { position: absolute; z-index: 2; top: 0; right: 0; bottom: 0; background: var(--surface-2); box-shadow: var(--shadow-dialog); }
 .ch-split-side--alone { flex: 1 1 auto; width: auto; background: none; }
 .ch-split-side--alone > .ch-split-handle { display: none; }
 

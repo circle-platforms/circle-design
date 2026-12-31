@@ -1,30 +1,95 @@
-<demo title="两个标志" note="同一组颜色；轨道的中心点与轨道线随主题用文字色，浅色底上的橙色加深到 3:1" layout="stack" grid="none">
+<demo title="四个标志" note="三笔毛笔线条围着同一张脸，每个产品换一个外形；脸随主题用文字色，浅色底上的橙色加深到 3:1" layout="fill" grid="none">
   <div class="g-logo-grounds">
     <div class="g-logo-ground" data-theme="dark">
-      <div class="g-ex">{{logo circle 64}}<span class="g-ex-label">Circle · 色环</span></div>
-      <div class="g-ex">{{logo hub 64}}<span class="g-ex-label">circle-hub · 轨道</span></div>
+      <div class="g-ex">{{logo circle 64}}<span class="g-ex-label">Circle · 圆环，开口朝右</span></div>
+      <div class="g-ex">{{logo hub 64}}<span class="g-ex-label">circle-hub · 六边形，不开口</span></div>
+      <div class="g-ex">{{logo packs 64}}<span class="g-ex-label">circle-packs · 方盒，开口朝上</span></div>
+      <div class="g-ex">{{logo doc 64}}<span class="g-ex-label">circle-doc · 拱门，开口朝下</span></div>
     </div>
     <div class="g-logo-ground" data-theme="light">
-      <div class="g-ex">{{logo circle 64}}<span class="g-ex-label">Circle · 色环</span></div>
-      <div class="g-ex">{{logo hub 64}}<span class="g-ex-label">circle-hub · 轨道</span></div>
+      <div class="g-ex">{{logo circle 64}}<span class="g-ex-label">Circle · 圆环，开口朝右</span></div>
+      <div class="g-ex">{{logo hub 64}}<span class="g-ex-label">circle-hub · 六边形，不开口</span></div>
+      <div class="g-ex">{{logo packs 64}}<span class="g-ex-label">circle-packs · 方盒，开口朝上</span></div>
+      <div class="g-ex">{{logo doc 64}}<span class="g-ex-label">circle-doc · 拱门，开口朝下</span></div>
     </div>
   </div>
 </demo>
 
-<demo title="标志组合" note="工作台：色环 + circle，在侧栏底部（第一行留给窗口按钮）；控制台：轨道 + circle-hub，在导航顶部，登录页也在面板顶上。字标一律小写；大号字标第一次出现时品牌色从字上扫过一次" replay>
+<demo title="放在一起" note="circle-hub 在中间，别的产品围着它，开口都朝向它；只有它没有开口">
+  <div class="g-logo-family">
+    <span>{{logo doc 64}}</span>
+    <span>{{logo circle 64}}</span>
+    <span>{{logo hub 64}}</span>
+    <span>{{logo packs 64}}</span>
+  </div>
+</demo>
+
+<demo title="标志组合" note="工作台：圆环 + circle，在侧栏底部（第一行留给窗口按钮）；控制台：六边形 + circle-hub，在导航顶部，登录页也在面板顶上。字标一律小写；大号字标第一次出现时品牌色从字上扫过一次" replay>
   <div class="g-grid g-logo-lockups">
     <div class="g-ex"><span class="ch-brand">{{logo circle 22}}<span class="ch-brand-word">circle</span></span><span class="g-ex-label">工作台 · 侧栏底部</span></div>
     <div class="g-ex"><span class="ch-brand">{{logo hub 22}}<span class="ch-brand-word">circle-hub</span></span><span class="g-ex-label">控制台 · 导航顶部</span></div>
     <div class="g-ex"><span class="ch-brand ch-brand--lg">{{logo circle 40}}<span class="ch-brand-word ch-gradtext is-sweep">circle</span></span><span class="g-ex-label">关于</span></div>
     <div class="g-ex"><span class="ch-brand ch-brand--lg">{{logo hub 40}}<span class="ch-brand-word ch-gradtext is-sweep">circle-hub</span></span><span class="g-ex-label">登录页</span></div>
+    <div class="g-ex"><span class="ch-brand">{{logo packs 22}}<span class="ch-brand-word">circle-packs</span></span><span class="g-ex-label">circle-packs</span></div>
+    <div class="g-ex"><span class="ch-brand">{{logo doc 22}}<span class="ch-brand-word">circle-doc</span></span><span class="g-ex-label">circle-doc</span></div>
   </div>
 </demo>
 
-<demo title="控制台登录页的写法" note="由 brand() 生成：22 像素的轨道和字标 circle-hub，放在登录前面板的顶上">
+<demo title="控制台登录页的写法" note="由 brand() 生成：22 像素的标志和字标 circle-hub，放在登录前面板的顶上">
   {{case logo/console}}
 </demo>
 
-<demo title="尺寸" note="最小 16；导航里 22，工作台欢迎语上方的大号色环约 45，登录页 40，图标与关于页 64">
+<demo title="五种表情" note="脸先动，外框晚约 0.1 秒跟上；前三种一直做，完成和出错做一次就停在那个表情，点右上角重播。旁边一定有文字。减少动态效果时不动，只换表情" layout="stack" grid="none" replay>
+  <div class="g-logo-states">
+    <div class="g-logo-state">
+      <p class="g-logo-state-head">待机<span class="g-note">眨一下眼，外框轻轻一沉</span></p>
+      <div class="g-logo-state-row">
+        <div class="g-ex">{{logo circle 64 idle}}<span class="ch-spinner-line">{{logo circle 22 idle}}circle</span></div>
+        <div class="g-ex">{{logo hub 64 idle}}<span class="ch-spinner-line">{{logo hub 22 idle}}circle-hub</span></div>
+        <div class="g-ex">{{logo packs 64 idle}}<span class="ch-spinner-line">{{logo packs 22 idle}}circle-packs</span></div>
+        <div class="g-ex">{{logo doc 64 idle}}<span class="ch-spinner-line">{{logo doc 22 idle}}circle-doc</span></div>
+      </div>
+    </div>
+    <div class="g-logo-state">
+      <p class="g-logo-state-head">工作中<span class="g-note">抿着嘴看左看右，外框跟着歪过去</span></p>
+      <div class="g-logo-state-row">
+        <div class="g-ex">{{logo circle 64 working}}<span class="ch-spinner-line">{{logo circle 22 working}}正在工作</span></div>
+        <div class="g-ex">{{logo hub 64 working}}<span class="ch-spinner-line">{{logo hub 22 working}}正在同步</span></div>
+        <div class="g-ex">{{logo packs 64 working}}<span class="ch-spinner-line">{{logo packs 22 working}}正在安装</span></div>
+        <div class="g-ex">{{logo doc 64 working}}<span class="ch-spinner-line">{{logo doc 22 working}}正在读取</span></div>
+      </div>
+    </div>
+    <div class="g-logo-state">
+      <p class="g-logo-state-head">等待回应<span class="g-note">睁大眼、歪着头，嘴是小圆</span></p>
+      <div class="g-logo-state-row">
+        <div class="g-ex">{{logo circle 64 waiting}}<span class="ch-spinner-line">{{logo circle 22 waiting}}等待回应中</span></div>
+        <div class="g-ex">{{logo hub 64 waiting}}<span class="ch-spinner-line">{{logo hub 22 waiting}}等待回应中</span></div>
+        <div class="g-ex">{{logo packs 64 waiting}}<span class="ch-spinner-line">{{logo packs 22 waiting}}等待回应中</span></div>
+        <div class="g-ex">{{logo doc 64 waiting}}<span class="ch-spinner-line">{{logo doc 22 waiting}}等待回应中</span></div>
+      </div>
+    </div>
+    <div class="g-logo-state">
+      <p class="g-logo-state-head">完成<span class="g-note">眼睛笑弯，外框弹一下，只做一次</span></p>
+      <div class="g-logo-state-row">
+        <div class="g-ex">{{logo circle 64 done}}<span class="ch-spinner-line">{{logo circle 22 done}}已完成</span></div>
+        <div class="g-ex">{{logo hub 64 done}}<span class="ch-spinner-line">{{logo hub 22 done}}已同步</span></div>
+        <div class="g-ex">{{logo packs 64 done}}<span class="ch-spinner-line">{{logo packs 22 done}}已安装</span></div>
+        <div class="g-ex">{{logo doc 64 done}}<span class="ch-spinner-line">{{logo doc 22 done}}已读取</span></div>
+      </div>
+    </div>
+    <div class="g-logo-state">
+      <p class="g-logo-state-head">出错<span class="g-note">眼角和嘴角垂下，外框往下一塌，只做一次</span></p>
+      <div class="g-logo-state-row">
+        <div class="g-ex">{{logo circle 64 failed}}<span class="ch-spinner-line">{{logo circle 22 failed}}未完成</span></div>
+        <div class="g-ex">{{logo hub 64 failed}}<span class="ch-spinner-line">{{logo hub 22 failed}}同步失败</span></div>
+        <div class="g-ex">{{logo packs 64 failed}}<span class="ch-spinner-line">{{logo packs 22 failed}}安装失败</span></div>
+        <div class="g-ex">{{logo doc 64 failed}}<span class="ch-spinner-line">{{logo doc 22 failed}}读取失败</span></div>
+      </div>
+    </div>
+  </div>
+</demo>
+
+<demo title="尺寸" note="最小 16；导航里 22，工作台欢迎语上方和登录页 40，图标与关于页 64。30 像素以上线条的末端是毛笔收口，更小时是平口" layout="stack">
   <div class="g-logo-sizes">
     <div class="g-logo-size-row">
       <div class="g-ex">{{logo circle 16}}<span class="g-ex-label">16</span></div>
@@ -42,20 +107,28 @@
       <div class="g-ex">{{logo hub 40}}<span class="g-ex-label">40</span></div>
       <div class="g-ex">{{logo hub 64}}<span class="g-ex-label">64</span></div>
     </div>
+    <div class="g-logo-size-row">
+      <div class="g-ex">{{logo packs 16}}<span class="g-ex-label">16</span></div>
+      <div class="g-ex">{{logo packs 20}}<span class="g-ex-label">20</span></div>
+      <div class="g-ex">{{logo packs 22}}<span class="g-ex-label">22</span></div>
+      <div class="g-ex">{{logo packs 28}}<span class="g-ex-label">28</span></div>
+      <div class="g-ex">{{logo packs 40}}<span class="g-ex-label">40</span></div>
+      <div class="g-ex">{{logo packs 64}}<span class="g-ex-label">64</span></div>
+    </div>
+    <div class="g-logo-size-row">
+      <div class="g-ex">{{logo doc 16}}<span class="g-ex-label">16</span></div>
+      <div class="g-ex">{{logo doc 20}}<span class="g-ex-label">20</span></div>
+      <div class="g-ex">{{logo doc 22}}<span class="g-ex-label">22</span></div>
+      <div class="g-ex">{{logo doc 28}}<span class="g-ex-label">28</span></div>
+      <div class="g-ex">{{logo doc 40}}<span class="g-ex-label">40</span></div>
+      <div class="g-ex">{{logo doc 64}}<span class="g-ex-label">64</span></div>
+    </div>
   </div>
 </demo>
 
 <demo title="留白" note="四周至少留出标志宽度的四分之一：64 的标志留 16">
   <div class="g-ex"><span class="g-logo-clear">{{logo circle 64}}</span><span class="g-ex-label">≥ 16</span></div>
   <div class="g-ex"><span class="g-logo-clear">{{logo hub 64}}</span><span class="g-ex-label">≥ 16</span></div>
-</demo>
-
-<demo title="工作中" note="Circle 工作时色环转动，带一圈柔光；circle-hub 处理时四颗卫星沿轨道绕行，拖着各自颜色的彗尾、轻轻呼吸。旁边一定有文字">
-  <div class="g-grid g-logo-working">
-    <div class="g-ex"><span class="ch-spinner ch-spinner--ring ch-spinner--lg" aria-hidden="true"></span><span class="g-ex-label">Circle 正在工作</span></div>
-    <div class="g-ex"><span class="ch-spinner ch-spinner--orbit ch-spinner--lg" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="g-ex-label">circle-hub 正在同步</span></div>
-    <div class="g-ex"><span class="ch-brand">{{logo circle 22}}<span class="ch-brand-word ch-gtext ch-gtext--flow">circle</span><span class="ch-brand-sub">正在工作</span></span><span class="g-ex-label">工作中的字标</span></div>
-  </div>
 </demo>
 
 <demo title="品牌渐变字" note="品牌色只给三种东西：正在工作、模型生成的内容、画面主角。主角标题让颜色在字里缓慢流动；结果标题第一次出现时颜色扫过一次；模型生成的内容用小标签标出" layout="stack" grid="none" replay>

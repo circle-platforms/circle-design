@@ -1,6 +1,6 @@
 /* Popover: a small panel anchored to its button. Not a menu: it holds a little content or a few controls,
    and closes when focus or a click goes elsewhere. */
-.ch-popover { width: 300px; max-width: calc(100vw - 16px); padding: 0; color: var(--text-primary); }
+.ch-popover { z-index: var(--z-popover); width: 300px; max-width: calc(100vw - 16px); padding: 0; color: var(--text-primary); }
 .ch-popover[popover] { margin: 6px 0; position-area: block-end span-inline-end; position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline; max-height: calc(100dvh - 32px); overflow: auto; overscroll-behavior: contain; }
 .ch-popover--wide { width: 380px; }
 .ch-popover:not([popover]), .ch-popover:popover-open { display: flex; flex-direction: column; }

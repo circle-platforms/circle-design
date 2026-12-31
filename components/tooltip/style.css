@@ -1,5 +1,6 @@
 /* A tooltip is a small floating surface: one line of secondary text, at most 260 px wide. */
 .ch-tooltip, .ch-toggletip {
+  z-index: var(--z-tooltip);
   max-width: 260px;
   padding: 5px 9px;
   border-radius: var(--radius-md);
@@ -61,7 +62,7 @@
   position: absolute;
   bottom: calc(100% + 6px);
   left: 50%;
-  z-index: 40;
+  z-index: var(--z-tooltip);
   display: none;
   translate: -50% 0;
   width: max-content;

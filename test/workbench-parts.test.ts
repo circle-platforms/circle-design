@@ -161,9 +161,9 @@ test('a row of panes outside a split\'s grid, and the side pane laid out in it: 
   assert.equal(splitSideClass({ alone: true }), 'ch-split-side ch-split-side--alone');
   const css = cssFor(['split-pane']);
   assert.equal(rule(css, '.ch-split-row'), 'position: relative; display: flex; flex: 1 1 0; min-width: 0; min-height: 0;');
-  assert.equal(rule(css, '.ch-split-side'), 'position: relative; display: flex; flex: none; flex-direction: column; min-width: 0; min-height: 0; background: var(--surface-2);');
+  assert.equal(rule(css, '.ch-split-side'), 'position: relative; display: flex; flex: none; flex-direction: column; min-width: 0; min-height: 0; background: none;');
   assert.equal(rule(css, '.ch-split-side[hidden]'), 'display: none;');
-  assert.equal(rule(css, '.ch-split-side.is-over'), 'position: absolute; z-index: 2; top: 0; right: 0; bottom: 0; box-shadow: var(--shadow-dialog);');
+  assert.equal(rule(css, '.ch-split-side.is-over'), 'position: absolute; z-index: 2; top: 0; right: 0; bottom: 0; background: var(--surface-2); box-shadow: var(--shadow-dialog);');
   // Alone it grows past the width the product wrote on it, with no ground and no handle
   assert.equal(rule(css, '.ch-split-side--alone'), 'flex: 1 1 auto; width: auto; background: none;');
   assert.equal(rule(css, '.ch-split-side--alone > .ch-split-handle'), 'display: none;');

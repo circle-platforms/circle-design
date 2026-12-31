@@ -14,7 +14,8 @@
 .ch-kv dd { grid-column: 2; margin: 0; min-width: 0; color: var(--text-primary); overflow-wrap: anywhere; }
 .ch-kv dd > .ch-i { width: 14px; height: 14px; color: var(--text-tertiary); margin-right: 4px; }
 .ch-kv--wide { --kv-label: max-content; }
-.ch-kv-mono { font: var(--t-num); font-weight: 400; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+/* The code font a size under the row's text (mono runs large), on the row's own line height. */
+.ch-kv-mono { font: var(--t-code); line-height: calc(20px + var(--type-shift)); overflow-wrap: anywhere; }
 .ch-kv-muted { color: var(--text-tertiary); }
 .ch-kv-inline { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; vertical-align: top; }
 

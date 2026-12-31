@@ -15,9 +15,10 @@ export function cardClass({ split }: { split?: boolean } = {}): string {
  *  a board's narrower column, or on its own a stack of cards outside a board. */
 export const CARD_PARTS = { head: 'ch-card-head', mark: 'ch-card-mark', titles: 'ch-card-titles', title: 'ch-card-title', meta: 'ch-card-meta', tail: 'ch-card-tail', body: 'ch-card-body', stack: 'ch-card-body--stack', foot: 'ch-card-foot', note: 'ch-card-note', checks: 'ch-card-checks', owed: 'ch-card-owed', owedCount: 'ch-card-owed-count', boardSide: 'ch-board-side' } as const;
 
-/** The class of a page's summary row: its tiles (tile()) four to a row, two in a narrow frame. */
-export function tilesClass(): string {
-  return 'ch-tiles';
+/** The class of a page's summary row: its tiles (tile()) four to a row, two in a narrow frame. pair: cards that hold a
+ *  figure and its chart, two to a row (the last of an odd number takes the row), one in a narrow frame. */
+export function tilesClass({ pair }: { pair?: boolean } = {}): string {
+  return cx('ch-tiles', pair && 'ch-tiles--pair');
 }
 
 /** The class of a board: a page's main column beside a narrower column of cards, one above the other in a narrow frame. */

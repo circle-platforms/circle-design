@@ -19,6 +19,8 @@
     link.before(input);
     input.focus();
     input.select();
+    // A long title is read from its start: selecting it left the field scrolled to its end.
+    input.scrollLeft = 0;
     let done = false;
     const finish = (save) => {
       if (done) return;

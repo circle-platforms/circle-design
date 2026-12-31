@@ -32,7 +32,7 @@ const list = (product) => {
   if (unknown.length) { console.error(`products/${product}.json names components that do not exist: ${unknown.join(' ')}`); process.exit(1); }
   return ids;
 };
-const consoleIds = list('console'), workbenchIds = list('workbench');
+const consoleIds = list('console'), workbenchIds = list('workbench'), pageIds = list('page');
 // The console's style sheet: the foundation with the element rules (the console's pages have no others), then the
 // components it takes. Its earlier styles (foundation/console-legacy.css) are gone, every component in the library's form.
 // The workbench's: its element defaults in the reset layer, the foundation and its components in the design layer, then
@@ -43,6 +43,12 @@ writeFileSync(join(dist, 'console.css'), consoleCss);
 writeFileSync(join(dist, 'workbench.css'), workbenchCss);
 writeFileSync(join(dist, 'console-css.js'), `export const css = ${JSON.stringify(consoleCss)};\nexport default css;\n`);
 writeFileSync(join(dist, 'console-css.d.ts'), 'export declare const css: string;\nexport default css;\n');
+// A page that stands alone (a certificate warning, an exported file, a sign-in callback) writes its styles into itself:
+// the tokens, the base and the few components such a page takes.
+const pageCss = cssFor(pageIds);
+writeFileSync(join(dist, 'page.css'), pageCss);
+writeFileSync(join(dist, 'page-css.js'), `export const css = ${JSON.stringify(pageCss)};\nexport default css;\n`);
+writeFileSync(join(dist, 'page-css.d.ts'), 'export declare const css: string;\nexport default css;\n');
 
 // Icons: one named export per Lucide icon, PascalCase as lucide-react names them, so a bundler keeps only those used.
 // Lucide keeps some old names beside the new ones (arrow-down-01 beside arrow-down-0-1, the same drawing), and both make

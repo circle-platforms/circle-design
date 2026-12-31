@@ -18,6 +18,16 @@
 /* The way back as a button, where the product moves back itself. */
 button.ch-page-head-back { border: 0; background: none; cursor: pointer; text-align: left; }
 
+/* The head of a page that is a way in (heroHead()): one centred column, a larger title, the search as wide as the
+   column, the states centred under it. */
+.ch-page-head--hero { align-items: center; gap: 24px; text-align: center; }
+.ch-page-head--hero > .ch-page-head-title { display: block; overflow: visible; font: 600 calc(34px + var(--type-shift))/calc(42px + var(--type-shift)) var(--font-sans); letter-spacing: -.02em; animation: ch-rise var(--dur-emph) var(--ease-enter) both; }
+.ch-page-head--hero > form { width: 100%; margin: 0; text-align: start; }
+.ch-page-head--hero > .ch-page-head-state { justify-content: center; margin-top: -16px; }
+@container (width < 560px) {
+  .ch-page-head--hero > .ch-page-head-title { font-size: calc(28px + var(--type-shift)); line-height: calc(36px + var(--type-shift)); }
+}
+
 /* Narrow: the actions take their own line under the title. */
 @container (width < 560px) {
   .ch-page-head-actions { width: 100%; justify-content: flex-start; }

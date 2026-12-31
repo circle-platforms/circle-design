@@ -103,3 +103,16 @@
     </div>
   </div>
 </demo>
+<demo title="单独的一页" note="浏览器的证书警告页（ch-error--page，样式取 circle-design/page-css）：图标、标题、说明、错误名；两个按钮在两端，下面展开细节" layout="fill" surface="1">
+  <div class="ch-error ch-error--page">
+    <span class="ch-error-art">{{i triangle-alert 40}}</span>
+    <h1 class="ch-error-title">此连接不是私密连接</h1>
+    <p class="ch-error-text">服务器没有证明它是 hub.example.com：本机不信任它的安全证书。</p>
+    <p class="ch-error-code">NET::ERR_CERT_AUTHORITY_INVALID</p>
+    <div class="ch-error-actions ch-error-actions--ends"><button type="button" class="ch-btn ch-btn--secondary" aria-expanded="true">收起详情</button><button type="button" class="ch-btn ch-btn--primary">返回安全页面</button></div>
+    <div class="ch-error-details">
+      <a class="ch-link" href="#">继续访问 hub.example.com（不安全）</a>
+      <dl class="ch-kv ch-kv--wide"><div><dt>颁发给</dt><dd>hub.example.com</dd></div><div><dt>SHA-256 指纹</dt><dd class="ch-kv-mono">9F:3A:21:7C:44:0B:D2:8E:5A:61:C9:12:E7:04:B8:3D:6F:AA:19:52:08:CE:73:F1:2B:94:DD:60:35:8A:4C:E6</dd></div></dl>
+    </div>
+  </div>
+</demo>
