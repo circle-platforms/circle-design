@@ -22,7 +22,8 @@ import { source, sources } from '../components/source-block/markup.ts';
 import { feed } from '../components/activity-feed/markup.ts';
 import { appShell } from '../components/app-shell/markup.ts';
 import { inspector } from '../components/inspector/markup.ts';
-import { navigation, navSub, navTree, hubMark } from '../components/sidebar/markup.ts';
+import { navigation, navSub, navTree } from '../components/sidebar/markup.ts';
+import { mark } from '../components/logo/markup.ts';
 
 test('text and attribute values are escaped with the five entities', () => {
   assert.equal(toHtml(h('a', { href: `?a=1&b="x"'` }, '<b> & \'q\'')), '<a href="?a=1&amp;b=&quot;x&quot;&#39;">&lt;b&gt; &amp; &#39;q&#39;</a>');
@@ -245,7 +246,7 @@ test('navigation: a script-free menu, search, named groups, the current place wi
   assert.equal(nav, '<nav class="ch-nav" aria-label="主导航"><input class="ch-nav-toggle ch-visually-hidden" type="checkbox" id="t" aria-controls="places" aria-label="展开导航"><div class="ch-nav-head"><span class="ch-nav-brand"><svg></svg><span class="ch-nav-word">circle-hub</span></span><label class="ch-icon-btn ch-icon-btn--sm ch-nav-menu" for="t" title="展开导航" aria-hidden="true"><svg class="ch-i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg></label></div><form class="ch-nav-find" role="search" method="get" action="/s"><label class="ch-input ch-search"><svg class="ch-i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input id="q" type="search" name="q" maxlength="100" placeholder="搜索" aria-label="搜索"><kbd class="ch-kbd ch-kbd--sm" aria-hidden="true">⌘K</kbd></label></form><div class="ch-nav-scroll" id="places"><div class="ch-nav-list"><div class="ch-nav-label">工作</div><a class="ch-nav-item" href="/o"><i></i><span class="ch-nav-text">总览</span></a><a class="ch-nav-item area-knowledge" href="/k" aria-current="page"><i></i><span class="ch-nav-text">知识库</span></a><div>S</div></div></div><div class="ch-nav-foot"><span class="ch-avatar ch-avatar--sm" aria-hidden="true">张</span><span class="ch-nav-me"><span class="ch-nav-name" data-evidence="" title="zhang">张三</span><small>管理员</small></span><form></form></div></nav>');
   // A place that is not current shows no spaces even when given some.
   assert.ok(!toHtml(navigation({ label: 'n', menu: { id: 'a', label: 'b', controls: 'c' }, brand: { word: 'w', mark: '' }, search: { action: '/', label: 's' }, groups: [{ label: 'g', places: [{ href: '/', label: 'p', icon: '', sub: raw('<div>S</div>') }] }] })).includes('<div>S</div>'));
-  assert.match(toHtml(hubMark(22)), /^<svg class="ch-hubmark" width="22" height="22" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><circle class="o"/);
+  assert.match(toHtml(mark('hub')), /^<svg class="ch-mark ch-mark--hub ch-hubmark" width="22" height="22" viewBox="0 0 128 128" aria-hidden="true" focusable="false"><g class="m-frame"><path class="s1"/);
 });
 
 test('spaces and folders: counts, the current space lists its folders as nested lists, a sharer heads a group', () => {
@@ -374,10 +375,9 @@ test('the live indicator of a page that never pauses: hidden in its live state, 
   assert.equal(liveClass(), 'ch-live');
 });
 
-test('the console\'s lockup: the hub\'s mark at 22 and the word; the classes of Circle\'s mark and of a lockup', async () => {
+test('the console\'s lockup: the hub\'s mark at 22 and the word; the classes of Circle\'s earlier mark and of a lockup', async () => {
   const { brand, brandClass, logoClass } = await import('../components/logo/markup.ts');
-  assert.equal(toHtml(brand({ word: 'circle-hub' })),
-    '<div class="ch-brand"><svg class="ch-hubmark" width="22" height="22" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><circle class="o" cx="32" cy="32" r="20"></circle><circle class="k" cx="32" cy="32" r="8"></circle><g class="sats"><circle class="s1" cx="32" cy="12" r="6.5"></circle><circle class="s2" cx="52" cy="32" r="6.5"></circle><circle class="s3" cx="32" cy="52" r="6.5"></circle><circle class="s4" cx="12" cy="32" r="6.5"></circle></g></svg><span class="ch-brand-word">circle-hub</span></div>');
+  assert.equal(toHtml(brand({ word: 'circle-hub' })), `<div class="ch-brand">${toHtml(mark('hub', 22))}<span class="ch-brand-word">circle-hub</span></div>`);
   assert.equal(logoClass(), 'ch-logo');
   assert.equal(brandClass(), 'ch-brand');
 });
@@ -445,7 +445,7 @@ test('class functions for the workbench\'s own elements', async () => {
   const { chipClass, chipRowClass } = await import('../components/filter-chip/markup.ts');
   assert.equal(`${chipRowClass()} > ${chipClass()}`, 'ch-chip-row > ch-chip');
   assert.equal(progressClass({ size: 'lg' }), 'ch-progress ch-progress--lg');
-  assert.equal(spinnerClass({ size: 'sm', kind: 'ring' }), 'ch-spinner ch-spinner--sm ch-spinner--ring');
+  assert.equal(spinnerClass({ size: 'sm', accent: true }), 'ch-spinner ch-spinner--sm ch-spinner--accent');
   const { menuClass, menuItemClass, MENU_PARTS } = await import('../components/dropdown-menu/markup.ts');
   assert.equal(menuClass(), 'ch-float ch-menu');
   assert.equal(menuItemClass({ danger: true }), 'ch-menu-item ch-menu-item--danger');

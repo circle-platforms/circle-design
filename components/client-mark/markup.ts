@@ -1,5 +1,6 @@
 // 客户端标识. Words come from the caller; this file holds no wording.
 import { cx, h, raw, type Child, type El } from '../../lib/markup.ts';
+import { mark as productMark } from '../logo/markup.ts';
 
 const PLUG = '<path d="M12 22v-5"/><path d="M15 8V2"/><path d="M17 8a1 1 0 0 1 1 1v4a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1z"/><path d="M9 8V2"/>';
 const CELLS = 5;
@@ -31,14 +32,14 @@ function pixels(name: string): string[][] {
 
 /**
  * The mark beside a client's name, drawn from the name alone: the same name always has the same mark, whatever its case.
- * Circle (its OAuth name "Circle on <host>" too) has its ring; a client without a name (null) has a plug. Decoration:
+ * Circle (its OAuth name "Circle on <host>" too) has its own mark; a client without a name (null) has a plug. Decoration:
  * the name stands beside it in words.
  */
 export function clientMark(p: { name: string | null; size?: 16 | 20 | 24 | 32 | 40 }): El {
   const name = p.name?.trim() ?? '';
   const mark = (child: Child): El => h('span', { class: cx('ch-client-mark', p.size !== undefined && p.size !== 20 && `ch-client-mark--${p.size}`), 'aria-hidden': 'true' }, child);
   if (name === '') return mark(h('svg', { class: 'ch-i', width: 14, height: 14, viewBox: '0 0 24 24', focusable: 'false' }, raw(PLUG)));
-  if (/^circle(?: on .+)?$/i.test(name)) return mark(h('span', { class: 'ch-logo' }));
+  if (/^circle(?: on .+)?$/i.test(name)) return mark(productMark('circle', p.size ?? 20));
   return mark(h('svg', { viewBox: '0 0 6.6 6.6', focusable: 'false' }, pixels(name.toLowerCase()).flatMap((row, y) => row.map((cell, x) =>
     cell === '' ? null : h('rect', { class: cell, x: 0.8 + x, y: 0.8 + y, width: 1, height: 1, rx: 0.18 })))));
 }

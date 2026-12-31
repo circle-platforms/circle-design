@@ -23,12 +23,13 @@
 .ch-composer[data-mode="auto"] { --bw: 2px; --edge: var(--area-task); }
 /* Working, waiting or paused, the pause or resume key sits left of send. */
 .ch-composer:is([data-state="working"], [data-state="waiting"], [data-state="paused"]) { --keys: 91px; }
-/* In manual mode the ring takes the frame's place. */
-.ch-composer:is([data-state="working"], [data-state="waiting"]):not([data-mode="accept-edits"], [data-mode="plan"], [data-mode="auto"]) { --bw: 2px; --edge: transparent; }
+/* While a turn works or waits, the ring takes the frame's place in every approval mode: one frame, not two. The mode's
+   colour is the frame again when the turn ends. */
+.ch-composer:is([data-state="working"], [data-state="waiting"]) { --bw: 2px; --edge: transparent; }
 
 /* The ring: the brand colours as a conic band, masked to the frame and turned by --ring-angle. It fades in when the
-   turn starts, stands still while the turn waits on the person, and fades out when the turn ends. With a mode, the
-   mode's colour stays round the frame and the ring runs just inside it. With reduced motion it stands still. */
+   turn starts, stands still while the turn waits on the person, and fades out when the turn ends. With reduced motion it
+   stands still. */
 .ch-composer::before {
   content: "";
   position: absolute;
@@ -43,7 +44,6 @@
   pointer-events: none;
   transition: opacity var(--dur-slow) var(--ease-standard);
 }
-.ch-composer:is([data-mode="accept-edits"], [data-mode="plan"], [data-mode="auto"])::before { inset: 1px; border-radius: 13px; }
 .ch-composer:is([data-state="working"], [data-state="waiting"])::before { opacity: 1; animation: ch-ring var(--dur-ring) linear infinite; }
 .ch-composer[data-state="waiting"]::before { animation-play-state: paused; }
 /* And a soft light follows the ring round the frame while it turns: blue on one side, red opposite. */

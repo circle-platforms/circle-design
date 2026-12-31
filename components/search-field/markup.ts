@@ -2,10 +2,11 @@
 import { cx } from '../../lib/markup.ts';
 
 /** The class of a search field's box (it holds the icon, the input and the clear button), for products that write their
- *  own elements. nav: the navigation's form; size 'sm': the small box of a navigation or a toolbar (a find bar). The
+ *  own elements. nav: the navigation's form; size 'sm': the small box of a navigation or a toolbar (a find bar), 'lg': the one search a page is about, in the middle
+ *  of it (the console's overview). The
  *  clear button takes searchClearClass(). */
-export function searchClass({ nav, size }: { nav?: boolean; size?: 'sm' } = {}): string {
-  return cx('ch-input', 'ch-search', nav && 'ch-search--nav', size === 'sm' && 'ch-input--sm');
+export function searchClass({ nav, size }: { nav?: boolean; size?: 'sm' | 'lg' } = {}): string {
+  return cx('ch-input', 'ch-search', nav && 'ch-search--nav', size === 'sm' && 'ch-input--sm', size === 'lg' && 'ch-search--lg');
 }
 export function searchClearClass(): string {
   return 'ch-search-clear';

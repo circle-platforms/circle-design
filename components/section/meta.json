@@ -7,6 +7,7 @@
   "motion": [],
   "classes": ["ch-section", "ch-sections", "ch-setting"],
   "rules": [
+    "整页只有一栏时（控制台总览）用 ch-sections--page；几个去处并排用 ch-sections--columns（三列，窄处一列），标题本身是链接，里面是带细线的列表，行里归属写在名字前面（ch-row-under）。",
     "主区的分区用 15 像素的分区标题；详情栏、对话框里的分区用 12 像素的分区标签（--t-head；产品的根元素写 data-notes=\"small\" 时 13 像素，控制台这样写）。",
     "数量紧跟标题，用等宽小字；操作放在同一行右侧，最多两个，用链接或幽灵按钮；放不下时操作折到标题下面一行。控制台的分区由 section() 和 sectionHead() 写出。",
     "分区之间留 24 像素（主区）或 20 像素（详情栏），不画分隔线（设定的 space-6 和 space-5）。",

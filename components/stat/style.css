@@ -15,6 +15,10 @@
 .ch-stat-tip:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 .ch-stat-value { display: flex; align-items: baseline; gap: 4px; font: var(--t-stat-value); font-variant-numeric: tabular-nums; color: var(--text-primary); white-space: nowrap; }
 .ch-stat-value small, .ch-stat-unit { font: 500 calc(13px + var(--type-shift))/calc(20px + var(--type-shift)) var(--font-sans); color: var(--text-tertiary); }
+.ch-stat-change { margin-left: 4px; font: var(--t-note); color: var(--text-secondary); }
+.ch-stat-change[data-change="up"]::before { content: "↗ " / ""; }
+.ch-stat-change[data-change="down"]::before { content: "↘ " / ""; }
+.ch-stat-change[data-change="flat"]::before { content: "→ " / ""; }
 .ch-stat-value.is-empty { color: var(--text-tertiary); }
 .ch-stat-note, .ch-stat-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; min-height: 18px; font: var(--t-note); color: var(--text-tertiary); }
 .ch-stat.is-loading :is(.ch-stat-value, .ch-stat-note, .ch-stat-foot) { opacity: .5; transition: opacity var(--dur-base) var(--ease-standard); }

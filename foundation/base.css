@@ -164,26 +164,80 @@
 .ch-m-draw :is(path, polyline, line) { stroke-dasharray: var(--len, 24); animation: ch-draw var(--dur-slow) var(--ease-enter) both; animation-delay: 40ms; }
 
 /* ── Brand marks ───────────────────────────────────────────────────────────── */
-/* Circle: the composer's rainbow closed into a ring, the hole painted in the ground colour. */
+/* A product's mark (mark() in components/logo): three strokes round a plain shape, the same face in the middle of every
+   one. The strokes take the brand colours, the face the text colour. The hub's name for itself, ch-hubmark, is what the
+   console checks these colours by. */
+.ch-mark { flex: none; overflow: visible; }
+.ch-mark .s1, .ch-hubmark .s1 { fill: var(--brand-blue); }
+.ch-mark .s2, .ch-hubmark .s2 { fill: var(--brand-violet); }
+.ch-mark .s3, .ch-hubmark .s3 { fill: var(--brand-red); }
+.ch-mark .s4, .ch-hubmark .s4 { fill: var(--brand-orange); }
+.ch-mark .m-face { fill: none; stroke: var(--text-primary); stroke-linecap: round; }
+.ch-mark :is(.m-happy, .m-flat, .m-round) { opacity: 0; }
+/* What the product is doing: the face says it, and the frame follows about a tenth of a second later. A state's own
+   rules are its finished face, so under reduced motion the face still changes and nothing moves. */
+.ch-mark [class^="m-"] { transform-box: fill-box; transform-origin: 50% 50%; }
+.ch-mark .m-frame { transform-box: view-box; }
+.ch-mark:is(.ch-mark--packs, .ch-mark--doc) .m-frame { transform-origin: 50% 100%; }
+.ch-mark:is(.is-working, .is-waiting) .m-smile, .ch-mark.is-done .m-eyes { opacity: 0; }
+.ch-mark.is-working .m-flat, .ch-mark.is-waiting .m-round, .ch-mark.is-done .m-happy { opacity: 1; }
+/* idle: a blink, and the frame sinks a little. */
+.ch-mark.is-idle .m-lid { animation: ch-mark-blink var(--dur-mark) ease-in-out infinite; }
+.ch-mark.is-idle .m-frame { animation: ch-mark-sink var(--dur-mark) ease-out calc(var(--dur-mark) * .0175) infinite; }
+@keyframes ch-mark-blink { 0%, 30%, 36%, 72%, 78%, 100% { transform: none; } 33%, 75% { transform: scaleY(.14); } }
+@keyframes ch-mark-sink { 0%, 31%, 42%, 73%, 84%, 100% { transform: none; } 35%, 77% { transform: scale(1.012, .978); } }
+/* working: lips pressed, it looks left, blinks and looks right; the frame leans the same way. */
+.ch-mark.is-working .m-gaze { transform: translate(-7px, -5px); animation: ch-mark-look var(--dur-mark) var(--ease-pop) infinite; }
+.ch-mark.is-working .m-lid { animation: ch-mark-look-blink var(--dur-mark) ease-in-out infinite; }
+.ch-mark.is-working .m-mouth { transform: translate(-3px, 0); animation: ch-mark-look-mouth var(--dur-mark) var(--ease-pop) infinite; }
+.ch-mark.is-working .m-frame { animation: ch-mark-lean var(--dur-mark) var(--ease-pop) calc(var(--dur-mark) * .03) infinite backwards; }
+@keyframes ch-mark-look { 0%, 44%, 100% { transform: translate(-7px, -5px); } 52%, 94% { transform: translate(7px, -5px); } }
+@keyframes ch-mark-look-blink { 0%, 44%, 51%, 93%, 100% { transform: none; } 47.5%, 96.5% { transform: scaleY(.14); } }
+@keyframes ch-mark-look-mouth { 0%, 44%, 100% { transform: translate(-3px, 0); } 52%, 94% { transform: translate(3px, 0); } }
+@keyframes ch-mark-lean { 0%, 44%, 100% { transform: rotate(-4deg); } 54%, 94% { transform: rotate(4deg); } }
+/* waiting: eyes wide, a small round mouth, the head to one side. */
+.ch-mark.is-waiting { --t: calc(var(--dur-mark) * .9); }
+.ch-mark.is-waiting .m-face { transform: rotate(10deg); animation: ch-mark-tilt var(--t) var(--ease-pop) infinite; }
+.ch-mark.is-waiting .m-lid { transform: scale(1.12); animation: ch-mark-wide var(--t) ease-in-out infinite; }
+.ch-mark.is-waiting .m-smile { animation: ch-mark-until var(--t) step-end infinite; }
+.ch-mark.is-waiting .m-round { animation: ch-mark-from var(--t) step-end infinite; }
+.ch-mark.is-waiting .m-frame { transform: rotate(5deg); animation: ch-mark-tilt-frame var(--t) var(--ease-pop) calc(var(--dur-mark) * .03) infinite backwards; }
+@keyframes ch-mark-tilt { 0%, 8%, 91%, 100% { transform: none; } 17%, 82% { transform: rotate(10deg); } }
+@keyframes ch-mark-wide { 0%, 8%, 91%, 100% { transform: none; } 17%, 46%, 52%, 82% { transform: scale(1.12); } 49% { transform: scale(1.12, .14); } }
+@keyframes ch-mark-until { 0%, 86% { opacity: 1; } 12% { opacity: 0; } }
+@keyframes ch-mark-from { 0%, 86% { opacity: 0; } 12% { opacity: 1; } }
+@keyframes ch-mark-tilt-frame { 0%, 8%, 92%, 100% { transform: none; } 19%, 82% { transform: rotate(5deg); } }
+/* done, once: the eyes close and open as a laugh, the smile widens, the frame bounces. */
+.ch-mark.is-done { --t: calc(var(--dur-mark) * .26); }
+.ch-mark.is-done .m-lid { animation: ch-mark-shut var(--t) ease-in-out; }
+.ch-mark.is-done .m-eyes { animation: ch-mark-gone var(--t) step-end; }
+.ch-mark.is-done .m-happy { animation: ch-mark-laugh var(--t) ease-out; }
+.ch-mark.is-done .m-mouth { transform: scale(1.14); animation: ch-mark-grin var(--t) ease-out; }
+.ch-mark.is-done .m-face { animation: ch-mark-hop var(--t) ease-out; }
+.ch-mark.is-done .m-frame { animation: ch-mark-bounce var(--t) ease-out calc(var(--dur-mark) * .025) backwards; }
+@keyframes ch-mark-shut { 0% { transform: none; } 19%, 100% { transform: scaleY(.14); } }
+@keyframes ch-mark-gone { 0% { opacity: 1; } 19% { opacity: 0; } }
+@keyframes ch-mark-laugh { 0%, 18.9% { opacity: 0; transform: scaleY(.3); } 19% { opacity: 1; transform: scaleY(.3); } 37% { transform: scaleY(1.2); } 53%, 100% { opacity: 1; transform: none; } }
+@keyframes ch-mark-grin { 0%, 12% { transform: none; } 40% { transform: scale(1.24); } 62% { transform: scale(1.14); } }
+@keyframes ch-mark-hop { 0%, 75%, 100% { transform: none; } 19% { transform: translateY(3px); } 44% { transform: translateY(-6px); } }
+@keyframes ch-mark-bounce { 0%, 3%, 100% { transform: none; } 22% { transform: scale(1.025, .96); } 50% { transform: translateY(-3%) scale(.985, 1.035); } 78% { transform: scale(1.015, .985); } }
+/* failed, once: the corners of the eyes and the mouth drop, then the head, and the frame sags. */
+.ch-mark.is-failed .m-left { transform: translate(-1px, 2px) rotate(24deg) scale(1, .7); }
+.ch-mark.is-failed .m-right { transform: translate(1px, 2px) rotate(-24deg) scale(1, .7); }
+.ch-mark.is-failed .m-mouth { transform: translateY(3px) scale(.84, -.84); }
+.ch-mark.is-failed .m-face { transform: translateY(4px); }
+.ch-mark.is-failed .m-frame { transform: translateY(1%) scale(1.02, .955); }
+.ch-mark.is-failed :is(.m-left, .m-right, .m-mouth) { animation: ch-mark-rest calc(var(--dur-mark) * .1) ease-out; }
+.ch-mark.is-failed .m-face { animation: ch-mark-rest calc(var(--dur-mark) * .11) ease-out calc(var(--dur-mark) * .02) backwards; }
+.ch-mark.is-failed .m-frame { animation: ch-mark-rest calc(var(--dur-mark) * .14) ease-out calc(var(--dur-mark) * .055) backwards; }
+@keyframes ch-mark-rest { from { transform: none; } }
+/* Circle's earlier mark, the colour ring on an empty element: the workbench writes it until it draws mark('circle'). */
 .ch-logo { --s: 22px; position: relative; display: inline-block; flex: none; width: var(--s); height: var(--s); border-radius: 50%; background: conic-gradient(from 0deg, var(--brand-blue), var(--brand-violet) 30%, var(--brand-red) 62%, var(--brand-orange) 85%, var(--brand-blue)); -webkit-mask: radial-gradient(circle closest-side, transparent calc(68% - .5px), #000 68%); mask: radial-gradient(circle closest-side, transparent calc(68% - .5px), #000 68%); }
 .ch-logo[data-size="16"] { --s: 16px; }
 .ch-logo[data-size="20"] { --s: 20px; }
 .ch-logo[data-size="28"] { --s: 28px; }
 .ch-logo[data-size="40"] { --s: 40px; }
 .ch-logo[data-size="64"] { --s: 64px; }
-/* While Circle works the ring turns once every 3.6 s, the one decorative motion in the system. */
-.ch-logo.is-working { animation: ch-spin var(--dur-ring) linear infinite; }
-/* circle-hub: the Hub at the centre, the Circles it serves on an orbit. */
-.ch-hubmark { flex: none; overflow: visible; }
-.ch-hubmark .o { fill: none; stroke: var(--text-primary); stroke-opacity: .35; stroke-width: 2.5; }
-.ch-hubmark .k { fill: var(--text-primary); }
-.ch-hubmark .s1 { fill: var(--brand-blue); }
-.ch-hubmark .s2 { fill: var(--brand-violet); }
-.ch-hubmark .s3 { fill: var(--brand-red); }
-.ch-hubmark .s4 { fill: var(--brand-orange); }
-.ch-hubmark .sats { transform-box: view-box; transform-origin: 50% 50%; }
-/* While the Hub works the satellites travel the orbit. */
-.ch-hubmark.is-working .sats { animation: ch-spin var(--dur-orbit) linear infinite; }
 
 /* Replaying: every animation below this element starts again on the next frame. */
 .ch-replaying, .ch-replaying *, .ch-replaying *::before, .ch-replaying *::after { animation: none !important; }

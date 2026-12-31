@@ -524,7 +524,7 @@
           "name": "转圈",
           "en": "Spinner",
           "products": "wc",
-          "brief": "三档尺寸、按钮里、Hub 轨道转圈（卫星绕行）"
+          "brief": "三档尺寸、按钮里、整块区域中央"
         },
         {
           "id": "live-indicator",
@@ -1105,7 +1105,7 @@
           "name": "标志",
           "en": "Logo",
           "products": "wc",
-          "brief": "两个标志，同一组颜色：Circle 的色环与 circle-hub 的轨道；标志组合（工作台在侧栏底部，控制台在导航顶部）；工作时色环转动、卫星绕行；品牌渐变字给正在工作、模型生成的内容和画面主角。"
+          "brief": "产品的标志是一个系列：三笔毛笔线条围着一张脸，Circle 是圆环、circle-hub 是六边形、circle-packs 是方盒、circle-doc 是拱门；标志组合（工作台在侧栏底部，控制台在导航顶部）；五种表情说明产品在做什么；品牌渐变字给正在工作、模型生成的内容和画面主角。"
         },
         {
           "id": "illustration",

@@ -28,7 +28,8 @@
       set('--y-closed', `${i * PEEK}px`);
       set('--s-closed', String(1 - i * SHRINK));
       set('--o-closed', i < VISIBLE ? '1' : '0');
-      t.style.setProperty('z-index', String(100 - i));
+      // From the toasts' level up: a stack written in the page takes these beside the tooltips and popovers
+      t.style.setProperty('z-index', `calc(var(--z-toast) + ${list.length - 1 - i})`);
       acc += t._chH + GAP;
     });
     box.style.setProperty('--stack-open', `${acc - GAP}px`);

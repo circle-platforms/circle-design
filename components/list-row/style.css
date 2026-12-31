@@ -29,6 +29,9 @@
 .ch-row-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
 .ch-row-title { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-primary); font: 500 calc(14px + var(--type-shift))/calc(22px + var(--type-shift)) var(--font-sans); }
 a.ch-row-title:hover { text-decoration: none; }
+/* What the thing belongs to, before its name in the title ("公共空间 / "). */
+.ch-row-under { color: var(--text-tertiary); font-weight: 400; }
+.ch-row:hover .ch-row-under, .ch-row.is-selected .ch-row-under { color: var(--text-secondary); }
 /* The title link covers the whole row, so a click anywhere opens or selects it. */
 a.ch-row-title::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
 a.ch-row-title:focus-visible { outline: none; }

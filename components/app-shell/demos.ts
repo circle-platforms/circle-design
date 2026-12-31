@@ -4,7 +4,7 @@ import { inspector } from '../inspector/markup.ts';
 import { table } from '../data-table/markup.ts';
 import { dialogLink, fragmentDialog } from '../dialog/markup.ts';
 import { pageHead } from '../page-header/markup.ts';
-import { hubMark } from '../sidebar/markup.ts';
+import { mark } from '../logo/markup.ts';
 import { field } from '../text-field/markup.ts';
 import { button } from '../button/markup.ts';
 import { appShell, signInShell } from './markup.ts';
@@ -54,7 +54,7 @@ export const cases = {
   }))),
   // 登录：没有导航，页面中间一块面板；标志、页头、表单（字段和按钮和面板一样宽），底部右边是主题切换。
   signin: () => h('div', { class: 'g-shell-ground' }, signInShell({
-    brand: h('div', { class: 'ch-brand' }, hubMark(22), h('span', { class: 'ch-brand-word' }, 'circle-hub')),
+    brand: h('div', { class: 'ch-brand' }, mark('hub'), h('span', { class: 'ch-brand-word' }, 'circle-hub')),
     head: pageHead({ title: '登录' }),
     body: h('form', { method: 'post', action: '#' },
       field({ label: '用户名', control: h('div', { class: 'ch-input' }, h('input', { name: 'username', autocomplete: 'username' })) }),

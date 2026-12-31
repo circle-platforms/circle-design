@@ -3,7 +3,7 @@
    CH.waitStart). After data-after seconds (default 10) the words switch from data-doing ("正在判定") to data-waiting
    ("等待判定中") with a blur crossfade, the clock replaces the spinner, and the elapsed time and the cancel button
    appear. The elapsed time rolls digit by digit each second (CH.roll). data-who="user" marks waiting on a member, in
-   the warning colour; data-mark="keep" keeps an authored mark (the Hub orbit). */
+   the warning colour; data-mark="keep" keeps an authored mark (the Hub's). */
 (() => {
   CH.waitText = (sec) => {
     if (sec < 60) return `已等 ${sec} 秒`;

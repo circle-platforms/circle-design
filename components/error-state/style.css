@@ -39,6 +39,18 @@
 .ch-error-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin-top: var(--space-3); }
 .ch-error--center .ch-error-actions { justify-content: center; }
 
+/* A page of its own (a certificate warning): a column in the middle of the window, its mark in the failure colour, the
+   way out at one end and the way on at the other, and what opens under them set off by a hairline. */
+.ch-error--page { box-sizing: border-box; width: 100%; max-width: 600px; margin: 0 auto; padding-top: 12vh; gap: var(--space-3); }
+.ch-error--page .ch-error-art { color: var(--status-fail); }
+.ch-error--page .ch-error-title { font: var(--t-page-title); letter-spacing: var(--t-page-title-ls); }
+/* The words run the column's full width, as the buttons and the list below them do. */
+.ch-error--page :is(.ch-error-text, .ch-error-fix) { max-width: none; }
+.ch-error-code { margin: 0; font: var(--t-caption); color: var(--text-tertiary); overflow-wrap: anywhere; }
+.ch-error-actions--ends { justify-content: space-between; width: 100%; }
+.ch-error-details { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-3); width: 100%; min-width: 0; margin-top: var(--space-3); padding-top: var(--space-4); box-shadow: inset 0 1px 0 var(--line-hairline); }
+.ch-error-details[hidden] { display: none; }
+
 /* Technical details: folded away, monospace, selectable. */
 .ch-error-more { margin-top: var(--space-2); width: 100%; max-width: 60ch; font: var(--t-caption); color: var(--text-tertiary); text-align: start; }
 .ch-error--center .ch-error-more { display: flex; flex-direction: column; align-items: center; }

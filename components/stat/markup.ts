@@ -4,14 +4,18 @@
 import { classed, cx, h, type Attrs, type Child, type El } from '../../lib/markup.ts';
 
 export interface StatItem {
-  /** The name. With an explanation, the caller passes the tooltip trigger (tip()) here. */
-  label: Child;
+  /** The name. With an explanation, the caller passes the tooltip trigger (tip()) here. Left out where the card around the
+   *  number already names it (its head). */
+  label?: Child;
   /** Before the name: a state's dot (the overview's figures). The name then lines up with it (has-lead). */
   lead?: Child;
   /** The value as it is read, already formatted. */
   value: Child;
   /** The unit, after the value in the smaller quiet type (毫秒, 行, GB). */
   unit?: Child;
+  /** After the unit: the change against the period before. The arrow is drawn from the direction; text is what is
+   *  seen (12.5%), spoken what a screen reader hears before it, title the figure compared with. */
+  change?: { direction: 'up' | 'down' | 'flat'; text: Child; spoken: string; title?: string };
   /** One line under the value: the range or the rule it was counted by. */
   note?: Child;
   /** No reading: the value is drawn quiet. */
@@ -31,7 +35,7 @@ export function statsClass({ compact, plain }: { compact?: boolean; plain?: bool
 }
 
 /** A number's parts: the name (label), the value and its unit after it (value, unit), and the line under it (note). */
-export const STAT_PARTS = { label: 'ch-stat-label', value: 'ch-stat-value', unit: 'ch-stat-unit', note: 'ch-stat-note' } as const;
+export const STAT_PARTS = { label: 'ch-stat-label', value: 'ch-stat-value', unit: 'ch-stat-unit', change: 'ch-stat-change', note: 'ch-stat-note' } as const;
 
 function present(child: Child): boolean {
   return child !== undefined && child !== null && child !== false && child !== '' && !(Array.isArray(child) && child.length === 0);
@@ -40,9 +44,10 @@ function present(child: Child): boolean {
 /** One number. A row of them goes in stats(); a single one may stand alone (a chart with one row becomes one). */
 export function stat(item: StatItem): El {
   return h('div', classed('ch-stat', item.attrs),
-    present(item.lead) ? h('span', { class: 'ch-stat-label has-lead' }, item.lead, item.label) : h('span', { class: 'ch-stat-label' }, item.label),
+    present(item.lead) ? h('span', { class: 'ch-stat-label has-lead' }, item.lead, item.label) : present(item.label) ? h('span', { class: 'ch-stat-label' }, item.label) : null,
     // A space before the unit keeps the text "8 毫秒"; between flex items it takes no room (the gap spaces them).
-    h('span', { class: cx('ch-stat-value', item.empty && 'is-empty') }, item.value, present(item.unit) ? [' ', h('span', { class: 'ch-stat-unit' }, item.unit)] : null),
+    h('span', { class: cx('ch-stat-value', item.empty && 'is-empty') }, item.value, present(item.unit) ? [' ', h('span', { class: 'ch-stat-unit' }, item.unit)] : null,
+      item.change ? [' ', h('span', { class: 'ch-stat-change', 'data-change': item.change.direction, title: item.change.title }, h('span', { class: 'ch-visually-hidden' }, item.change.spoken), item.change.text)] : null),
     present(item.note) ? h('span', { class: 'ch-stat-note' }, item.note) : null);
 }
 

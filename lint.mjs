@@ -13,7 +13,7 @@ await loadCases();
 const known = new Map(cat.items.map((i) => [i.id, i]));
 const only = process.argv.slice(2);
 const ids = only.length ? only : builtIds();
-const MOTION = new Set(['rise', 'pop', 'swap', 'fade', 'out', 'glide', 'slide', 'expand', 'reorder', 'page', 'press', 'count', 'grow', 'line', 'flash', 'blip', 'draw', 'pulse', 'sheen', 'caret', 'progress', 'sweep', 'beam', 'ring', 'orbit', 'drape', 'floor']);
+const MOTION = new Set(['rise', 'pop', 'swap', 'fade', 'out', 'glide', 'slide', 'expand', 'reorder', 'page', 'press', 'count', 'grow', 'line', 'flash', 'blip', 'draw', 'pulse', 'sheen', 'caret', 'progress', 'sweep', 'beam', 'ring', 'face', 'drape', 'floor']);
 const BANNED = [['共享给我的', '与我共享'], ['出处', '来源'], ['依据', '来源'], ['可见范围', '分享'], ['授权', '分享'], ['提交共享', '分享到团队'], ['添加条目', '新建'], ['已核验', '已验证'], ['未核验', '待验证'], ['修订引文', '更新了来源'], ['目录', '文件夹'], ['种类', '类型'], ['继承自上级', '同文件夹设置'], ['暂无数据', '说清楚这里会出现什么'], ['等待你', '等待处理'], ['你的', '我的 / 不写主语'], ['请稍候', '等待××中 / 正在××'], ['加载中...', '正在××']];
 
 const owner = new Map();

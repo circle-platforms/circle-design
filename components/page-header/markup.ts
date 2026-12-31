@@ -25,6 +25,18 @@ export function pageHead({ crumbs, title, facts, factsId, state, actions }: {
       actions === undefined ? null : h('div', { class: 'ch-page-head-actions' }, actions)));
 }
 
+/**
+ * The head of a console page that is a way in (the overview): one centred column with, from the top, a link above the
+ * title (lead), the title, the page's search (a form holding a large search field), and the states under it.
+ */
+export function heroHead({ lead, title, search, state }: { lead?: Child; title: Child; search?: Child; state?: Child }): El {
+  return h('header', { class: 'ch-page-head ch-page-head--hero' },
+    lead,
+    h('h1', { class: 'ch-page-head-title' }, title),
+    search,
+    state === undefined ? null : h('div', { class: 'ch-page-head-state' }, state));
+}
+
 /** Back to the list a detail page was opened from: a quiet link led by a chevron (Lucide chevron-left). */
 export function backLink({ href, label }: { href: string; label: Child }): El {
   return h('a', { class: 'ch-page-head-back', href }, icon('<path d="m15 18-6-6 6-6"/>', { size: 14 }), label);

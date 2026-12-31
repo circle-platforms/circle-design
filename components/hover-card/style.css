@@ -3,6 +3,7 @@
 .ch-hovercard-trigger:hover, .ch-hovercard-trigger:focus-visible { text-decoration-color: var(--text-tertiary); }
 
 .ch-hovercard {
+  z-index: var(--z-popover);
   --origin: top left;
   width: 280px;
   padding: 14px;

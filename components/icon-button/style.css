@@ -19,6 +19,7 @@
 .ch-icon-btn:active:not([aria-disabled="true"], [disabled]) { scale: .94; }
 .ch-icon-btn[aria-pressed="true"], .ch-icon-btn[aria-expanded="true"] { background: var(--surface-pressed); color: var(--text-primary); }
 .ch-icon-btn--sm { --ib: var(--control-height-xs); border-radius: var(--radius-sm); }
+.ch-icon-btn--xs { --ib: 24px; border-radius: var(--radius-sm); }
 .ch-icon-btn--bordered { box-shadow: inset 0 0 0 1px var(--line-control); }
 .ch-icon-btn--danger:hover { background: var(--status-fail-bg); color: var(--status-fail-text); }
 .ch-icon-btn[disabled], .ch-icon-btn[aria-disabled="true"] { opacity: .45; cursor: not-allowed; background: transparent; color: var(--text-tertiary); }
@@ -26,7 +27,7 @@
 /* "Something new here": a dot on the icon's top-right, cut out of the button with a ring of its ground. */
 .ch-icon-btn-dot { position: absolute; top: 5px; right: 5px; width: 7px; height: 7px; border-radius: 50%; background: var(--status-info); box-shadow: 0 0 0 2px var(--ground); pointer-events: none; }
 .ch-icon-btn-dot--alert { background: var(--status-fail); }
-.ch-icon-btn--sm .ch-icon-btn-dot { top: 3px; right: 3px; width: 6px; height: 6px; }
+:is(.ch-icon-btn--sm, .ch-icon-btn--xs) .ch-icon-btn-dot { top: 3px; right: 3px; width: 6px; height: 6px; }
 
 /* "Open in a window of its own" (a drawer mode popped out of the workbench): a small dot under the icon in the emphasis
    colour; pressing the button brings that window forward. */
@@ -35,4 +36,4 @@
 /* "This many at work here": a count inside the button sits on the icon's top-right (its look is the count's own, in
    count/style.css). A number belongs in a count, never in the dot. */
 .ch-icon-btn > .ch-count { position: absolute; top: 1px; right: 0; }
-.ch-icon-btn--sm > .ch-count { top: 0; right: -2px; }
+:is(.ch-icon-btn--sm, .ch-icon-btn--xs) > .ch-count { top: 0; right: -2px; }

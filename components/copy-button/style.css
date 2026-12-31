@@ -22,6 +22,7 @@
 }
 .ch-copy:hover { background: var(--surface-hover); color: var(--text-primary); }
 .ch-copy:active { scale: .94; }
+.ch-copy--xs { --copy-h: 24px; }
 .ch-copy--md { --copy-h: 30px; border-radius: var(--radius-md); }
 .ch-copy--label { padding: 0 8px 0 7px; }
 

@@ -34,6 +34,12 @@
 /* In a list of results the matched words are marked without colour, by weight and a soft underline. */
 .ch-search-hit { background: none; color: inherit; font-weight: 600; text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--focus-ring) 60%, transparent); text-decoration-thickness: 2px; text-underline-offset: 3px; }
 
+/* The one search a page is about (the console's overview): 48 px, body text a size up; with the keyboard the brand
+   colours light up round it. */
+.ch-search.ch-search--lg { --input-h: 48px; gap: 12px; padding: 0 12px 0 16px; border-radius: var(--radius-panel); background: var(--surface-1); box-shadow: inset 0 0 0 1px var(--line-hairline); }
+.ch-search.ch-search--lg:focus-within { box-shadow: inset 0 0 0 1px var(--focus-ring), 0 0 0 3px color-mix(in srgb, var(--brand-blue) 30%, transparent), 0 8px 28px -6px color-mix(in srgb, var(--brand-violet) 45%, transparent); }
+.ch-search.ch-search--lg > input { font: 400 calc(16px + var(--type-shift))/calc(24px + var(--type-shift)) var(--font-sans); }
+
 .ch-search--nav { background: var(--surface-1); box-shadow: inset 0 0 0 1px var(--line-hairline); }
 
 /* Find in a terminal or a page: a bar that floats over the top of what it searches, so opening it never changes the

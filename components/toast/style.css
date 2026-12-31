@@ -1,6 +1,7 @@
 /* The notification area: top centre, just under the window's top bar, in the top layer; a named region that holds the toasts. */
 .ch-toasts[popover] {
   position: fixed;
+  z-index: var(--z-toast);
   inset: 60px auto auto 50%;
   translate: -50% 0;
   width: min(380px, calc(100vw - 2 * var(--space-4)));
@@ -44,6 +45,7 @@
 /* One toast: a floating surface, an icon in its tone, the words, one action, a close. */
 .ch-toast {
   position: relative;
+  z-index: var(--z-toast);
   display: flex;
   align-items: flex-start;
   gap: 10px;

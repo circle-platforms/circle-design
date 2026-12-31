@@ -133,7 +133,4 @@ CH.ready(() => {
     box.addEventListener('ch:replay', run);
     run();
   }
-
-  /* Orbit: the Hub mark at work. */
-  for (const m of document.querySelectorAll('#orbit .ch-hubmark')) m.classList.add('is-working');
 });

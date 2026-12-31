@@ -25,7 +25,7 @@
 .ch-model-dot[data-state="ready"] { background: var(--status-pass); }
 .ch-model-dot:is([data-state="not-configured"], [data-state="restarting"]) { background: var(--status-warn); }
 .ch-model-dot[data-state="stopped"] { background: var(--status-fail); }
-.ch-model-name { min-width: 0; max-width: 190px; overflow: hidden; text-overflow: ellipsis; }
+.ch-model-name { min-width: 0; max-width: 190px; line-height: calc(16px + var(--type-shift)); overflow: hidden; text-overflow: ellipsis; }
 
 /* Runtime stopped, restarting, or no model connected: the same place says so in the attention colour. */
 .ch-model--attention, .ch-model--attention:hover { color: var(--status-warn-text); }

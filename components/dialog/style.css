@@ -1,5 +1,6 @@
 /* Dialog: native <dialog> opened as a modal. Title, body, actions; the body scrolls, the ends stay. */
 .ch-dialog {
+  z-index: var(--z-dialog);
   width: min(560px, calc(100vw - 32px));
   max-height: min(80dvh, 760px);
   margin: auto;
@@ -19,7 +20,7 @@ dialog.ch-dialog[open], .ch-dialog:not(dialog) { display: flex; flex-direction: 
 dialog.ch-dialog:modal { overscroll-behavior: contain; }
 dialog.ch-dialog::backdrop { overflow: hidden; overscroll-behavior: contain; background: var(--scrim); }
 /* A product's own element under its dialog (the workbench's overlay): the same scrim and blur as the backdrop, faded in. */
-.ch-dialog-scrim { position: fixed; inset: 0; background: var(--scrim); backdrop-filter: blur(var(--swap-blur)); animation: ch-fade var(--dur-slow) var(--ease-enter); }
+.ch-dialog-scrim { position: fixed; inset: 0; z-index: var(--z-dialog); background: var(--scrim); backdrop-filter: blur(var(--swap-blur)); animation: ch-fade var(--dur-slow) var(--ease-enter); }
 .ch-dialog--sm { width: min(420px, calc(100vw - 32px)); }
 .ch-dialog--lg { width: min(840px, calc(100vw - 32px)); }
 .ch-dialog > form { display: contents; }
@@ -80,7 +81,7 @@ dialog.ch-dialog[open]::backdrop { opacity: 1; backdrop-filter: blur(var(--swap-
 .ch-dialog-layer {
   position: fixed;
   inset: 0;
-  z-index: 50;
+  z-index: var(--z-dialog);
   display: none;
   box-sizing: border-box;
   /* It covers the window whatever the layout around it asks of its children. */
