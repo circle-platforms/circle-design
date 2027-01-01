@@ -375,10 +375,9 @@ test('the live indicator of a page that never pauses: hidden in its live state, 
   assert.equal(liveClass(), 'ch-live');
 });
 
-test('the console\'s lockup: the hub\'s mark at 22 and the word; the classes of Circle\'s earlier mark and of a lockup', async () => {
-  const { brand, brandClass, logoClass } = await import('../components/logo/markup.ts');
+test('the console\'s lockup: the hub\'s mark at 22 and the word; the class of a lockup', async () => {
+  const { brand, brandClass } = await import('../components/logo/markup.ts');
   assert.equal(toHtml(brand({ word: 'circle-hub' })), `<div class="ch-brand">${toHtml(mark('hub', 22))}<span class="ch-brand-word">circle-hub</span></div>`);
-  assert.equal(logoClass(), 'ch-logo');
   assert.equal(brandClass(), 'ch-brand');
 });
 

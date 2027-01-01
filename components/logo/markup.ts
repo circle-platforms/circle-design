@@ -80,12 +80,6 @@ export function mark(product: Product, size = 22, state?: MarkState): El {
       h('g', { class: 'm-mouth' }, line('m-smile', 'M-9 9.6q9 9.6 18.4-.4', 4.4), line('m-flat', 'M-4.6 12.4q4.6 1.6 9.2-.2', 4.4), line('m-round', 'M.2 11.4v2.2', 7)))));
 }
 
-/** The class of Circle's earlier mark, a colour ring drawn on an empty element. The workbench still writes it; it goes
- *  when the workbench draws mark('circle'). */
-export function logoClass(): string {
-  return 'ch-logo';
-}
-
 /** The class of a lockup: the mark and the lowercase wordmark. */
 export function brandClass(): string {
   return 'ch-brand';

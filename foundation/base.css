@@ -231,13 +231,6 @@
 .ch-mark.is-failed .m-face { animation: ch-mark-rest calc(var(--dur-mark) * .11) ease-out calc(var(--dur-mark) * .02) backwards; }
 .ch-mark.is-failed .m-frame { animation: ch-mark-rest calc(var(--dur-mark) * .14) ease-out calc(var(--dur-mark) * .055) backwards; }
 @keyframes ch-mark-rest { from { transform: none; } }
-/* Circle's earlier mark, the colour ring on an empty element: the workbench writes it until it draws mark('circle'). */
-.ch-logo { --s: 22px; position: relative; display: inline-block; flex: none; width: var(--s); height: var(--s); border-radius: 50%; background: conic-gradient(from 0deg, var(--brand-blue), var(--brand-violet) 30%, var(--brand-red) 62%, var(--brand-orange) 85%, var(--brand-blue)); -webkit-mask: radial-gradient(circle closest-side, transparent calc(68% - .5px), #000 68%); mask: radial-gradient(circle closest-side, transparent calc(68% - .5px), #000 68%); }
-.ch-logo[data-size="16"] { --s: 16px; }
-.ch-logo[data-size="20"] { --s: 20px; }
-.ch-logo[data-size="28"] { --s: 28px; }
-.ch-logo[data-size="40"] { --s: 40px; }
-.ch-logo[data-size="64"] { --s: 64px; }
 
 /* Replaying: every animation below this element starts again on the next frame. */
 .ch-replaying, .ch-replaying *, .ch-replaying *::before, .ch-replaying *::after { animation: none !important; }
