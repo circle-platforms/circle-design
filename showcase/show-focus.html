@@ -1,0 +1,54 @@
+<div class="g-window" data-fit data-w="1240">
+  <div class="g-window-bar"><span class="g-window-dots"><span></span><span></span><span></span></span><span class="g-window-url">{{i lock 11}}hub.example.com/console</span></div>
+  <div class="g-window-body" data-scene data-h="720">
+    <div class="ch-app g-scene-app g-focus" data-without-inspector>
+      <div class="ch-app-layout">
+        <div class="ch-app-nav"><nav class="ch-nav" aria-label="主导航">
+          <div class="ch-nav-head"><span class="ch-nav-brand">{{logo hub 22}}<span class="ch-nav-word">circle-hub</span></span></div>
+          <div class="ch-nav-find"><label class="ch-input ch-search">{{i search}}<input type="search" aria-label="搜索" placeholder="搜索"><kbd class="ch-kbd ch-kbd--sm" data-mod>⌘K</kbd></label></div>
+          <div class="ch-nav-scroll"><div class="ch-nav-list">
+            <div class="ch-nav-label">工作</div>
+            <a class="ch-nav-item" aria-current="page" href="#">{{i house}}总览</a>
+            <a class="ch-nav-item" href="show-sessions.html">{{i messages-square}}会话</a>
+            <a class="ch-nav-item" href="show-verify.html">{{i shield-check}}任务</a>
+            <div class="ch-nav-label">内容</div>
+            <a class="ch-nav-item" href="show-share.html">{{i book-open}}知识库</a>
+            <a class="ch-nav-item" href="workflow-card.html">{{i workflow}}工作流</a>
+            <a class="ch-nav-item" href="knowledge-row.html">{{i blocks}}技能</a>
+            <div class="ch-nav-label">接入</div>
+            <a class="ch-nav-item" href="client-row.html">{{i plug}}连接</a>
+            <a class="ch-nav-item" href="member-row.html">{{i users}}团队</a>
+            <div class="ch-nav-label">系统</div>
+            <a class="ch-nav-item" href="audit-row.html">{{i scroll-text}}记录</a>
+            <a class="ch-nav-item" href="section.html">{{i settings}}设置</a>
+          </div></div>
+          <div class="ch-nav-foot"><span class="ch-avatar ch-avatar--sm" data-name="张三"></span><span class="ch-nav-me">张三<small>用户</small></span></div>
+        </nav></div>
+        <main class="ch-app-pane">
+          <div class="ch-section-head"><a class="ch-link ch-link--quiet" href="client-row.html">{{i plug 14}}接入客户端</a>
+            <nav class="ch-page-tabs" aria-label="时间范围"><a href="#" aria-current="page">7 天</a><a href="#">14 天</a><a href="#" data-month>30 天</a></nav>
+          </div>
+          <div class="g-focus-top">
+            <section class="ch-section">
+              <div class="ch-meta">{{i clock 14}}12 月 28 日，星期一 · <span data-period>近 7 天</span></div>
+              <h1 class="ch-page-head-title" data-focus-title>2 条请求等待回应</h1>
+              <ul class="ch-list ch-list--lined" data-focus-list></ul>
+            </section>
+            <section class="ch-section ch-section--block">
+              <header class="ch-section-head"><h2 class="ch-section-title">已交付条目</h2><a class="ch-link ch-link--quiet" href="show-verify.html">3 项要求未决 {{i chevron-right 14}}</a></header>
+              <div class="g-focus-stat"><b data-delivered>86</b> / <span data-total>92</span> 条</div>
+              <div class="g-focus-chart" data-daily></div>
+              <div class="ch-meta">按任务首次开始日分组 · 蓝色为已交付</div>
+            </section>
+          </div>
+          <div class="ch-section-head"><h2 class="ch-section-title">近期任务 <span class="ch-section-count" data-count>12</span></h2><a href="data-table.html" class="ch-link ch-link--quiet">全部任务 {{i arrow-right 14}}</a></div>
+          <div class="ch-table-wrap ch-table-wrap--flush"><div class="ch-table-scroll" role="region" tabindex="0" aria-label="近期任务">
+            <table class="ch-table"><caption class="ch-visually-hidden">近期任务</caption><thead><tr><th scope="col">任务名称</th><th scope="col">状态</th><th scope="col">已交付条目</th><th scope="col">未决要求</th><th scope="col">执行人</th><th scope="col">开始时间</th></tr></thead>
+              <tbody data-focus-tasks></tbody>
+            </table>
+          </div></div>
+        </main>
+      </div>
+    </div>
+  </div>
+</div>

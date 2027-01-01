@@ -4,7 +4,9 @@
 .g-wbs-app { position: absolute; top: 0; left: 0; transform-origin: 0 0; }
 .g-wbs-thumb-view { position: relative; width: 238px; height: 126px; overflow: hidden; border-radius: 8px; box-shadow: 0 0 0 1px var(--line-hairline); }
 .g-wbs-thumb { --wb-h: 760px; position: absolute; top: 0; left: 0; width: 1440px; height: 760px; transform: scale(.1653); transform-origin: 0 0; }
-.g-wbs-homeframe { display: flex; flex-direction: column; height: 560px; background: var(--surface-1); }
+.g-wbs-focus { flex: none; width: min(680px, 100%); margin-inline: auto; padding: 0 28px var(--space-6); }
+.g-wbs-wait { color: var(--status-warn-text); }
+.g-wbs-homeframe { display: flex; flex-direction: column; height: 640px; background: var(--surface-1); }
 .g-wbs-heads { display: flex; flex-direction: column; gap: 10px; width: 100%; }
 .g-wbs-heads > .ch-wb-head { border-radius: 10px; outline: 1px solid var(--line-hairline); outline-offset: -1px; }
 .g-wbs-sides { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 24px; }
