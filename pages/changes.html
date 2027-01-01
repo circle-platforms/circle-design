@@ -380,3 +380,11 @@
 
 <h2>字体：IBM Plex（所有者 2026-12-09 定）</h2>
 <p>原来界面用系统自带的字体：macOS 上是 SF Pro 与苹方，Windows 上是 Segoe UI 与微软雅黑，中文由 Circle CJK 取系统的中文字体缩到 92%，不带字体文件。所有者 2026-12-09 定为 IBM Plex：西文 IBM Plex Sans，中文 IBM Plex Sans SC，代码 IBM Plex Mono（SIL OFL 1.1）。0.9.0 起字体文件随包发布（IBM 自己按字符范围分好的 681 个 .woff2，17.7 MB），tokens.json 的 type.families 把它们排在系统字体前面；IBM Plex Sans SC 同样缩到 92%，量过：缩放后中文与西文大写字母的高度比是 1.18，以前的苹方配 SF Pro 是 1.17。“字体”一页保留选型时的比较。</p>
+
+<h2>总览与新会话的阅读顺序（0.24.1）</h2>
+<div class="g-change-list">
+  <div class="g-change"><span class="g-change-was">总览中，待回应请求与历史数字占相同位置</span><span class="g-change-now"><a href="show-focus.html">Hub 实时总览</a>先列请求，回应后显示未决要求。点击条目图中的日期查当天开始的任务。保留<a href="show-hub.html">旧版示例</a>供对照。</span></div>
+  <div class="g-change"><span class="g-change-was">要从侧栏逐个找出带橙点的会话</span><span class="g-change-now"><a href="workbench-shell.html">新会话页</a>在输入区下集中列出等待回应的会话。原会话保留实际操作。窗口矮时从顶部开始滚动，输入框始终能滚回视野。</span></div>
+  <div class="g-change"><span class="g-change-was">应用图标一律放在白色圆角底上</span><span class="g-change-now">macOS 用白色圆角底；Windows、Linux 的图标和托盘用透明底，脸后面垫一个白色圆（所有者定），白圆的边在最里面那一笔的中间，不超出笔画外沿</span></div>
+  <div class="g-change"><span class="g-change-was">终端里怎么画标志没有规定，Circle 的欢迎画面画的是 3 行 7 列的色环</span><span class="g-change-now">终端用方块字符画，8 行 16 列，三笔加脸；窗口窄、放不下时只写字</span></div>
+</div>

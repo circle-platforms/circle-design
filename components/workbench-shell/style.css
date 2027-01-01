@@ -134,7 +134,9 @@
 /* The new session page (home): the welcome over the message box, the two in the middle of the main area, scrolling
    when the window is too short for them. The welcome stands closer to the box there, and the box (compose--home) is at
    most 680 px wide and starts tall, its text area 92 px high. */
-.ch-wb-home { display: flex; flex: 1; flex-direction: column; justify-content: center; min-height: 0; overflow: auto; }
+/* With requests following the composer, the first control must remain above
+   the scroll fold, never above the scroll origin. */
+.ch-wb-home { display: flex; flex: 1; flex-direction: column; justify-content: safe center; min-height: 0; overflow: auto; }
 .ch-wb-home > .ch-wb-welcome { padding: 12px 10px 8px; }
 .ch-wb-greet { margin: 0; color: var(--text-primary); font: 500 calc(24px + var(--type-shift))/1.25 var(--font-sans); letter-spacing: -.03em; text-wrap: balance; }
 .ch-wb-greet-name { text-decoration: underline; text-underline-offset: 4px; }

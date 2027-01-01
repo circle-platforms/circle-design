@@ -1,0 +1,14 @@
+.g-focus { --app-h: 100%; }
+.g-focus .ch-app-layout { grid-template-rows: minmax(0, 1fr); }
+.g-focus-top { display: grid; grid-template-columns: 1.6fr 1fr; align-items: start; gap: var(--space-10); margin-block: var(--space-4); }
+.g-focus-action { display: grid; place-items: center; background: var(--status-warn-bg); color: var(--status-warn-text); width: 34px; height: 34px; border-radius: var(--radius-lg); }
+.g-focus-action[data-review] { background: var(--status-info-bg); color: var(--status-info-text); }
+.g-focus-stat { display: flex; gap: var(--space-1); align-items: baseline; color: var(--text-tertiary); }
+.g-focus-stat b { color: var(--text-primary); font: var(--t-stat-value); font-size: calc(36px + var(--type-shift)); line-height: 1.2; }
+.g-focus-chart { display: flex; justify-content: space-between; }
+.g-focus-chart span { display: flex; flex-direction: column; align-items: center; gap: var(--space-2); flex: 1; min-width: 0; color: var(--text-tertiary); font: var(--t-num-small); }
+.g-focus-chart svg { height: 100px; width: 66%; }
+.g-focus-chart path { stroke-dasharray: 4 2; stroke-width: 4; }
+.g-focus-chart .g-grid-bar { stroke: var(--surface-pressed); }
+.g-focus-chart .g-total-bar { stroke: var(--line-control); }
+.g-focus-chart .g-done-bar { stroke: var(--chart-1); }
